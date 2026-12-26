@@ -1,0 +1,8 @@
+# File trong /assets có mã băm trong tên nên lưu lâu được; index.html luôn hỏi lại để nhận bản mới
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin

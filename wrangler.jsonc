@@ -1,0 +1,12 @@
+// Deploy lên Cloudflare Workers (chỉ phục vụ file tĩnh).
+// Kết nối repo trong Cloudflare: build command `npm run build`, deploy command `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tryonemore",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // App một trang: đường dẫn lạ vẫn trả về index.html
+    "not_found_handling": "single-page-application"
+  }
+}
