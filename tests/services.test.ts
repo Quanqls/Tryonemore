@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { EMPTY_PROGRESS, answerWord, computeStreak, parseBackup, saveScore } from '../src/services/progress.ts'
+import { EMPTY_PROGRESS, answerWord, computeStreak, readProgress, saveScore } from '../src/services/progress.ts'
 import { makeQuestion } from '../src/services/quiz.ts'
 import { addDays, dayKey } from '../src/services/srs.ts'
 import { diffWords, isSameEn } from '../src/services/textCheck.ts'
@@ -52,9 +52,9 @@ test('chuỗi ngày học', () => {
 
 test('sao lưu: đọc lại được, từ chối file lạ', () => {
   const p = answerWord(EMPTY_PROGRESS, 'x', true)
-  assert.deepEqual(parseBackup(JSON.stringify(p)), p)
+  assert.deepEqual(readProgress(JSON.stringify(p)), p)
   for (const bad of ['', '[]', '{"words":{}}', '{"words":{"x":{"srs":{"box":99,"due":"z"}}},"scores":{},"studyDays":[]}'])
-    assert.equal(parseBackup(bad), null)
+    assert.equal(readProgress(bad), null)
 })
 
 test('trắc nghiệm: không có hai lựa chọn trùng nghĩa', () => {

@@ -50,8 +50,8 @@ export function computeStreak(days: string[], now = new Date()): number {
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 
-/** Đọc file sao lưu; trả về null nếu không đúng dạng */
-export function parseBackup(text: string): ProgressState | null {
+/** Đọc tiến độ dạng JSON (file sao lưu, bản trên tài khoản); trả về null nếu không đúng dạng */
+export function readProgress(text: string): ProgressState | null {
   try {
     const x: unknown = JSON.parse(text)
     if (!isObj(x) || !isObj(x.words) || !isObj(x.scores) || !Array.isArray(x.studyDays)) return null

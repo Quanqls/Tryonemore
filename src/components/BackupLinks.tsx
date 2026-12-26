@@ -1,11 +1,13 @@
 import React, { useRef, useState } from 'react'
+import { useCloud } from '@/hooks/useCloud'
 import { useProgress } from '@/hooks/useProgress'
-import { parseBackup } from '@/services/progress'
+import { readProgress } from '@/services/progress'
 import { dayKey } from '@/services/srs'
 
-/** Tải tiến độ về file / khôi phục từ file (chưa có đăng nhập nên đây là cách chuyển máy) */
+/** Tải tiến độ về file / khôi phục từ file (chuyển máy mà không cần đăng nhập) */
 export const BackupLinks: React.FC = () => {
   const { progress, replace } = useProgress()
+  const { user } = useCloud()
   const input = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
 
@@ -18,9 +20,9 @@ export const BackupLinks: React.FC = () => {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   const load = async (file: File) => {
-    const p = parseBackup(await file.text())
+    const p = readProgress(await file.text())
     if (!p) return setMsg('File này không phải bản sao lưu của TryOneMore.')
-    if (!window.confirm('Khôi phục sẽ thay toàn bộ tiến độ hiện có trên máy này. Tiếp tục?')) return
+    if (!window.confirm(`Khôi phục sẽ thay toàn bộ tiến độ hiện có ${user ? 'trên tài khoản và mọi máy đang đăng nhập' : 'trên máy này'}. Tiếp tục?`)) return
     replace(p)
     setMsg('Đã khôi phục tiến độ.')
   }

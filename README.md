@@ -1,19 +1,35 @@
 # TryOneMore: học tiếng Anh mỗi ngày
 
-App học tiếng Anh cho người Việt, bắt đầu từ A1. Không cần đăng nhập, tiến độ lưu trong `localStorage`
-(có tải bản sao lưu và khôi phục từ file). Kiến trúc tham khảo từ project NihonGo.
+App học tiếng Anh cho người Việt, bắt đầu từ A1. Không cần đăng nhập: tiến độ lưu trong `localStorage`
+(có tải bản sao lưu và khôi phục từ file). Đăng nhập Google thì tiến độ đồng bộ giữa các máy. Kiến trúc tham khảo từ project NihonGo.
 
 ## Chạy
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm test         # chấm câu, lịch ôn, chuỗi ngày, sao lưu
+npm test         # chấm câu, lịch ôn, chuỗi ngày, sao lưu, đồng bộ
 npm run coverage # so từ đã dạy với danh sách A1 của CEFR-J (-- --list: in từ còn thiếu)
 npm run check    # kiểm tra nội dung bài học
 npm run build    # check + kiểm kiểu + bản production trong dist/
 npm run lint
 ```
+
+## Đăng nhập và đồng bộ
+
+Chưa cấu hình thì app vẫn chạy bình thường, chỉ không có nút Đăng nhập. Để bật:
+
+1. Tạo project mới ở [Firebase Console](https://console.firebase.google.com). Đừng dùng chung với NihonGo: cả hai
+   đều lưu ở `users/{uid}` nên sẽ ghi đè lên nhau.
+2. **Authentication → Sign-in method**: bật Google.
+3. **Firestore Database**: tạo database, rồi dán nội dung `firestore.rules` vào tab Rules và bấm Publish.
+4. **Project settings → Your apps**: thêm Web app, chép `.env.example` thành `.env.local` và điền 4 giá trị.
+   Chạy lại `npm run dev`.
+5. Khi deploy: khai báo 4 biến đó ở Cloudflare, mục **Build variables** (Vite cần lúc build, không phải lúc chạy),
+   và thêm tên miền của app vào **Authentication → Settings → Authorized domains**.
+
+Mỗi tài khoản là một document `users/{uid}`, tiến độ lưu thành một chuỗi JSON. Cách gộp khi học trên nhiều máy:
+xem đầu file `src/services/sync.ts`.
 
 ## Có gì
 
@@ -34,8 +50,8 @@ npm run lint
 
 ```
 src/data/courses/a1/   nội dung, mỗi bài một file JSON (quy cách: docs/CONTENT.md)
-src/services/          logic thuần: textCheck (chấm câu), srs, progress, quiz, speech
-src/hooks/             useProgress (tiến độ), useHashRoute (chuyển trang bằng #/...)
+src/services/          logic thuần: textCheck (chấm câu), srs, progress, quiz, speech, sync (gộp tiến độ), firebase
+src/hooks/             useProgress (tiến độ), useCloud (đăng nhập, đồng bộ), useHashRoute (chuyển trang bằng #/...)
 src/components/        phần dùng chung: QuizSession, SentenceDrill, WordRow...
 src/features/          các trang
 scripts/               check-content.mjs, coverage.mjs, ipa.mjs (tra phiên âm)

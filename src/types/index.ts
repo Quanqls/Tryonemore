@@ -72,3 +72,8 @@ export interface ProgressState {
   /** Điểm cao nhất từng bước của từng bài (0..1) */
   scores: Record<string, Partial<Record<StepId, number>>>
 }
+
+/** Dạng lưu trong localStorage: kèm bản đã đồng bộ lần cuối nếu đang đăng nhập */
+export interface StoredProgress extends ProgressState {
+  sync?: { uid: string; base: ProgressState }
+}

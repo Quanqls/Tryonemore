@@ -1,9 +1,11 @@
 import React, { createContext, useContext, useMemo } from 'react'
+import { CloudProvider } from '@/hooks/useCloud'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { wordById } from '@/services/lessons'
 import { EMPTY_PROGRESS, answerWord, computeStreak, saveScore } from '@/services/progress'
 import { dayKey, isDue } from '@/services/srs'
-import type { ProgressState, StepId, WordProgress } from '@/types'
+import { plain } from '@/services/sync'
+import type { ProgressState, StepId, StoredProgress, WordProgress } from '@/types'
 
 interface ProgressContextValue {
   progress: ProgressState
@@ -21,10 +23,13 @@ interface ProgressContextValue {
 const Ctx = createContext<ProgressContextValue | null>(null)
 
 export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [progress, setProgress] = useLocalStorage<ProgressState>('tom_progress_v1', EMPTY_PROGRESS)
+  const [stored, setStored] = useLocalStorage<StoredProgress>('tom_progress_v1', EMPTY_PROGRESS)
 
   const value = useMemo<ProgressContextValue>(() => {
+    const progress = plain(stored)
     const { words } = progress
+    // Mọi thay đổi đều giữ nguyên thông tin đồng bộ đi kèm
+    const setProgress = (fn: (p: ProgressState) => ProgressState) => setStored((s) => ({ ...fn(plain(s)), sync: s.sync }))
     const today = dayKey()
     return {
       progress,
@@ -38,11 +43,15 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       toggleStar: (id) =>
         setProgress((p) => ({ ...p, words: { ...p.words, [id]: { ...p.words[id], starred: !p.words[id]?.starred } } })),
       setScore: (lessonId, step, score) => setProgress((p) => saveScore(p, lessonId, step, score)),
-      replace: (p) => setProgress(p),
+      replace: (p) => setProgress(() => p),
     }
-  }, [progress, setProgress])
+  }, [stored, setStored])
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>
+  return (
+    <CloudProvider stored={stored} setStored={setStored}>
+      <Ctx.Provider value={value}>{children}</Ctx.Provider>
+    </CloudProvider>
+  )
 }
 
 // eslint-disable-next-line react/only-export-components

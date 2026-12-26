@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react'
 import { BookOpen, House, Moon, RotateCcw, Search, Sun } from 'lucide-react'
+import { AccountButton } from '@/components/AccountMenu'
 import { BackupLinks } from '@/components/BackupLinks'
 import { HomePage } from '@/features/HomePage'
 import { LessonPage } from '@/features/LessonPage'
 import { LessonsPage } from '@/features/LessonsPage'
 import { ReviewPage } from '@/features/ReviewPage'
 import { VocabularyPage } from '@/features/VocabularyPage'
+import { useCloud } from '@/hooks/useCloud'
 import { useHashRoute } from '@/hooks/useHashRoute'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider, useProgress } from '@/hooks/useProgress'
@@ -29,6 +31,7 @@ export const App: React.FC = () => (
 const Shell: React.FC = () => {
   const [page = '', lessonId, step] = useHashRoute()
   const { dueIds } = useProgress()
+  const { user } = useCloud()
   const [theme, setTheme] = useLocalStorage<ThemeMode>(
     'tom_theme',
     window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
@@ -55,13 +58,16 @@ const Shell: React.FC = () => {
               </a>
             ))}
           </nav>
-          <button
-            className="icon-btn"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            aria-label={theme === 'dark' ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'}
-          >
-            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
+          <div className="topbar-end">
+            <AccountButton />
+            <button
+              className="icon-btn"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label={theme === 'dark' ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'}
+            >
+              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+          </div>
         </div>
       </header>
       <main className="page">
@@ -78,7 +84,7 @@ const Shell: React.FC = () => {
         )}
       </main>
       <footer className="footer">
-        <span>Tiến độ được lưu trong trình duyệt này.</span>
+        <span>{user ? 'Tiến độ được lưu vào tài khoản của bạn.' : 'Tiến độ được lưu trong trình duyệt này.'}</span>
         <BackupLinks />
         <span className="credits">
           Cấp độ từ vựng: <a href="http://www.cefr-j.org/download.html">CEFR-J Wordlist 1.5</a> (Yukio Tono, TUFS). Phiên âm:{' '}
