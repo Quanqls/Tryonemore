@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { EMPTY_PROGRESS, answerWord, computeStreak, readProgress, saveScore } from '../src/services/progress.ts'
-import { makeQuestion } from '../src/services/quiz.ts'
+import { EMPTY_PROGRESS, answerWord, computeStreak, readProgress, saveScore, touchToday } from '../src/services/progress.ts'
+import { makeQuestion, pictureQuestion, sentenceTiles } from '../src/services/quiz.ts'
+import { computeBadges, computeXp, daysUntil, levelFromXp, longestStreak, recentDays } from '../src/services/stats.ts'
+import type { Lesson, Word } from '../src/types/index.ts'
 import { addDays, dayKey } from '../src/services/srs.ts'
 import { diffWords, isSameEn } from '../src/services/textCheck.ts'
 
@@ -71,4 +73,65 @@ test('nội dung: mỗi câu trắc nghiệm của mọi từ đều đủ 4 l�
   const words = lessons.flatMap((l) => l.words)
   for (const w of words) assert.equal(makeQuestion(w, 'en-vi', words).options.length, 4, w.id)
   for (const x of lessons.flatMap((l) => l.writing)) assert.ok(isSameEn(x.en, x.en, x.accept), x.en)
+})
+
+test('XP và cấp tính từ tiến độ', () => {
+  const p = { ...EMPTY_PROGRESS, words: { a: { correct: 3, wrong: 2 } }, scores: { L01: { words: 1, practice: 0.5, flash: 1, pick: 1 } } }
+  assert.equal(computeXp(p), 30 + 20 + 10)
+  assert.deepEqual(levelFromXp(0), { level: 1, into: 0, need: 100 })
+  assert.deepEqual(levelFromXp(99), { level: 1, into: 99, need: 100 })
+  assert.deepEqual(levelFromXp(100), { level: 2, into: 0, need: 200 })
+  assert.deepEqual(levelFromXp(540), { level: 3, into: 240, need: 300 })
+})
+
+test('chuỗi dài nhất, lịch gần đây, số ngày tới hạn', () => {
+  assert.equal(longestStreak([]), 0)
+  assert.equal(longestStreak(['2026-03-01', '2026-02-27', '2026-02-28', '2026-05-01']), 3)
+  assert.deepEqual(recentDays(3, new Date(2026, 2, 1)), ['2026-02-27', '2026-02-28', '2026-03-01'])
+  assert.equal(daysUntil('2026-03-01', '2026-02-27'), 2)
+  assert.equal(daysUntil('2026-02-27', '2026-03-01'), -2)
+})
+
+test('huy hiệu: đếm đúng, không vượt mục tiêu', () => {
+  const lesson = { id: 'L01', words: [], writing: Array(5).fill({}), reading: { lines: Array(4).fill({}) } } as unknown as Lesson
+  const progress = { ...EMPTY_PROGRESS, scores: { L01: { practice: 1, writing: 0.8, dictation: 0.5 } }, words: { a: { starred: true } } }
+  const of = Object.fromEntries(
+    computeBadges({ progress, learned: 700, lessons: [lesson], levels: [{ level: 'A1', done: 1, total: 2 }] }).map((b) => [b.id, b.value]),
+  )
+  assert.deepEqual([of.perfect, of.write50, of.listen50, of.words500, of.star5, of['level-A1']], [1, 4, 2, 500, 1, 1])
+})
+
+test('lật thẻ: tính là có học nhưng không đổi lịch ôn', () => {
+  const p = touchToday(touchToday(EMPTY_PROGRESS))
+  assert.equal(p.daily?.count, 2)
+  assert.equal(p.studyDays.length, 1)
+  assert.deepEqual(p.words, {})
+})
+
+test('ghép câu: đủ từ để ra câu đúng, thẻ nhiễu không trùng từ của câu', async () => {
+  const { globSync, readFileSync } = await import('node:fs')
+  const lessons: Lesson[] = globSync('src/data/courses/*/*.json').map((f) => JSON.parse(readFileSync(f, 'utf8')))
+  for (const l of lessons)
+    for (const x of l.writing) {
+      const left = sentenceTiles(x.en, l.writing.filter((y) => y !== x).map((y) => y.en))
+      const own = x.en.split(/\s+/).map((w) => w.replace(/[.?!,]+$/, ''))
+      for (const w of own) {
+        assert.ok(left.includes(w), `${x.en}: thiếu ${w}`)
+        left.splice(left.indexOf(w), 1)
+      }
+      assert.ok(left.length <= 2 && left.every((w) => !own.includes(w)), x.en)
+      assert.ok(isSameEn(own.join(' '), x.en), x.en)
+    }
+})
+
+test('chọn hình: chỉ lấy từ có hình rõ, từ không có hình thì chuyển sang chọn nghĩa', async () => {
+  const { globSync, readFileSync } = await import('node:fs')
+  const clear = new Set<string>(JSON.parse(readFileSync('src/data/word-images.json', 'utf8')).clear)
+  const words: Word[] = globSync('src/data/courses/*/*.json').flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).words)
+  for (const w of words) {
+    const q = pictureQuestion(w, words, (id) => clear.has(id))
+    assert.equal(q.options.length, 4, w.id)
+    assert.equal(q.kind, clear.has(w.id) ? 'picture' : 'en-vi')
+    if (q.kind === 'picture') assert.ok(q.options.every((o) => clear.has(o.id)), w.id)
+  }
 })

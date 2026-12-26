@@ -38,3 +38,12 @@ export function lessonStats(lesson: Lesson, get: (id: string) => WordProgress) {
   const total = lesson.words.length
   return { learned, total, done: learned / total >= LESSON_PASS }
 }
+
+/** Từ thuộc bài nào: cấp và số thứ tự bài trong cấp */
+const PLACE = new Map(LEVELS.flatMap((v) => v.lessons.flatMap((l, i) => l.words.map((w) => [w.id, { level: v.level, number: i + 1 }] as const))))
+export const placeOf = (wordId: string) => PLACE.get(wordId)!
+
+export function lessonNumber(lesson: Lesson) {
+  const v = LEVELS.find((x) => x.lessons.includes(lesson))!
+  return v.lessons.indexOf(lesson) + 1
+}

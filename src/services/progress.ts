@@ -1,5 +1,5 @@
 import { dayKey, nextSrs } from './srs.ts'
-import type { ProgressState, StepId } from '@/types'
+import type { ProgressState, ScoreId } from '@/types'
 
 export const EMPTY_PROGRESS: ProgressState = { words: {}, studyDays: [], scores: {} }
 
@@ -26,7 +26,14 @@ export function answerWord(p: ProgressState, id: string, correct: boolean): Prog
   }
 }
 
-export function saveScore(p: ProgressState, lessonId: string, step: StepId, score: number): ProgressState {
+/** Có học hôm nay nhưng không chấm điểm (lật thẻ tự kiểm tra): không đổi lịch ôn */
+export const touchToday = (p: ProgressState): ProgressState => ({
+  ...p,
+  studyDays: markToday(p.studyDays),
+  daily: { date: dayKey(), count: (p.daily?.date === dayKey() ? p.daily.count : 0) + 1 },
+})
+
+export function saveScore(p: ProgressState, lessonId: string, step: ScoreId, score: number): ProgressState {
   const best = Math.max(p.scores[lessonId]?.[step] ?? 0, score)
   return {
     ...p,

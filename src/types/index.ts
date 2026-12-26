@@ -64,13 +64,17 @@ export interface WordProgress {
 
 export type StepId = 'words' | 'grammar' | 'practice' | 'writing' | 'reading' | 'dictation'
 
+/** Các cách luyện trong bước Luyện tập và phần Ghép câu của bước Viết câu, lưu điểm riêng để biết đã làm chưa */
+export type DrillId = 'flash' | 'pick' | 'listen' | 'type' | 'build'
+export type ScoreId = StepId | DrillId
+
 export interface ProgressState {
   words: Record<string, WordProgress>
   /** Các ngày có học, dạng YYYY-MM-DD */
   studyDays: string[]
   daily?: { date: string; count: number }
   /** Điểm cao nhất từng bước của từng bài (0..1) */
-  scores: Record<string, Partial<Record<StepId, number>>>
+  scores: Record<string, Partial<Record<ScoreId, number>>>
 }
 
 /** Dạng lưu trong localStorage: kèm bản đã đồng bộ lần cuối nếu đang đăng nhập */

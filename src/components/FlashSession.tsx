@@ -1,0 +1,89 @@
+import React, { useEffect, useState } from 'react'
+import { Check, RotateCcw } from 'lucide-react'
+import { Button } from '@/components/Button'
+import { SpeakButton } from '@/components/SpeakButton'
+import { Focus, WordPicture } from '@/components/ui'
+import { useProgress } from '@/hooks/useProgress'
+import { wordImage } from '@/services/images'
+import { sfx } from '@/services/sound'
+import { speak } from '@/services/speech'
+import type { Word } from '@/types'
+
+/**
+ * Lật thẻ: xem từ, đoán nghĩa, lật ra kiểm tra. Người học tự chấm nên không tính vào lịch ôn;
+ * từ chưa nhớ quay lại ở cuối lượt. onFinish nhận tỉ lệ từ nhớ ngay lần đầu.
+ */
+export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) => void; onExit: () => void }> = ({ words, onFinish, onExit }) => {
+  const { touch } = useProgress()
+  const [queue, setQueue] = useState(words)
+  const [index, setIndex] = useState(0)
+  const [open, setOpen] = useState(false)
+  const [firstTry, setFirstTry] = useState(0)
+  const word = queue[index]
+
+  useEffect(() => speak(word.en), [index, word])
+
+  const flip = () => {
+    sfx.flip()
+    setOpen(!open)
+  }
+  const rate = (known: boolean) => {
+    touch()
+    const right = firstTry + (known && index < words.length ? 1 : 0)
+    const list = known ? queue : [...queue, word]
+    if (index + 1 >= list.length) {
+      sfx.complete()
+      onFinish(right / words.length)
+      return
+    }
+    setFirstTry(right)
+    setQueue(list)
+    setIndex(index + 1)
+    setOpen(false)
+  }
+
+  // Phím cách lật thẻ, 1 = chưa nhớ, 2 = nhớ rồi
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return
+      if (e.key === ' ' && !(e.target instanceof HTMLButtonElement)) {
+        e.preventDefault()
+        flip()
+      } else if (open && e.key === '1') rate(false)
+      else if (open && e.key === '2') rate(true)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
+  return (
+    <Focus value={index} max={queue.length} label={`${index + 1}/${queue.length}`} onExit={onExit}>
+      <p className="ask">{open ? 'Bạn có nhớ đúng không?' : 'Đoán nghĩa rồi bấm vào thẻ để lật'}</p>
+      <div className="flash">
+        <button type="button" className="flash-card" onClick={flip} aria-label={open ? 'Lật về mặt trước' : 'Lật thẻ xem nghĩa'}>
+          {open && wordImage(word.id) && <WordPicture word={word} eager />}
+          <b className="prompt" lang="en">{word.en}</b>
+          <span className="ipa big">/{word.ipa}/</span>
+          {open && (
+            <>
+              <b className="flash-vi">{word.vi}</b>
+              <span lang="en">{word.example.en}</span>
+              <span className="muted">{word.example.vi}</span>
+            </>
+          )}
+        </button>
+        <SpeakButton text={word.en} solid />
+      </div>
+      <div className="row center">
+        {open ? (
+          <>
+            <Button variant="outline" big onClick={() => rate(false)}><RotateCcw size={18} aria-hidden /> Chưa nhớ</Button>
+            <Button variant="green" big onClick={() => rate(true)}><Check size={18} aria-hidden /> Nhớ rồi</Button>
+          </>
+        ) : (
+          <Button big onClick={flip}>Lật thẻ</Button>
+        )}
+      </div>
+    </Focus>
+  )
+}

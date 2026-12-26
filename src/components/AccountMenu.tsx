@@ -1,8 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { AlertTriangle, Cloud, CloudOff, LogIn, RefreshCw, X } from 'lucide-react'
+import { AlertTriangle, Cloud, CloudOff, LogOut, Moon, RefreshCw, Sun, UserRound, Volume2, VolumeX, X } from 'lucide-react'
+import { BackupLinks } from '@/components/BackupLinks'
+import { Biscuit } from '@/components/Biscuit'
 import { Button } from '@/components/Button'
 import { useCloud, type SyncStatus } from '@/hooks/useCloud'
+import { useProgress } from '@/hooks/useProgress'
+import { LESSONS, WORDS, lessonStats } from '@/services/lessons'
 import type { CloudUser } from '@/services/firebase'
+import { isSoundOn, setSoundOn } from '@/services/sound'
+import { isLearned } from '@/services/srs'
+import type { ThemeMode } from '@/types'
+
+export interface ThemeProps {
+  theme: ThemeMode
+  onTheme: () => void
+}
 
 const STATUS: Record<SyncStatus, { label: string; Icon: typeof Cloud }> = {
   syncing: { label: 'Đang đồng bộ…', Icon: RefreshCw },
@@ -11,26 +23,28 @@ const STATUS: Record<SyncStatus, { label: string; Icon: typeof Cloud }> = {
   error: { label: 'Chưa đồng bộ được', Icon: AlertTriangle },
 }
 
-/** Nút tài khoản trên thanh đầu trang. Chưa cấu hình Firebase thì không hiện. */
-export const AccountButton: React.FC = () => {
+/** Nút tài khoản và cài đặt trên thanh đầu trang */
+export const AccountButton: React.FC<ThemeProps & { text?: boolean }> = ({ theme, onTheme, text }) => {
   const { configured, ready, user, status } = useCloud()
   const [open, setOpen] = useState(false)
-  if (!configured) return null
 
   return (
     <>
       {user ? (
-        <button className="icon-btn account" onClick={() => setOpen(true)} aria-label={`Tài khoản, ${STATUS[status].label}`}>
+        <button type="button" className="round account" onClick={() => setOpen(true)} aria-label={`Tài khoản, ${STATUS[status].label}`}>
           <Avatar user={user} />
           <span className={`account-dot ${status}`} />
         </button>
+      ) : configured ? (
+        <button type="button" className={text ? 'btn btn-outline' : 'signin'} onClick={() => setOpen(true)} disabled={!ready}>
+          Đăng nhập
+        </button>
       ) : (
-        <button className="link signin" onClick={() => setOpen(true)} disabled={!ready} aria-label="Đăng nhập">
-          <LogIn size={20} aria-hidden />
-          <span>Đăng nhập</span>
+        <button type="button" className="round" onClick={() => setOpen(true)} aria-label="Cài đặt và sao lưu">
+          <UserRound size={20} />
         </button>
       )}
-      {open && <AccountDialog onClose={() => setOpen(false)} />}
+      {open && <AccountDialog theme={theme} onTheme={onTheme} onClose={() => setOpen(false)} />}
     </>
   )
 }
@@ -44,9 +58,9 @@ const Avatar: React.FC<{ user: CloudUser }> = ({ user }) => {
   )
 }
 
-const AccountDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+const AccountDialog: React.FC<ThemeProps & { onClose: () => void }> = ({ theme, onTheme, onClose }) => {
   const ref = useRef<HTMLDialogElement>(null)
-  const { user } = useCloud()
+  const { configured, user } = useCloud()
   useEffect(() => {
     if (!ref.current?.open) ref.current?.showModal()
   }, [])
@@ -62,14 +76,36 @@ const AccountDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     >
       <div className="dialog-in">
         <div className="dialog-head">
-          <h2 id="account-title">{user ? 'Tài khoản' : 'Lưu tiến độ học'}</h2>
-          <button className="icon-btn" onClick={close} aria-label="Đóng">
+          <h2 id="account-title">{user ? 'Tài khoản' : configured ? 'Lưu tiến độ học' : 'Cài đặt'}</h2>
+          <button type="button" className="round" onClick={close} aria-label="Đóng">
             <X size={20} />
           </button>
         </div>
-        {user ? <SignedIn user={user} onDone={close} /> : <SignIn onDone={close} />}
+        {user ? <SignedIn user={user} onDone={close} /> : configured && <SignIn onDone={close} />}
+        <Settings theme={theme} onTheme={onTheme} />
+        <BackupLinks />
       </div>
     </dialog>
+  )
+}
+
+const Settings: React.FC<ThemeProps> = ({ theme, onTheme }) => {
+  const [sound, setSound] = useState(isSoundOn)
+  return (
+    <div className="tools">
+      <button type="button" onClick={onTheme}>
+        {theme === 'dark' ? <Sun size={22} aria-hidden /> : <Moon size={22} aria-hidden />} {theme === 'dark' ? 'Nền sáng' : 'Nền tối'}
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          setSoundOn(!sound)
+          setSound(!sound)
+        }}
+      >
+        {sound ? <Volume2 size={22} aria-hidden /> : <VolumeX size={22} aria-hidden />} {sound ? 'Tắt tiếng đúng sai' : 'Bật tiếng đúng sai'}
+      </button>
+    </div>
   )
 }
 
@@ -92,8 +128,9 @@ const SignIn: React.FC<{ onDone: () => void }> = ({ onDone }) => {
 
   return (
     <>
+      <div className="dialog-dog"><Biscuit size={120} /></div>
       <p>Đăng nhập để học tiếp trên máy khác. Những gì bạn đã học trên máy này sẽ được gộp vào tài khoản.</p>
-      <Button variant="outline" onClick={() => void go()} disabled={busy}>
+      <Button variant="outline" big full onClick={() => void go()} disabled={busy}>
         <GoogleIcon /> {busy ? 'Đang đăng nhập…' : 'Đăng nhập với Google'}
       </Button>
       {error && <p className="error-text" role="alert">{error}</p>}
@@ -106,6 +143,12 @@ const SignedIn: React.FC<{ user: CloudUser; onDone: () => void }> = ({ user, onD
   const [step, setStep] = useState<'idle' | 'confirm' | 'busy' | 'unsaved'>('idle')
   const [outError, setOutError] = useState('')
   const { label, Icon } = STATUS[status]
+  const { get, progress } = useProgress()
+  const totals: [number, string][] = [
+    [WORDS.filter((w) => isLearned(get(w.id))).length, 'từ'],
+    [LESSONS.filter((l) => lessonStats(l, get).done).length, 'bài xong'],
+    [progress.studyDays.length, 'ngày học'],
+  ]
 
   const leave = async (force: boolean) => {
     setStep('busy')
@@ -135,6 +178,7 @@ const SignedIn: React.FC<{ user: CloudUser; onDone: () => void }> = ({ user, onD
           {status === 'synced' && lastSync && ` lúc ${new Date(lastSync).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`}
         </span>
       </p>
+      <ul className="totals">{totals.map(([n, name]) => <li key={name}><b>{n}</b>{name}</li>)}</ul>
       {status === 'error' && (
         <>
           <p className="error-text">{error}</p>
@@ -156,7 +200,8 @@ const SignedIn: React.FC<{ user: CloudUser; onDone: () => void }> = ({ user, onD
           </div>
         </div>
       ) : (
-        <button className="link" onClick={() => setStep('confirm')} disabled={step === 'busy'}>
+        <button type="button" className="link danger" onClick={() => setStep('confirm')} disabled={step === 'busy'}>
+          <LogOut size={18} aria-hidden />
           {step === 'busy' ? 'Đang đăng xuất…' : 'Đăng xuất'}
         </button>
       )}

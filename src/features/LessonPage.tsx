@@ -1,104 +1,93 @@
 import React, { useState } from 'react'
-import { ArrowLeft, Check } from 'lucide-react'
-import { Button, LinkButton } from '@/components/Button'
-import { QuizSession } from '@/components/QuizSession'
+import { ArrowLeft, BookOpen, Check, FileText, GraduationCap, Headphones, PencilLine, Puzzle } from 'lucide-react'
+import { LinkButton } from '@/components/Button'
+import { Result } from '@/components/Result'
 import { SentenceDrill } from '@/components/SentenceDrill'
-import { SpeakButton } from '@/components/SpeakButton'
+import { Bar, Focus } from '@/components/ui'
+import { DrillStep } from '@/features/DrillStep'
+import { GrammarStep } from '@/features/GrammarStep'
 import { ReadingStep } from '@/features/ReadingStep'
-import { WordRow } from '@/components/WordRow'
+import { WordsStep } from '@/features/WordsStep'
 import { useProgress } from '@/hooks/useProgress'
-import { LESSONS, WORDS } from '@/services/lessons'
-import { lessonQuestions } from '@/services/quiz'
+import { LEVELS, LESSON_PASS, lessonNumber, lessonStats, levelOf } from '@/services/lessons'
 import { canSpeak } from '@/services/speech'
-import type { Lesson, StepId } from '@/types'
+import type { Lesson, ScoreId, StepId } from '@/types'
 
-const STEPS: { id: StepId; label: string }[] = [
-  { id: 'words', label: 'Từ vựng' },
-  { id: 'grammar', label: 'Ngữ pháp' },
-  { id: 'practice', label: 'Luyện tập' },
-  { id: 'writing', label: 'Viết câu' },
-  { id: 'reading', label: 'Bài đọc' },
+const STEPS: { id: StepId; label: string; Icon: typeof BookOpen }[] = [
+  { id: 'words', label: 'Học từ', Icon: BookOpen },
+  { id: 'grammar', label: 'Ngữ pháp', Icon: GraduationCap },
+  { id: 'practice', label: 'Luyện tập', Icon: Puzzle },
+  { id: 'writing', label: 'Viết câu', Icon: PencilLine },
+  { id: 'reading', label: 'Bài đọc', Icon: FileText },
   // Nghe chép cần giọng đọc của trình duyệt
-  ...(canSpeak ? [{ id: 'dictation' as const, label: 'Nghe chép' }] : []),
+  ...(canSpeak ? [{ id: 'dictation' as const, label: 'Nghe chép', Icon: Headphones }] : []),
 ]
 
+export interface NextLink {
+  href: string
+  label: string
+}
+
 export const LessonPage: React.FC<{ lesson: Lesson; step?: string }> = ({ lesson, step }) => {
-  const { progress, setScore } = useProgress()
+  const { progress, get, setScore } = useProgress()
   const index = Math.max(0, STEPS.findIndex((s) => s.id === step))
   const current = STEPS[index].id
   const scores = progress.scores[lesson.id] ?? {}
+  const stats = lessonStats(lesson, get)
 
+  const level = levelOf(lesson)
+  const siblings = LEVELS.find((v) => v.level === level)!.lessons
+  const follow = siblings[siblings.indexOf(lesson) + 1]
   const after = STEPS[index + 1]
-  const nextLesson = LESSONS[LESSONS.indexOf(lesson) + 1]
-  const nextLink = after
-    ? { href: `#/lessons/${lesson.id}/${after.id}`, label: `Sang ${after.label}` }
-    : nextLesson
-      ? { href: `#/lessons/${nextLesson.id}`, label: `Bài tiếp: ${nextLesson.title}` }
-      : { href: '#/', label: 'Về trang Hôm nay' }
+  const nextLesson: NextLink = follow
+    ? { href: `#/lessons/${follow.id}`, label: `Bài ${lessonNumber(follow)}: ${follow.title}` }
+    : { href: '#/', label: 'Về Tổng quan' }
+  const next: NextLink = after ? { href: `#/lessons/${lesson.id}/${after.id}`, label: `Sang ${after.label}` } : nextLesson
 
-  const finish = (score: number) => setScore(lesson.id, current, score)
-  const readDone = (
-    <LinkButton href={nextLink.href} onClick={() => finish(1)}>{nextLink.label}</LinkButton>
+  const save = (id: ScoreId) => (score: number) => setScore(lesson.id, id, score)
+  const doneButton = (
+    <LinkButton big href={next.href} onClick={() => setScore(lesson.id, current, 1)}>{next.label}</LinkButton>
   )
+  // Bước cuối: nói rõ cả bài đã xong chưa
+  const last = !after
+  const missing = Math.ceil(stats.total * LESSON_PASS) - stats.learned
 
   return (
     <>
-      <a className="link back" href="#/lessons"><ArrowLeft size={18} aria-hidden /> Bài học</a>
-      <h1>{lesson.title}</h1>
-      <p className="lead" lang="en">{lesson.titleEn}</p>
+      <div className="crumb">
+        <a className="round" href="#/lessons" aria-label="Về Giáo trình"><ArrowLeft size={20} /></a>
+        <div>
+          <p className="kicker">{level} · {lesson.unit}</p>
+          <h1>Bài {lessonNumber(lesson)} · {lesson.title}</h1>
+        </div>
+      </div>
+      <div className="step-line">
+        <Bar value={STEPS.filter((s) => scores[s.id] !== undefined).length} max={STEPS.length} tone="green" label="Số bước đã làm" />
+        <b>Bước {index + 1}/{STEPS.length}</b>
+      </div>
       <nav className="steps" aria-label="Các bước của bài">
-        {STEPS.map((s) => (
-          <a key={s.id} href={`#/lessons/${lesson.id}/${s.id}`} aria-current={s.id === current ? 'step' : undefined}>
-            {scores[s.id] !== undefined && <Check size={16} aria-label="Đã làm" />}
-            {s.label}
-          </a>
-        ))}
+        {STEPS.map(({ id, label, Icon }) => {
+          const done = scores[id] !== undefined
+          return (
+            <a key={id} className={done ? 'done' : ''} href={`#/lessons/${lesson.id}/${id}`} aria-current={id === current ? 'step' : undefined}>
+              {done ? <Check size={18} aria-label="Đã làm" /> : <Icon size={18} aria-hidden />}
+              {label}
+            </a>
+          )
+        })}
       </nav>
 
-      {current === 'words' && (
-        <>
-          <ul className="words">{lesson.words.map((w) => <WordRow key={w.id} word={w} detail />)}</ul>
-          {readDone}
-        </>
-      )}
-      {current === 'grammar' && (
-        <>
-          {lesson.grammar.map((g) => (
-            <section key={g.pattern} className="grammar">
-              <h2 lang="en">{g.pattern}</h2>
-              <p className="meaning">{g.meaning}</p>
-              <p>{g.explain}</p>
-              <ul>
-                {g.examples.map((e) => (
-                  <li key={e.en}>
-                    <SpeakButton text={e.en} />
-                    <span><b lang="en">{e.en}</b><span className="muted">{e.vi}</span></span>
-                  </li>
-                ))}
-              </ul>
-              {g.note && <p className="tip">{g.note}</p>}
-            </section>
-          ))}
-          {readDone}
-        </>
-      )}
-      {current === 'practice' && (
-        <Repeatable key={current} onFinish={finish} nextLink={nextLink}>
-          {(done) => <Practice lesson={lesson} onFinish={done} />}
-        </Repeatable>
-      )}
-      {current === 'writing' && (
-        <Repeatable key={current} onFinish={finish} nextLink={nextLink}>
-          {(done) => <SentenceDrill mode="translate" items={lesson.writing} onFinish={done} />}
-        </Repeatable>
-      )}
+      {current === 'words' && <WordsStep lesson={lesson} done={doneButton} />}
+      {current === 'grammar' && <GrammarStep grammar={lesson.grammar} done={doneButton} />}
+      {current === 'practice' && <DrillStep lesson={lesson} next={next} />}
+      {current === 'writing' && <WritingStep lesson={lesson} next={next} />}
       {current === 'reading' && (
-        <Repeatable key={current} onFinish={finish} nextLink={nextLink}>
+        <Repeatable key={current} onFinish={save('reading')} next={next} lesson={last ? lesson : undefined} missing={missing}>
           {(done) => <ReadingStep reading={lesson.reading} onFinish={done} />}
         </Repeatable>
       )}
       {current === 'dictation' && (
-        <Repeatable key={current} onFinish={finish} nextLink={nextLink}>
+        <Repeatable key={current} onFinish={save('dictation')} next={next} lesson={last ? lesson : undefined} missing={missing}>
           {(done) => <SentenceDrill mode="dictate" items={lesson.reading.lines} onFinish={done} />}
         </Repeatable>
       )}
@@ -106,31 +95,72 @@ export const LessonPage: React.FC<{ lesson: Lesson; step?: string }> = ({ lesson
   )
 }
 
-const Practice: React.FC<{ lesson: Lesson; onFinish: (score: number) => void }> = ({ lesson, onFinish }) => {
-  const [questions] = useState(() => lessonQuestions(lesson.words, WORDS, canSpeak))
-  return <QuizSession questions={questions} onFinish={onFinish} />
+/** Viết câu gồm hai phần: ghép câu cho quen rồi tự dịch. Phần dịch xong thì tính là xong bước. */
+const WritingStep: React.FC<{ lesson: Lesson; next: NextLink }> = ({ lesson, next }) => {
+  const { progress, setScore } = useProgress()
+  const scores = progress.scores[lesson.id] ?? {}
+  const [part, setPart] = useState<'build' | 'writing'>(scores.build === undefined ? 'build' : 'writing')
+  const parts = [
+    { id: 'build' as const, label: 'Ghép câu' },
+    { id: 'writing' as const, label: 'Dịch câu' },
+  ]
+  return (
+    <>
+      <div className="subtabs" role="group" aria-label="Phần của bước Viết câu">
+        {parts.map(({ id, label }, i) => (
+          <button key={id} type="button" aria-pressed={id === part} onClick={() => setPart(id)}>
+            <span className="num">{i + 1}</span>
+            <span><b>{label}</b><small>{scores[id] !== undefined ? `Tốt nhất ${Math.round(scores[id] * 100)}%` : id === part ? 'Đang làm' : 'Chưa làm'}</small></span>
+          </button>
+        ))}
+      </div>
+      <Repeatable
+        key={part}
+        onFinish={(s) => setScore(lesson.id, part, s)}
+        next={part === 'build' ? { onClick: () => setPart('writing'), label: 'Sang Dịch câu' } : next}
+      >
+        {(done) => <SentenceDrill mode={part === 'build' ? 'build' : 'translate'} items={lesson.writing} onFinish={done} />}
+      </Repeatable>
+    </>
+  )
 }
 
-/** Bài làm có điểm: làm xong hiện kết quả, cho làm lại hoặc đi tiếp */
+/** Bài làm có điểm: làm xong hiện kết quả, cho làm lại hoặc đi tiếp. Có `lesson` = đây là bước cuối của bài. */
 const Repeatable: React.FC<{
   children: (done: (score: number) => void) => React.ReactNode
   onFinish: (score: number) => void
-  nextLink: { href: string; label: string }
-}> = ({ children, onFinish, nextLink }) => {
+  next: NextLink | { onClick: () => void; label: string }
+  lesson?: Lesson
+  missing?: number
+}> = ({ children, onFinish, next, lesson, missing = 0 }) => {
+  const { xp, get } = useProgress()
+  const [before, setBefore] = useState(xp)
   const [score, setScore] = useState<number | null>(null)
   if (score === null)
     return children((s) => {
       onFinish(s)
       setScore(s)
     })
+  const again = () => {
+    setBefore(xp)
+    setScore(null)
+  }
+  if (lesson && missing <= 0) {
+    const s = lessonStats(lesson, get)
+    return (
+      <Focus value={1} max={1} label="Xong" onExit={() => { window.location.hash = '#/lessons' }}>
+        <Result confetti title={`Xong bài ${lessonNumber(lesson)} rồi!`} text={<>Bạn đã nhớ {s.learned} trong {s.total} từ của bài <b>{lesson.title}</b>.</>} score={score} xpBefore={before} words={s} next={next} onAgain={again} />
+      </Focus>
+    )
+  }
   return (
-    <section className="result" role="status">
-      <p className="big">{Math.round(score * 100)}%</p>
-      <p>{score >= 0.8 ? 'Làm tốt lắm.' : 'Làm lại một lượt nữa sẽ nhớ chắc hơn.'}</p>
-      <div className="row">
-        <LinkButton href={nextLink.href}>{nextLink.label}</LinkButton>
-        <Button variant="outline" onClick={() => setScore(null)}>Làm lại</Button>
-      </div>
-    </section>
+    <Result
+      title={score >= 0.8 ? 'Làm tốt lắm!' : 'Cố thêm chút nữa nhé'}
+      text={lesson ? `Nhớ thêm ${missing} từ nữa là xong bài.` : score >= 0.8 ? 'Sang phần tiếp theo thôi.' : 'Làm lại một lượt nữa sẽ nhớ chắc hơn.'}
+      score={score}
+      xpBefore={before}
+      next={lesson ? { href: `#/lessons/${lesson.id}/practice`, label: 'Luyện thêm từ' } : next}
+      onAgain={again}
+    />
   )
 }

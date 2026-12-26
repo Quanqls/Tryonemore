@@ -63,8 +63,17 @@ for (const f of files) {
   }
 }
 
+// Hình từ vựng: danh sách, file và id từ phải khớp nhau
+const pub = path.resolve(import.meta.dirname, '../public/words')
+const images = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/data/word-images.json'), 'utf8'))
+const listed = [...images.clear, ...images.other]
+for (const id of listed) {
+  if (!seen.id.has(id)) errors.push(`word-images.json: không có từ "${id}"`)
+  if (!fs.existsSync(path.join(pub, `${id}.webp`))) errors.push(`word-images.json: thiếu file public/words/${id}.webp`)
+}
+
 if (errors.length) {
   console.error(errors.join('\n'))
   process.exit(1)
 }
-console.log(`Nội dung hợp lệ: ${files.length} bài, ${words} từ (${Object.entries(perLevel).map(([k, n]) => `${k.toUpperCase()}: ${n}`).join(', ')})`)
+console.log(`Nội dung hợp lệ: ${files.length} bài, ${words} từ (${Object.entries(perLevel).map(([k, n]) => `${k.toUpperCase()}: ${n}`).join(', ')}), ${listed.length} hình`)

@@ -12,3 +12,5 @@ thứ tự bài theo tên file. Kiểu dữ liệu đầy đủ: `Lesson` trong 
 - **writing.accept**: các cách viết khác cũng đúng. Không cần ghi dạng rút gọn (I'm / I am), hoa thường hay dấu câu, máy tự bỏ qua.
 - **reading.lines**: khoảng 5 dòng ngắn. Các dòng này cũng là đề của bước Nghe chép, nên viết số bằng chữ (ten, không phải 10).
 - **questions.answer**: vị trí đáp án đúng, đếm từ 0.
+- **Hình cho từ** (không bắt buộc): đặt file vào `public/words/<id từ>.webp` (tỉ lệ 4:3) rồi thêm id vào `src/data/word-images.json`.
+  `clear`: nhìn hình là đoán ra đúng một từ, được dùng cho câu "Chọn hình đúng". `other`: chỉ để minh hoạ. Từ không có hình thì app tự hiện ô màu ghi chữ.

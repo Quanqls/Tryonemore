@@ -1,5 +1,5 @@
 import { EMPTY_PROGRESS, readProgress } from './progress.ts'
-import type { ProgressState, SrsState, StepId, StoredProgress, WordProgress } from '@/types'
+import type { ProgressState, ScoreId, SrsState, StoredProgress, WordProgress } from '@/types'
 
 /**
  * Đồng bộ tiến độ giữa máy này và tài khoản (logic thuần, không phụ thuộc Firebase).
@@ -66,7 +66,7 @@ export function mergeProgress(base: ProgressState | undefined, local: ProgressSt
     ...local,
     words: pickMap(b.words, local.words, remote.words, mergeWord),
     studyDays: pick(b.studyDays, local.studyDays, remote.studyDays, (l, r) => [...new Set([...l, ...r])].sort().slice(-400)) ?? [],
-    scores: pickMap<Partial<Record<StepId, number>>>(b.scores, local.scores, remote.scores, (l, r, x) =>
+    scores: pickMap<Partial<Record<ScoreId, number>>>(b.scores, local.scores, remote.scores, (l, r, x) =>
       pickMap<number>(x, l, r, larger),
     ),
   }

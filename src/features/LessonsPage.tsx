@@ -1,57 +1,78 @@
 import React from 'react'
-import { Check, ChevronRight } from 'lucide-react'
+import { Check, ChevronRight, Play } from 'lucide-react'
+import { Biscuit } from '@/components/Biscuit'
+import { Bar, PageTitle, WordPicture } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
-import { LEVELS, lessonStats, nextLesson } from '@/services/lessons'
+import { hasClearImage, wordImage } from '@/services/images'
+import { LEVELS, lessonNumber, lessonStats, nextLesson } from '@/services/lessons'
+import type { Lesson } from '@/types'
+
+const NAMES: Record<string, string> = { A1: 'Bắt đầu', A2: 'Sơ cấp' }
+
+/** Hình đại diện của bài: ưu tiên hình rõ nghĩa */
+const cover = (l: Lesson) => l.words.find((w) => hasClearImage(w.id)) ?? l.words.find((w) => wordImage(w.id)) ?? l.words[0]
 
 export const LessonsPage: React.FC = () => {
   const { get } = useProgress()
   const [level, setLevel] = useLevel()
-  const { lessons: all, units } = LEVELS.find((v) => v.level === level)!
+  const { units } = LEVELS.find((v) => v.level === level)!
   const current = nextLesson(level, get)
   const openUnit = units.find((u) => u.unit === current?.unit) ?? units[0]
+  const doneIn = (list: Lesson[]) => list.filter((l) => lessonStats(l, get).done).length
   return (
     <>
-      <h1>Tiếng Anh {level}</h1>
+      <PageTitle kicker="Giáo trình">Học theo lộ trình</PageTitle>
       <div className="levels" role="group" aria-label="Chọn cấp">
         {LEVELS.map((v) => (
           <button key={v.level} type="button" aria-pressed={v.level === level} onClick={() => setLevel(v.level)}>
-            {v.level} <span>{v.lessons.filter((l) => lessonStats(l, get).done).length}/{v.lessons.length} bài</span>
+            <b className="level-name">{v.level}</b>
+            <span className="grow">
+              <b>{NAMES[v.level] ?? v.level}</b>
+              <span>{doneIn(v.lessons)}/{v.lessons.length} bài · {v.lessons.reduce((n, l) => n + l.words.length, 0)} từ</span>
+              <Bar value={doneIn(v.lessons)} max={v.lessons.length} tone="yellow" label={`Tiến độ ${v.level}`} />
+            </span>
           </button>
         ))}
       </div>
-      <p className="lead">Học lần lượt từ trên xuống. Một bài hoàn thành khi bạn đã học ít nhất 80% số từ.</p>
-      {units.map(({ unit, lessons }) => (
-        // Chỉ mở sẵn chương đang học để danh sách không quá dài
-        <details key={`${level}-${unit}`} className="unit" open={unit === openUnit.unit}>
-          <summary>
-            <h2>{unit}</h2>
-            <span className="muted">
-              {lessons.filter((l) => lessonStats(l, get).done).length}/{lessons.length} bài
-            </span>
-          </summary>
-          <ul className="lesson-list">
-            {lessons.map((l) => {
-              const s = lessonStats(l, get)
-              return (
-                <li key={l.id}>
-                  <a href={`#/lessons/${l.id}`}>
-                    <span className={`num ${s.done ? 'done' : ''}`}>
-                      {s.done ? <Check size={20} aria-label="Đã hoàn thành" /> : all.indexOf(l) + 1}
-                    </span>
-                    <span className="grow">
-                      <b>{l.title}</b>
-                      <span className="muted" lang="en">{l.titleEn}</span>
-                    </span>
-                    <span className="muted">{s.learned}/{s.total} từ</span>
-                    <ChevronRight size={20} aria-hidden />
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        </details>
-      ))}
+      <div className="says">
+        <Biscuit size={72} />
+        <p>Học lần lượt từ trên xuống nhé. Nhớ được <b>80% số từ</b> là xong bài.</p>
+      </div>
+      {units.map(({ unit, lessons }, i) => {
+        const done = doneIn(lessons)
+        return (
+          // Chỉ mở sẵn chương đang học để danh sách không quá dài
+          <details key={`${level}-${unit}`} className="unit" open={unit === openUnit.unit}>
+            <summary>
+              <span className={`unit-no ${done === lessons.length ? 'done' : ''}`}>{i + 1}</span>
+              <h2>{unit}</h2>
+              <b>{done}/{lessons.length} bài</b>
+              <ChevronRight size={20} aria-hidden />
+            </summary>
+            <ul className="lesson-list">
+              {lessons.map((l) => {
+                const s = lessonStats(l, get)
+                const now = l === current
+                return (
+                  <li key={l.id}>
+                    <a href={`#/lessons/${l.id}`} className={s.done ? 'done' : now ? 'now' : ''}>
+                      <WordPicture word={cover(l)} />
+                      <span className="grow">
+                        <span className="lesson-state">Bài {lessonNumber(l)}{s.done ? ' · Đã xong' : now && s.learned ? ' · Đang học' : now ? ' · Học tiếp' : ''}</span>
+                        <b>{l.title}</b>
+                        <span className="muted" lang="en">{l.titleEn}</span>
+                        {!s.done && s.learned > 0 && <Bar value={s.learned} max={s.total} label={`Đã nhớ ${s.learned}/${s.total} từ`} />}
+                      </span>
+                      <span className="lesson-go">{s.done ? <Check size={18} aria-hidden /> : now ? <Play size={18} aria-hidden /> : <ChevronRight size={18} aria-hidden />}</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </details>
+        )
+      })}
     </>
   )
 }

@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react'
+import { Download, Upload } from 'lucide-react'
 import { useCloud } from '@/hooks/useCloud'
 import { useProgress } from '@/hooks/useProgress'
 import { readProgress } from '@/services/progress'
@@ -28,9 +29,12 @@ export const BackupLinks: React.FC = () => {
   }
 
   return (
-    <span className="backup">
-      <button className="link" onClick={save}>Tải bản sao lưu</button>
-      <button className="link" onClick={() => input.current?.click()}>Khôi phục từ file</button>
+    <div>
+      <p className="label muted">Sao lưu ra file</p>
+      <div className="tools">
+        <button type="button" onClick={save}><Download size={22} aria-hidden /> Tải bản sao lưu</button>
+        <button type="button" onClick={() => input.current?.click()}><Upload size={22} aria-hidden /> Khôi phục</button>
+      </div>
       <input
         ref={input}
         type="file"
@@ -42,7 +46,7 @@ export const BackupLinks: React.FC = () => {
           if (f) void load(f)
         }}
       />
-      <span role="status">{msg}</span>
-    </span>
+      <p role="status">{msg}</p>
+    </div>
   )
 }

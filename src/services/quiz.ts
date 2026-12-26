@@ -1,7 +1,7 @@
 import type { Word } from '@/types'
 
-/** en-vi, vi-en, listen: chọn 1 trong 4 · type: nhìn nghĩa gõ từ */
-export type QuestionKind = 'en-vi' | 'vi-en' | 'listen' | 'type'
+/** en-vi, vi-en, listen: chọn 1 trong 4 · picture: chọn 1 trong 4 hình · type: nhìn nghĩa gõ từ */
+export type QuestionKind = 'en-vi' | 'vi-en' | 'listen' | 'picture' | 'type'
 
 export interface Question {
   word: Word
@@ -42,17 +42,42 @@ export function makeQuestion(word: Word, kind: QuestionKind, pool: Word[]): Ques
   return { word, kind, options: shuffle([word, ...[...same, ...rest].slice(0, 3)]) }
 }
 
-/** Bài mới: lượt đầu nhận mặt từ, lượt sau tự nhớ ra từ */
-export function lessonQuestions(words: Word[], pool: Word[], audio: boolean): Question[] {
-  const easy: QuestionKind[] = audio ? ['en-vi', 'listen'] : ['en-vi']
-  return [
-    ...shuffle(words).map((w) => makeQuestion(w, pick(easy), pool)),
-    ...shuffle(words).map((w) => makeQuestion(w, pick(['vi-en', 'type']), pool)),
-  ]
+/** Câu chọn hình; từ không có hình đủ rõ thì chuyển sang chọn nghĩa */
+export function pictureQuestion(word: Word, pool: Word[], clear: (id: string) => boolean): Question {
+  if (!clear(word.id)) return makeQuestion(word, 'en-vi', pool)
+  return makeQuestion(word, 'picture', pool.filter((w) => clear(w.id)))
+}
+
+export type Way = 'pick' | 'listen' | 'type' | 'mix'
+
+/** Một lượt luyện theo cách đã chọn. `audio`: trình duyệt đọc được tiếng Anh. */
+export function wayQuestions(way: Way, words: Word[], pool: Word[], clear: (id: string) => boolean, audio: boolean): Question[] {
+  const mix: QuestionKind[] = ['en-vi', 'vi-en', 'type', 'picture', ...(audio ? (['listen'] as const) : [])]
+  return shuffle(words).map((w) => {
+    const kind = way === 'mix' ? pick(mix) : way === 'pick' ? 'picture' : way
+    return kind === 'picture' ? pictureQuestion(w, pool, clear) : makeQuestion(w, kind, pool)
+  })
 }
 
 /** Ôn tập: từ còn mới thì chọn đáp án, từ đã khá nhớ thì phải tự gõ */
 export function reviewQuestions(words: Word[], boxOf: (id: string) => number, pool: Word[], audio: boolean): Question[] {
   const easy: QuestionKind[] = audio ? ['en-vi', 'vi-en', 'listen'] : ['en-vi', 'vi-en']
   return shuffle(words).map((w) => makeQuestion(w, boxOf(w.id) >= 2 ? 'type' : pick(easy), pool))
+}
+
+/** Thẻ từ để ghép câu: các từ của câu cộng vài từ gây nhiễu lấy từ câu khác, đã xáo */
+export function sentenceTiles(en: string, others: string[], extra = 2): string[] {
+  const split = (s: string) => s.split(/\s+/).map((w) => w.replace(/[.?!,]+$/, '')).filter(Boolean)
+  const own = split(en)
+  const has = new Set(own.map((w) => w.toLowerCase()))
+  const noise: string[] = []
+  for (const w of shuffle(others.flatMap(split))) {
+    // Bỏ tên riêng và chữ đầu câu cho khỏi lộ
+    if (noise.length >= extra) break
+    if (/^[a-z]/.test(w) && !has.has(w)) {
+      has.add(w)
+      noise.push(w)
+    }
+  }
+  return shuffle([...own, ...noise])
 }

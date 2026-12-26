@@ -1,62 +1,67 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Volume2 } from 'lucide-react'
 import { Button } from '@/components/Button'
+import { Feedback } from '@/components/Feedback'
 import { SpeakButton } from '@/components/SpeakButton'
+import { Focus, WordPicture } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
+import { wordImage } from '@/services/images'
+import { WORDS } from '@/services/lessons'
 import type { Question } from '@/services/quiz'
 import { sfx } from '@/services/sound'
 import { speak } from '@/services/speech'
+import { XP_ANSWER } from '@/services/stats'
 import { isSameEn } from '@/services/textCheck'
 
 interface Props {
   questions: Question[]
   /** score: tỉ lệ câu đúng ngay lần đầu (0..1) */
   onFinish: (score: number) => void
+  onExit: () => void
 }
 
 const ASK: Record<Question['kind'], string> = {
   'en-vi': 'Từ này nghĩa là gì?',
   'vi-en': 'Tiếng Anh là từ nào?',
   listen: 'Bạn nghe thấy từ nào?',
-  type: 'Gõ từ tiếng Anh',
+  picture: 'Chọn hình đúng với từ',
+  type: 'Gõ từ tiếng Anh có nghĩa là',
 }
 
 /** Gợi ý chữ đầu để phân biệt các từ gần nghĩa: wake up → w___ u_ */
 const mask = (en: string) => en.replace(/\S+/g, (w) => w[0] + '_'.repeat(w.length - 1))
 
-/** Phiên hỏi đáp dùng chung cho Luyện tập và Ôn tập. Câu sai được hỏi lại ở cuối phiên. */
-export const QuizSession: React.FC<Props> = ({ questions, onFinish }) => {
+/** Phiên hỏi đáp dùng chung cho Luyện tập, Tự luyện và Ôn tập. Câu sai được hỏi lại ở cuối phiên. */
+export const QuizSession: React.FC<Props> = ({ questions, onFinish, onExit }) => {
   const { recordAnswer } = useProgress()
   const [queue, setQueue] = useState(questions)
   const [index, setIndex] = useState(0)
   const [firstTry, setFirstTry] = useState(0)
+  const [combo, setCombo] = useState(0)
   const [typed, setTyped] = useState('')
   /** Kết quả câu hiện tại; null = chưa trả lời */
   const [result, setResult] = useState<{ ok: boolean; chosen?: string } | null>(null)
-  const nextRef = useRef<HTMLButtonElement>(null)
 
   const { word, kind, options } = queue[index]
 
   useEffect(() => {
-    if (kind === 'listen') speak(word.en)
+    if (kind === 'listen' || kind === 'picture') speak(word.en)
   }, [index, kind, word])
-  // Chuyển focus sang nút Tiếp để Enter đi tiếp được ngay
-  useEffect(() => {
-    if (result) nextRef.current?.focus()
-  }, [result])
 
   const answer = (ok: boolean, chosen?: string) => {
     if (result) return
     setResult({ ok, chosen })
     recordAnswer(word.id, ok)
     if (ok) {
-      sfx.correct()
+      sfx.correct(combo + 1)
+      setCombo(combo + 1)
       if (index < questions.length) setFirstTry((n) => n + 1)
     } else {
       sfx.wrong()
+      setCombo(0)
       setQueue((q) => [...q, q[index]])
     }
-    if (kind !== 'listen') speak(word.en)
+    if (kind === 'en-vi' || kind === 'vi-en' || kind === 'type') speak(word.en)
   }
 
   // Phím 1–4 chọn đáp án
@@ -82,72 +87,100 @@ export const QuizSession: React.FC<Props> = ({ questions, onFinish }) => {
     setTyped('')
   }
 
+  // Người học chọn hoặc gõ nhầm sang một từ khác có trong app thì nói rõ từ đó nghĩa là gì
+  const mixedUp = result && !result.ok
+    ? WORDS.find((w) => (kind === 'type' ? isSameEn(typed, w.en) : w.id === result.chosen))
+    : undefined
+
   return (
-    <section className="drill">
-      <progress value={index + (result ? 1 : 0)} max={queue.length} aria-label="Tiến độ phiên" />
-      <p className="muted">{index >= questions.length ? 'Hỏi lại câu đã sai' : ASK[kind]}</p>
+    <Focus
+      value={index + (result ? 1 : 0)}
+      max={queue.length}
+      label={`${index + 1}/${queue.length}`}
+      onExit={onExit}
+      footer={
+        result && (
+          <Feedback key={index} ok={result.ok} title={result.ok ? (combo > 2 ? `${combo} câu đúng liền!` : 'Chính xác!') : 'Chưa đúng'} onNext={next}>
+            <p>
+              {mixedUp && <><b lang="en">{mixedUp.en}</b> là {mixedUp.vi}. </>}
+              <b lang="en">{word.en}</b> <span className="ipa">/{word.ipa}/</span> là <b>{word.vi}</b>.
+              {result.ok ? ` +${XP_ANSWER} XP` : ' Lát nữa mình hỏi lại nhé.'}
+            </p>
+            <p className="verdict-ex"><span lang="en">{word.example.en}</span> {word.example.vi}</p>
+          </Feedback>
+        )
+      }
+    >
+      <p className="ask">{index >= questions.length ? `Hỏi lại câu đã sai · ${ASK[kind]}` : ASK[kind]}</p>
+
       {kind === 'listen' ? (
         <button type="button" className="listen-big" onClick={() => speak(word.en)} aria-label="Nghe lại">
           <Volume2 size={40} />
         </button>
+      ) : kind === 'type' ? (
+        <div className="type-prompt">
+          {wordImage(word.id) && <WordPicture word={word} eager />}
+          <div>
+            <h1 className="prompt">{word.vi}</h1>
+            <p className="muted">{word.pos} · <span className="mask">{mask(word.en)}</span></p>
+          </div>
+        </div>
       ) : (
-        <h2 className="prompt">{kind === 'en-vi' ? word.en : word.vi}</h2>
+        <div className="row">
+          <h1 className="prompt" lang={kind === 'vi-en' ? undefined : 'en'}>{kind === 'vi-en' ? word.vi : word.en}</h1>
+          {kind !== 'vi-en' && <><span className="ipa big">/{word.ipa}/</span><SpeakButton text={word.en} solid /></>}
+        </div>
       )}
 
       {kind === 'type' ? (
         <form
+          className="stack"
           onSubmit={(e) => {
             e.preventDefault()
             if (typed.trim()) answer(isSameEn(typed, word.en))
           }}
         >
-          <p className="hint">
-            {word.pos} · <span className="mask">{mask(word.en)}</span>
-          </p>
+          <label className="label" htmlFor="typed">Câu trả lời của bạn</label>
           <input
             key={index}
-            className="field"
+            id="typed"
+            className={`field ${result ? (result.ok ? 'ok' : 'bad') : ''}`}
             autoFocus
             value={typed}
             readOnly={!!result}
             onChange={(e) => setTyped(e.target.value)}
-            aria-label="Từ tiếng Anh"
+            lang="en"
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
           />
           {!result && (
-            <div className="row">
-              <Button type="submit" disabled={!typed.trim()}>Kiểm tra</Button>
+            <div className="row spread">
               <Button variant="outline" onClick={() => answer(false)}>Không nhớ</Button>
+              <Button type="submit" big disabled={!typed.trim()}>Kiểm tra</Button>
             </div>
           )}
         </form>
       ) : (
-        <div className="options">
+        <div className={kind === 'picture' ? 'pictures' : 'options'}>
           {options.map((o, i) => {
             const state = !result ? '' : o.id === word.id ? 'right' : o.id === result.chosen ? 'wrong' : 'dim'
             return (
-              <button key={o.id} type="button" className={`option ${state}`} disabled={!!result} onClick={() => answer(o.id === word.id, o.id)}>
+              <button
+                key={o.id}
+                type="button"
+                className={`option ${state}`}
+                disabled={!!result}
+                onClick={() => answer(o.id === word.id, o.id)}
+                aria-label={kind === 'picture' ? `Hình ${i + 1}: ${o.vi}` : undefined}
+              >
                 <kbd>{i + 1}</kbd>
-                {kind === 'en-vi' ? o.vi : o.en}
+                {kind === 'picture' ? <WordPicture word={o} eager /> : kind === 'en-vi' ? o.vi : <span lang="en">{o.en}</span>}
               </button>
             )
           })}
         </div>
       )}
-
-      {result && (
-        <div className={`feedback ${result.ok ? 'ok' : 'bad'}`} role="status">
-          <strong>{result.ok ? 'Chính xác' : 'Chưa đúng'}</strong>
-          <p className="answer">
-            <b>{word.en}</b> <span className="ipa">/{word.ipa}/</span> {word.vi} <SpeakButton text={word.en} />
-          </p>
-          <p>{word.example.en}</p>
-          <p className="muted">{word.example.vi}</p>
-          <Button ref={nextRef} onClick={next}>Tiếp</Button>
-        </div>
-      )}
-    </section>
+    </Focus>
   )
 }

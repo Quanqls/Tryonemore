@@ -1,40 +1,90 @@
 import React, { useState } from 'react'
-import { WordRow } from '@/components/WordRow'
+import { Search } from 'lucide-react'
+import { Biscuit } from '@/components/Biscuit'
+import { Button } from '@/components/Button'
+import { SpeakButton } from '@/components/SpeakButton'
+import { Chips, PageTitle, StarButton, WordPicture } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
-import { WORDS } from '@/services/lessons'
+import { LEVELS, WORDS, placeOf } from '@/services/lessons'
+import { isLearned, srsLabel } from '@/services/srs'
 
 /** Bỏ dấu tiếng Việt để gõ "gia dinh" cũng ra "gia đình" */
 const fold = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
 
+const PAGE = 24
+
 export const VocabularyPage: React.FC = () => {
   const { get } = useProgress()
   const [query, setQuery] = useState('')
-  const [starred, setStarred] = useState(false)
+  const [filter, setFilter] = useState('all')
+  const [shown, setShown] = useState(PAGE)
   const q = fold(query.trim())
-  const list = WORDS.filter((w) => (!starred || get(w.id).starred) && (fold(w.en).includes(q) || fold(w.vi).includes(q)))
+  const inFilter = (id: string) => {
+    if (filter === 'all') return true
+    if (filter === 'learned') return isLearned(get(id))
+    if (filter === 'starred') return !!get(id).starred
+    return placeOf(id).level === filter
+  }
+  const list = WORDS.filter((w) => inFilter(w.id) && (fold(w.en).includes(q) || fold(w.vi).includes(q)))
+    // Từ khớp ngay đầu lên trước: gõ "egg" thì egg đứng đầu
+    .sort((a, b) => (q ? Number(fold(b.en).startsWith(q)) - Number(fold(a.en).startsWith(q)) : 0))
 
   return (
     <>
-      <h1>Từ vựng</h1>
-      <div className="row search">
+      <PageTitle kicker="Tra từ">Kho từ vựng</PageTitle>
+      <label className="search">
+        <Search size={22} aria-hidden />
         <input
-          className="field"
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value)
+            setShown(PAGE)
+          }}
           placeholder="Tìm tiếng Anh hoặc tiếng Việt"
           aria-label="Tìm từ"
         />
-        <label className="check">
-          <input type="checkbox" checked={starred} onChange={(e) => setStarred(e.target.checked)} /> Chỉ từ gắn sao
-        </label>
-      </div>
+      </label>
+      <Chips
+        label="Lọc từ"
+        value={filter}
+        onChange={(f) => {
+          setFilter(f)
+          setShown(PAGE)
+        }}
+        items={[
+          { id: 'all', label: 'Tất cả', count: WORDS.length },
+          ...LEVELS.map((v) => ({ id: v.level, label: v.level, count: v.lessons.reduce((n, l) => n + l.words.length, 0) })),
+          { id: 'learned', label: 'Đã học', count: WORDS.filter((w) => isLearned(get(w.id))).length },
+          { id: 'starred', label: 'Gắn sao', count: WORDS.filter((w) => get(w.id).starred).length },
+        ]}
+      />
       {list.length ? (
-        <ul className="words">{list.map((w) => <WordRow key={w.id} word={w} />)}</ul>
+        <ul className="vocab">
+          {list.slice(0, shown).map((w) => {
+            const { level, number } = placeOf(w.id)
+            return (
+              <li key={w.id}>
+                <WordPicture word={w} />
+                <StarButton word={w} />
+                <div className="row nowrap">
+                  <span className="grow"><b lang="en">{w.en}</b><span className="ipa">/{w.ipa}/</span></span>
+                  <SpeakButton text={w.en} />
+                </div>
+                <p>{w.vi}</p>
+                <small className="muted">{level} · Bài {number} · {srsLabel(get(w.id))}</small>
+              </li>
+            )
+          })}
+        </ul>
       ) : (
-        <p className="lead">{starred && !q ? 'Chưa có từ nào gắn sao. Bấm ngôi sao cạnh một từ để lưu vào đây.' : 'Không tìm thấy từ nào khớp.'}</p>
+        <div className="empty">
+          <Biscuit mood="think" size={130} />
+          <p>{filter === 'starred' && !q ? 'Chưa có từ nào gắn sao. Bấm ngôi sao ở góc hình để lưu từ vào đây.' : filter === 'learned' && !q ? 'Chưa có từ nào đã học. Vào Giáo trình học bài đầu tiên nhé.' : 'Không tìm thấy từ nào khớp.'}</p>
+        </div>
       )}
+      {list.length > shown && <div className="row center"><Button variant="outline" onClick={() => setShown(shown + PAGE)}>Xem thêm từ</Button></div>}
     </>
   )
 }

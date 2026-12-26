@@ -2,21 +2,25 @@ import React, { createContext, useContext, useMemo } from 'react'
 import { CloudProvider } from '@/hooks/useCloud'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { wordById } from '@/services/lessons'
-import { EMPTY_PROGRESS, answerWord, computeStreak, saveScore } from '@/services/progress'
+import { EMPTY_PROGRESS, answerWord, computeStreak, saveScore, touchToday } from '@/services/progress'
 import { dayKey, isDue } from '@/services/srs'
+import { computeXp } from '@/services/stats'
 import { plain } from '@/services/sync'
-import type { ProgressState, StepId, StoredProgress, WordProgress } from '@/types'
+import type { ProgressState, ScoreId, StoredProgress, WordProgress } from '@/types'
 
 interface ProgressContextValue {
   progress: ProgressState
   streak: number
+  xp: number
   todayCount: number
   /** Từ đến hạn ôn, quá hạn lâu nhất đứng trước */
   dueIds: string[]
   get: (id: string) => WordProgress
   recordAnswer: (id: string, correct: boolean) => void
+  /** Ghi nhận có học mà không chấm điểm */
+  touch: () => void
   toggleStar: (id: string) => void
-  setScore: (lessonId: string, step: StepId, score: number) => void
+  setScore: (lessonId: string, step: ScoreId, score: number) => void
   replace: (p: ProgressState) => void
 }
 
@@ -34,12 +38,14 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return {
       progress,
       streak: computeStreak(progress.studyDays),
+      xp: computeXp(progress),
       todayCount: progress.daily?.date === today ? progress.daily.count : 0,
       dueIds: Object.keys(words)
         .filter((id) => wordById(id) && isDue(words[id], today))
         .sort((a, b) => words[a].srs!.due.localeCompare(words[b].srs!.due)),
       get: (id) => words[id] ?? {},
       recordAnswer: (id, correct) => setProgress((p) => answerWord(p, id, correct)),
+      touch: () => setProgress(touchToday),
       toggleStar: (id) =>
         setProgress((p) => ({ ...p, words: { ...p.words, [id]: { ...p.words[id], starred: !p.words[id]?.starred } } })),
       setScore: (lessonId, step, score) => setProgress((p) => saveScore(p, lessonId, step, score)),

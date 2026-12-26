@@ -33,9 +33,12 @@ xem đầu file `src/services/sync.ts`.
 
 ## Có gì
 
-- **Bài học**: 61 bài A1 (892 từ) và 20 bài A2 đầu tiên (300 từ), chọn cấp ở trang Bài học. Mỗi bài 6 bước: Từ vựng → Ngữ pháp → Luyện tập → Viết câu → Bài đọc → Nghe chép.
+- **Bài học**: 61 bài A1 (892 từ) và 20 bài A2 đầu tiên (300 từ), chọn cấp ở trang Giáo trình. Mỗi bài 6 bước: Học từ → Ngữ pháp → Luyện tập → Viết câu → Bài đọc → Nghe chép.
 - **Ôn tập ngắt quãng**: trả lời đúng thì hẹn lại sau 1, 3, 7, 14, 30, 60 ngày; sai thì ôn lại trong ngày.
-- **Từ vựng**: tìm bằng tiếng Anh hoặc tiếng Việt không dấu, gắn sao.
+- **Tự luyện**: chọn nhóm từ (đã học, hay sai, gắn sao, chưa học) rồi luyện kiểu lật thẻ, trắc nghiệm, nghe, gõ từ, ghép cặp hoặc trộn lẫn.
+- **XP, cấp và huy hiệu**: tính từ tiến độ đã lưu (`src/services/stats.ts`), không lưu riêng. Lật thẻ là tự chấm nên không có XP và không đổi lịch ôn.
+- **Hình minh hoạ**: 536/1.192 từ có hình, từ chưa có thì hiện ô màu ghi chữ. Cách thêm hình: `docs/CONTENT.md`.
+- **Tra từ**: tìm bằng tiếng Anh hoặc tiếng Việt không dấu, gắn sao.
 - Phát âm bằng giọng đọc của trình duyệt (Web Speech API), ưu tiên giọng Mỹ.
 
 ## Nguồn dữ liệu
@@ -44,16 +47,19 @@ xem đầu file `src/services/sync.ts`.
   Lấy từ http://www.cefr-j.org/download.html qua [olp-en-cefrj](https://github.com/openlanguageprofiles/olp-en-cefrj).
   Dùng miễn phí kể cả thương mại, bắt buộc ghi nguồn (đang ghi ở chân trang, đừng xoá).
 - **Phiên âm**: [CMUdict](https://github.com/cmusphinx/cmudict), giấy phép ở `docs/licenses/cmudict.txt`, đổi sang IPA bằng `scripts/ipa.mjs`.
+- **Hình minh hoạ từ**: ảnh AI của project NihonGo, đã chọn tay cho khớp nghĩa tiếng Anh.
 - Nghĩa tiếng Việt, ví dụ, mẹo, ngữ pháp, bài đọc và câu hỏi: tự soạn.
 
 ## Cấu trúc
 
 ```
 src/data/courses/      a1/, a2/: nội dung, mỗi bài một file JSON (quy cách: docs/CONTENT.md)
-src/services/          logic thuần: textCheck (chấm câu), srs, progress, quiz, speech, sync (gộp tiến độ), firebase
+src/services/          logic thuần: textCheck (chấm câu), srs, progress, quiz, speech, stats (XP, cấp, huy hiệu),
+                       images, sync (gộp tiến độ), firebase
 src/hooks/             useProgress (tiến độ), useCloud (đăng nhập, đồng bộ), useHashRoute (chuyển trang bằng #/...)
-src/components/        phần dùng chung: QuizSession, SentenceDrill, WordRow...
+src/components/        phần dùng chung: QuizSession, FlashSession, MatchSession, SentenceDrill, Biscuit (linh vật)...
 src/features/          các trang
+public/words/          hình minh hoạ từ, tên file là id của từ
 scripts/               check-content.mjs, coverage.mjs, ipa.mjs (tra phiên âm)
 tests/                 test cho services
 ```
