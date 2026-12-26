@@ -1,0 +1,45 @@
+{
+  "id": "L40", "unit": "Ăn uống và mua sắm (2)", "title": "Đồ uống và quán xá", "titleEn": "Anything to drink?",
+  "words": [
+    {"id":"a1-coffee","en":"coffee","ipa":"ˈkɑːfi","pos":"danh từ","vi":"cà phê","example":{"en":"I drink one coffee a day.","vi":"Tôi uống một cốc cà phê mỗi ngày."}},
+    {"id":"a1-tea","en":"tea","ipa":"tiː","pos":"danh từ","vi":"trà","example":{"en":"Would you like tea or coffee?","vi":"Bạn uống trà hay cà phê?"}},
+    {"id":"a1-juice","en":"juice","ipa":"dʒuːs","pos":"danh từ","vi":"nước ép","example":{"en":"A glass of apple juice, please.","vi":"Cho tôi một cốc nước ép táo."},"tip":"i câm: /dʒuːs/."},
+    {"id":"a1-coke","en":"coke","ipa":"koʊk","pos":"danh từ","vi":"nước cô-ca","example":{"en":"Two cokes and a pizza, please.","vi":"Cho tôi hai coca và một pizza."}},
+    {"id":"a1-ice","en":"ice","ipa":"aɪs","pos":"danh từ","vi":"đá lạnh","example":{"en":"No ice in my drink, please.","vi":"Đồ uống của tôi không đá nhé."},"tip":"Không đếm được. Đếm bằng piece: a piece of ice."},
+    {"id":"a1-ice-cream","en":"ice cream","ipa":"ˈaɪs kriːm","pos":"danh từ","vi":"kem (ăn)","example":{"en":"The kids want ice cream.","vi":"Bọn trẻ muốn ăn kem."}},
+    {"id":"a1-cream","en":"cream","ipa":"kriːm","pos":"danh từ","vi":"kem sữa, kem bôi","example":{"en":"I like coffee with cream.","vi":"Tôi thích cà phê với kem sữa."}},
+    {"id":"a1-grape","en":"grape","ipa":"ɡreɪp","pos":"danh từ","vi":"quả nho","example":{"en":"These grapes are sweet.","vi":"Nho này ngọt."}},
+    {"id":"a1-meal","en":"meal","ipa":"miːl","pos":"danh từ","vi":"bữa ăn","example":{"en":"We have three meals a day.","vi":"Chúng tôi ăn ba bữa một ngày."}},
+    {"id":"a1-piece","en":"piece","ipa":"piːs","pos":"danh từ","vi":"miếng, mẩu","example":{"en":"Can I have a piece of cake?","vi":"Cho tôi một miếng bánh được không?"},"tip":"Đọc giống peace."},
+    {"id":"a1-sweet","en":"sweet","ipa":"swiːt","pos":"tính từ","vi":"ngọt","example":{"en":"This tea is too sweet.","vi":"Trà này ngọt quá."}},
+    {"id":"a1-smell","en":"smell","ipa":"smel","pos":"động từ","vi":"có mùi, ngửi","example":{"en":"The soup smells good.","vi":"Súp thơm quá."},"tip":"Sau smell, taste, look dùng tính từ: smells good, không nói smells well."},
+    {"id":"a1-order","en":"order","ipa":"ˈɔːrdər","pos":"động từ","vi":"gọi món, đặt hàng","example":{"en":"Are you ready to order?","vi":"Quý khách đã sẵn sàng gọi món chưa?"}},
+    {"id":"a1-cafe","en":"cafe","ipa":"kəˈfeɪ","pos":"danh từ","vi":"quán cà phê","example":{"en":"There is a nice cafe near here.","vi":"Gần đây có một quán cà phê đẹp."},"tip":"Cũng viết café."},
+    {"id":"a1-waitress","en":"waitress","ipa":"ˈweɪtrəs","pos":"danh từ","vi":"nữ bồi bàn","example":{"en":"The waitress is very friendly.","vi":"Cô bồi bàn rất thân thiện."}},
+    {"id":"a1-apron","en":"apron","ipa":"ˈeɪprən","pos":"danh từ","vi":"tạp dề","example":{"en":"Wear an apron when you cook.","vi":"Đeo tạp dề khi nấu ăn nhé."},"tip":"a đọc là /eɪ/."}
+  ],
+  "grammar": [
+    {"pattern":"Can I have …? / Anything else?","meaning":"Gọi món","explain":"Gọi món lịch sự: Can I have…? hoặc I'll have… Người phục vụ hay hỏi: Anything to drink? (Quý khách uống gì?) và Anything else? (Còn gì nữa không ạ?). Trả tiền: Can I have the check, please?","note":"Người Anh gọi hoá đơn là the bill.","examples":[{"en":"Can I have a coffee, please?","vi":"Cho tôi một cà phê."},{"en":"I'll have the chicken soup.","vi":"Tôi dùng súp gà."},{"en":"That's all, thank you.","vi":"Vậy thôi, cảm ơn."}]}
+  ],
+  "writing": [
+    {"vi":"Cho tôi một miếng bánh ngọt được không?","en":"Can I have a piece of cake?","accept":["Can I have a piece of cake, please?","Could I have a piece of cake?","Could I have a piece of cake, please?"]},
+    {"vi":"Bạn muốn trà hay cà phê?","en":"Would you like tea or coffee?","accept":["Do you want tea or coffee?"]},
+    {"vi":"Trà này ngọt quá.","en":"This tea is too sweet.","accept":["This tea is so sweet.","This tea is very sweet."]},
+    {"vi":"Súp thơm quá.","en":"The soup smells good.","accept":["The soup smells so good.","The soup smells great.","The soup smells very good.","The soup smells delicious."],"hint":"smell + tính từ."}
+  ],
+  "reading": {
+    "title": "At the cafe", "titleVi": "Ở quán cà phê",
+    "lines": [
+      {"speaker":"Waitress","en":"Hello! Are you ready to order?","vi":"Xin chào! Anh gọi món chưa ạ?"},
+      {"speaker":"Lam","en":"Yes. Can I have a coffee with cream?","vi":"Rồi. Cho tôi một cà phê với kem sữa."},
+      {"speaker":"Waitress","en":"Sure. Anything to eat? The apple cake smells wonderful today.","vi":"Vâng. Anh dùng gì để ăn không? Bánh táo hôm nay thơm lắm."},
+      {"speaker":"Lam","en":"Is it very sweet?","vi":"Bánh có ngọt lắm không?"},
+      {"speaker":"Waitress","en":"A little. It is good with ice cream.","vi":"Hơi ngọt ạ. Ăn với kem rất ngon."}
+    ],
+    "questions": [
+      {"q":"What does Lam want in the coffee?","options":["Ice","Cream","Sugar"],"answer":1},
+      {"q":"What cake is there today?","options":["Apple cake","Chocolate cake","Orange cake"],"answer":0},
+      {"q":"What is the cake good with?","options":["Juice","Ice cream"],"answer":1}
+    ]
+  }
+}

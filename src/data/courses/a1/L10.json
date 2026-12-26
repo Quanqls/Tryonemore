@@ -1,0 +1,44 @@
+{
+  "id": "L10", "unit": "Con người", "title": "Cơ thể và sức khoẻ", "titleEn": "I have a headache",
+  "words": [
+    {"id":"a1-head","en":"head","ipa":"hed","pos":"danh từ","vi":"đầu","example":{"en":"My head hurts.","vi":"Đầu tôi đau."}},
+    {"id":"a1-face","en":"face","ipa":"feɪs","pos":"danh từ","vi":"khuôn mặt","example":{"en":"Wash your face, please.","vi":"Con rửa mặt đi."}},
+    {"id":"a1-eye","en":"eye","ipa":"aɪ","pos":"danh từ","vi":"mắt","example":{"en":"She has brown eyes.","vi":"Cô ấy có đôi mắt nâu."},"tip":"Đọc giống hệt chữ I."},
+    {"id":"a1-ear","en":"ear","ipa":"ɪr","pos":"danh từ","vi":"tai","example":{"en":"The dog has big ears.","vi":"Con chó có đôi tai to."}},
+    {"id":"a1-nose","en":"nose","ipa":"noʊz","pos":"danh từ","vi":"mũi","example":{"en":"My nose is cold.","vi":"Mũi tôi lạnh."}},
+    {"id":"a1-mouth","en":"mouth","ipa":"maʊθ","pos":"danh từ","vi":"miệng","example":{"en":"Open your mouth, please.","vi":"Xin hãy há miệng ra."},"tip":"Âm cuối là /θ/. Đọc thành /s/ sẽ nghe như mouse (chuột)."},
+    {"id":"a1-hand","en":"hand","ipa":"hænd","pos":"danh từ","vi":"bàn tay","example":{"en":"Wash your hands before dinner.","vi":"Hãy rửa tay trước bữa tối."},"tip":"hand là bàn tay, arm là cánh tay."},
+    {"id":"a1-leg","en":"leg","ipa":"leɡ","pos":"danh từ","vi":"chân (cẳng chân)","example":{"en":"My legs are tired.","vi":"Chân tôi mỏi."},"tip":"leg là cả cẳng chân, foot là bàn chân."},
+    {"id":"a1-tooth","en":"tooth","ipa":"tuːθ","pos":"danh từ","vi":"răng","example":{"en":"Brush your teeth at night.","vi":"Hãy đánh răng vào buổi tối."},"tip":"Số nhiều bất quy tắc: teeth."},
+    {"id":"a1-sick","en":"sick","ipa":"sɪk","pos":"tính từ","vi":"ốm, bệnh","example":{"en":"He is sick today.","vi":"Hôm nay anh ấy ốm."}},
+    {"id":"a1-healthy","en":"healthy","ipa":"ˈhelθi","pos":"tính từ","vi":"khoẻ mạnh","example":{"en":"Fruit is healthy food.","vi":"Hoa quả là thức ăn tốt cho sức khoẻ."}},
+    {"id":"a1-medicine","en":"medicine","ipa":"ˈmedɪsn","pos":"danh từ","vi":"thuốc","example":{"en":"Take this medicine after dinner.","vi":"Hãy uống thuốc này sau bữa tối."},"tip":"Uống thuốc là take medicine, không phải drink medicine."},
+    {"id":"a1-hurt","en":"hurt","ipa":"hɜːrt","pos":"động từ","vi":"đau, làm đau","example":{"en":"My arm hurts.","vi":"Cánh tay tôi đau."}},
+    {"id":"a1-headache","en":"headache","ipa":"ˈhedeɪk","pos":"danh từ","vi":"cơn đau đầu","example":{"en":"I have a headache.","vi":"Tôi bị đau đầu."},"tip":"ch đọc là /k/: /ˈhedeɪk/."}
+  ],
+  "grammar": [
+    {"pattern":"I have a headache / My head hurts","meaning":"Nói về cơn đau","explain":"Có hai cách: have + tên bệnh (I have a headache, I have a cold) hoặc bộ phận + hurt (My leg hurts). Một bộ phận thì hurts, nhiều bộ phận thì hurt.","note":"Hỏi thăm: What's wrong? hoặc Are you OK?","examples":[{"en":"I have a cold.","vi":"Tôi bị cảm."},{"en":"My eyes hurt.","vi":"Mắt tôi đau."},{"en":"She doesn't have a fever.","vi":"Cô ấy không bị sốt."}]},
+    {"pattern":"should / shouldn't + động từ","meaning":"Nên / không nên","explain":"Dùng để khuyên. should giống nhau với mọi chủ ngữ, động từ phía sau ở nguyên thể, không có to và không thêm s.","examples":[{"en":"You should drink more water.","vi":"Bạn nên uống nhiều nước hơn."},{"en":"He should see a doctor.","vi":"Anh ấy nên đi khám bác sĩ."},{"en":"You shouldn't work late.","vi":"Bạn không nên làm việc muộn."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi bị đau đầu.","en":"I have a headache.","accept":["My head hurts."]},
+    {"vi":"Mắt cô ấy đau.","en":"Her eyes hurt.","hint":"Đau cả hai mắt nên dùng số nhiều."},
+    {"vi":"Bạn nên uống nước.","en":"You should drink water.","accept":["You should drink some water."]},
+    {"vi":"Hôm nay anh ấy ốm.","en":"He is sick today.","accept":["Today he is sick.","He is ill today.","Today, he is ill."]}
+  ],
+  "reading": {
+    "title": "At the doctor's", "titleVi": "Ở phòng khám",
+    "lines": [
+      {"speaker":"Doctor","en":"Good morning. What's wrong?","vi":"Chào buổi sáng. Anh bị sao?"},
+      {"speaker":"Phong","en":"I have a headache, and my eyes hurt.","vi":"Tôi bị đau đầu và mắt tôi cũng đau."},
+      {"speaker":"Doctor","en":"Do you sleep well at night?","vi":"Ban đêm anh ngủ có ngon không?"},
+      {"speaker":"Phong","en":"No, I don't. I work on my computer until one.","vi":"Không. Tôi làm việc trên máy tính đến một giờ."},
+      {"speaker":"Doctor","en":"You should sleep early. Take this medicine after dinner.","vi":"Anh nên ngủ sớm. Uống thuốc này sau bữa tối nhé."}
+    ],
+    "questions": [
+      {"q":"What's wrong with Phong?","options":["He has a headache.","His leg hurts.","He has a bad tooth."],"answer":0},
+      {"q":"What does he do at night?","options":["He watches TV.","He works on his computer.","He reads books."],"answer":1},
+      {"q":"When should he take the medicine?","options":["Before breakfast","After dinner"],"answer":1}
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "L35", "unit": "Người thân và bạn bè", "title": "Tính cách và con người", "titleEn": "What is he like?",
+  "words": [
+    {"id":"a1-kind","en":"kind","ipa":"kaɪnd","pos":"tính từ","vi":"tốt bụng","example":{"en":"The old man is very kind.","vi":"Ông cụ rất tốt bụng."},"tip":"kind còn là danh từ nghĩa là loại: What kind of music?"},
+    {"id":"a1-funny","en":"funny","ipa":"ˈfʌni","pos":"tính từ","vi":"hài hước","example":{"en":"My uncle is very funny.","vi":"Chú tôi rất hài hước."},"tip":"funny là gây cười, fun là vui."},
+    {"id":"a1-smart","en":"smart","ipa":"smɑːrt","pos":"tính từ","vi":"lanh lợi","example":{"en":"Your daughter is smart.","vi":"Con gái bạn lanh lợi thật."}},
+    {"id":"a1-lazy","en":"lazy","ipa":"ˈleɪzi","pos":"tính từ","vi":"lười biếng","example":{"en":"I feel lazy on Sunday.","vi":"Chủ nhật tôi thấy lười."}},
+    {"id":"a1-shy","en":"shy","ipa":"ʃaɪ","pos":"tính từ","vi":"nhút nhát","example":{"en":"He is shy with new people.","vi":"Cậu ấy nhút nhát với người lạ."}},
+    {"id":"a1-careful","en":"careful","ipa":"ˈkerfəl","pos":"tính từ","vi":"cẩn thận","example":{"en":"Be careful! The floor is wet.","vi":"Cẩn thận! Sàn ướt đấy."}},
+    {"id":"a1-rude","en":"rude","ipa":"ruːd","pos":"tính từ","vi":"thô lỗ","example":{"en":"It is rude to shout.","vi":"Quát tháo là thô lỗ."}},
+    {"id":"a1-strict","en":"strict","ipa":"strɪkt","pos":"tính từ","vi":"nghiêm khắc","example":{"en":"Our teacher is strict but kind.","vi":"Giáo viên của chúng tôi nghiêm khắc nhưng tốt bụng."}},
+    {"id":"a1-lucky","en":"lucky","ipa":"ˈlʌki","pos":"tính từ","vi":"may mắn","example":{"en":"You are lucky to have good friends.","vi":"Bạn may mắn khi có bạn tốt."}},
+    {"id":"a1-famous","en":"famous","ipa":"ˈfeɪməs","pos":"tính từ","vi":"nổi tiếng","example":{"en":"She is a famous singer.","vi":"Cô ấy là ca sĩ nổi tiếng."}},
+    {"id":"a1-successful","en":"successful","ipa":"səkˈsesfəl","pos":"tính từ","vi":"thành công","example":{"en":"His company is successful.","vi":"Công ty của anh ấy thành công."}},
+    {"id":"a1-rich","en":"rich","ipa":"rɪtʃ","pos":"tính từ","vi":"giàu","example":{"en":"They are rich but not happy.","vi":"Họ giàu nhưng không hạnh phúc."}},
+    {"id":"a1-poor","en":"poor","ipa":"pʊr","pos":"tính từ","vi":"nghèo","example":{"en":"He helps poor children.","vi":"Anh ấy giúp đỡ trẻ em nghèo."},"tip":"Poor you! nghĩa là \"Tội nghiệp bạn!\"."},
+    {"id":"a1-fat","en":"fat","ipa":"fæt","pos":"tính từ","vi":"béo","example":{"en":"My cat is too fat.","vi":"Con mèo của tôi béo quá."},"tip":"Dùng cho người khá thô, tránh nói thẳng."},
+    {"id":"a1-ugly","en":"ugly","ipa":"ˈʌɡli","pos":"tính từ","vi":"xấu xí","example":{"en":"That is an ugly building.","vi":"Đó là một toà nhà xấu xí."}},
+    {"id":"a1-pretty","en":"pretty","ipa":"ˈprɪti","pos":"tính từ","vi":"xinh xắn","example":{"en":"What a pretty dress!","vi":"Váy xinh quá!"},"tip":"Làm trạng từ, pretty nghĩa là khá: pretty good."}
+  ],
+  "grammar": [
+    {"pattern":"What is he like?","meaning":"Hỏi tính cách","explain":"What + be + chủ ngữ + like? hỏi người hoặc vật như thế nào. Trả lời bằng tính từ. Thêm mức độ: a little shy (hơi), very kind (rất), really funny (thật sự).","note":"Ba câu dễ nhầm: What is he like? (tính cách), What does he look like? (ngoại hình), What does he like? (sở thích).","examples":[{"en":"What is your boss like?","vi":"Sếp của bạn là người thế nào?"},{"en":"She is strict but very kind.","vi":"Cô ấy nghiêm khắc nhưng rất tốt bụng."},{"en":"My brother is a little lazy.","vi":"Anh trai tôi hơi lười."}]}
+  ],
+  "writing": [
+    {"vi":"Giáo viên của bạn là người thế nào?","en":"What is your teacher like?"},
+    {"vi":"Anh trai tôi lười nhưng hài hước.","en":"My brother is lazy but funny.","accept":["My brother is lazy, but he is funny.","My older brother is lazy but funny."]},
+    {"vi":"Cô ấy là một ca sĩ nổi tiếng.","en":"She is a famous singer."},
+    {"vi":"Hãy cẩn thận!","en":"Be careful!","accept":["Please be careful."]}
+  ],
+  "reading": {
+    "title": "My two bosses", "titleVi": "Hai người sếp của tôi",
+    "lines": [
+      {"en":"I work in a small restaurant, and I have two bosses.","vi":"Tôi làm ở một nhà hàng nhỏ và có hai sếp."},
+      {"en":"Mr. Hai is strict. He is never late, and he is very careful.","vi":"Ông Hải nghiêm khắc. Ông không bao giờ đến muộn và rất cẩn thận."},
+      {"en":"His wife is funny and kind. Everyone loves her.","vi":"Vợ ông vui tính và tốt bụng. Ai cũng quý bà."},
+      {"en":"They are not rich, but their restaurant is famous.","vi":"Họ không giàu, nhưng nhà hàng của họ nổi tiếng."},
+      {"en":"I feel lucky to work there.","vi":"Tôi thấy may mắn khi được làm ở đó."}
+    ],
+    "questions": [
+      {"q":"What is Mr. Hai like?","options":["Lazy","Strict","Rude"],"answer":1},
+      {"q":"Who is funny?","options":["Mr. Hai","Mr. Hai's wife","The writer"],"answer":1},
+      {"q":"Is the restaurant famous?","options":["Yes, it is.","No, it isn't."],"answer":0}
+    ]
+  }
+}

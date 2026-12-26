@@ -1,0 +1,45 @@
+{
+  "id": "L38", "unit": "Sức khoẻ và nhà ở", "title": "Đồ vật quanh ta", "titleEn": "What is it for?",
+  "words": [
+    {"id":"a1-glass","en":"glass","ipa":"ɡlæs","pos":"danh từ","vi":"cái cốc","example":{"en":"Can I have a glass of water?","vi":"Cho tôi xin một cốc nước được không?"},"tip":"glass là cốc thuỷ tinh đựng đồ lạnh, cup là tách đựng đồ nóng."},
+    {"id":"a1-bowl","en":"bowl","ipa":"boʊl","pos":"danh từ","vi":"cái bát","example":{"en":"I want a bowl of soup.","vi":"Tôi muốn một bát súp."}},
+    {"id":"a1-bucket","en":"bucket","ipa":"ˈbʌkət","pos":"danh từ","vi":"cái xô","example":{"en":"Fill the bucket with water.","vi":"Đổ đầy nước vào xô."}},
+    {"id":"a1-brush","en":"brush","ipa":"brʌʃ","pos":"danh từ","vi":"bàn chải, cọ","example":{"en":"Use this brush to clean your shoes.","vi":"Dùng bàn chải này để đánh giày."},"tip":"toothbrush là bàn chải đánh răng."},
+    {"id":"a1-button","en":"button","ipa":"ˈbʌtən","pos":"danh từ","vi":"cúc áo, nút bấm","example":{"en":"Press the red button.","vi":"Bấm nút đỏ."}},
+    {"id":"a1-card","en":"card","ipa":"kɑːrd","pos":"danh từ","vi":"tấm thẻ, thiệp","example":{"en":"She sent me a birthday card.","vi":"Cô ấy gửi cho tôi một tấm thiệp sinh nhật."}},
+    {"id":"a1-bell","en":"bell","ipa":"bel","pos":"danh từ","vi":"cái chuông","example":{"en":"I can hear the school bell.","vi":"Tôi nghe thấy tiếng chuông trường."}},
+    {"id":"a1-fan","en":"fan","ipa":"fæn","pos":"danh từ","vi":"cái quạt","example":{"en":"It is hot. Turn on the fan.","vi":"Nóng quá. Bật quạt lên đi."},"tip":"fan còn là người hâm mộ."},
+    {"id":"a1-machine","en":"machine","ipa":"məˈʃiːn","pos":"danh từ","vi":"máy móc","example":{"en":"This machine makes coffee.","vi":"Cái máy này pha cà phê."},"tip":"ch đọc là /ʃ/."},
+    {"id":"a1-tool","en":"tool","ipa":"tuːl","pos":"danh từ","vi":"dụng cụ","example":{"en":"My father has many tools.","vi":"Bố tôi có nhiều dụng cụ."}},
+    {"id":"a1-radio","en":"radio","ipa":"ˈreɪdioʊ","pos":"danh từ","vi":"đài, ra-đi-ô","example":{"en":"He listens to the radio in the car.","vi":"Anh ấy nghe đài trong xe."},"tip":"a đọc là /eɪ/."},
+    {"id":"a1-toy","en":"toy","ipa":"tɔɪ","pos":"danh từ","vi":"đồ chơi","example":{"en":"The box is full of toys.","vi":"Cái hộp đầy đồ chơi."}},
+    {"id":"a1-doll","en":"doll","ipa":"dɑːl","pos":"danh từ","vi":"búp bê","example":{"en":"My daughter loves this doll.","vi":"Con gái tôi rất thích con búp bê này."}},
+    {"id":"a1-ribbon","en":"ribbon","ipa":"ˈrɪbən","pos":"danh từ","vi":"dải ruy băng","example":{"en":"There is a red ribbon on the box.","vi":"Có một dải ruy băng đỏ trên hộp."}},
+    {"id":"a1-flag","en":"flag","ipa":"flæɡ","pos":"danh từ","vi":"lá cờ","example":{"en":"The flag of Vietnam is red and yellow.","vi":"Cờ Việt Nam có màu đỏ và vàng."}},
+    {"id":"a1-garbage","en":"garbage","ipa":"ˈɡɑːrbɪdʒ","pos":"danh từ","vi":"rác","example":{"en":"Take out the garbage, please.","vi":"Làm ơn đổ rác đi."},"tip":"Không đếm được. Người Anh nói rubbish."}
+  ],
+  "grammar": [
+    {"pattern":"It's for + V-ing","meaning":"Dùng để làm gì","explain":"Hỏi công dụng: What is it for? Trả lời bằng for + V-ing hoặc use … to + động từ.","note":"Sau giới từ (for, at, of, before…) động từ luôn thêm -ing.","examples":[{"en":"What is this for?","vi":"Cái này để làm gì?"},{"en":"It's for cleaning shoes.","vi":"Nó để đánh giày."},{"en":"We use this machine to make juice.","vi":"Chúng tôi dùng máy này để làm nước ép."}]}
+  ],
+  "writing": [
+    {"vi":"Cái này để làm gì?","en":"What is this for?","accept":["What is it for?"]},
+    {"vi":"Cái máy này để pha cà phê.","en":"This machine is for making coffee.","accept":["This machine makes coffee.","This machine is to make coffee."],"hint":"Sau for là V-ing."},
+    {"vi":"Cho tôi xin một cốc nước được không?","en":"Can I have a glass of water?","accept":["Can I have a glass of water, please?","Could I have a glass of water?","Could I have a glass of water, please?"]},
+    {"vi":"Cái hộp đầy đồ chơi.","en":"The box is full of toys."}
+  ],
+  "reading": {
+    "title": "Grandpa's old room", "titleVi": "Căn phòng cũ của ông",
+    "lines": [
+      {"speaker":"Bo","en":"Grandpa, what is this machine for?","vi":"Ông ơi, cái máy này để làm gì ạ?"},
+      {"speaker":"Grandpa","en":"That is an old radio. It's for listening to music.","vi":"Đó là cái đài cũ. Nó để nghe nhạc."},
+      {"speaker":"Bo","en":"And this box with a ribbon?","vi":"Còn cái hộp có ruy băng này ạ?"},
+      {"speaker":"Grandpa","en":"Those are your mother's toys. Her first doll is in there.","vi":"Đó là đồ chơi của mẹ cháu. Con búp bê đầu tiên của mẹ ở trong đó."},
+      {"speaker":"Bo","en":"The doll has only one button on its dress!","vi":"Váy búp bê chỉ còn một cái cúc!"}
+    ],
+    "questions": [
+      {"q":"What is the machine?","options":["A fan","A radio","A television"],"answer":1},
+      {"q":"Whose toys are in the box?","options":["Bo's","Grandpa's","Bo's mother's"],"answer":2},
+      {"q":"How many buttons are on the doll's dress?","options":["One","Two"],"answer":0}
+    ]
+  }
+}

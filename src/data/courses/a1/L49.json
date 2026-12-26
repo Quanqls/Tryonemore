@@ -1,0 +1,45 @@
+{
+  "id": "L49", "unit": "Giải trí (2)", "title": "Nghệ thuật", "titleEn": "She is good at painting",
+  "words": [
+    {"id":"a1-art","en":"art","ipa":"ɑːrt","pos":"danh từ","vi":"nghệ thuật, mỹ thuật","example":{"en":"I study art in college.","vi":"Tôi học mỹ thuật ở đại học."}},
+    {"id":"a1-artist","en":"artist","ipa":"ˈɑːrtɪst","pos":"danh từ","vi":"nghệ sĩ, hoạ sĩ","example":{"en":"The artist painted her mother.","vi":"Hoạ sĩ vẽ mẹ của cô."}},
+    {"id":"a1-band","en":"band","ipa":"bænd","pos":"danh từ","vi":"ban nhạc","example":{"en":"My brother plays in a band.","vi":"Anh trai tôi chơi trong một ban nhạc."}},
+    {"id":"a1-concert","en":"concert","ipa":"ˈkɑːnsərt","pos":"danh từ","vi":"buổi hoà nhạc","example":{"en":"The concert was wonderful.","vi":"Buổi hoà nhạc thật tuyệt vời."}},
+    {"id":"a1-piano","en":"piano","ipa":"piˈænoʊ","pos":"danh từ","vi":"đàn piano","example":{"en":"Can you play the piano?","vi":"Bạn biết chơi piano không?"}},
+    {"id":"a1-drum","en":"drum","ipa":"drʌm","pos":"danh từ","vi":"cái trống","example":{"en":"He plays the drums very well.","vi":"Anh ấy chơi trống rất hay."}},
+    {"id":"a1-musician","en":"musician","ipa":"mjuːˈzɪʃən","pos":"danh từ","vi":"nhạc sĩ, nhạc công","example":{"en":"My uncle is a musician.","vi":"Chú tôi là nhạc công."},"tip":"Trọng âm: mu-SI-cian."},
+    {"id":"a1-opera","en":"opera","ipa":"ˈɑːprə","pos":"danh từ","vi":"nhạc kịch opera","example":{"en":"My grandmother loves opera.","vi":"Bà tôi rất thích opera."}},
+    {"id":"a1-pop","en":"pop","ipa":"pɑːp","pos":"danh từ","vi":"nhạc pop","example":{"en":"Do you listen to pop music?","vi":"Bạn có nghe nhạc pop không?"}},
+    {"id":"a1-actor","en":"actor","ipa":"ˈæktər","pos":"danh từ","vi":"diễn viên","example":{"en":"He is a famous actor.","vi":"Anh ấy là diễn viên nổi tiếng."},"tip":"Nữ có thể gọi là actress."},
+    {"id":"a1-stage","en":"stage","ipa":"steɪdʒ","pos":"danh từ","vi":"sân khấu","example":{"en":"The band is on the stage.","vi":"Ban nhạc đang ở trên sân khấu."}},
+    {"id":"a1-drama","en":"drama","ipa":"ˈdrɑːmə","pos":"danh từ","vi":"kịch, phim chính kịch","example":{"en":"I like Korean dramas.","vi":"Tôi thích phim truyền hình Hàn Quốc."}},
+    {"id":"a1-paint","en":"paint","ipa":"peɪnt","pos":"động từ","vi":"sơn, tô màu","example":{"en":"We painted the wall blue.","vi":"Chúng tôi sơn tường màu xanh."},"tip":"a painting là một bức tranh vẽ."},
+    {"id":"a1-poem","en":"poem","ipa":"ˈpoʊəm","pos":"danh từ","vi":"bài thơ","example":{"en":"He wrote a poem for his wife.","vi":"Anh ấy viết một bài thơ tặng vợ."}},
+    {"id":"a1-album","en":"album","ipa":"ˈælbəm","pos":"danh từ","vi":"tập ảnh, album nhạc","example":{"en":"This is our family album.","vi":"Đây là album ảnh gia đình tôi."}},
+    {"id":"a1-poster","en":"poster","ipa":"ˈpoʊstər","pos":"danh từ","vi":"áp phích","example":{"en":"There is a movie poster on my wall.","vi":"Có tấm áp phích phim trên tường phòng tôi."}}
+  ],
+  "grammar": [
+    {"pattern":"good at / bad at + V-ing","meaning":"Giỏi / kém về","explain":"be good at + danh từ hoặc V-ing: She is good at art. I am bad at singing. Mức vừa phải: not very good at.","note":"Với nhạc cụ có the: play the piano. Với môn thể thao thì không: play tennis.","examples":[{"en":"My sister is good at painting.","vi":"Chị tôi vẽ giỏi."},{"en":"I am bad at math.","vi":"Tôi kém toán."},{"en":"Are you good at cooking?","vi":"Bạn nấu ăn có giỏi không?"}]}
+  ],
+  "writing": [
+    {"vi":"Chị tôi hát hay.","en":"My sister is good at singing.","accept":["My sister sings well.","My older sister is good at singing.","My sister can sing well."],"hint":"be good at + V-ing"},
+    {"vi":"Bạn biết chơi piano không?","en":"Can you play the piano?","accept":["Can you play piano?","Do you know how to play the piano?"]},
+    {"vi":"Anh ấy là một diễn viên nổi tiếng.","en":"He is a famous actor."},
+    {"vi":"Tôi kém toán.","en":"I am bad at math.","accept":["I am not good at math.","I am bad at maths.","I am not good at maths."]}
+  ],
+  "reading": {
+    "title": "Our school concert", "titleVi": "Buổi hoà nhạc ở trường",
+    "lines": [
+      {"en":"On Friday night, there was a concert at my school.","vi":"Tối thứ Sáu, trường tôi có buổi hoà nhạc."},
+      {"en":"My best friend is good at singing, and I play the drums.","vi":"Bạn thân tôi hát hay, còn tôi chơi trống."},
+      {"en":"Our band was the last one on the stage.","vi":"Ban nhạc của chúng tôi lên sân khấu cuối cùng."},
+      {"en":"I was so excited that I threw my drumstick into the crowd!","vi":"Tôi phấn khích đến mức ném luôn dùi trống xuống đám đông!"},
+      {"en":"The art teacher made a poster of that moment.","vi":"Cô giáo mỹ thuật đã làm áp phích về khoảnh khắc đó."}
+    ],
+    "questions": [
+      {"q":"When was the concert?","options":["On Friday","On Saturday","On Sunday"],"answer":0},
+      {"q":"What does the writer play?","options":["The piano","The guitar","The drums"],"answer":2},
+      {"q":"Who made the poster?","options":["The art teacher","The best friend"],"answer":0}
+    ]
+  }
+}

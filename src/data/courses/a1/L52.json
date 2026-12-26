@@ -1,0 +1,45 @@
+{
+  "id": "L52", "unit": "Học tập và công việc (2)", "title": "Trong lớp học (2)", "titleEn": "How do you spell it?",
+  "words": [
+    {"id":"a1-class","en":"class","ipa":"klæs","pos":"danh từ","vi":"lớp học, buổi học","example":{"en":"Our class has twenty students.","vi":"Lớp chúng tôi có hai mươi học sinh."}},
+    {"id":"a1-course","en":"course","ipa":"kɔːrs","pos":"danh từ","vi":"khoá học","example":{"en":"This English course is free.","vi":"Khoá học tiếng Anh này miễn phí."}},
+    {"id":"a1-grade","en":"grade","ipa":"ɡreɪd","pos":"danh từ","vi":"điểm số, khối lớp","example":{"en":"She got a good grade in math.","vi":"Bạn ấy được điểm cao môn toán."}},
+    {"id":"a1-grammar","en":"grammar","ipa":"ˈɡræmər","pos":"danh từ","vi":"ngữ pháp","example":{"en":"English grammar is not difficult.","vi":"Ngữ pháp tiếng Anh không khó."},"tip":"Đuôi là -ar, không phải -er."},
+    {"id":"a1-sentence","en":"sentence","ipa":"ˈsentəns","pos":"danh từ","vi":"câu (văn)","example":{"en":"Read this sentence, please.","vi":"Hãy đọc câu này."}},
+    {"id":"a1-paragraph","en":"paragraph","ipa":"ˈpærəɡræf","pos":"danh từ","vi":"đoạn văn","example":{"en":"Write a short paragraph about your family.","vi":"Viết một đoạn văn ngắn về gia đình bạn."}},
+    {"id":"a1-example","en":"example","ipa":"ɪɡˈzæmpəl","pos":"danh từ","vi":"ví dụ","example":{"en":"Can you give me an example?","vi":"Bạn cho tôi một ví dụ được không?"},"tip":"for example: chẳng hạn."},
+    {"id":"a1-dictionary","en":"dictionary","ipa":"ˈdɪkʃəneri","pos":"danh từ","vi":"từ điển","example":{"en":"Look up the word in a dictionary.","vi":"Tra từ này trong từ điển."}},
+    {"id":"a1-notebook","en":"notebook","ipa":"ˈnoʊtbʊk","pos":"danh từ","vi":"quyển vở","example":{"en":"Write the new words in your notebook.","vi":"Viết từ mới vào vở."}},
+    {"id":"a1-ruler","en":"ruler","ipa":"ˈruːlər","pos":"danh từ","vi":"thước kẻ","example":{"en":"I need a ruler to draw a line.","vi":"Tôi cần thước để kẻ một đường."}},
+    {"id":"a1-board","en":"board","ipa":"bɔːrd","pos":"danh từ","vi":"cái bảng","example":{"en":"Look at the board, please.","vi":"Hãy nhìn lên bảng."}},
+    {"id":"a1-spell","en":"spell","ipa":"spel","pos":"động từ","vi":"đánh vần","example":{"en":"How do you spell your name?","vi":"Tên bạn đánh vần thế nào?"}},
+    {"id":"a1-repeat","en":"repeat","ipa":"rɪˈpiːt","pos":"động từ","vi":"nhắc lại","example":{"en":"Repeat after me.","vi":"Nhắc lại theo tôi."}},
+    {"id":"a1-practice","en":"practice","ipa":"ˈpræktɪs","pos":"động từ","vi":"luyện tập","example":{"en":"I practice English every day.","vi":"Tôi luyện tiếng Anh mỗi ngày."},"tip":"Sau practice là V-ing: practice speaking."},
+    {"id":"a1-copy","en":"copy","ipa":"ˈkɑːpi","pos":"động từ","vi":"chép lại, sao chép","example":{"en":"Copy this sentence into your notebook.","vi":"Chép câu này vào vở."}},
+    {"id":"a1-underline","en":"underline","ipa":"ˈʌndərlaɪn","pos":"động từ","vi":"gạch chân","example":{"en":"Underline the new words.","vi":"Gạch chân các từ mới."}}
+  ],
+  "grammar": [
+    {"pattern":"How do you spell / say …?","meaning":"Hỏi về từ ngữ","explain":"Bốn câu hữu ích trong lớp: How do you spell it? (đánh vần), How do you say … in English? (nói thế nào), What does … mean? (nghĩa là gì), Can you repeat that? (nhắc lại).","examples":[{"en":"How do you spell \"neighbor\"?","vi":"\"neighbor\" đánh vần thế nào?"},{"en":"How do you say \"con mèo\" in English?","vi":"\"Con mèo\" tiếng Anh nói thế nào?"},{"en":"Can you repeat that, please?","vi":"Bạn nhắc lại được không?"}]}
+  ],
+  "writing": [
+    {"vi":"Tên bạn đánh vần thế nào?","en":"How do you spell your name?"},
+    {"vi":"Tôi luyện tiếng Anh mỗi ngày.","en":"I practice English every day.","accept":["I practise English every day.","Every day, I practice English."]},
+    {"vi":"Bạn cho tôi một ví dụ được không?","en":"Can you give me an example?","accept":["Can you give me an example, please?","Could you give me an example?","Could you give me an example, please?"],"hint":"a hay an?"},
+    {"vi":"Hãy nhìn lên bảng.","en":"Look at the board.","accept":["Look at the board, please.","Please look at the board."]}
+  ],
+  "reading": {
+    "title": "A new word", "titleVi": "Một từ mới",
+    "lines": [
+      {"speaker":"Student","en":"Excuse me, what does this sentence mean?","vi":"Thưa thầy, câu này nghĩa là gì ạ?"},
+      {"speaker":"Teacher","en":"Which word don't you know?","vi":"Em không biết từ nào?"},
+      {"speaker":"Student","en":"This one. How do you say it?","vi":"Từ này ạ. Đọc thế nào ạ?"},
+      {"speaker":"Teacher","en":"\"Butterfly.\" Repeat after me, then write it in your notebook.","vi":"\"Butterfly\". Nhắc lại theo thầy, rồi viết vào vở."},
+      {"speaker":"Student","en":"Butter… fly? Is it butter that can fly?","vi":"Butter… fly? Là bơ biết bay ạ?"}
+    ],
+    "questions": [
+      {"q":"What does the student not understand?","options":["A sentence","A picture","A song"],"answer":0},
+      {"q":"Where should the student write the word?","options":["On the board","In a notebook","In the dictionary"],"answer":1},
+      {"q":"What is the new word?","options":["Butter","Butterfly"],"answer":1}
+    ]
+  }
+}

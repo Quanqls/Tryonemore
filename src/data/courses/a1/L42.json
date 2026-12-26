@@ -1,0 +1,46 @@
+{
+  "id": "L42", "unit": "Ăn uống và mua sắm (2)", "title": "Mua sắm (2)", "titleEn": "How much does it cost?",
+  "words": [
+    {"id":"a1-price","en":"price","ipa":"praɪs","pos":"danh từ","vi":"giá tiền","example":{"en":"The price is too high.","vi":"Giá cao quá."}},
+    {"id":"a1-dollar","en":"dollar","ipa":"ˈdɑːlər","pos":"danh từ","vi":"đô la","example":{"en":"This pen is two dollars.","vi":"Cái bút này hai đô la."}},
+    {"id":"a1-credit-card","en":"credit card","ipa":"ˈkredət kɑːrd","pos":"danh từ","vi":"thẻ tín dụng","example":{"en":"Can I pay by credit card?","vi":"Tôi trả bằng thẻ tín dụng được không?"}},
+    {"id":"a1-supermarket","en":"supermarket","ipa":"ˈsuːpərmɑːrkɪt","pos":"danh từ","vi":"siêu thị","example":{"en":"We go to the supermarket on Saturday.","vi":"Chúng tôi đi siêu thị vào thứ Bảy."}},
+    {"id":"a1-bookstore","en":"bookstore","ipa":"ˈbʊkstɔːr","pos":"danh từ","vi":"hiệu sách","example":{"en":"I bought this map at the bookstore.","vi":"Tôi mua bản đồ này ở hiệu sách."},"tip":"Người Anh nói bookshop."},
+    {"id":"a1-sale","en":"sale","ipa":"seɪl","pos":"danh từ","vi":"đợt giảm giá, việc bán","example":{"en":"There is a big sale this week.","vi":"Tuần này có đợt giảm giá lớn."},"tip":"on sale là đang giảm giá, for sale là để bán."},
+    {"id":"a1-shopping","en":"shopping","ipa":"ˈʃɑːpɪŋ","pos":"danh từ","vi":"việc mua sắm","example":{"en":"I don't like shopping.","vi":"Tôi không thích mua sắm."},"tip":"Đi mua sắm: go shopping."},
+    {"id":"a1-spend","en":"spend","ipa":"spend","pos":"động từ","vi":"tiêu (tiền), dành (thời gian)","example":{"en":"She spends a lot of money on clothes.","vi":"Cô ấy tiêu nhiều tiền vào quần áo."},"tip":"spend + tiền + on. Quá khứ: spent."},
+    {"id":"a1-save","en":"save","ipa":"seɪv","pos":"động từ","vi":"tiết kiệm, lưu, cứu","example":{"en":"I want to save money for a trip.","vi":"Tôi muốn tiết kiệm tiền cho một chuyến đi."}},
+    {"id":"a1-choose","en":"choose","ipa":"tʃuːz","pos":"động từ","vi":"chọn","example":{"en":"Choose a color, please.","vi":"Hãy chọn một màu."},"tip":"Quá khứ: chose."},
+    {"id":"a1-change","en":"change","ipa":"tʃeɪndʒ","pos":"động từ","vi":"thay đổi, đổi","example":{"en":"Can I change this shirt?","vi":"Tôi đổi cái áo này được không?"},"tip":"Làm danh từ, change là tiền thừa."},
+    {"id":"a1-item","en":"item","ipa":"ˈaɪtəm","pos":"danh từ","vi":"món hàng, mục","example":{"en":"This item is not for sale.","vi":"Món này không bán."}},
+    {"id":"a1-owner","en":"owner","ipa":"ˈoʊnər","pos":"danh từ","vi":"chủ sở hữu","example":{"en":"The owner of this shop is my aunt.","vi":"Chủ cửa hàng này là dì tôi."}},
+    {"id":"a1-gift","en":"gift","ipa":"ɡɪft","pos":"danh từ","vi":"món quà","example":{"en":"This gift is for my mother.","vi":"Món quà này dành cho mẹ tôi."},"tip":"Từ cùng nghĩa: present."},
+    {"id":"a1-type","en":"type","ipa":"taɪp","pos":"danh từ","vi":"kiểu, loại","example":{"en":"What type of bag do you want?","vi":"Bạn muốn loại túi nào?"}},
+    {"id":"a1-list","en":"list","ipa":"lɪst","pos":"danh từ","vi":"danh sách","example":{"en":"I always make a shopping list.","vi":"Tôi luôn lập danh sách mua sắm."}}
+  ],
+  "grammar": [
+    {"pattern":"How much does it cost?","meaning":"Hỏi giá với cost","explain":"Ngoài How much is it? còn có How much does it cost? Với nhiều món: How much do they cost? Trả lời: It costs ten dollars.","note":"Không nói How much it costs? Câu hỏi cần does.","examples":[{"en":"How much does this gift cost?","vi":"Món quà này giá bao nhiêu?"},{"en":"These shoes cost fifty dollars.","vi":"Đôi giày này giá năm mươi đô la."},{"en":"It doesn't cost much.","vi":"Nó không đắt lắm."}]},
+    {"pattern":"go + V-ing","meaning":"Đi làm một hoạt động","explain":"Dùng go + V-ing cho hoạt động giải trí: go shopping, go swimming, go fishing. Không có to.","examples":[{"en":"Let's go shopping.","vi":"Đi mua sắm đi."},{"en":"We go swimming on Sunday.","vi":"Chúng tôi đi bơi vào Chủ nhật."}]}
+  ],
+  "writing": [
+    {"vi":"Món quà này giá bao nhiêu?","en":"How much does this gift cost?","accept":["How much is this gift?","How much does this present cost?","How much is this present?"]},
+    {"vi":"Chúng ta đi mua sắm đi.","en":"Let's go shopping."},
+    {"vi":"Tôi muốn tiết kiệm tiền.","en":"I want to save money.","accept":["I want to save some money.","I would like to save money."]},
+    {"vi":"Giá cao quá.","en":"The price is too high.","accept":["It is too expensive.","The price is so high."]}
+  ],
+  "reading": {
+    "title": "The shopping list", "titleVi": "Danh sách mua sắm",
+    "lines": [
+      {"speaker":"Tu","en":"There is a big sale at the supermarket. Let's go!","vi":"Siêu thị đang giảm giá lớn. Đi thôi!"},
+      {"speaker":"Ngan","en":"We need to save money. Did you make a list?","vi":"Mình cần tiết kiệm. Anh đã lập danh sách chưa?"},
+      {"speaker":"Tu","en":"Yes. Only five items, and a gift for your mother.","vi":"Rồi. Chỉ năm món, và một món quà cho mẹ em."},
+      {"speaker":"Ngan","en":"How much do you want to spend?","vi":"Anh định tiêu bao nhiêu?"},
+      {"speaker":"Tu","en":"Forty dollars. The owner is my friend, so the price is good.","vi":"Bốn mươi đô la. Chủ ở đó là bạn anh nên giá tốt lắm."}
+    ],
+    "questions": [
+      {"q":"Where is the sale?","options":["At the bookstore","At the supermarket","At the market"],"answer":1},
+      {"q":"How many items are on the list?","options":["Four","Five","Forty"],"answer":1},
+      {"q":"Who is the gift for?","options":["Ngan's mother","The owner"],"answer":0}
+    ]
+  }
+}

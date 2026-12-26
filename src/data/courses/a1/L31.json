@@ -1,0 +1,45 @@
+{
+  "id": "L31", "unit": "Số và ngày tháng", "title": "Số từ 11 đến 100", "titleEn": "Thirteen or thirty?",
+  "words": [
+    {"id":"a1-eleven","en":"eleven","ipa":"ɪˈlevən","pos":"số từ","vi":"mười một","example":{"en":"There are eleven players in our team.","vi":"Đội chúng tôi có mười một cầu thủ."}},
+    {"id":"a1-thirteen","en":"thirteen","ipa":"ˌθɜːrˈtiːn","pos":"số từ","vi":"mười ba","example":{"en":"My daughter is thirteen.","vi":"Con gái tôi mười ba tuổi."},"tip":"Trọng âm ở cuối: thir-TEEN. Ngược lại, 30 là THIR-ty."},
+    {"id":"a1-fourteen","en":"fourteen","ipa":"ˌfɔːrˈtiːn","pos":"số từ","vi":"mười bốn","example":{"en":"This lesson has fourteen words.","vi":"Bài học này có mười bốn từ."}},
+    {"id":"a1-fifteen","en":"fifteen","ipa":"fɪfˈtiːn","pos":"số từ","vi":"mười lăm","example":{"en":"The bus comes in fifteen minutes.","vi":"Mười lăm phút nữa xe buýt đến."},"tip":"Viết fif, không phải five: fifteen, fifty."},
+    {"id":"a1-sixteen","en":"sixteen","ipa":"ˌsɪksˈtiːn","pos":"số từ","vi":"mười sáu","example":{"en":"He is sixteen years old.","vi":"Cậu ấy mười sáu tuổi."}},
+    {"id":"a1-seventeen","en":"seventeen","ipa":"ˌsevənˈtiːn","pos":"số từ","vi":"mười bảy","example":{"en":"She was seventeen last year.","vi":"Năm ngoái cô ấy mười bảy tuổi."}},
+    {"id":"a1-eighteen","en":"eighteen","ipa":"eɪˈtiːn","pos":"số từ","vi":"mười tám","example":{"en":"You can drive at eighteen.","vi":"Mười tám tuổi bạn được lái xe."},"tip":"Chỉ có một chữ t: eighteen."},
+    {"id":"a1-nineteen","en":"nineteen","ipa":"ˌnaɪnˈtiːn","pos":"số từ","vi":"mười chín","example":{"en":"There are nineteen people on the bus.","vi":"Có mười chín người trên xe buýt."}},
+    {"id":"a1-thirty","en":"thirty","ipa":"ˈθɜːrti","pos":"số từ","vi":"ba mươi","example":{"en":"The ticket is thirty dollars.","vi":"Vé giá ba mươi đô la."}},
+    {"id":"a1-forty","en":"forty","ipa":"ˈfɔːrti","pos":"số từ","vi":"bốn mươi","example":{"en":"My father is forty.","vi":"Bố tôi bốn mươi tuổi."},"tip":"Không có chữ u: four nhưng forty."},
+    {"id":"a1-fifty","en":"fifty","ipa":"ˈfɪfti","pos":"số từ","vi":"năm mươi","example":{"en":"We need fifty chairs.","vi":"Chúng tôi cần năm mươi cái ghế."}},
+    {"id":"a1-sixty","en":"sixty","ipa":"ˈsɪksti","pos":"số từ","vi":"sáu mươi","example":{"en":"There are sixty minutes in an hour.","vi":"Một giờ có sáu mươi phút."}},
+    {"id":"a1-seventy","en":"seventy","ipa":"ˈsevənti","pos":"số từ","vi":"bảy mươi","example":{"en":"My grandmother is seventy.","vi":"Bà tôi bảy mươi tuổi."}},
+    {"id":"a1-eighty","en":"eighty","ipa":"ˈeɪti","pos":"số từ","vi":"tám mươi","example":{"en":"These shoes are eighty dollars.","vi":"Đôi giày này giá tám mươi đô la."}},
+    {"id":"a1-ninety","en":"ninety","ipa":"ˈnaɪnti","pos":"số từ","vi":"chín mươi","example":{"en":"The game is ninety minutes long.","vi":"Trận đấu dài chín mươi phút."}},
+    {"id":"a1-hundred","en":"hundred","ipa":"ˈhʌndrəd","pos":"số từ","vi":"trăm","example":{"en":"I have a hundred books.","vi":"Tôi có một trăm quyển sách."},"tip":"Sau số đếm không thêm s: two hundred, không nói two hundreds."}
+  ],
+  "grammar": [
+    {"pattern":"-teen và -ty","meaning":"Phân biệt 13 và 30, 14 và 40…","explain":"Số 13–19 nhấn vào teen và kéo dài /tiːn/. Số tròn chục nhấn vào âm đầu, ty đọc ngắn /ti/. Nghe trọng âm là phân biệt được.","note":"Số ghép từ 21 đến 99 có gạch nối: thirty-five, ninety-nine.","examples":[{"en":"She is thirteen, not thirty.","vi":"Cô bé mười ba tuổi, không phải ba mươi."},{"en":"It is forty-five dollars.","vi":"Cái này bốn mươi lăm đô la."},{"en":"There are two hundred students.","vi":"Có hai trăm học sinh."}]}
+  ],
+  "writing": [
+    {"vi":"Bố tôi bốn mươi tuổi.","en":"My father is forty.","accept":["My father is forty years old.","My dad is forty.","My father is 40.","My father is 40 years old."]},
+    {"vi":"Có sáu mươi phút trong một giờ.","en":"There are sixty minutes in an hour.","accept":["There are 60 minutes in an hour.","There are sixty minutes in one hour.","An hour has sixty minutes."]},
+    {"vi":"Vé giá ba mươi đô la.","en":"The ticket is thirty dollars.","accept":["The ticket costs thirty dollars.","The ticket is 30 dollars."]},
+    {"vi":"Trường tôi có hai trăm học sinh.","en":"My school has two hundred students.","accept":["There are two hundred students in my school.","There are two hundred students at my school.","My school has 200 students."],"hint":"hundred không thêm s."}
+  ],
+  "reading": {
+    "title": "How old is she?", "titleVi": "Bà ấy bao nhiêu tuổi?",
+    "lines": [
+      {"speaker":"Tim","en":"Is your teacher thirty or forty?","vi":"Cô giáo của cậu ba mươi hay bốn mươi tuổi?"},
+      {"speaker":"Nhi","en":"No, she is fifty, but she looks young.","vi":"Không, cô năm mươi rồi, nhưng trông cô trẻ lắm."},
+      {"speaker":"Tim","en":"How many students are in your class?","vi":"Lớp cậu có bao nhiêu học sinh?"},
+      {"speaker":"Nhi","en":"Seventeen. Eleven girls and six boys.","vi":"Mười bảy. Mười một nữ và sáu nam."},
+      {"speaker":"Tim","en":"My class has forty students. It is very noisy!","vi":"Lớp mình bốn mươi học sinh. Ồn lắm!"}
+    ],
+    "questions": [
+      {"q":"How old is the teacher?","options":["Thirty","Forty","Fifty"],"answer":2},
+      {"q":"How many students are in Nhi's class?","options":["Seventeen","Seventy","Eleven"],"answer":0},
+      {"q":"Whose class is noisy?","options":["Nhi's","Tim's"],"answer":1}
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "L14", "unit": "Nhà cửa", "title": "Đồ dùng hằng ngày", "titleEn": "Whose is this?",
+  "words": [
+    {"id":"a1-phone","en":"phone","ipa":"foʊn","pos":"danh từ","vi":"điện thoại","example":{"en":"My phone is in my bag.","vi":"Điện thoại của tôi ở trong túi."},"tip":"ph đọc là /f/."},
+    {"id":"a1-key","en":"key","ipa":"kiː","pos":"danh từ","vi":"chìa khoá","example":{"en":"Where are my keys?","vi":"Chìa khoá của tôi đâu?"}},
+    {"id":"a1-umbrella","en":"umbrella","ipa":"ʌmˈbrelə","pos":"danh từ","vi":"cái ô, cái dù","example":{"en":"Take an umbrella. It is raining.","vi":"Mang ô đi. Trời đang mưa."},"tip":"Bắt đầu bằng nguyên âm: an umbrella."},
+    {"id":"a1-glasses","en":"glasses","ipa":"ˈɡlæsəz","pos":"danh từ","vi":"mắt kính","example":{"en":"My father wears glasses.","vi":"Bố tôi đeo kính."},"tip":"Luôn số nhiều. Số ít glass là cái cốc hoặc thuỷ tinh."},
+    {"id":"a1-watch","en":"watch","ipa":"wɑːtʃ","pos":"danh từ","vi":"đồng hồ đeo tay","example":{"en":"This watch is a gift from my wife.","vi":"Chiếc đồng hồ này là quà của vợ tôi."},"tip":"Làm động từ, watch nghĩa là xem: watch TV."},
+    {"id":"a1-cup","en":"cup","ipa":"kʌp","pos":"danh từ","vi":"cái tách","example":{"en":"I want a cup of tea.","vi":"Tôi muốn một tách trà."}},
+    {"id":"a1-bottle","en":"bottle","ipa":"ˈbɑːtəl","pos":"danh từ","vi":"cái chai","example":{"en":"There is a bottle of water on the table.","vi":"Có một chai nước trên bàn."}},
+    {"id":"a1-box","en":"box","ipa":"bɑːks","pos":"danh từ","vi":"cái hộp","example":{"en":"What is in the box?","vi":"Trong hộp có gì?"}},
+    {"id":"a1-knife","en":"knife","ipa":"naɪf","pos":"danh từ","vi":"con dao","example":{"en":"Be careful with that knife.","vi":"Cẩn thận với con dao đó."},"tip":"k câm. Số nhiều: knives."},
+    {"id":"a1-camera","en":"camera","ipa":"ˈkæmərə","pos":"danh từ","vi":"máy ảnh","example":{"en":"She has a new camera.","vi":"Cô ấy có một chiếc máy ảnh mới."}},
+    {"id":"a1-picture","en":"picture","ipa":"ˈpɪktʃər","pos":"danh từ","vi":"bức tranh","example":{"en":"There is a picture on the wall.","vi":"Có một bức tranh trên tường."}},
+    {"id":"a1-newspaper","en":"newspaper","ipa":"ˈnuːzpeɪpər","pos":"danh từ","vi":"tờ báo","example":{"en":"He reads the newspaper every morning.","vi":"Ông ấy đọc báo mỗi sáng."}},
+    {"id":"a1-use","en":"use","ipa":"juːz","pos":"động từ","vi":"sử dụng","example":{"en":"Can I use your phone?","vi":"Tôi dùng điện thoại của bạn được không?"},"tip":"Động từ đọc /juːz/, danh từ đọc /juːs/."},
+    {"id":"a1-find","en":"find","ipa":"faɪnd","pos":"động từ","vi":"tìm thấy","example":{"en":"I can't find my glasses.","vi":"Tôi không tìm thấy kính của mình."},"tip":"look for là đi tìm, find là tìm thấy."}
+  ],
+  "grammar": [
+    {"pattern":"Whose …? / mine, yours, his, hers","meaning":"Của ai? / của tôi, của bạn…","explain":"Hỏi chủ của vật bằng Whose. Khi không muốn nhắc lại danh từ, dùng mine, yours, his, hers, ours, theirs: This is my cup → This is mine.","note":"my, your luôn đi kèm danh từ; mine, yours luôn đứng một mình.","examples":[{"en":"Whose umbrella is this?","vi":"Cái ô này của ai?"},{"en":"It's mine.","vi":"Nó là của tôi."},{"en":"This phone is hers, not his.","vi":"Điện thoại này của cô ấy, không phải của anh ấy."}]}
+  ],
+  "writing": [
+    {"vi":"Cái ô này của ai?","en":"Whose umbrella is this?","accept":["Whose is this umbrella?"]},
+    {"vi":"Chìa khoá này là của tôi.","en":"This key is mine.","accept":["This is my key.","These keys are mine."]},
+    {"vi":"Tôi không tìm thấy kính của mình.","en":"I can't find my glasses."},
+    {"vi":"Trong hộp có gì?","en":"What is in the box?","accept":["What is inside the box?"]}
+  ],
+  "reading": {
+    "title": "Lost and found", "titleVi": "Đồ thất lạc",
+    "lines": [
+      {"speaker":"Teacher","en":"Whose bag is this?","vi":"Cái túi này của ai?"},
+      {"speaker":"Nam","en":"It's not mine. My bag is black.","vi":"Không phải của em. Túi của em màu đen."},
+      {"speaker":"Teacher","en":"There is a camera and a pair of glasses in it.","vi":"Trong túi có một máy ảnh và một cặp kính."},
+      {"speaker":"Nam","en":"Oh, Lan has a camera. Maybe it's hers.","vi":"À, Lan có máy ảnh. Có lẽ là của bạn ấy."},
+      {"speaker":"Lan","en":"Yes, it's mine! Thank you very much.","vi":"Vâng, của em ạ! Em cảm ơn nhiều."}
+    ],
+    "questions": [
+      {"q":"What color is Nam's bag?","options":["Black","Blue","White"],"answer":0},
+      {"q":"What is in the bag?","options":["A phone and keys","A camera and glasses","A cup and a bottle"],"answer":1},
+      {"q":"Whose bag is it?","options":["Nam's","Lan's"],"answer":1}
+    ]
+  }
+}

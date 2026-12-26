@@ -1,0 +1,43 @@
+{
+  "id": "L25", "unit": "Đi lại và thiên nhiên", "title": "Thiên nhiên", "titleEn": "The highest mountain",
+  "words": [
+    {"id":"a1-mountain","en":"mountain","ipa":"ˈmaʊntən","pos":"danh từ","vi":"ngọn núi","example":{"en":"Fansipan is a high mountain.","vi":"Fansipan là một ngọn núi cao."}},
+    {"id":"a1-river","en":"river","ipa":"ˈrɪvər","pos":"danh từ","vi":"con sông","example":{"en":"Don't swim in this river.","vi":"Đừng bơi ở con sông này."}},
+    {"id":"a1-sea","en":"sea","ipa":"siː","pos":"danh từ","vi":"biển","example":{"en":"Our house is near the sea.","vi":"Nhà chúng tôi ở gần biển."},"tip":"Đọc giống see (nhìn thấy)."},
+    {"id":"a1-sky","en":"sky","ipa":"skaɪ","pos":"danh từ","vi":"bầu trời","example":{"en":"There are no clouds in the sky.","vi":"Trên bầu trời không có mây."}},
+    {"id":"a1-moon","en":"moon","ipa":"muːn","pos":"danh từ","vi":"mặt trăng","example":{"en":"The moon is beautiful tonight.","vi":"Tối nay trăng đẹp."}},
+    {"id":"a1-star","en":"star","ipa":"stɑːr","pos":"danh từ","vi":"ngôi sao","example":{"en":"I can see many stars.","vi":"Tôi có thể thấy nhiều ngôi sao."}},
+    {"id":"a1-tree","en":"tree","ipa":"triː","pos":"danh từ","vi":"cái cây","example":{"en":"There are old trees on this street.","vi":"Trên phố này có những cây cổ thụ."}},
+    {"id":"a1-flower","en":"flower","ipa":"ˈflaʊər","pos":"danh từ","vi":"bông hoa","example":{"en":"He gives her flowers every week.","vi":"Anh ấy tặng cô ấy hoa mỗi tuần."},"tip":"Đọc giống hệt flour (bột mì)."},
+    {"id":"a1-grass","en":"grass","ipa":"ɡræs","pos":"danh từ","vi":"cỏ","example":{"en":"The children sit on the grass.","vi":"Bọn trẻ ngồi trên cỏ."}},
+    {"id":"a1-park","en":"park","ipa":"pɑːrk","pos":"danh từ","vi":"công viên","example":{"en":"We walk in the park after dinner.","vi":"Chúng tôi đi dạo trong công viên sau bữa tối."}},
+    {"id":"a1-world","en":"world","ipa":"wɜːrld","pos":"danh từ","vi":"thế giới","example":{"en":"I want to see the world.","vi":"Tôi muốn đi khắp thế giới."}},
+    {"id":"a1-high","en":"high","ipa":"haɪ","pos":"tính từ","vi":"cao (vật, núi)","example":{"en":"That wall is very high.","vi":"Bức tường kia rất cao."},"tip":"gh câm."},
+    {"id":"a1-see","en":"see","ipa":"siː","pos":"động từ","vi":"nhìn thấy","example":{"en":"Can you see the moon?","vi":"Bạn có thấy mặt trăng không?"},"tip":"see là thấy, look at là nhìn vào, watch là xem thứ chuyển động."},
+    {"id":"a1-look","en":"look","ipa":"lʊk","pos":"động từ","vi":"nhìn vào","example":{"en":"Look at the sky!","vi":"Nhìn bầu trời kìa!"},"tip":"Nhìn cái gì phải có at."}
+  ],
+  "grammar": [
+    {"pattern":"the -est / the most …","meaning":"So sánh nhất","explain":"Tính từ ngắn thêm -est: high → the highest, big → the biggest. Tính từ dài thêm the most: the most beautiful. Luôn có the.","note":"Bất quy tắc: good → the best, bad → the worst.","examples":[{"en":"It is the highest mountain in Vietnam.","vi":"Đó là ngọn núi cao nhất Việt Nam."},{"en":"This is the most beautiful beach.","vi":"Đây là bãi biển đẹp nhất."},{"en":"She is the best student in the class.","vi":"Bạn ấy là học sinh giỏi nhất lớp."}]}
+  ],
+  "writing": [
+    {"vi":"Đây là cái cây cao nhất trong công viên.","en":"This is the tallest tree in the park.","accept":["It is the tallest tree in the park.","This is the highest tree in the park."],"hint":"Cây dùng tall."},
+    {"vi":"Bạn có thấy mặt trăng không?","en":"Can you see the moon?","accept":["Do you see the moon?"]},
+    {"vi":"Đây là dòng sông dài nhất thế giới.","en":"This is the longest river in the world.","accept":["It is the longest river in the world."]},
+    {"vi":"Nhìn những ngôi sao kìa!","en":"Look at the stars!","accept":["Look at those stars!"]}
+  ],
+  "reading": {
+    "title": "The top of Vietnam", "titleVi": "Nóc nhà Việt Nam",
+    "lines": [
+      {"en":"Fansipan is the highest mountain in Vietnam.","vi":"Fansipan là ngọn núi cao nhất Việt Nam."},
+      {"en":"You can walk to the top, but it is very difficult.","vi":"Bạn có thể đi bộ lên đỉnh, nhưng rất vất vả."},
+      {"en":"There are many old trees and beautiful flowers.","vi":"Ở đó có nhiều cây cổ thụ và hoa đẹp."},
+      {"en":"At night, the sky is full of stars.","vi":"Ban đêm, bầu trời đầy sao."},
+      {"en":"The best time to visit is in spring.","vi":"Thời điểm đẹp nhất để đến thăm là mùa xuân."}
+    ],
+    "questions": [
+      {"q":"What is Fansipan?","options":["A river","A mountain","An island"],"answer":1},
+      {"q":"What can you see at night?","options":["Stars","The sea","Flowers"],"answer":0},
+      {"q":"When is the best time to visit?","options":["In winter","In spring"],"answer":1}
+    ]
+  }
+}

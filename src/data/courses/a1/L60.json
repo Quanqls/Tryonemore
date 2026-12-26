@@ -1,0 +1,45 @@
+{
+  "id": "L60", "unit": "Hành động và suy nghĩ", "title": "Cuộc sống và tương lai", "titleEn": "What will happen?",
+  "words": [
+    {"id":"a1-future","en":"future","ipa":"ˈfjuːtʃər","pos":"danh từ","vi":"tương lai","example":{"en":"Nobody knows the future.","vi":"Không ai biết trước tương lai."}},
+    {"id":"a1-habit","en":"habit","ipa":"ˈhæbɪt","pos":"danh từ","vi":"thói quen","example":{"en":"Reading is a good habit.","vi":"Đọc sách là thói quen tốt."}},
+    {"id":"a1-activity","en":"activity","ipa":"ækˈtɪvəti","pos":"danh từ","vi":"hoạt động","example":{"en":"What is your favorite activity?","vi":"Hoạt động yêu thích của bạn là gì?"},"tip":"Số nhiều: activities."},
+    {"id":"a1-rule","en":"rule","ipa":"ruːl","pos":"danh từ","vi":"quy tắc, luật","example":{"en":"There are three rules in this class.","vi":"Lớp này có ba quy tắc."}},
+    {"id":"a1-thing","en":"thing","ipa":"θɪŋ","pos":"danh từ","vi":"thứ, điều, đồ vật","example":{"en":"I have many things to do.","vi":"Tôi có nhiều việc phải làm."},"tip":"Âm đầu là /θ/."},
+    {"id":"a1-moment","en":"moment","ipa":"ˈmoʊmənt","pos":"danh từ","vi":"khoảnh khắc, chốc lát","example":{"en":"Wait a moment, please.","vi":"Xin đợi một chốc."}},
+    {"id":"a1-date","en":"date","ipa":"deɪt","pos":"danh từ","vi":"ngày tháng, cuộc hẹn hò","example":{"en":"What is the date today?","vi":"Hôm nay là ngày bao nhiêu?"}},
+    {"id":"a1-end","en":"end","ipa":"end","pos":"danh từ","vi":"phần cuối","example":{"en":"I cried at the end of the movie.","vi":"Tôi khóc ở cuối phim."}},
+    {"id":"a1-birth","en":"birth","ipa":"bɜːrθ","pos":"danh từ","vi":"sự ra đời, việc sinh","example":{"en":"Write your date of birth here.","vi":"Viết ngày sinh của bạn vào đây."}},
+    {"id":"a1-memory","en":"memory","ipa":"ˈmeməri","pos":"danh từ","vi":"trí nhớ, kỷ niệm","example":{"en":"My grandfather has a good memory.","vi":"Ông tôi có trí nhớ tốt."}},
+    {"id":"a1-noise","en":"noise","ipa":"nɔɪz","pos":"danh từ","vi":"tiếng ồn","example":{"en":"Please don't make any noise.","vi":"Xin đừng gây tiếng ồn."}},
+    {"id":"a1-war","en":"war","ipa":"wɔːr","pos":"danh từ","vi":"chiến tranh","example":{"en":"My grandparents remember the war.","vi":"Ông bà tôi còn nhớ chiến tranh."},"tip":"Đọc là /wɔːr/, vần với door."},
+    {"id":"a1-peace","en":"peace","ipa":"piːs","pos":"danh từ","vi":"hoà bình","example":{"en":"We all want peace.","vi":"Tất cả chúng ta đều muốn hoà bình."}},
+    {"id":"a1-fight","en":"fight","ipa":"faɪt","pos":"động từ","vi":"đánh nhau, chiến đấu","example":{"en":"The two dogs are fighting.","vi":"Hai con chó đang đánh nhau."},"tip":"Quá khứ: fought. gh câm."},
+    {"id":"a1-pray","en":"pray","ipa":"preɪ","pos":"động từ","vi":"cầu nguyện","example":{"en":"They pray at the temple.","vi":"Họ cầu nguyện ở chùa."}},
+    {"id":"a1-collect","en":"collect","ipa":"kəˈlekt","pos":"động từ","vi":"sưu tầm, thu thập","example":{"en":"He collects old coins.","vi":"Anh ấy sưu tầm tiền xu cổ."},"tip":"Bộ sưu tập là collection."}
+  ],
+  "grammar": [
+    {"pattern":"will / won't + động từ","meaning":"Sẽ","explain":"Dùng will cho dự đoán, lời hứa hoặc quyết định ngay lúc nói. Giống nhau với mọi chủ ngữ. Phủ định: won't. Kế hoạch đã định trước thì dùng be going to.","note":"Rút gọn: I'll, you'll, she'll.","examples":[{"en":"I think it will rain tomorrow.","vi":"Tôi nghĩ mai trời sẽ mưa."},{"en":"I'll help you.","vi":"Tôi sẽ giúp bạn."},{"en":"She won't be late.","vi":"Cô ấy sẽ không đến muộn."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi nghĩ ngày mai trời sẽ mưa.","en":"I think it will rain tomorrow.","accept":["I think it is going to rain tomorrow.","I think that it will rain tomorrow."]},
+    {"vi":"Đọc sách là một thói quen tốt.","en":"Reading is a good habit.","accept":["Reading books is a good habit."]},
+    {"vi":"Tôi có nhiều việc phải làm.","en":"I have many things to do.","accept":["I have a lot of things to do.","I have a lot to do.","I have lots of things to do."]},
+    {"vi":"Xin đợi một chốc.","en":"Wait a moment, please.","accept":["Please wait a moment.","Wait a minute, please.","Please wait a minute.","Please wait for a moment.","Just a moment, please."]}
+  ],
+  "reading": {
+    "title": "A letter to the future", "titleVi": "Lá thư gửi tương lai",
+    "lines": [
+      {"en":"Dear me in ten years,","vi":"Gửi tôi của mười năm sau,"},
+      {"en":"Today I have two bad habits: I sleep late and lose things.","vi":"Hôm nay tôi có hai thói quen xấu: ngủ muộn và hay làm mất đồ."},
+      {"en":"I hope you will be healthy and happy.","vi":"Tôi mong bạn sẽ khoẻ mạnh và hạnh phúc."},
+      {"en":"Will there be peace everywhere? I pray for that.","vi":"Liệu khắp nơi có hoà bình không? Tôi cầu mong điều đó."},
+      {"en":"At the end of this letter, I have one question: did you find my keys?","vi":"Cuối thư, tôi có một câu hỏi: bạn đã tìm thấy chìa khoá của tôi chưa?"}
+    ],
+    "questions": [
+      {"q":"Who is the letter for?","options":["A friend","The writer in the future","The writer's mother"],"answer":1},
+      {"q":"How many bad habits does the writer have?","options":["Two","Three","Ten"],"answer":0},
+      {"q":"What did the writer lose?","options":["A phone","Some keys"],"answer":1}
+    ]
+  }
+}

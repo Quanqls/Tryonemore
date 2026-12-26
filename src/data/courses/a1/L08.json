@@ -1,0 +1,44 @@
+{
+  "id": "L08", "unit": "Số và thời gian", "title": "Mấy giờ rồi?", "titleEn": "What time is it?",
+  "words": [
+    {"id":"a1-time","en":"time","ipa":"taɪm","pos":"danh từ","vi":"thời gian","example":{"en":"What time is it?","vi":"Mấy giờ rồi?"},"tip":"Âm /m/ cuối phải khép môi."},
+    {"id":"a1-clock","en":"clock","ipa":"klɑːk","pos":"danh từ","vi":"đồng hồ treo tường","example":{"en":"The clock is on the wall.","vi":"Đồng hồ ở trên tường."},"tip":"clock treo tường hoặc để bàn, watch đeo tay."},
+    {"id":"a1-hour","en":"hour","ipa":"ˈaʊər","pos":"danh từ","vi":"giờ, tiếng đồng hồ","example":{"en":"I study for one hour.","vi":"Tôi học một tiếng."},"tip":"h câm nên dùng an: an hour."},
+    {"id":"a1-minute","en":"minute","ipa":"ˈmɪnɪt","pos":"danh từ","vi":"phút","example":{"en":"Wait a minute, please.","vi":"Xin chờ một phút."},"tip":"Đọc là /ˈmɪnɪt/, không phải \"mi-niu\"."},
+    {"id":"a1-half","en":"half","ipa":"hæf","pos":"danh từ","vi":"một nửa","example":{"en":"It is half past six.","vi":"Bây giờ là sáu rưỡi."},"tip":"Chữ l câm. half past six = sáu giờ rưỡi."},
+    {"id":"a1-quarter","en":"quarter","ipa":"ˈkwɔːrtər","pos":"danh từ","vi":"một phần tư, mười lăm phút","example":{"en":"It is a quarter past nine.","vi":"Bây giờ là chín giờ mười lăm."},"tip":"a quarter to ten = mười giờ kém mười lăm."},
+    {"id":"a1-afternoon","en":"afternoon","ipa":"ˌæftərˈnuːn","pos":"danh từ","vi":"buổi chiều","example":{"en":"We play football in the afternoon.","vi":"Chúng tôi chơi bóng đá vào buổi chiều."}},
+    {"id":"a1-night","en":"night","ipa":"naɪt","pos":"danh từ","vi":"ban đêm","example":{"en":"It is cold at night.","vi":"Trời lạnh vào ban đêm."},"tip":"Dùng at night, không dùng in the night khi nói thói quen."},
+    {"id":"a1-today","en":"today","ipa":"təˈdeɪ","pos":"trạng từ","vi":"hôm nay","example":{"en":"Today is Monday.","vi":"Hôm nay là thứ Hai."}},
+    {"id":"a1-tomorrow","en":"tomorrow","ipa":"təˈmɑːroʊ","pos":"trạng từ","vi":"ngày mai","example":{"en":"See you tomorrow.","vi":"Hẹn gặp bạn ngày mai."}},
+    {"id":"a1-now","en":"now","ipa":"naʊ","pos":"trạng từ","vi":"bây giờ","example":{"en":"I am at home now.","vi":"Bây giờ tôi ở nhà."}},
+    {"id":"a1-start","en":"start","ipa":"stɑːrt","pos":"động từ","vi":"bắt đầu","example":{"en":"The class starts at eight.","vi":"Lớp học bắt đầu lúc tám giờ."}},
+    {"id":"a1-finish","en":"finish","ipa":"ˈfɪnɪʃ","pos":"động từ","vi":"kết thúc, làm xong","example":{"en":"I finish work at five.","vi":"Tôi làm xong việc lúc năm giờ."}},
+    {"id":"a1-wait","en":"wait","ipa":"weɪt","pos":"động từ","vi":"chờ, đợi","example":{"en":"I wait for the bus every morning.","vi":"Tôi đợi xe buýt mỗi sáng."},"tip":"Chờ ai hoặc cái gì phải có for: wait for me."}
+  ],
+  "grammar": [
+    {"pattern":"What time is it? / It's …","meaning":"Hỏi và nói giờ","explain":"Khi nói giờ, luôn mở đầu bằng It is. Giờ đúng thêm o'clock: It's six o'clock. Giờ hơn dùng past, giờ kém dùng to.","note":"Cách dễ nhất là đọc giờ rồi phút: six thirty, nine fifteen.","examples":[{"en":"It's seven o'clock.","vi":"Bây giờ là bảy giờ."},{"en":"It's half past two.","vi":"Bây giờ là hai rưỡi."},{"en":"It's ten to nine.","vi":"Bây giờ là chín giờ kém mười."}]},
+    {"pattern":"at / on / in + thời gian","meaning":"Lúc, vào","explain":"at + giờ: at six. on + ngày: on Monday. in + buổi, tháng, năm: in the morning, in May.","note":"Trước today, tomorrow, every day không dùng giới từ.","examples":[{"en":"The class starts at eight.","vi":"Lớp học bắt đầu lúc tám giờ."},{"en":"I don't work on Sunday.","vi":"Tôi không làm việc vào Chủ nhật."},{"en":"My birthday is in May.","vi":"Sinh nhật tôi vào tháng Năm."}]}
+  ],
+  "writing": [
+    {"vi":"Mấy giờ rồi?","en":"What time is it?","accept":["What is the time?","What time is it now?"]},
+    {"vi":"Bây giờ là sáu giờ rưỡi.","en":"It is half past six.","accept":["It is six thirty.","It is 6 30.","It is half past six now.","It is six thirty now."]},
+    {"vi":"Lớp học bắt đầu lúc chín giờ.","en":"The class starts at nine.","accept":["The class starts at nine o'clock.","The class begins at nine.","The class begins at nine o'clock.","The lesson starts at nine."],"hint":"Trước giờ dùng at."},
+    {"vi":"Tôi làm xong việc lúc năm giờ chiều.","en":"I finish work at five in the afternoon.","accept":["I finish work at five p.m.","I finish work at 5 p.m.","I finish my work at five in the afternoon."]}
+  ],
+  "reading": {
+    "title": "Don't be late", "titleVi": "Đừng đến muộn",
+    "lines": [
+      {"speaker":"Ben","en":"What time is it now?","vi":"Bây giờ là mấy giờ?"},
+      {"speaker":"Hoa","en":"It's half past seven.","vi":"Bảy rưỡi."},
+      {"speaker":"Ben","en":"What time does the movie start?","vi":"Phim bắt đầu lúc mấy giờ?"},
+      {"speaker":"Hoa","en":"It starts at eight, and the bus takes twenty minutes.","vi":"Phim bắt đầu lúc tám giờ, mà xe buýt đi mất hai mươi phút."},
+      {"speaker":"Ben","en":"Wait for me! I need five minutes.","vi":"Đợi mình với! Mình cần năm phút."}
+    ],
+    "questions": [
+      {"q":"What time is it now?","options":["Seven thirty","Eight o'clock","Seven o'clock"],"answer":0},
+      {"q":"When does the movie start?","options":["At half past seven","At eight","At nine"],"answer":1},
+      {"q":"How long is the bus trip?","options":["Five minutes","Twenty minutes"],"answer":1}
+    ]
+  }
+}

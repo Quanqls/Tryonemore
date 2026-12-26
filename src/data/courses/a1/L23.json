@@ -1,0 +1,44 @@
+{
+  "id": "L23", "unit": "Đi lại và thiên nhiên", "title": "Thời tiết", "titleEn": "It is raining",
+  "words": [
+    {"id":"a1-weather","en":"weather","ipa":"ˈweðər","pos":"danh từ","vi":"thời tiết","example":{"en":"The weather is nice today.","vi":"Hôm nay thời tiết đẹp."},"tip":"Không đếm được: không nói a nice weather."},
+    {"id":"a1-rain","en":"rain","ipa":"reɪn","pos":"động từ","vi":"mưa","example":{"en":"It rains a lot in September.","vi":"Tháng Chín mưa nhiều."},"tip":"Vừa là động từ (it rains) vừa là danh từ (the rain)."},
+    {"id":"a1-snow","en":"snow","ipa":"snoʊ","pos":"danh từ","vi":"tuyết","example":{"en":"The snow is white and cold.","vi":"Tuyết trắng và lạnh."}},
+    {"id":"a1-wind","en":"wind","ipa":"wɪnd","pos":"danh từ","vi":"gió","example":{"en":"There is no wind today.","vi":"Hôm nay không có gió."}},
+    {"id":"a1-sun","en":"sun","ipa":"sʌn","pos":"danh từ","vi":"mặt trời","example":{"en":"The sun is very hot today.","vi":"Hôm nay nắng rất gắt."},"tip":"Đọc giống hệt son (con trai)."},
+    {"id":"a1-cloud","en":"cloud","ipa":"klaʊd","pos":"danh từ","vi":"đám mây","example":{"en":"Look at that big cloud!","vi":"Nhìn đám mây to kia kìa!"}},
+    {"id":"a1-hot","en":"hot","ipa":"hɑːt","pos":"tính từ","vi":"nóng","example":{"en":"It is hot in June.","vi":"Tháng Sáu trời nóng."}},
+    {"id":"a1-cold","en":"cold","ipa":"koʊld","pos":"tính từ","vi":"lạnh","example":{"en":"I am cold.","vi":"Tôi lạnh."},"tip":"Âm cuối /ld/ đọc rõ, dễ nhầm với code. have a cold là bị cảm."},
+    {"id":"a1-warm","en":"warm","ipa":"wɔːrm","pos":"tính từ","vi":"ấm","example":{"en":"Spring is warm here.","vi":"Mùa xuân ở đây ấm."}},
+    {"id":"a1-cool","en":"cool","ipa":"kuːl","pos":"tính từ","vi":"mát","example":{"en":"The evenings are cool.","vi":"Buổi tối trời mát."},"tip":"Khi khen, cool nghĩa là hay, ngầu."},
+    {"id":"a1-sunny","en":"sunny","ipa":"ˈsʌni","pos":"tính từ","vi":"có nắng","example":{"en":"It is sunny in the morning.","vi":"Buổi sáng trời có nắng."}},
+    {"id":"a1-cloudy","en":"cloudy","ipa":"ˈklaʊdi","pos":"tính từ","vi":"nhiều mây","example":{"en":"Tomorrow is going to be cloudy.","vi":"Ngày mai trời sẽ nhiều mây."}},
+    {"id":"a1-wear","en":"wear","ipa":"wer","pos":"động từ","vi":"mặc, đeo","example":{"en":"Wear a coat. It is cold.","vi":"Mặc áo khoác vào. Trời lạnh đấy."},"tip":"Dùng cho cả áo quần, giày, kính, đồng hồ. Đọc giống where."},
+    {"id":"a1-inside","en":"inside","ipa":"ɪnˈsaɪd","pos":"trạng từ","vi":"bên trong","example":{"en":"It is raining. Let's go inside.","vi":"Trời đang mưa. Vào trong đi."}}
+  ],
+  "grammar": [
+    {"pattern":"be + V-ing","meaning":"Đang làm gì (hiện tại tiếp diễn)","explain":"Nói việc đang xảy ra ngay lúc nói. Phải có đủ hai phần: am, is, are và động từ thêm -ing. Phủ định thêm not sau be, câu hỏi đưa be lên trước.","note":"So sánh: I work here (thói quen), I am working now (đang làm).","examples":[{"en":"It is raining now.","vi":"Trời đang mưa."},{"en":"She is wearing a red coat.","vi":"Cô ấy đang mặc áo khoác đỏ."},{"en":"What are you doing?","vi":"Bạn đang làm gì vậy?"}]},
+    {"pattern":"It's hot / It's sunny","meaning":"Nói về thời tiết","explain":"Câu thời tiết luôn có chủ ngữ It. Tiếng Việt nói \"Trời nóng\", tiếng Anh nói It is hot.","note":"Hỏi: What's the weather like?","examples":[{"en":"It's cold and cloudy.","vi":"Trời lạnh và nhiều mây."},{"en":"What's the weather like in Hue?","vi":"Thời tiết ở Huế thế nào?"}]}
+  ],
+  "writing": [
+    {"vi":"Trời đang mưa.","en":"It is raining.","accept":["It is raining now."]},
+    {"vi":"Bạn đang làm gì vậy?","en":"What are you doing?","accept":["What are you doing now?"]},
+    {"vi":"Hôm nay trời nóng và có nắng.","en":"It is hot and sunny today.","accept":["Today it is hot and sunny.","It is sunny and hot today.","Today is hot and sunny."]},
+    {"vi":"Cô ấy đang mặc áo sơ mi trắng.","en":"She is wearing a white shirt."}
+  ],
+  "reading": {
+    "title": "Two cities", "titleVi": "Hai thành phố",
+    "lines": [
+      {"speaker":"Oanh","en":"Hi, Peter! What are you doing?","vi":"Chào Peter! Bạn đang làm gì đấy?"},
+      {"speaker":"Peter","en":"I'm drinking hot tea. It's snowing in New York.","vi":"Mình đang uống trà nóng. New York đang có tuyết rơi."},
+      {"speaker":"Oanh","en":"Really? It's sunny and warm in Saigon.","vi":"Thật à? Sài Gòn trời nắng ấm."},
+      {"speaker":"Peter","en":"I'm wearing two coats, and I'm still cold!","vi":"Mình đang mặc hai áo khoác mà vẫn lạnh!"},
+      {"speaker":"Oanh","en":"Come to Vietnam. The weather is beautiful now.","vi":"Sang Việt Nam đi. Bây giờ thời tiết đẹp lắm."}
+    ],
+    "questions": [
+      {"q":"What is Peter drinking?","options":["Coffee","Tea","Water"],"answer":1},
+      {"q":"What is the weather like in Saigon?","options":["Sunny and warm","Cold and cloudy","Snowy"],"answer":0},
+      {"q":"How many coats is Peter wearing?","options":["One","Two"],"answer":1}
+    ]
+  }
+}

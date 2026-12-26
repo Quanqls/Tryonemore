@@ -1,0 +1,45 @@
+{
+  "id": "L48", "unit": "Giải trí (2)", "title": "Thể thao (2)", "titleEn": "Play, go, or do?",
+  "words": [
+    {"id":"a1-sport","en":"sport","ipa":"spɔːrt","pos":"danh từ","vi":"môn thể thao","example":{"en":"What sport do you like?","vi":"Bạn thích môn thể thao nào?"}},
+    {"id":"a1-player","en":"player","ipa":"ˈpleɪər","pos":"danh từ","vi":"cầu thủ, người chơi","example":{"en":"He is the best player in the team.","vi":"Anh ấy là cầu thủ giỏi nhất đội."}},
+    {"id":"a1-coach","en":"coach","ipa":"koʊtʃ","pos":"danh từ","vi":"huấn luyện viên","example":{"en":"Our coach is very strict.","vi":"Huấn luyện viên của chúng tôi rất nghiêm khắc."}},
+    {"id":"a1-tennis","en":"tennis","ipa":"ˈtenəs","pos":"danh từ","vi":"quần vợt","example":{"en":"She plays tennis on Tuesday.","vi":"Cô ấy chơi quần vợt vào thứ Ba."}},
+    {"id":"a1-baseball","en":"baseball","ipa":"ˌbeɪsˈbɔːl","pos":"danh từ","vi":"bóng chày","example":{"en":"Baseball is popular in Japan.","vi":"Bóng chày phổ biến ở Nhật."},"tip":"Gậy đánh bóng là bat."},
+    {"id":"a1-basketball","en":"basketball","ipa":"ˈbæskətbɔːl","pos":"danh từ","vi":"bóng rổ","example":{"en":"Tall people are good at basketball.","vi":"Người cao chơi bóng rổ giỏi."}},
+    {"id":"a1-volleyball","en":"volleyball","ipa":"ˈvɑːlibɔːl","pos":"danh từ","vi":"bóng chuyền","example":{"en":"We play volleyball on the beach.","vi":"Chúng tôi chơi bóng chuyền trên bãi biển."}},
+    {"id":"a1-goal","en":"goal","ipa":"ɡoʊl","pos":"danh từ","vi":"bàn thắng, mục tiêu","example":{"en":"He scored two goals.","vi":"Anh ấy ghi hai bàn."}},
+    {"id":"a1-point","en":"point","ipa":"pɔɪnt","pos":"danh từ","vi":"điểm, ý chính","example":{"en":"Our team has ten points.","vi":"Đội chúng tôi có mười điểm."}},
+    {"id":"a1-match","en":"match","ipa":"mætʃ","pos":"danh từ","vi":"trận thi đấu","example":{"en":"The match starts at three.","vi":"Trận đấu bắt đầu lúc ba giờ."},"tip":"Người Mỹ thường nói game. match còn là que diêm."},
+    {"id":"a1-kick","en":"kick","ipa":"kɪk","pos":"động từ","vi":"đá","example":{"en":"Kick the ball to me!","vi":"Đá bóng cho tôi!"}},
+    {"id":"a1-throw","en":"throw","ipa":"θroʊ","pos":"động từ","vi":"ném","example":{"en":"She can throw the ball very far.","vi":"Cô ấy ném bóng được rất xa."},"tip":"Quá khứ: threw."},
+    {"id":"a1-fishing","en":"fishing","ipa":"ˈfɪʃɪŋ","pos":"danh từ","vi":"việc câu cá","example":{"en":"My grandfather loves fishing.","vi":"Ông tôi rất thích câu cá."}},
+    {"id":"a1-swimming-pool","en":"swimming pool","ipa":"ˈswɪmɪŋ puːl","pos":"danh từ","vi":"bể bơi","example":{"en":"The hotel has a swimming pool.","vi":"Khách sạn có bể bơi."},"tip":"Nói ngắn: pool."},
+    {"id":"a1-climb","en":"climb","ipa":"klaɪm","pos":"động từ","vi":"leo, trèo","example":{"en":"We are going to climb a mountain.","vi":"Chúng tôi sẽ leo núi."},"tip":"b câm: /klaɪm/."},
+    {"id":"a1-surf","en":"surf","ipa":"sɜːrf","pos":"động từ","vi":"lướt sóng","example":{"en":"Can you surf?","vi":"Bạn biết lướt sóng không?"},"tip":"surf the Internet là lướt mạng."}
+  ],
+  "grammar": [
+    {"pattern":"play / go / do + môn thể thao","meaning":"Chọn động từ đi với môn thể thao","explain":"play + môn có bóng hoặc thi đấu: play tennis. go + môn tận cùng -ing: go swimming, go fishing. do + môn còn lại: do yoga, do karate.","examples":[{"en":"They play basketball after school.","vi":"Họ chơi bóng rổ sau giờ học."},{"en":"My father goes fishing on Sunday.","vi":"Bố tôi đi câu cá vào Chủ nhật."},{"en":"She does yoga every morning.","vi":"Cô ấy tập yoga mỗi sáng."}]}
+  ],
+  "writing": [
+    {"vi":"Bạn thích môn thể thao nào?","en":"What sport do you like?","accept":["Which sport do you like?","What sports do you like?","Which sports do you like?"]},
+    {"vi":"Ông tôi đi câu cá mỗi tuần.","en":"My grandfather goes fishing every week.","accept":["My grandpa goes fishing every week."],"hint":"go + V-ing"},
+    {"vi":"Khách sạn có bể bơi không?","en":"Does the hotel have a swimming pool?","accept":["Is there a swimming pool in the hotel?","Is there a swimming pool at the hotel?","Does the hotel have a pool?","Is there a pool in the hotel?","Is there a pool at the hotel?"]},
+    {"vi":"Đá bóng cho tôi!","en":"Kick the ball to me!","accept":["Kick me the ball!"]}
+  ],
+  "reading": {
+    "title": "The big match", "titleVi": "Trận đấu lớn",
+    "lines": [
+      {"speaker":"Coach","en":"The match starts in ten minutes. Are you ready?","vi":"Mười phút nữa trận đấu bắt đầu. Các em sẵn sàng chưa?"},
+      {"speaker":"Duy","en":"Coach, I can't find my shoes!","vi":"Thầy ơi, em không thấy giày đâu!"},
+      {"speaker":"Coach","en":"What? You are our best player!","vi":"Cái gì? Em là cầu thủ giỏi nhất của đội mà!"},
+      {"speaker":"Duy","en":"I went swimming this morning. They are at the pool.","vi":"Sáng nay em đi bơi. Giày ở bể bơi rồi ạ."},
+      {"speaker":"Coach","en":"Then run! We need your goals today.","vi":"Thế thì chạy đi! Hôm nay đội cần bàn thắng của em."}
+    ],
+    "questions": [
+      {"q":"When does the match start?","options":["In ten minutes","In two hours","Tomorrow"],"answer":0},
+      {"q":"Where are Duy's shoes?","options":["At home","At the pool","At school"],"answer":1},
+      {"q":"Is Duy a good player?","options":["Yes, he is.","No, he isn't."],"answer":0}
+    ]
+  }
+}

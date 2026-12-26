@@ -1,0 +1,46 @@
+{
+  "id": "L37", "unit": "Sức khoẻ và nhà ở", "title": "Trong nhà (2)", "titleEn": "There isn't a sofa",
+  "words": [
+    {"id":"a1-living-room","en":"living room","ipa":"ˈlɪvɪŋ ruːm","pos":"danh từ","vi":"phòng khách","example":{"en":"We watch TV in the living room.","vi":"Chúng tôi xem TV ở phòng khách."}},
+    {"id":"a1-dining-room","en":"dining room","ipa":"ˈdaɪnɪŋ ruːm","pos":"danh từ","vi":"phòng ăn","example":{"en":"The dining room is next to the kitchen.","vi":"Phòng ăn ở cạnh bếp."},"tip":"dining một chữ n đọc /aɪ/, dinner hai chữ n đọc /ɪ/."},
+    {"id":"a1-sofa","en":"sofa","ipa":"ˈsoʊfə","pos":"danh từ","vi":"ghế sô-pha","example":{"en":"The dog is sleeping on the sofa.","vi":"Con chó đang ngủ trên sô-pha."},"tip":"Người Mỹ hay nói couch."},
+    {"id":"a1-shelf","en":"shelf","ipa":"ʃelf","pos":"danh từ","vi":"cái kệ","example":{"en":"Put the book on the shelf.","vi":"Đặt quyển sách lên kệ."},"tip":"Số nhiều: shelves."},
+    {"id":"a1-floor","en":"floor","ipa":"flɔːr","pos":"danh từ","vi":"sàn nhà, tầng","example":{"en":"My room is on the third floor.","vi":"Phòng tôi ở tầng ba."}},
+    {"id":"a1-hall","en":"hall","ipa":"hɔːl","pos":"danh từ","vi":"hành lang, sảnh","example":{"en":"Wait for me in the hall.","vi":"Đợi tôi ở sảnh nhé."}},
+    {"id":"a1-yard","en":"yard","ipa":"jɑːrd","pos":"danh từ","vi":"sân","example":{"en":"The kids play in the yard.","vi":"Bọn trẻ chơi ngoài sân."}},
+    {"id":"a1-shower","en":"shower","ipa":"ˈʃaʊər","pos":"danh từ","vi":"vòi sen, việc tắm","example":{"en":"I take a shower every morning.","vi":"Tôi tắm mỗi sáng."},"tip":"Tắm vòi sen là take a shower, tắm bồn là take a bath."},
+    {"id":"a1-bath","en":"bath","ipa":"bæθ","pos":"danh từ","vi":"bồn tắm","example":{"en":"The baby is in the bath.","vi":"Em bé đang ở trong bồn tắm."}},
+    {"id":"a1-towel","en":"towel","ipa":"ˈtaʊəl","pos":"danh từ","vi":"khăn tắm","example":{"en":"I need a clean towel.","vi":"Tôi cần một cái khăn sạch."}},
+    {"id":"a1-toilet","en":"toilet","ipa":"ˈtɔɪlət","pos":"danh từ","vi":"bồn cầu, nhà vệ sinh","example":{"en":"Is there a toilet here?","vi":"Ở đây có nhà vệ sinh không?"},"tip":"Ở Mỹ, hỏi lịch sự là restroom hoặc bathroom."},
+    {"id":"a1-corner","en":"corner","ipa":"ˈkɔːrnər","pos":"danh từ","vi":"góc","example":{"en":"The lamp is in the corner.","vi":"Cái đèn ở trong góc."}},
+    {"id":"a1-light","en":"light","ipa":"laɪt","pos":"danh từ","vi":"ánh sáng, đèn","example":{"en":"Turn off the light, please.","vi":"Làm ơn tắt đèn."},"tip":"light còn là tính từ: nhẹ, nhạt."},
+    {"id":"a1-vase","en":"vase","ipa":"veɪs","pos":"danh từ","vi":"lọ hoa","example":{"en":"There are roses in the vase.","vi":"Có hoa hồng trong lọ."}},
+    {"id":"a1-television","en":"television","ipa":"ˈteləvɪʒən","pos":"danh từ","vi":"ti vi","example":{"en":"The television is too loud.","vi":"Ti vi mở to quá."},"tip":"Nói ngắn: TV."},
+    {"id":"a1-flat","en":"flat","ipa":"flæt","pos":"danh từ","vi":"căn hộ","example":{"en":"They live in a small flat.","vi":"Họ sống trong một căn hộ nhỏ."},"tip":"Người Mỹ nói apartment. flat còn nghĩa là bằng phẳng."}
+  ],
+  "grammar": [
+    {"pattern":"There isn't / There aren't","meaning":"Không có …","explain":"there isn't a + số ít, there aren't any + số nhiều, there isn't any + không đếm được. Trả lời ngắn: Yes, there is. No, there aren't.","examples":[{"en":"There isn't a sofa in my room.","vi":"Phòng tôi không có sô-pha."},{"en":"There aren't any towels in the bathroom.","vi":"Trong phòng tắm không có khăn nào."},{"en":"Is there a yard? No, there isn't.","vi":"Có sân không? Không có."}]},
+    {"pattern":"turn on / turn off","meaning":"Bật / tắt","explain":"Dùng cho đèn, ti vi, máy móc. Với đại từ, đại từ đứng giữa: turn it off, không nói turn off it.","note":"Đừng nói open the light hay close the TV.","examples":[{"en":"Turn on the light, please.","vi":"Làm ơn bật đèn."},{"en":"The TV is too loud. Turn it off.","vi":"Ti vi to quá. Tắt nó đi."}]}
+  ],
+  "writing": [
+    {"vi":"Làm ơn tắt đèn.","en":"Turn off the light, please.","accept":["Please turn off the light.","Turn the light off, please.","Please turn the light off.","Turn off the lights, please.","Please turn off the lights."],"hint":"Không dùng close."},
+    {"vi":"Không có khăn tắm nào trong phòng tắm.","en":"There aren't any towels in the bathroom.","accept":["There are no towels in the bathroom.","There isn't a towel in the bathroom.","There isn't any towel in the bathroom."]},
+    {"vi":"Phòng tôi ở tầng ba.","en":"My room is on the third floor."},
+    {"vi":"Con mèo đang ngủ trên ghế sô-pha.","en":"The cat is sleeping on the sofa.","accept":["The cat is sleeping on the couch."]}
+  ],
+  "reading": {
+    "title": "A flat for rent", "titleVi": "Căn hộ cho thuê",
+    "lines": [
+      {"speaker":"Agent","en":"This flat is on the fifth floor. Here is the living room.","vi":"Căn hộ này ở tầng năm. Đây là phòng khách."},
+      {"speaker":"Chi","en":"It's nice, but there isn't a sofa.","vi":"Đẹp đấy, nhưng không có sô-pha."},
+      {"speaker":"Agent","en":"There is a big shelf and a new television.","vi":"Có một cái kệ to và ti vi mới."},
+      {"speaker":"Chi","en":"Is there a bath?","vi":"Có bồn tắm không ạ?"},
+      {"speaker":"Agent","en":"No, there isn't, but the shower is very good.","vi":"Không có, nhưng vòi sen rất tốt."}
+    ],
+    "questions": [
+      {"q":"Which floor is the flat on?","options":["The third","The fourth","The fifth"],"answer":2},
+      {"q":"What is not in the living room?","options":["A sofa","A shelf","A television"],"answer":0},
+      {"q":"Is there a bath?","options":["Yes, there is.","No, there isn't."],"answer":1}
+    ]
+  }
+}

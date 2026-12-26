@@ -1,0 +1,44 @@
+{
+  "id": "L30", "unit": "Công việc và quá khứ", "title": "Kể chuyện đã qua", "titleEn": "What did you do?",
+  "words": [
+    {"id":"a1-live","en":"live","ipa":"lɪv","pos":"động từ","vi":"sống","example":{"en":"I lived in Hue for two years.","vi":"Tôi đã sống ở Huế hai năm."},"tip":"Động từ đọc /lɪv/, tính từ live (trực tiếp) đọc /laɪv/."},
+    {"id":"a1-move","en":"move","ipa":"muːv","pos":"động từ","vi":"di chuyển, chuyển nhà","example":{"en":"We moved to Hanoi last year.","vi":"Năm ngoái chúng tôi chuyển đến Hà Nội."}},
+    {"id":"a1-try","en":"try","ipa":"traɪ","pos":"động từ","vi":"thử, cố gắng","example":{"en":"Try this cake. It is delicious.","vi":"Thử cái bánh này đi. Ngon lắm."},"tip":"Quá khứ đổi y thành ied: tried."},
+    {"id":"a1-get","en":"get","ipa":"ɡet","pos":"động từ","vi":"nhận được, lấy","example":{"en":"I got a letter yesterday.","vi":"Hôm qua tôi nhận được một lá thư."},"tip":"Quá khứ: got."},
+    {"id":"a1-take","en":"take","ipa":"teɪk","pos":"động từ","vi":"cầm lấy, mang đi","example":{"en":"She took the wrong bag.","vi":"Cô ấy cầm nhầm túi."},"tip":"Quá khứ: took. take là mang đi, bring là mang đến."},
+    {"id":"a1-bring","en":"bring","ipa":"brɪŋ","pos":"động từ","vi":"mang đến","example":{"en":"He brought some cake.","vi":"Anh ấy mang đến ít bánh."},"tip":"Quá khứ: brought /brɔːt/."},
+    {"id":"a1-come","en":"come","ipa":"kʌm","pos":"động từ","vi":"đến (chỗ người nói)","example":{"en":"They came to my party.","vi":"Họ đã đến dự tiệc của tôi."},"tip":"Quá khứ: came."},
+    {"id":"a1-say","en":"say","ipa":"seɪ","pos":"động từ","vi":"nói rằng","example":{"en":"She said hello to me.","vi":"Cô ấy chào tôi."},"tip":"Quá khứ said đọc là /sed/."},
+    {"id":"a1-think","en":"think","ipa":"θɪŋk","pos":"động từ","vi":"nghĩ","example":{"en":"I think it is a good idea.","vi":"Tôi nghĩ đó là ý hay."},"tip":"Quá khứ: thought. Âm đầu là /θ/, đọc /s/ sẽ thành sink (bồn rửa)."},
+    {"id":"a1-hear","en":"hear","ipa":"hɪr","pos":"động từ","vi":"nghe thấy","example":{"en":"I heard a noise last night.","vi":"Tối qua tôi nghe thấy tiếng động."},"tip":"Quá khứ heard đọc là /hɜːrd/. hear là nghe thấy, listen là chủ động nghe."},
+    {"id":"a1-forget","en":"forget","ipa":"fərˈɡet","pos":"động từ","vi":"quên","example":{"en":"I forgot my umbrella.","vi":"Tôi quên mang ô."},"tip":"Quá khứ: forgot."},
+    {"id":"a1-lose","en":"lose","ipa":"luːz","pos":"động từ","vi":"đánh mất, thua","example":{"en":"He lost his phone.","vi":"Anh ấy làm mất điện thoại."},"tip":"Quá khứ: lost. Đừng nhầm với loose (lỏng)."},
+    {"id":"a1-idea","en":"idea","ipa":"aɪˈdiːə","pos":"danh từ","vi":"ý tưởng","example":{"en":"That is a great idea!","vi":"Ý tưởng hay đấy!"}},
+    {"id":"a1-life","en":"life","ipa":"laɪf","pos":"danh từ","vi":"cuộc sống","example":{"en":"Life is beautiful.","vi":"Cuộc sống thật đẹp."},"tip":"Số nhiều: lives."}
+  ],
+  "grammar": [
+    {"pattern":"V-ed / động từ bất quy tắc","meaning":"Thì quá khứ đơn","explain":"Việc đã xong ở quá khứ: động từ thường thêm -ed (work → worked, live → lived), giống nhau với mọi chủ ngữ. Nhiều động từ hay gặp bất quy tắc: go → went, have → had, eat → ate, see → saw, buy → bought.","note":"-ed đọc /t/ sau âm vô thanh (worked), /d/ sau âm hữu thanh (lived), /ɪd/ sau t và d (wanted).","examples":[{"en":"I worked late yesterday.","vi":"Hôm qua tôi làm việc muộn."},{"en":"She went to the market.","vi":"Cô ấy đã đi chợ."},{"en":"We had dinner at home.","vi":"Chúng tôi đã ăn tối ở nhà."}]},
+    {"pattern":"didn't + động từ / Did you …?","meaning":"Phủ định và câu hỏi ở quá khứ","explain":"Dùng did và didn't cho mọi chủ ngữ. did đã mang nghĩa quá khứ nên động từ phía sau trở về nguyên thể: I didn't go, không nói I didn't went.","examples":[{"en":"I didn't see him.","vi":"Tôi đã không thấy anh ấy."},{"en":"Did you finish your homework?","vi":"Con làm xong bài tập chưa?"},{"en":"What did you do yesterday?","vi":"Hôm qua bạn đã làm gì?"}]}
+  ],
+  "writing": [
+    {"vi":"Hôm qua bạn đã làm gì?","en":"What did you do yesterday?"},
+    {"vi":"Cô ấy đã đi chợ sáng nay.","en":"She went to the market this morning.","accept":["This morning, she went to the market."],"hint":"Quá khứ của go?"},
+    {"vi":"Tôi đã quên tên anh ấy.","en":"I forgot his name."},
+    {"vi":"Chúng tôi đã không ăn tối.","en":"We didn't eat dinner.","accept":["We didn't have dinner."],"hint":"Sau didn't là động từ nguyên thể."}
+  ],
+  "reading": {
+    "title": "A lucky day", "titleVi": "Một ngày may mắn",
+    "lines": [
+      {"en":"Yesterday, I lost my phone on the bus.","vi":"Hôm qua, tôi làm mất điện thoại trên xe buýt."},
+      {"en":"I was sad, and I went home early.","vi":"Tôi buồn và về nhà sớm."},
+      {"en":"At six, an old man came to my house.","vi":"Lúc sáu giờ, một ông cụ đến nhà tôi."},
+      {"en":"He had my phone! He found it under a chair.","vi":"Ông ấy cầm điện thoại của tôi! Ông tìm thấy nó dưới một cái ghế."},
+      {"en":"I said thank you, and we had tea together.","vi":"Tôi cảm ơn ông, rồi chúng tôi cùng uống trà."}
+    ],
+    "questions": [
+      {"q":"Where did the writer lose the phone?","options":["At home","On the bus","At the market"],"answer":1},
+      {"q":"Who found the phone?","options":["An old man","A bus driver","A friend"],"answer":0},
+      {"q":"What did they do together?","options":["They had dinner.","They had tea."],"answer":1}
+    ]
+  }
+}

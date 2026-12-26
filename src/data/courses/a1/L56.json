@@ -1,0 +1,45 @@
+{
+  "id": "L56", "unit": "Hành động và suy nghĩ", "title": "Hành động hằng ngày", "titleEn": "Put it on the table",
+  "words": [
+    {"id":"a1-put","en":"put","ipa":"pʊt","pos":"động từ","vi":"đặt, để","example":{"en":"Put your bag on the chair.","vi":"Để túi lên ghế đi."},"tip":"Quá khứ vẫn là put. put on là mặc vào."},
+    {"id":"a1-pick","en":"pick","ipa":"pɪk","pos":"động từ","vi":"nhặt, hái","example":{"en":"We picked apples on the farm.","vi":"Chúng tôi hái táo ở nông trại."},"tip":"pick up là nhặt lên hoặc đón ai."},
+    {"id":"a1-drop","en":"drop","ipa":"drɑːp","pos":"động từ","vi":"làm rơi","example":{"en":"Don't drop the glass!","vi":"Đừng làm rơi cốc!"}},
+    {"id":"a1-sit","en":"sit","ipa":"sɪt","pos":"động từ","vi":"ngồi","example":{"en":"Can I sit here?","vi":"Tôi ngồi đây được không?"},"tip":"Quá khứ: sat. Âm /ɪ/ ngắn, khác seat."},
+    {"id":"a1-stand","en":"stand","ipa":"stænd","pos":"động từ","vi":"đứng","example":{"en":"Please stand in line.","vi":"Xin hãy đứng xếp hàng."},"tip":"Quá khứ: stood."},
+    {"id":"a1-hold","en":"hold","ipa":"hoʊld","pos":"động từ","vi":"cầm, giữ","example":{"en":"Hold my hand.","vi":"Nắm tay tôi này."},"tip":"Quá khứ: held."},
+    {"id":"a1-touch","en":"touch","ipa":"tʌtʃ","pos":"động từ","vi":"chạm vào","example":{"en":"Don't touch that. It is hot.","vi":"Đừng chạm vào cái đó. Nóng đấy."}},
+    {"id":"a1-shake","en":"shake","ipa":"ʃeɪk","pos":"động từ","vi":"lắc, rung","example":{"en":"Shake the bottle before you open it.","vi":"Lắc chai trước khi mở."},"tip":"shake hands: bắt tay. Quá khứ: shook."},
+    {"id":"a1-cut","en":"cut","ipa":"kʌt","pos":"động từ","vi":"cắt","example":{"en":"She is cutting the cake.","vi":"Cô ấy đang cắt bánh."},"tip":"Quá khứ vẫn là cut."},
+    {"id":"a1-break","en":"break","ipa":"breɪk","pos":"động từ","vi":"làm vỡ, làm hỏng","example":{"en":"He broke the window.","vi":"Cậu ấy làm vỡ cửa sổ."},"tip":"Quá khứ: broke. Đọc giống brake (phanh)."},
+    {"id":"a1-build","en":"build","ipa":"bɪld","pos":"động từ","vi":"xây dựng","example":{"en":"They are building a new bridge.","vi":"Họ đang xây một cây cầu mới."},"tip":"u câm. Quá khứ: built."},
+    {"id":"a1-blow","en":"blow","ipa":"bloʊ","pos":"động từ","vi":"thổi","example":{"en":"Blow on the soup. It is hot.","vi":"Thổi súp đi. Nóng đấy."},"tip":"Quá khứ: blew."},
+    {"id":"a1-dig","en":"dig","ipa":"dɪɡ","pos":"động từ","vi":"đào","example":{"en":"The dog is digging in the garden.","vi":"Con chó đang đào đất trong vườn."},"tip":"Quá khứ: dug."},
+    {"id":"a1-keep","en":"keep","ipa":"kiːp","pos":"động từ","vi":"giữ lại, giữ","example":{"en":"You can keep this book.","vi":"Bạn cứ giữ quyển sách này."},"tip":"Quá khứ: kept."},
+    {"id":"a1-borrow","en":"borrow","ipa":"ˈbɑːroʊ","pos":"động từ","vi":"mượn","example":{"en":"Can I borrow your pen?","vi":"Tôi mượn bút của bạn được không?"},"tip":"borrow là mượn về, lend là cho mượn."},
+    {"id":"a1-add","en":"add","ipa":"æd","pos":"động từ","vi":"thêm vào","example":{"en":"Add some sugar to the milk.","vi":"Thêm ít đường vào sữa."}}
+  ],
+  "grammar": [
+    {"pattern":"pick up, put on, sit down","meaning":"Cụm động từ","explain":"Động từ + một từ nhỏ tạo nghĩa mới: pick up (nhặt, đón), put on (mặc vào), take off (cởi ra), sit down, stand up. Với it, them thì đại từ đứng giữa: pick it up, put them on.","examples":[{"en":"Put on your coat.","vi":"Mặc áo khoác vào."},{"en":"Take off your shoes, please.","vi":"Hãy cởi giày ra."},{"en":"Your pen is on the floor. Pick it up.","vi":"Bút của bạn ở dưới sàn. Nhặt nó lên đi."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi mượn bút của bạn được không?","en":"Can I borrow your pen?","accept":["Could I borrow your pen?","May I borrow your pen?"]},
+    {"vi":"Đừng làm rơi cái cốc!","en":"Don't drop the glass!","accept":["Don't drop the cup!"]},
+    {"vi":"Mặc áo khoác vào.","en":"Put on your coat.","accept":["Put your coat on.","Put on your jacket.","Put your jacket on.","Put on the coat."],"hint":"put on"},
+    {"vi":"Tôi ngồi đây được không?","en":"Can I sit here?","accept":["Could I sit here?","May I sit here?"]}
+  ],
+  "reading": {
+    "title": "Helping in the kitchen", "titleVi": "Phụ bếp",
+    "lines": [
+      {"speaker":"Mom","en":"Take off your coat and wash your hands.","vi":"Cởi áo khoác ra rồi rửa tay đi con."},
+      {"speaker":"Su","en":"OK. Can I cut the cake?","vi":"Vâng. Con cắt bánh được không ạ?"},
+      {"speaker":"Mom","en":"Not yet. Add some milk to this bowl, and hold it well.","vi":"Chưa đâu. Đổ thêm ít sữa vào bát này, và giữ cho chắc nhé."},
+      {"speaker":"Su","en":"Oh no! I dropped the bowl!","vi":"Ôi không! Con làm rơi bát rồi!"},
+      {"speaker":"Mom","en":"Don't touch it. Sit down, and I will pick it up.","vi":"Đừng chạm vào. Con ngồi xuống đi, mẹ nhặt cho."}
+    ],
+    "questions": [
+      {"q":"What does Su want to do?","options":["Cut the cake","Wash the dishes","Make tea"],"answer":0},
+      {"q":"What did Su drop?","options":["A glass","A bowl","The cake"],"answer":1},
+      {"q":"Who is going to pick it up?","options":["Su","Mom"],"answer":1}
+    ]
+  }
+}

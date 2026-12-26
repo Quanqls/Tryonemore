@@ -1,0 +1,45 @@
+{
+  "id": "L33", "unit": "Người thân và bạn bè", "title": "Họ hàng", "titleEn": "My grandparents",
+  "words": [
+    {"id":"a1-grandfather","en":"grandfather","ipa":"ˈɡrændfɑːðər","pos":"danh từ","vi":"ông","example":{"en":"My grandfather was a farmer.","vi":"Ông tôi từng là nông dân."},"tip":"Gọi thân mật: grandpa."},
+    {"id":"a1-grandmother","en":"grandmother","ipa":"ˈɡrændmʌðər","pos":"danh từ","vi":"bà","example":{"en":"My grandmother makes the best soup.","vi":"Bà tôi nấu súp ngon nhất."},"tip":"Gọi thân mật: grandma."},
+    {"id":"a1-grandparent","en":"grandparent","ipa":"ˈɡrændperənt","pos":"danh từ","vi":"ông hoặc bà","example":{"en":"I live with my grandparents.","vi":"Tôi sống với ông bà."},"tip":"Thường dùng số nhiều: grandparents."},
+    {"id":"a1-parent","en":"parent","ipa":"ˈperənt","pos":"danh từ","vi":"bố hoặc mẹ","example":{"en":"Her parents are doctors.","vi":"Bố mẹ cô ấy là bác sĩ."},"tip":"parents là bố mẹ. Gọi thân mật: mom (mum, mommy), dad (daddy)."},
+    {"id":"a1-aunt","en":"aunt","ipa":"ænt","pos":"danh từ","vi":"cô, dì, bác gái","example":{"en":"My aunt lives in Hue.","vi":"Dì tôi sống ở Huế."},"tip":"Tiếng Anh dùng một từ cho cô, dì, mợ, thím."},
+    {"id":"a1-uncle","en":"uncle","ipa":"ˈʌŋkəl","pos":"danh từ","vi":"chú, cậu, bác trai","example":{"en":"My uncle drives a truck.","vi":"Chú tôi lái xe tải."}},
+    {"id":"a1-cousin","en":"cousin","ipa":"ˈkʌzən","pos":"danh từ","vi":"anh chị em họ","example":{"en":"I have ten cousins.","vi":"Tôi có mười anh chị em họ."},"tip":"ou đọc là /ʌ/, s đọc là /z/."},
+    {"id":"a1-son","en":"son","ipa":"sʌn","pos":"danh từ","vi":"con trai","example":{"en":"Their son is a student.","vi":"Con trai họ là sinh viên."},"tip":"Đọc giống sun."},
+    {"id":"a1-daughter","en":"daughter","ipa":"ˈdɔːtər","pos":"danh từ","vi":"con gái","example":{"en":"My daughter likes drawing.","vi":"Con gái tôi thích vẽ."},"tip":"gh câm."},
+    {"id":"a1-baby","en":"baby","ipa":"ˈbeɪbi","pos":"danh từ","vi":"em bé","example":{"en":"The baby is sleeping.","vi":"Em bé đang ngủ."}},
+    {"id":"a1-boy","en":"boy","ipa":"bɔɪ","pos":"danh từ","vi":"bé trai","example":{"en":"The boy is playing with a ball.","vi":"Cậu bé đang chơi bóng."}},
+    {"id":"a1-girl","en":"girl","ipa":"ɡɜːrl","pos":"danh từ","vi":"bé gái","example":{"en":"That girl is my cousin.","vi":"Cô bé kia là em họ tôi."}},
+    {"id":"a1-kid","en":"kid","ipa":"kɪd","pos":"danh từ","vi":"nhóc, trẻ con (thân mật)","example":{"en":"The kids are in the garden.","vi":"Bọn nhóc ở trong vườn."},"tip":"Cách nói thân mật của child."},
+    {"id":"a1-lady","en":"lady","ipa":"ˈleɪdi","pos":"danh từ","vi":"quý bà, phụ nữ (lịch sự)","example":{"en":"Please help that old lady.","vi":"Hãy giúp bà cụ kia với."},"tip":"Lịch sự hơn woman."},
+    {"id":"a1-person","en":"person","ipa":"ˈpɜːrsən","pos":"danh từ","vi":"một người","example":{"en":"She is a happy person.","vi":"Cô ấy là một người vui vẻ."},"tip":"Số nhiều là people."},
+    {"id":"a1-neighbor","en":"neighbor","ipa":"ˈneɪbər","pos":"danh từ","vi":"hàng xóm","example":{"en":"Our neighbors are very nice.","vi":"Hàng xóm của chúng tôi rất tốt."},"tip":"gh câm. Anh-Anh viết neighbour."}
+  ],
+  "grammar": [
+    {"pattern":"my parents' house","meaning":"Sở hữu cách với danh từ số nhiều","explain":"Danh từ số ít thêm 's: my aunt's house. Danh từ số nhiều đã có s thì chỉ thêm dấu ': my parents' house. Số nhiều bất quy tắc vẫn thêm 's: the children's room.","examples":[{"en":"This is my grandmother's garden.","vi":"Đây là vườn của bà tôi."},{"en":"My parents' car is old.","vi":"Xe của bố mẹ tôi cũ."},{"en":"Where is the children's room?","vi":"Phòng của bọn trẻ ở đâu?"}]}
+  ],
+  "writing": [
+    {"vi":"Tôi sống với ông bà.","en":"I live with my grandparents.","accept":["I live with my grandmother and grandfather.","I live with my grandfather and grandmother."]},
+    {"vi":"Con trai của cô tôi là học sinh.","en":"My aunt's son is a student."},
+    {"vi":"Hàng xóm của tôi rất dễ mến.","en":"My neighbor is very nice.","accept":["My neighbors are very nice.","My neighbour is very nice.","My neighbours are very nice."]},
+    {"vi":"Em bé đang ngủ.","en":"The baby is sleeping."}
+  ],
+  "reading": {
+    "title": "A big family dinner", "titleVi": "Bữa tối đại gia đình",
+    "lines": [
+      {"en":"On Saturday, we have dinner at my grandparents' house.","vi":"Thứ Bảy, chúng tôi ăn tối ở nhà ông bà."},
+      {"en":"My aunt and uncle come with their two daughters.","vi":"Cô và chú tôi đến cùng hai con gái."},
+      {"en":"My grandfather is eighty, but he cooks for everyone.","vi":"Ông tôi tám mươi tuổi nhưng vẫn nấu ăn cho cả nhà."},
+      {"en":"The kids play with my baby brother.","vi":"Bọn trẻ chơi với em trai bé của tôi."},
+      {"en":"Even the neighbors can hear us laugh!","vi":"Đến hàng xóm cũng nghe thấy chúng tôi cười!"}
+    ],
+    "questions": [
+      {"q":"Where do they have dinner?","options":["At a restaurant","At the grandparents' house","At the uncle's house"],"answer":1},
+      {"q":"Who cooks?","options":["The grandfather","The aunt","The grandmother"],"answer":0},
+      {"q":"How many daughters do the aunt and uncle have?","options":["Two","Three"],"answer":0}
+    ]
+  }
+}

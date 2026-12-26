@@ -1,0 +1,44 @@
+{
+  "id": "L28", "unit": "Công việc và quá khứ", "title": "Nghề nghiệp", "titleEn": "What do you do?",
+  "words": [
+    {"id":"a1-job","en":"job","ipa":"dʒɑːb","pos":"danh từ","vi":"công việc","example":{"en":"She has a good job.","vi":"Cô ấy có một công việc tốt."},"tip":"job đếm được (a job), work không đếm được (some work)."},
+    {"id":"a1-doctor","en":"doctor","ipa":"ˈdɑːktər","pos":"danh từ","vi":"bác sĩ","example":{"en":"You should see a doctor.","vi":"Bạn nên đi khám bác sĩ."}},
+    {"id":"a1-nurse","en":"nurse","ipa":"nɜːrs","pos":"danh từ","vi":"y tá","example":{"en":"The nurse is very kind.","vi":"Cô y tá rất tốt bụng."}},
+    {"id":"a1-driver","en":"driver","ipa":"ˈdraɪvər","pos":"danh từ","vi":"tài xế","example":{"en":"My uncle is a bus driver.","vi":"Chú tôi là tài xế xe buýt."}},
+    {"id":"a1-farmer","en":"farmer","ipa":"ˈfɑːrmər","pos":"danh từ","vi":"nông dân","example":{"en":"Farmers wake up early.","vi":"Nông dân dậy sớm."}},
+    {"id":"a1-singer","en":"singer","ipa":"ˈsɪŋər","pos":"danh từ","vi":"ca sĩ","example":{"en":"Who is your favorite singer?","vi":"Ca sĩ bạn thích nhất là ai?"}},
+    {"id":"a1-engineer","en":"engineer","ipa":"ˌendʒɪˈnɪr","pos":"danh từ","vi":"kỹ sư","example":{"en":"He is an engineer.","vi":"Anh ấy là kỹ sư."},"tip":"Trọng âm ở âm cuối: en-gi-NEER. Dùng an."},
+    {"id":"a1-waiter","en":"waiter","ipa":"ˈweɪtər","pos":"danh từ","vi":"bồi bàn","example":{"en":"The waiter brings the food.","vi":"Người bồi bàn mang thức ăn ra."},"tip":"Nữ có thể gọi là waitress."},
+    {"id":"a1-office","en":"office","ipa":"ˈɔːfɪs","pos":"danh từ","vi":"văn phòng","example":{"en":"Our office is on the third floor.","vi":"Văn phòng chúng tôi ở tầng ba."}},
+    {"id":"a1-factory","en":"factory","ipa":"ˈfæktəri","pos":"danh từ","vi":"nhà máy","example":{"en":"They work in a shoe factory.","vi":"Họ làm việc trong một nhà máy giày."}},
+    {"id":"a1-company","en":"company","ipa":"ˈkʌmpəni","pos":"danh từ","vi":"công ty","example":{"en":"She works for a big company.","vi":"Cô ấy làm cho một công ty lớn."},"tip":"Làm cho công ty nào: work for."},
+    {"id":"a1-meeting","en":"meeting","ipa":"ˈmiːtɪŋ","pos":"danh từ","vi":"cuộc họp","example":{"en":"I have a meeting at two.","vi":"Tôi có cuộc họp lúc hai giờ."}},
+    {"id":"a1-people","en":"people","ipa":"ˈpiːpəl","pos":"danh từ","vi":"mọi người","example":{"en":"Many people work here.","vi":"Nhiều người làm việc ở đây."},"tip":"Là số nhiều: people are, không nói people is."},
+    {"id":"a1-hard","en":"hard","ipa":"hɑːrd","pos":"trạng từ","vi":"chăm chỉ","example":{"en":"He works hard.","vi":"Anh ấy làm việc chăm chỉ."},"tip":"hardly nghĩa là hầu như không, trái ngược hoàn toàn."}
+  ],
+  "grammar": [
+    {"pattern":"What do you do?","meaning":"Bạn làm nghề gì?","explain":"Đây là câu hỏi nghề nghiệp thông dụng nhất. Trả lời: I'm a/an + nghề. Nói nơi làm: work in + nơi, work for + công ty.","note":"Khác với What are you doing? (Bạn đang làm gì?).","examples":[{"en":"What does your father do?","vi":"Bố bạn làm nghề gì?"},{"en":"He is a farmer.","vi":"Ông ấy là nông dân."},{"en":"I work for a small company.","vi":"Tôi làm cho một công ty nhỏ."}]},
+    {"pattern":"a / an và the","meaning":"Một … / cái … đó","explain":"Dùng a, an khi nhắc tới lần đầu hoặc nói chung chung. Dùng the khi người nghe đã biết cái nào, hoặc chỉ có duy nhất một: the sun.","examples":[{"en":"I have a car. The car is old.","vi":"Tôi có một chiếc ô tô. Chiếc xe đó cũ."},{"en":"The meeting is at two.","vi":"Cuộc họp diễn ra lúc hai giờ."}]}
+  ],
+  "writing": [
+    {"vi":"Bạn làm nghề gì?","en":"What do you do?","accept":["What is your job?","What do you do for a living?"]},
+    {"vi":"Anh ấy là kỹ sư.","en":"He is an engineer.","hint":"a hay an?"},
+    {"vi":"Chị gái tôi làm việc trong một văn phòng.","en":"My sister works in an office.","accept":["My older sister works in an office."]},
+    {"vi":"Họ làm việc chăm chỉ.","en":"They work hard.","accept":["They work very hard."]}
+  ],
+  "reading": {
+    "title": "Three jobs", "titleVi": "Ba công việc",
+    "lines": [
+      {"en":"My friend Long is an engineer. He works for a big company.","vi":"Bạn tôi, Long, là kỹ sư. Anh ấy làm cho một công ty lớn."},
+      {"en":"He has too many meetings.","vi":"Anh ấy có quá nhiều cuộc họp."},
+      {"en":"His wife is a nurse. She often works at night.","vi":"Vợ anh ấy là y tá. Cô ấy thường làm việc ban đêm."},
+      {"en":"I am a farmer. I wake up at four and work hard.","vi":"Tôi là nông dân. Tôi dậy lúc bốn giờ và làm việc chăm chỉ."},
+      {"en":"But I don't have any meetings!","vi":"Nhưng tôi không phải họp hành gì!"}
+    ],
+    "questions": [
+      {"q":"What does Long do?","options":["He is a doctor.","He is an engineer.","He is a driver."],"answer":1},
+      {"q":"When does Long's wife often work?","options":["In the morning","At night","On Sunday"],"answer":1},
+      {"q":"What does the farmer not have?","options":["Meetings","Work"],"answer":0}
+    ]
+  }
+}

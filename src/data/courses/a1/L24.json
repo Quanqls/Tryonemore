@@ -1,0 +1,43 @@
+{
+  "id": "L24", "unit": "Đi lại và thiên nhiên", "title": "Động vật", "titleEn": "Cats are smaller than dogs",
+  "words": [
+    {"id":"a1-animal","en":"animal","ipa":"ˈænəməl","pos":"danh từ","vi":"động vật","example":{"en":"What is your favorite animal?","vi":"Con vật bạn thích nhất là gì?"},"tip":"Bắt đầu bằng nguyên âm: an animal."},
+    {"id":"a1-dog","en":"dog","ipa":"dɔːɡ","pos":"danh từ","vi":"con chó","example":{"en":"My dog sleeps all day.","vi":"Con chó của tôi ngủ cả ngày."}},
+    {"id":"a1-cat","en":"cat","ipa":"kæt","pos":"danh từ","vi":"con mèo","example":{"en":"The cat is under the table.","vi":"Con mèo ở dưới gầm bàn."}},
+    {"id":"a1-bird","en":"bird","ipa":"bɜːrd","pos":"danh từ","vi":"con chim","example":{"en":"Birds sing in the morning.","vi":"Chim hót vào buổi sáng."}},
+    {"id":"a1-fish","en":"fish","ipa":"fɪʃ","pos":"danh từ","vi":"con cá","example":{"en":"There are many fish in this river.","vi":"Con sông này có nhiều cá."},"tip":"Số nhiều vẫn là fish."},
+    {"id":"a1-horse","en":"horse","ipa":"hɔːrs","pos":"danh từ","vi":"con ngựa","example":{"en":"She rides a white horse.","vi":"Cô ấy cưỡi một con ngựa trắng."}},
+    {"id":"a1-cow","en":"cow","ipa":"kaʊ","pos":"danh từ","vi":"con bò","example":{"en":"The cows eat grass.","vi":"Những con bò ăn cỏ."},"tip":"Thịt bò là beef, không phải cow."},
+    {"id":"a1-pig","en":"pig","ipa":"pɪɡ","pos":"danh từ","vi":"con lợn, con heo","example":{"en":"Pigs are very clever.","vi":"Lợn rất thông minh."},"tip":"Thịt lợn là pork."},
+    {"id":"a1-monkey","en":"monkey","ipa":"ˈmʌŋki","pos":"danh từ","vi":"con khỉ","example":{"en":"The monkey is eating a banana.","vi":"Con khỉ đang ăn chuối."}},
+    {"id":"a1-tiger","en":"tiger","ipa":"ˈtaɪɡər","pos":"danh từ","vi":"con hổ","example":{"en":"Tigers can swim well.","vi":"Hổ bơi giỏi."}},
+    {"id":"a1-mouse","en":"mouse","ipa":"maʊs","pos":"danh từ","vi":"con chuột","example":{"en":"My cat is afraid of a mouse!","vi":"Con mèo của tôi sợ một con chuột!"},"tip":"Số nhiều bất quy tắc: mice. Cũng là chuột máy tính."},
+    {"id":"a1-zoo","en":"zoo","ipa":"zuː","pos":"danh từ","vi":"sở thú","example":{"en":"Let's go to the zoo.","vi":"Đi sở thú đi."}},
+    {"id":"a1-clever","en":"clever","ipa":"ˈklevər","pos":"tính từ","vi":"thông minh","example":{"en":"That is a clever dog.","vi":"Đó là một con chó thông minh."}},
+    {"id":"a1-slow","en":"slow","ipa":"sloʊ","pos":"tính từ","vi":"chậm","example":{"en":"This computer is slow.","vi":"Cái máy tính này chậm."}}
+  ],
+  "grammar": [
+    {"pattern":"-er than / more … than","meaning":"So sánh hơn","explain":"Tính từ ngắn thêm -er: small → smaller, big → bigger, easy → easier. Tính từ dài thêm more phía trước: more beautiful. Sau đó là than.","note":"Bất quy tắc: good → better, bad → worse. Không dùng cả hai: more bigger là sai.","examples":[{"en":"A horse is bigger than a dog.","vi":"Ngựa to hơn chó."},{"en":"This book is more interesting than that one.","vi":"Quyển này hay hơn quyển kia."},{"en":"My English is better now.","vi":"Bây giờ tiếng Anh của tôi khá hơn."}]}
+  ],
+  "writing": [
+    {"vi":"Con mèo nhỏ hơn con chó.","en":"The cat is smaller than the dog.","accept":["A cat is smaller than a dog.","Cats are smaller than dogs."]},
+    {"vi":"Con vật bạn thích nhất là gì?","en":"What is your favorite animal?","accept":["What is your favourite animal?"]},
+    {"vi":"Ngựa nhanh hơn bò.","en":"Horses are faster than cows.","accept":["A horse is faster than a cow.","The horse is faster than the cow."]},
+    {"vi":"Con khỉ đang ăn chuối.","en":"The monkey is eating a banana.","accept":["The monkey is eating bananas.","A monkey is eating a banana."]}
+  ],
+  "reading": {
+    "title": "A day at the zoo", "titleVi": "Một ngày ở sở thú",
+    "lines": [
+      {"speaker":"Bi","en":"Look, Mom! The monkey is eating my banana!","vi":"Mẹ ơi nhìn kìa! Con khỉ đang ăn chuối của con!"},
+      {"speaker":"Mom","en":"Monkeys are clever. They are faster than you.","vi":"Khỉ thông minh lắm. Chúng nhanh hơn con đấy."},
+      {"speaker":"Bi","en":"Is a tiger stronger than a horse?","vi":"Hổ có khoẻ hơn ngựa không ạ?"},
+      {"speaker":"Mom","en":"Maybe. But our cat thinks she is stronger than a tiger.","vi":"Có thể. Nhưng con mèo nhà mình nghĩ nó khoẻ hơn hổ."},
+      {"speaker":"Bi","en":"She is afraid of the mouse in the kitchen!","vi":"Nó sợ con chuột trong bếp mà!"}
+    ],
+    "questions": [
+      {"q":"What is the monkey eating?","options":["A fish","A banana","Some bread"],"answer":1},
+      {"q":"Who is faster, the monkey or Bi?","options":["The monkey","Bi"],"answer":0},
+      {"q":"What is the cat afraid of?","options":["The tiger","The mouse","The dog"],"answer":1}
+    ]
+  }
+}

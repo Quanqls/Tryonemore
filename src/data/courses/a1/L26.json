@@ -1,0 +1,44 @@
+{
+  "id": "L26", "unit": "Mua sắm và ăn uống", "title": "Đi chợ nấu ăn", "titleEn": "How much rice do we need?",
+  "words": [
+    {"id":"a1-food","en":"food","ipa":"fuːd","pos":"danh từ","vi":"thức ăn","example":{"en":"Vietnamese food is delicious.","vi":"Đồ ăn Việt Nam rất ngon."}},
+    {"id":"a1-breakfast","en":"breakfast","ipa":"ˈbrekfəst","pos":"danh từ","vi":"bữa sáng","example":{"en":"I have eggs for breakfast.","vi":"Tôi ăn trứng vào bữa sáng."},"tip":"Bữa ăn không có the hay a: have breakfast."},
+    {"id":"a1-lunch","en":"lunch","ipa":"lʌntʃ","pos":"danh từ","vi":"bữa trưa","example":{"en":"We have lunch at twelve.","vi":"Chúng tôi ăn trưa lúc mười hai giờ."}},
+    {"id":"a1-dinner","en":"dinner","ipa":"ˈdɪnər","pos":"danh từ","vi":"bữa tối","example":{"en":"Dinner is ready!","vi":"Bữa tối xong rồi!"}},
+    {"id":"a1-fruit","en":"fruit","ipa":"fruːt","pos":"danh từ","vi":"hoa quả, trái cây","example":{"en":"Eat some fruit every day.","vi":"Hãy ăn hoa quả mỗi ngày."},"tip":"Thường không đếm được: some fruit. ui đọc là /uː/."},
+    {"id":"a1-vegetable","en":"vegetable","ipa":"ˈvedʒtəbl","pos":"danh từ","vi":"rau củ","example":{"en":"My son doesn't like vegetables.","vi":"Con trai tôi không thích rau."},"tip":"Chỉ đọc ba âm tiết: VEG-ta-ble."},
+    {"id":"a1-apple","en":"apple","ipa":"ˈæpəl","pos":"danh từ","vi":"quả táo","example":{"en":"I eat an apple every day.","vi":"Tôi ăn một quả táo mỗi ngày."},"tip":"Bắt đầu bằng nguyên âm: an apple."},
+    {"id":"a1-banana","en":"banana","ipa":"bəˈnænə","pos":"danh từ","vi":"quả chuối","example":{"en":"These bananas are cheap.","vi":"Những quả chuối này rẻ."}},
+    {"id":"a1-orange","en":"orange","ipa":"ˈɔːrəndʒ","pos":"danh từ","vi":"quả cam","example":{"en":"I want some orange juice.","vi":"Tôi muốn một ít nước cam."},"tip":"Cũng là màu cam."},
+    {"id":"a1-tomato","en":"tomato","ipa":"təˈmeɪtoʊ","pos":"danh từ","vi":"cà chua","example":{"en":"We need three tomatoes.","vi":"Chúng tôi cần ba quả cà chua."},"tip":"Số nhiều thêm es: tomatoes, potatoes."},
+    {"id":"a1-meat","en":"meat","ipa":"miːt","pos":"danh từ","vi":"thịt","example":{"en":"She doesn't eat meat.","vi":"Cô ấy không ăn thịt."}},
+    {"id":"a1-milk","en":"milk","ipa":"mɪlk","pos":"danh từ","vi":"sữa","example":{"en":"The baby drinks milk.","vi":"Em bé uống sữa."},"tip":"Âm /l/ trước /k/ hay bị bỏ. Hãy cong lưỡi lên khi đọc."},
+    {"id":"a1-sugar","en":"sugar","ipa":"ˈʃʊɡər","pos":"danh từ","vi":"đường (để ăn)","example":{"en":"No sugar in my coffee, please.","vi":"Cà phê của tôi không đường nhé."},"tip":"s ở đây đọc là /ʃ/."},
+    {"id":"a1-cake","en":"cake","ipa":"keɪk","pos":"danh từ","vi":"bánh ngọt","example":{"en":"This cake is for you.","vi":"Cái bánh này dành cho bạn."}}
+  ],
+  "grammar": [
+    {"pattern":"How much / How many","meaning":"Bao nhiêu?","explain":"How many + danh từ đếm được số nhiều: How many apples? How much + danh từ không đếm được: How much milk?","note":"How much còn dùng hỏi giá: How much is it?","examples":[{"en":"How many eggs do we need?","vi":"Chúng ta cần bao nhiêu quả trứng?"},{"en":"How much sugar do you want?","vi":"Bạn muốn bao nhiêu đường?"},{"en":"Not much, thanks.","vi":"Không nhiều đâu, cảm ơn."}]},
+    {"pattern":"some / any","meaning":"Một ít / không … nào","explain":"some dùng trong câu khẳng định và khi mời hoặc xin. any dùng trong câu phủ định và câu hỏi thông thường.","examples":[{"en":"We have some milk.","vi":"Chúng ta có một ít sữa."},{"en":"We don't have any sugar.","vi":"Chúng ta không có chút đường nào."},{"en":"Are there any apples?","vi":"Có quả táo nào không?"}]}
+  ],
+  "writing": [
+    {"vi":"Chúng ta cần bao nhiêu quả táo?","en":"How many apples do we need?"},
+    {"vi":"Chúng ta không có sữa.","en":"We don't have any milk.","accept":["We don't have milk.","We have no milk.","There isn't any milk.","There is no milk."]},
+    {"vi":"Cô ấy không ăn thịt.","en":"She doesn't eat meat.","accept":["She doesn't eat any meat."]},
+    {"vi":"Tôi ăn một quả táo mỗi ngày.","en":"I eat an apple every day.","accept":["I eat one apple every day.","I eat an apple a day.","Every day, I eat an apple."]}
+  ],
+  "reading": {
+    "title": "What's for dinner?", "titleVi": "Tối nay ăn gì?",
+    "lines": [
+      {"speaker":"Huy","en":"What do we need for dinner?","vi":"Bữa tối mình cần mua gì?"},
+      {"speaker":"Yen","en":"We have some meat, but we don't have any vegetables.","vi":"Nhà có ít thịt, nhưng không có rau."},
+      {"speaker":"Huy","en":"How many tomatoes do we need?","vi":"Mình cần mấy quả cà chua?"},
+      {"speaker":"Yen","en":"Five. And please buy some milk for breakfast.","vi":"Năm quả. Anh mua thêm ít sữa cho bữa sáng nhé."},
+      {"speaker":"Huy","en":"OK. And a small cake for me!","vi":"Được. Và một cái bánh ngọt nhỏ cho anh!"}
+    ],
+    "questions": [
+      {"q":"What do they have at home?","options":["Vegetables","Meat","Tomatoes"],"answer":1},
+      {"q":"How many tomatoes do they need?","options":["Three","Four","Five"],"answer":2},
+      {"q":"What is the milk for?","options":["Breakfast","Dinner"],"answer":0}
+    ]
+  }
+}

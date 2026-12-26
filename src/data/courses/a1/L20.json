@@ -1,0 +1,43 @@
+{
+  "id": "L20", "unit": "Giải trí", "title": "Sở thích", "titleEn": "I like listening to music",
+  "words": [
+    {"id":"a1-music","en":"music","ipa":"ˈmjuːzɪk","pos":"danh từ","vi":"âm nhạc","example":{"en":"What music do you like?","vi":"Bạn thích loại nhạc nào?"},"tip":"Không đếm được: some music."},
+    {"id":"a1-song","en":"song","ipa":"sɔːŋ","pos":"danh từ","vi":"bài hát","example":{"en":"This song is beautiful.","vi":"Bài hát này hay."}},
+    {"id":"a1-movie","en":"movie","ipa":"ˈmuːvi","pos":"danh từ","vi":"bộ phim","example":{"en":"Let's watch a movie tonight.","vi":"Tối nay xem phim đi."},"tip":"Người Anh gọi là film."},
+    {"id":"a1-story","en":"story","ipa":"ˈstɔːri","pos":"danh từ","vi":"câu chuyện","example":{"en":"Tell me a story, please.","vi":"Kể cho con nghe một câu chuyện đi."}},
+    {"id":"a1-photo","en":"photo","ipa":"ˈfoʊtoʊ","pos":"danh từ","vi":"tấm ảnh","example":{"en":"He takes photos of birds.","vi":"Anh ấy chụp ảnh chim."},"tip":"Chụp ảnh là take a photo."},
+    {"id":"a1-hobby","en":"hobby","ipa":"ˈhɑːbi","pos":"danh từ","vi":"sở thích","example":{"en":"My hobby is painting.","vi":"Sở thích của tôi là vẽ tranh."},"tip":"Số nhiều: hobbies."},
+    {"id":"a1-guitar","en":"guitar","ipa":"ɡɪˈtɑːr","pos":"danh từ","vi":"đàn ghi-ta","example":{"en":"She plays the guitar.","vi":"Cô ấy chơi đàn ghi-ta."},"tip":"Trọng âm ở âm tiết hai: gui-TAR."},
+    {"id":"a1-party","en":"party","ipa":"ˈpɑːrti","pos":"danh từ","vi":"bữa tiệc","example":{"en":"The party starts at seven.","vi":"Bữa tiệc bắt đầu lúc bảy giờ."}},
+    {"id":"a1-sing","en":"sing","ipa":"sɪŋ","pos":"động từ","vi":"hát","example":{"en":"They sing in the car.","vi":"Họ hát trong xe."},"tip":"Âm cuối là /ŋ/ như \"ng\" tiếng Việt."},
+    {"id":"a1-dance","en":"dance","ipa":"dæns","pos":"động từ","vi":"nhảy múa","example":{"en":"Can you dance?","vi":"Bạn biết nhảy không?"}},
+    {"id":"a1-draw","en":"draw","ipa":"drɔː","pos":"động từ","vi":"vẽ","example":{"en":"My daughter draws every day.","vi":"Con gái tôi vẽ mỗi ngày."},"tip":"draw là vẽ nét, paint là vẽ màu."},
+    {"id":"a1-enjoy","en":"enjoy","ipa":"ɪnˈdʒɔɪ","pos":"động từ","vi":"tận hưởng, thích thú","example":{"en":"I enjoy cooking.","vi":"Tôi thích nấu ăn."},"tip":"Theo sau luôn là V-ing: enjoy reading, không nói enjoy to read."},
+    {"id":"a1-interesting","en":"interesting","ipa":"ˈɪntrəstɪŋ","pos":"tính từ","vi":"thú vị","example":{"en":"This story is interesting.","vi":"Câu chuyện này thú vị."}},
+    {"id":"a1-favorite","en":"favorite","ipa":"ˈfeɪvərɪt","pos":"tính từ","vi":"yêu thích nhất","example":{"en":"Blue is my favorite color.","vi":"Màu xanh da trời là màu tôi thích nhất."},"tip":"Đã mang nghĩa nhất nên không thêm most."}
+  ],
+  "grammar": [
+    {"pattern":"like / love / enjoy + V-ing","meaning":"Thích làm gì","explain":"Nói về sở thích thì động từ thứ hai thêm -ing: I like reading. Tận cùng e thì bỏ e: dance → dancing. Một nguyên âm ngắn + một phụ âm thì gấp đôi: swim → swimming.","note":"I'd like to + động từ là muốn làm một việc cụ thể, khác với sở thích.","examples":[{"en":"I like listening to music.","vi":"Tôi thích nghe nhạc."},{"en":"She loves dancing.","vi":"Cô ấy rất thích nhảy."},{"en":"They don't like swimming.","vi":"Họ không thích bơi."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi thích nghe nhạc.","en":"I like listening to music.","accept":["I like to listen to music.","I enjoy listening to music.","I love listening to music."],"hint":"nghe cái gì: listen …?"},
+    {"vi":"Cô ấy thích nhảy múa.","en":"She likes dancing.","accept":["She likes to dance.","She enjoys dancing.","She loves dancing."]},
+    {"vi":"Bài hát yêu thích của bạn là gì?","en":"What is your favorite song?","accept":["What is your favourite song?"]},
+    {"vi":"Anh ấy chơi đàn ghi-ta mỗi ngày.","en":"He plays the guitar every day.","accept":["He plays guitar every day.","Every day, he plays the guitar."]}
+  ],
+  "reading": {
+    "title": "My free time", "titleVi": "Thời gian rảnh của tôi",
+    "lines": [
+      {"en":"I have many hobbies, but music is my favorite.","vi":"Tôi có nhiều sở thích, nhưng tôi thích nhất là âm nhạc."},
+      {"en":"I like singing, and my brother plays the guitar.","vi":"Tôi thích hát, còn anh trai tôi chơi ghi-ta."},
+      {"en":"On Friday night, we watch a movie with our friends.","vi":"Tối thứ Sáu, chúng tôi xem phim với bạn bè."},
+      {"en":"My sister doesn't like movies. She enjoys drawing.","vi":"Em gái tôi không thích phim. Em ấy thích vẽ."},
+      {"en":"She draws a picture for every party.","vi":"Em ấy vẽ một bức tranh cho mỗi bữa tiệc."}
+    ],
+    "questions": [
+      {"q":"What is the writer's favorite hobby?","options":["Music","Drawing","Movies"],"answer":0},
+      {"q":"When do they watch movies?","options":["On Sunday morning","On Friday night","Every day"],"answer":1},
+      {"q":"What does the sister enjoy?","options":["Singing","Drawing"],"answer":1}
+    ]
+  }
+}

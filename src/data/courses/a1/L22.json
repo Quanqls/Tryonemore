@@ -1,0 +1,44 @@
+{
+  "id": "L22", "unit": "Đi lại và thiên nhiên", "title": "Phương tiện giao thông", "titleEn": "How do you get there?",
+  "words": [
+    {"id":"a1-car","en":"car","ipa":"kɑːr","pos":"danh từ","vi":"xe ô tô","example":{"en":"My father drives an old car.","vi":"Bố tôi lái một chiếc ô tô cũ."}},
+    {"id":"a1-bus","en":"bus","ipa":"bʌs","pos":"danh từ","vi":"xe buýt","example":{"en":"I go to work by bus.","vi":"Tôi đi làm bằng xe buýt."},"tip":"by bus không có the hay a."},
+    {"id":"a1-train","en":"train","ipa":"treɪn","pos":"danh từ","vi":"tàu hoả","example":{"en":"The train is late today.","vi":"Hôm nay tàu đến muộn."}},
+    {"id":"a1-plane","en":"plane","ipa":"pleɪn","pos":"danh từ","vi":"máy bay","example":{"en":"The plane leaves at six.","vi":"Máy bay cất cánh lúc sáu giờ."}},
+    {"id":"a1-boat","en":"boat","ipa":"boʊt","pos":"danh từ","vi":"con thuyền","example":{"en":"We go to the island by boat.","vi":"Chúng tôi ra đảo bằng thuyền."}},
+    {"id":"a1-taxi","en":"taxi","ipa":"ˈtæksi","pos":"danh từ","vi":"xe taxi","example":{"en":"Let's take a taxi.","vi":"Bắt taxi đi."},"tip":"Đi xe gì là take: take a taxi, take the bus."},
+    {"id":"a1-airport","en":"airport","ipa":"ˈerpɔːrt","pos":"danh từ","vi":"sân bay","example":{"en":"How far is the airport?","vi":"Sân bay cách bao xa?"}},
+    {"id":"a1-bridge","en":"bridge","ipa":"brɪdʒ","pos":"danh từ","vi":"cây cầu","example":{"en":"The bridge is very long.","vi":"Cây cầu rất dài."}},
+    {"id":"a1-drive","en":"drive","ipa":"draɪv","pos":"động từ","vi":"lái xe","example":{"en":"She can't drive.","vi":"Cô ấy không biết lái xe."}},
+    {"id":"a1-turn","en":"turn","ipa":"tɜːrn","pos":"động từ","vi":"rẽ, quay","example":{"en":"Turn left at the bank.","vi":"Rẽ trái ở chỗ ngân hàng."}},
+    {"id":"a1-stop","en":"stop","ipa":"stɑːp","pos":"động từ","vi":"dừng lại","example":{"en":"The bus stops here.","vi":"Xe buýt dừng ở đây."}},
+    {"id":"a1-left","en":"left","ipa":"left","pos":"danh từ","vi":"bên trái","example":{"en":"The hotel is on the left.","vi":"Khách sạn ở bên trái."}},
+    {"id":"a1-right","en":"right","ipa":"raɪt","pos":"danh từ","vi":"bên phải","example":{"en":"The bank is on the right.","vi":"Ngân hàng ở bên phải."},"tip":"right còn có nghĩa là đúng."},
+    {"id":"a1-straight","en":"straight","ipa":"streɪt","pos":"trạng từ","vi":"thẳng","example":{"en":"Go straight for two minutes.","vi":"Đi thẳng hai phút."},"tip":"gh câm: /streɪt/."}
+  ],
+  "grammar": [
+    {"pattern":"How do you get to …? / by + phương tiện","meaning":"Đi bằng gì, đi đường nào?","explain":"by + phương tiện, không có mạo từ: by car, by train. Riêng đi bộ là on foot. Khi có my, a, the thì dùng in hoặc on: in my car, on the bus.","examples":[{"en":"How do you get to work?","vi":"Bạn đi làm bằng gì?"},{"en":"I go by train.","vi":"Tôi đi bằng tàu hoả."},{"en":"Go straight and turn left.","vi":"Đi thẳng rồi rẽ trái."}]},
+    {"pattern":"Let's + động từ","meaning":"Cùng … đi","explain":"Dùng để rủ người khác làm cùng mình. Động từ ở nguyên thể. Rủ đừng làm: Let's not…","note":"Let's là viết tắt của Let us, luôn có dấu '.","examples":[{"en":"Let's go home.","vi":"Mình về nhà đi."},{"en":"Let's take the bus.","vi":"Đi xe buýt đi."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi đi làm bằng xe buýt.","en":"I go to work by bus.","accept":["I take the bus to work.","I take a bus to work.","I get to work by bus."]},
+    {"vi":"Đi thẳng rồi rẽ phải.","en":"Go straight and turn right.","accept":["Go straight, then turn right.","Go straight and then turn right."]},
+    {"vi":"Chúng ta bắt taxi đi.","en":"Let's take a taxi.","accept":["Let's get a taxi.","Let's catch a taxi."]},
+    {"vi":"Cô ấy không biết lái xe.","en":"She can't drive.","accept":["She can't drive a car.","She doesn't know how to drive."]}
+  ],
+  "reading": {
+    "title": "To the airport", "titleVi": "Ra sân bay",
+    "lines": [
+      {"speaker":"David","en":"Excuse me. How do I get to the airport?","vi":"Xin lỗi, tôi đi ra sân bay thế nào ạ?"},
+      {"speaker":"Hanh","en":"You can take the bus. It stops near the bridge.","vi":"Anh có thể đi xe buýt. Xe dừng ở gần cây cầu."},
+      {"speaker":"David","en":"Where is the bridge?","vi":"Cây cầu ở đâu?"},
+      {"speaker":"Hanh","en":"Go straight and turn left at the bank.","vi":"Đi thẳng rồi rẽ trái ở chỗ ngân hàng."},
+      {"speaker":"David","en":"My plane leaves in two hours. Maybe I should take a taxi!","vi":"Hai tiếng nữa máy bay cất cánh. Có lẽ tôi nên bắt taxi!"}
+    ],
+    "questions": [
+      {"q":"Where does the bus stop?","options":["Near the bridge","Near the hotel","At the bank"],"answer":0},
+      {"q":"Where should David turn left?","options":["At the airport","At the bridge","At the bank"],"answer":2},
+      {"q":"When does the plane leave?","options":["In two hours","In ten minutes"],"answer":0}
+    ]
+  }
+}

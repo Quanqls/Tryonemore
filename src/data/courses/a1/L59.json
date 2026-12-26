@@ -1,0 +1,45 @@
+{
+  "id": "L59", "unit": "Hành động và suy nghĩ", "title": "Tính chất và cách thức", "titleEn": "Slowly and carefully",
+  "words": [
+    {"id":"a1-broken","en":"broken","ipa":"ˈbroʊkən","pos":"tính từ","vi":"hỏng, vỡ","example":{"en":"My phone is broken.","vi":"Điện thoại tôi hỏng rồi."}},
+    {"id":"a1-closed","en":"closed","ipa":"kloʊzd","pos":"tính từ","vi":"đang đóng cửa","example":{"en":"The bank is closed today.","vi":"Hôm nay ngân hàng đóng cửa."}},
+    {"id":"a1-free","en":"free","ipa":"friː","pos":"tính từ","vi":"miễn phí, rảnh","example":{"en":"Are you free tonight?","vi":"Tối nay bạn rảnh không?"}},
+    {"id":"a1-own","en":"own","ipa":"oʊn","pos":"tính từ","vi":"của riêng","example":{"en":"I have my own room.","vi":"Tôi có phòng riêng."},"tip":"Luôn đi sau my, your…: my own."},
+    {"id":"a1-personal","en":"personal","ipa":"ˈpɜːrsənl","pos":"tính từ","vi":"mang tính cá nhân","example":{"en":"That is a personal question.","vi":"Đó là câu hỏi cá nhân."}},
+    {"id":"a1-second","en":"second","ipa":"ˈsekənd","pos":"tính từ","vi":"thứ hai (thứ tự)","example":{"en":"This is my second visit to Hue.","vi":"Đây là lần thứ hai tôi đến Huế."},"tip":"Làm danh từ, second là giây."},
+    {"id":"a1-elementary","en":"elementary","ipa":"ˌeləˈmentri","pos":"tính từ","vi":"sơ cấp, tiểu học","example":{"en":"My son is in elementary school.","vi":"Con trai tôi học tiểu học."}},
+    {"id":"a1-everyday","en":"everyday","ipa":"ˈevrideɪ","pos":"tính từ","vi":"hằng ngày, thường nhật","example":{"en":"These are my everyday clothes.","vi":"Đây là quần áo tôi mặc hằng ngày."},"tip":"Tính từ viết liền. Trạng từ mỗi ngày viết rời: every day."},
+    {"id":"a1-heavy","en":"heavy","ipa":"ˈhevi","pos":"tính từ","vi":"nặng","example":{"en":"This box is too heavy.","vi":"Cái hộp này nặng quá."}},
+    {"id":"a1-foreign","en":"foreign","ipa":"ˈfɔːrən","pos":"tính từ","vi":"thuộc nước ngoài","example":{"en":"Do you speak a foreign language?","vi":"Bạn có nói được ngoại ngữ không?"},"tip":"g câm."},
+    {"id":"a1-social","en":"social","ipa":"ˈsoʊʃəl","pos":"tính từ","vi":"thuộc xã hội","example":{"en":"I don't use social media.","vi":"Tôi không dùng mạng xã hội."}},
+    {"id":"a1-little","en":"little","ipa":"ˈlɪtəl","pos":"tính từ","vi":"bé, ít","example":{"en":"She has a little dog.","vi":"Cô ấy có một con chó bé xíu."},"tip":"a little + không đếm được: một chút."},
+    {"id":"a1-only","en":"only","ipa":"ˈoʊnli","pos":"trạng từ","vi":"chỉ","example":{"en":"I have only one brother.","vi":"Tôi chỉ có một người anh trai."}},
+    {"id":"a1-also","en":"also","ipa":"ˈɔːlsoʊ","pos":"trạng từ","vi":"cũng","example":{"en":"She also speaks French.","vi":"Cô ấy cũng nói được tiếng Pháp."},"tip":"Đứng trước động từ thường, sau to be. Cuối câu dùng too."},
+    {"id":"a1-quickly","en":"quickly","ipa":"ˈkwɪkli","pos":"trạng từ","vi":"một cách nhanh chóng","example":{"en":"He finished his homework quickly.","vi":"Cậu ấy làm xong bài tập nhanh chóng."}},
+    {"id":"a1-carefully","en":"carefully","ipa":"ˈkerfəli","pos":"trạng từ","vi":"một cách cẩn thận","example":{"en":"Read the question carefully.","vi":"Đọc kỹ câu hỏi."}}
+  ],
+  "grammar": [
+    {"pattern":"tính từ + -ly","meaning":"Trạng từ chỉ cách thức","explain":"Tính từ tả danh từ, trạng từ tả hành động. Đa số thêm -ly: slow → slowly, careful → carefully. Tận cùng y đổi thành ily: easy → easily. Trạng từ thường đứng sau động từ hoặc tân ngữ.","note":"Bất quy tắc: good → well, fast → fast, hard → hard.","examples":[{"en":"Please speak slowly.","vi":"Xin hãy nói chậm."},{"en":"She drives carefully.","vi":"Cô ấy lái xe cẩn thận."},{"en":"He plays the piano well.","vi":"Anh ấy chơi piano hay."}]}
+  ],
+  "writing": [
+    {"vi":"Hôm nay ngân hàng đóng cửa.","en":"The bank is closed today.","accept":["Today the bank is closed."]},
+    {"vi":"Hãy nói chậm lại.","en":"Please speak slowly.","accept":["Speak slowly, please.","Speak slowly.","Please speak more slowly.","Speak more slowly, please."]},
+    {"vi":"Cô ấy lái xe cẩn thận.","en":"She drives carefully.","accept":["She is driving carefully.","She drives very carefully."],"hint":"Tả hành động thì thêm -ly."},
+    {"vi":"Tôi chỉ có một người anh trai.","en":"I have only one brother.","accept":["I only have one brother."]}
+  ],
+  "reading": {
+    "title": "My first flat", "titleVi": "Căn hộ đầu tiên",
+    "lines": [
+      {"en":"Last month, I moved to my own flat.","vi":"Tháng trước, tôi chuyển đến căn hộ riêng."},
+      {"en":"It is little, and the kitchen light is broken.","vi":"Nó nhỏ xíu, và đèn bếp thì hỏng."},
+      {"en":"I carried a heavy table up five floors slowly and carefully.","vi":"Tôi vác cái bàn nặng lên năm tầng, chậm rãi và cẩn thận."},
+      {"en":"I also bought a second chair for guests.","vi":"Tôi cũng mua cái ghế thứ hai cho khách."},
+      {"en":"It is not a palace, but it is mine!","vi":"Đây không phải cung điện, nhưng nó là của tôi!"}
+    ],
+    "questions": [
+      {"q":"What is broken?","options":["The table","The kitchen light","The chair"],"answer":1},
+      {"q":"How did the writer carry the table?","options":["Quickly","Carefully"],"answer":1},
+      {"q":"Who is the second chair for?","options":["Guests","The writer's brother"],"answer":0}
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "L07", "unit": "Số và thời gian", "title": "Số đếm", "titleEn": "How many?",
+  "words": [
+    {"id":"a1-one","en":"one","ipa":"wʌn","pos":"số từ","vi":"một","example":{"en":"I have one brother.","vi":"Tôi có một người anh trai."},"tip":"Chữ o đọc là /wʌ/, giống hệt won."},
+    {"id":"a1-two","en":"two","ipa":"tuː","pos":"số từ","vi":"hai","example":{"en":"She has two children.","vi":"Cô ấy có hai đứa con."},"tip":"Chữ w câm. Đọc giống too."},
+    {"id":"a1-three","en":"three","ipa":"θriː","pos":"số từ","vi":"ba","example":{"en":"There are three books on the table.","vi":"Có ba quyển sách trên bàn."},"tip":"th là /θ/: đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi. Đọc thành tree là \"cái cây\"."},
+    {"id":"a1-four","en":"four","ipa":"fɔːr","pos":"số từ","vi":"bốn","example":{"en":"We have four chairs.","vi":"Chúng tôi có bốn cái ghế."}},
+    {"id":"a1-five","en":"five","ipa":"faɪv","pos":"số từ","vi":"năm (số 5)","example":{"en":"The shop opens at five.","vi":"Cửa hàng mở cửa lúc năm giờ."},"tip":"Âm /v/ cuối rung, khác với âm /f/ ở đầu."},
+    {"id":"a1-six","en":"six","ipa":"sɪks","pos":"số từ","vi":"sáu","example":{"en":"My son is six.","vi":"Con trai tôi sáu tuổi."}},
+    {"id":"a1-seven","en":"seven","ipa":"ˈsevən","pos":"số từ","vi":"bảy","example":{"en":"There are seven days in a week.","vi":"Một tuần có bảy ngày."}},
+    {"id":"a1-eight","en":"eight","ipa":"eɪt","pos":"số từ","vi":"tám","example":{"en":"I start work at eight.","vi":"Tôi bắt đầu làm việc lúc tám giờ."},"tip":"gh câm. Đọc giống ate."},
+    {"id":"a1-nine","en":"nine","ipa":"naɪn","pos":"số từ","vi":"chín (số 9)","example":{"en":"The class has nine students.","vi":"Lớp có chín học sinh."}},
+    {"id":"a1-ten","en":"ten","ipa":"ten","pos":"số từ","vi":"mười","example":{"en":"It is ten dollars.","vi":"Cái này mười đô la."}},
+    {"id":"a1-twelve","en":"twelve","ipa":"twelv","pos":"số từ","vi":"mười hai","example":{"en":"There are twelve months in a year.","vi":"Một năm có mười hai tháng."}},
+    {"id":"a1-twenty","en":"twenty","ipa":"ˈtwenti","pos":"số từ","vi":"hai mươi","example":{"en":"He is twenty years old.","vi":"Anh ấy hai mươi tuổi."},"tip":"Số ghép có gạch nối: twenty-one."},
+    {"id":"a1-number","en":"number","ipa":"ˈnʌmbər","pos":"danh từ","vi":"con số","example":{"en":"What is your phone number?","vi":"Số điện thoại của bạn là gì?"}},
+    {"id":"a1-age","en":"age","ipa":"eɪdʒ","pos":"danh từ","vi":"tuổi tác","example":{"en":"We are the same age.","vi":"Chúng tôi bằng tuổi nhau."}}
+  ],
+  "grammar": [
+    {"pattern":"How many + danh từ số nhiều …?","meaning":"Có bao nhiêu …?","explain":"How many dùng để hỏi số lượng của vật đếm được, theo sau luôn là danh từ số nhiều. Đa số danh từ chỉ cần thêm s: book → books. Tận cùng s, x, ch, sh thêm es: box → boxes.","note":"Một số từ bất quy tắc: child → children, man → men, woman → women, person → people.","examples":[{"en":"How many children do you have?","vi":"Bạn có mấy đứa con?"},{"en":"How many students are there?","vi":"Có bao nhiêu học sinh?"},{"en":"There are three boxes.","vi":"Có ba cái hộp."}]},
+    {"pattern":"How old are you?","meaning":"Hỏi tuổi","explain":"Tiếng Anh dùng to be để nói tuổi, không dùng have: I am twenty. Có thể thêm years old.","note":"Không nói I have twenty years.","examples":[{"en":"How old is your sister?","vi":"Em gái bạn bao nhiêu tuổi?"},{"en":"She is twelve years old.","vi":"Em ấy mười hai tuổi."}]}
+  ],
+  "writing": [
+    {"vi":"Bạn có mấy người anh trai?","en":"How many brothers do you have?","accept":["How many brothers have you got?"],"hint":"Sau how many là danh từ số nhiều."},
+    {"vi":"Tôi hai mươi tuổi.","en":"I am twenty years old.","accept":["I am twenty.","I am 20 years old.","I am 20."]},
+    {"vi":"Có bảy ngày trong một tuần.","en":"There are seven days in a week.","accept":["There are 7 days in a week.","A week has seven days."]},
+    {"vi":"Em gái bạn bao nhiêu tuổi?","en":"How old is your sister?","accept":["How old is your younger sister?","How old is your little sister?"]}
+  ],
+  "reading": {
+    "title": "A small class", "titleVi": "Một lớp học nhỏ",
+    "lines": [
+      {"en":"This is my English class.","vi":"Đây là lớp tiếng Anh của tôi."},
+      {"en":"There are nine students and one teacher.","vi":"Có chín học sinh và một giáo viên."},
+      {"en":"Four students are from Hanoi, and five are from Hue.","vi":"Bốn học sinh đến từ Hà Nội và năm học sinh đến từ Huế."},
+      {"en":"Mai is only twelve years old.","vi":"Mai mới mười hai tuổi."},
+      {"en":"She speaks two languages.","vi":"Bạn ấy nói được hai thứ tiếng."}
+    ],
+    "questions": [
+      {"q":"How many students are there in the class?","options":["Four","Five","Nine"],"answer":2},
+      {"q":"How old is Mai?","options":["Ten","Twelve","Twenty"],"answer":1},
+      {"q":"How many languages does Mai speak?","options":["Two","Three"],"answer":0}
+    ]
+  }
+}

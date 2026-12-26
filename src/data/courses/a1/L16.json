@@ -1,0 +1,43 @@
+{
+  "id": "L16", "unit": "Trường học", "title": "Trong lớp học", "titleEn": "Open your books",
+  "words": [
+    {"id":"a1-school","en":"school","ipa":"skuːl","pos":"danh từ","vi":"trường học","example":{"en":"My children walk to school.","vi":"Các con tôi đi bộ đến trường."},"tip":"ch đọc là /k/."},
+    {"id":"a1-classroom","en":"classroom","ipa":"ˈklæsruːm","pos":"danh từ","vi":"phòng học","example":{"en":"Our classroom is on the second floor.","vi":"Phòng học của chúng tôi ở tầng hai."}},
+    {"id":"a1-book","en":"book","ipa":"bʊk","pos":"danh từ","vi":"quyển sách","example":{"en":"This book is very interesting.","vi":"Quyển sách này rất hay."}},
+    {"id":"a1-pen","en":"pen","ipa":"pen","pos":"danh từ","vi":"bút mực","example":{"en":"Can I use your pen?","vi":"Mình dùng bút của bạn được không?"}},
+    {"id":"a1-pencil","en":"pencil","ipa":"ˈpensəl","pos":"danh từ","vi":"bút chì","example":{"en":"Write your name with a pencil.","vi":"Hãy viết tên em bằng bút chì."}},
+    {"id":"a1-paper","en":"paper","ipa":"ˈpeɪpər","pos":"danh từ","vi":"giấy","example":{"en":"I need some paper.","vi":"Tôi cần một ít giấy."},"tip":"Không đếm được: a piece of paper (một tờ giấy)."},
+    {"id":"a1-desk","en":"desk","ipa":"desk","pos":"danh từ","vi":"bàn học, bàn làm việc","example":{"en":"Your pencil is under the desk.","vi":"Bút chì của bạn ở dưới bàn học."}},
+    {"id":"a1-homework","en":"homework","ipa":"ˈhoʊmwɜːrk","pos":"danh từ","vi":"bài tập về nhà","example":{"en":"I do my homework after dinner.","vi":"Tôi làm bài tập về nhà sau bữa tối."},"tip":"Không đếm được: much homework, không nói homeworks. Đi với do, không đi với make."},
+    {"id":"a1-read","en":"read","ipa":"riːd","pos":"động từ","vi":"đọc","example":{"en":"He reads a book every month.","vi":"Anh ấy đọc một quyển sách mỗi tháng."},"tip":"Quá khứ viết giống hệt nhưng đọc là /red/."},
+    {"id":"a1-write","en":"write","ipa":"raɪt","pos":"động từ","vi":"viết","example":{"en":"Please write your name here.","vi":"Hãy viết tên bạn vào đây."},"tip":"w câm. Đọc giống right."},
+    {"id":"a1-listen","en":"listen","ipa":"ˈlɪsən","pos":"động từ","vi":"lắng nghe","example":{"en":"Listen to your teacher.","vi":"Hãy nghe giáo viên nói."},"tip":"t câm. Nghe cái gì phải có to."},
+    {"id":"a1-speak","en":"speak","ipa":"spiːk","pos":"động từ","vi":"nói (một thứ tiếng)","example":{"en":"Do you speak English?","vi":"Bạn có nói tiếng Anh không?"}},
+    {"id":"a1-question","en":"question","ipa":"ˈkwestʃən","pos":"danh từ","vi":"câu hỏi","example":{"en":"I have a question.","vi":"Tôi có một câu hỏi."}},
+    {"id":"a1-answer","en":"answer","ipa":"ˈænsər","pos":"động từ","vi":"trả lời","example":{"en":"Please answer the question.","vi":"Hãy trả lời câu hỏi."},"tip":"w câm. Không có to: answer me, không nói answer to me."}
+  ],
+  "grammar": [
+    {"pattern":"Open … / Don't open …","meaning":"Câu mệnh lệnh","explain":"Bảo ai làm gì thì bắt đầu ngay bằng động từ nguyên thể, không có chủ ngữ. Bảo đừng làm thì thêm Don't phía trước. Thêm please cho lịch sự.","note":"Với to be: Be quiet. Don't be late.","examples":[{"en":"Listen and write.","vi":"Hãy nghe và viết."},{"en":"Don't speak Vietnamese in class, please.","vi":"Xin đừng nói tiếng Việt trong lớp."},{"en":"Be quiet, please.","vi":"Xin giữ yên lặng."}]}
+  ],
+  "writing": [
+    {"vi":"Hãy viết tên bạn vào đây.","en":"Write your name here.","accept":["Please write your name here.","Write your name here please."]},
+    {"vi":"Đừng mở sách ra.","en":"Don't open your book.","accept":["Don't open your books.","Don't open the book.","Don't open the books."]},
+    {"vi":"Bạn có nói tiếng Anh không?","en":"Do you speak English?","accept":["Can you speak English?"]},
+    {"vi":"Tôi có một câu hỏi.","en":"I have a question.","accept":["I have got a question.","I have one question."]}
+  ],
+  "reading": {
+    "title": "The first English lesson", "titleVi": "Buổi học tiếng Anh đầu tiên",
+    "lines": [
+      {"speaker":"Teacher","en":"Good morning, class. Open your books, please.","vi":"Chào cả lớp. Các em mở sách ra nào."},
+      {"speaker":"Tuan","en":"Excuse me, I don't have a pen.","vi":"Thưa cô, em không có bút."},
+      {"speaker":"Teacher","en":"Here is a pencil. Now listen and write the answers.","vi":"Bút chì đây. Bây giờ các em nghe và viết câu trả lời."},
+      {"speaker":"Tuan","en":"I have a question. Can we speak Vietnamese?","vi":"Em có một câu hỏi. Chúng em nói tiếng Việt được không ạ?"},
+      {"speaker":"Teacher","en":"Don't worry. Try to speak English first.","vi":"Đừng lo. Em hãy thử nói tiếng Anh trước nhé."}
+    ],
+    "questions": [
+      {"q":"What does Tuan need?","options":["A book","A pen","Some paper"],"answer":1},
+      {"q":"What does the teacher give him?","options":["A pencil","A desk","A bag"],"answer":0},
+      {"q":"What should Tuan try first?","options":["To speak Vietnamese","To speak English"],"answer":1}
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "L17", "unit": "Trường học", "title": "Môn học và thi cử", "titleEn": "I have to study",
+  "words": [
+    {"id":"a1-subject","en":"subject","ipa":"ˈsʌbdʒɪkt","pos":"danh từ","vi":"môn học","example":{"en":"What is your favorite subject?","vi":"Môn học yêu thích của bạn là gì?"}},
+    {"id":"a1-math","en":"math","ipa":"mæθ","pos":"danh từ","vi":"môn toán","example":{"en":"Math is difficult for me.","vi":"Môn toán khó đối với tôi."},"tip":"Người Anh nói maths."},
+    {"id":"a1-science","en":"science","ipa":"ˈsaɪəns","pos":"danh từ","vi":"khoa học","example":{"en":"We have a science class on Friday.","vi":"Chúng tôi có tiết khoa học vào thứ Sáu."},"tip":"c câm."},
+    {"id":"a1-history","en":"history","ipa":"ˈhɪstri","pos":"danh từ","vi":"lịch sử","example":{"en":"She teaches history.","vi":"Cô ấy dạy lịch sử."}},
+    {"id":"a1-language","en":"language","ipa":"ˈlæŋɡwədʒ","pos":"danh từ","vi":"ngôn ngữ","example":{"en":"How many languages do you speak?","vi":"Bạn nói được bao nhiêu ngôn ngữ?"}},
+    {"id":"a1-lesson","en":"lesson","ipa":"ˈlesən","pos":"danh từ","vi":"bài học, tiết học","example":{"en":"This lesson is easy.","vi":"Bài học này dễ."}},
+    {"id":"a1-test","en":"test","ipa":"test","pos":"danh từ","vi":"bài kiểm tra","example":{"en":"We have a test tomorrow.","vi":"Ngày mai chúng tôi có bài kiểm tra."},"tip":"Làm bài kiểm tra là take a test."},
+    {"id":"a1-learn","en":"learn","ipa":"lɜːrn","pos":"động từ","vi":"học được, biết thêm","example":{"en":"Children learn languages quickly.","vi":"Trẻ em học ngôn ngữ nhanh."},"tip":"learn là học và biết được, study là ngồi học bài."},
+    {"id":"a1-teach","en":"teach","ipa":"tiːtʃ","pos":"động từ","vi":"dạy","example":{"en":"My mother teaches at a small school.","vi":"Mẹ tôi dạy ở một trường nhỏ."}},
+    {"id":"a1-understand","en":"understand","ipa":"ˌʌndərˈstænd","pos":"động từ","vi":"hiểu","example":{"en":"I don't understand this word.","vi":"Tôi không hiểu từ này."}},
+    {"id":"a1-remember","en":"remember","ipa":"rɪˈmembər","pos":"động từ","vi":"nhớ","example":{"en":"I can't remember his name.","vi":"Tôi không nhớ được tên anh ấy."}},
+    {"id":"a1-easy","en":"easy","ipa":"ˈiːzi","pos":"tính từ","vi":"dễ","example":{"en":"English is easy with you.","vi":"Học tiếng Anh với bạn thật dễ."}},
+    {"id":"a1-difficult","en":"difficult","ipa":"ˈdɪfɪkəlt","pos":"tính từ","vi":"khó","example":{"en":"The test is very difficult.","vi":"Bài kiểm tra rất khó."}},
+    {"id":"a1-important","en":"important","ipa":"ɪmˈpɔːrtnt","pos":"tính từ","vi":"quan trọng","example":{"en":"Sleep is important.","vi":"Giấc ngủ rất quan trọng."}}
+  ],
+  "grammar": [
+    {"pattern":"have to / don't have to","meaning":"Phải / không cần phải","explain":"have to + động từ nguyên thể diễn tả việc bắt buộc. He, she, it dùng has to. Câu hỏi và phủ định dùng do, does.","note":"don't have to là không cần, không phải là cấm. Cấm thì dùng mustn't hoặc can't.","examples":[{"en":"I have to study tonight.","vi":"Tối nay tôi phải học bài."},{"en":"She has to take a test.","vi":"Cô ấy phải làm bài kiểm tra."},{"en":"You don't have to come early.","vi":"Bạn không cần đến sớm."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi phải học bài tối nay.","en":"I have to study tonight.","accept":["I must study tonight.","Tonight, I have to study.","I have to learn tonight."]},
+    {"vi":"Cô ấy phải làm việc vào Chủ nhật.","en":"She has to work on Sunday.","accept":["She must work on Sunday.","She has to work on Sundays."]},
+    {"vi":"Tôi không hiểu bài học này.","en":"I don't understand this lesson."},
+    {"vi":"Môn học yêu thích của bạn là gì?","en":"What is your favorite subject?","accept":["What is your favourite subject?"]}
+  ],
+  "reading": {
+    "title": "A big test", "titleVi": "Bài kiểm tra lớn",
+    "lines": [
+      {"speaker":"Mia","en":"Do you want to go to the park?","vi":"Cậu có muốn đi công viên không?"},
+      {"speaker":"Duc","en":"I can't. I have to study for a math test.","vi":"Mình không đi được. Mình phải học để kiểm tra toán."},
+      {"speaker":"Mia","en":"Is it difficult?","vi":"Có khó không?"},
+      {"speaker":"Duc","en":"Yes. I don't understand the last two lessons.","vi":"Khó. Mình không hiểu hai bài cuối."},
+      {"speaker":"Mia","en":"Math is my favorite subject. I can help you!","vi":"Toán là môn mình thích nhất. Mình giúp cậu được!"}
+    ],
+    "questions": [
+      {"q":"Why can't Duc go to the park?","options":["He is sick.","He has to study.","He has to work."],"answer":1},
+      {"q":"What test does Duc have?","options":["History","Science","Math"],"answer":2},
+      {"q":"Can Mia help him?","options":["Yes, she can.","No, she can't."],"answer":0}
+    ]
+  }
+}

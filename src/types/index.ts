@@ -1,0 +1,74 @@
+export type ThemeMode = 'light' | 'dark'
+
+export type PartOfSpeech = 'danh từ' | 'động từ' | 'tính từ' | 'trạng từ' | 'giới từ' | 'số từ' | 'cụm từ'
+
+export interface Word {
+  /** Duy nhất trong toàn app và KHÔNG đổi sau khi phát hành: tiến độ người học lưu theo id này */
+  id: string
+  en: string
+  /** Phiên âm IPA giọng Mỹ, không kèm dấu / / */
+  ipa: string
+  pos: PartOfSpeech
+  vi: string
+  example: { en: string; vi: string }
+  /** Mẹo nhớ, lỗi người Việt hay mắc */
+  tip?: string
+}
+
+export interface GrammarPoint {
+  pattern: string
+  meaning: string
+  explain: string
+  note?: string
+  examples: { en: string; vi: string }[]
+}
+
+export interface WritingExercise {
+  vi: string
+  en: string
+  /** Các cách viết khác cũng đúng (không cần liệt kê dạng rút gọn I'm / I am) */
+  accept?: string[]
+  hint?: string
+}
+
+export interface Reading {
+  title: string
+  titleVi: string
+  lines: { speaker?: string; en: string; vi: string }[]
+  questions: { q: string; options: string[]; answer: number }[]
+}
+
+export interface Lesson {
+  id: string
+  unit: string
+  title: string
+  titleEn: string
+  words: Word[]
+  grammar: GrammarPoint[]
+  writing: WritingExercise[]
+  reading: Reading
+}
+
+export interface SrsState {
+  box: number
+  /** Ngày đến hạn ôn, dạng YYYY-MM-DD */
+  due: string
+}
+
+export interface WordProgress {
+  starred?: boolean
+  correct?: number
+  wrong?: number
+  srs?: SrsState
+}
+
+export type StepId = 'words' | 'grammar' | 'practice' | 'writing' | 'reading' | 'dictation'
+
+export interface ProgressState {
+  words: Record<string, WordProgress>
+  /** Các ngày có học, dạng YYYY-MM-DD */
+  studyDays: string[]
+  daily?: { date: string; count: number }
+  /** Điểm cao nhất từng bước của từng bài (0..1) */
+  scores: Record<string, Partial<Record<StepId, number>>>
+}

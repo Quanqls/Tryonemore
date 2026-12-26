@@ -1,0 +1,43 @@
+{
+  "id": "L09", "unit": "Số và thời gian", "title": "Ngày, tháng, mùa", "titleEn": "When is your birthday?",
+  "words": [
+    {"id":"a1-day","en":"day","ipa":"deɪ","pos":"danh từ","vi":"ngày","example":{"en":"I drink water every day.","vi":"Tôi uống nước mỗi ngày."},"tip":"every day (hai từ) là mỗi ngày; everyday (một từ) là tính từ thường ngày."},
+    {"id":"a1-week","en":"week","ipa":"wiːk","pos":"danh từ","vi":"tuần","example":{"en":"I go there once a week.","vi":"Tôi đến đó một lần một tuần."},"tip":"Đọc giống weak (yếu)."},
+    {"id":"a1-month","en":"month","ipa":"mʌnθ","pos":"danh từ","vi":"tháng","example":{"en":"February is a short month.","vi":"Tháng Hai là một tháng ngắn."}},
+    {"id":"a1-year","en":"year","ipa":"jɪr","pos":"danh từ","vi":"năm (thời gian)","example":{"en":"Happy New Year!","vi":"Chúc mừng năm mới!"},"tip":"Bắt đầu bằng /j/. Không có /j/ sẽ thành ear (tai)."},
+    {"id":"a1-monday","en":"Monday","ipa":"ˈmʌndeɪ","pos":"danh từ","vi":"thứ Hai","example":{"en":"I am busy on Monday.","vi":"Tôi bận vào thứ Hai."},"tip":"Tên thứ và tháng luôn viết hoa."},
+    {"id":"a1-friday","en":"Friday","ipa":"ˈfraɪdeɪ","pos":"danh từ","vi":"thứ Sáu","example":{"en":"We have English on Friday.","vi":"Chúng tôi có môn tiếng Anh vào thứ Sáu."}},
+    {"id":"a1-sunday","en":"Sunday","ipa":"ˈsʌndeɪ","pos":"danh từ","vi":"Chủ nhật","example":{"en":"They go to the park on Sunday.","vi":"Họ đi công viên vào Chủ nhật."}},
+    {"id":"a1-weekend","en":"weekend","ipa":"ˈwiːkend","pos":"danh từ","vi":"cuối tuần","example":{"en":"What do you do on the weekend?","vi":"Bạn làm gì vào cuối tuần?"},"tip":"Người Mỹ nói on the weekend, người Anh nói at the weekend."},
+    {"id":"a1-spring","en":"spring","ipa":"sprɪŋ","pos":"danh từ","vi":"mùa xuân","example":{"en":"The flowers are beautiful in spring.","vi":"Hoa đẹp vào mùa xuân."}},
+    {"id":"a1-summer","en":"summer","ipa":"ˈsʌmər","pos":"danh từ","vi":"mùa hè","example":{"en":"It is very hot in summer.","vi":"Trời rất nóng vào mùa hè."}},
+    {"id":"a1-autumn","en":"autumn","ipa":"ˈɔːtəm","pos":"danh từ","vi":"mùa thu","example":{"en":"Autumn in Hanoi is cool.","vi":"Mùa thu ở Hà Nội mát mẻ."},"tip":"Chữ n câm. Người Mỹ hay gọi là fall."},
+    {"id":"a1-winter","en":"winter","ipa":"ˈwɪntər","pos":"danh từ","vi":"mùa đông","example":{"en":"It is cold in winter.","vi":"Trời lạnh vào mùa đông."}},
+    {"id":"a1-birthday","en":"birthday","ipa":"ˈbɜːrθdeɪ","pos":"danh từ","vi":"sinh nhật","example":{"en":"When is your birthday?","vi":"Sinh nhật bạn khi nào?"}},
+    {"id":"a1-first","en":"first","ipa":"fɜːrst","pos":"tính từ","vi":"đầu tiên, thứ nhất","example":{"en":"January is the first month of the year.","vi":"Tháng Một là tháng đầu tiên trong năm."},"tip":"Số thứ tự: first, second, third, fourth…"}
+  ],
+  "grammar": [
+    {"pattern":"When …?","meaning":"Khi nào …?","explain":"When hỏi về ngày, tháng, thời điểm. What time chỉ hỏi giờ. Trật tự: When + is/are + chủ ngữ hoặc When + do/does + chủ ngữ + động từ.","note":"Trả lời ngày cụ thể dùng on, tháng và mùa dùng in: on May fifth, in May, in summer.","examples":[{"en":"When is the party?","vi":"Bữa tiệc diễn ra khi nào?"},{"en":"When do you go to the market?","vi":"Khi nào bạn đi chợ?"},{"en":"It's on Friday.","vi":"Vào thứ Sáu."}]}
+  ],
+  "writing": [
+    {"vi":"Sinh nhật bạn khi nào?","en":"When is your birthday?"},
+    {"vi":"Trời nóng vào mùa hè.","en":"It is hot in summer.","accept":["It is hot in the summer."],"hint":"Nói về thời tiết phải có it."},
+    {"vi":"Tôi không làm việc vào Chủ nhật.","en":"I don't work on Sunday.","accept":["I don't work on Sundays."],"hint":"Trước tên thứ dùng on."},
+    {"vi":"Tháng Một là tháng đầu tiên trong năm.","en":"January is the first month of the year.","accept":["January is the first month in the year.","January is the first month in a year."]}
+  ],
+  "reading": {
+    "title": "Four seasons", "titleVi": "Bốn mùa",
+    "lines": [
+      {"en":"My city has four seasons.","vi":"Thành phố của tôi có bốn mùa."},
+      {"en":"Spring is warm, and summer is very hot.","vi":"Mùa xuân ấm, còn mùa hè rất nóng."},
+      {"en":"I love autumn. My birthday is in October.","vi":"Tôi yêu mùa thu. Sinh nhật tôi vào tháng Mười."},
+      {"en":"In winter, it is cold for three months.","vi":"Vào mùa đông, trời lạnh ba tháng."},
+      {"en":"On Sundays, we stay at home and drink hot tea.","vi":"Vào các ngày Chủ nhật, chúng tôi ở nhà và uống trà nóng."}
+    ],
+    "questions": [
+      {"q":"What season does the writer love?","options":["Spring","Summer","Autumn"],"answer":2},
+      {"q":"When is the writer's birthday?","options":["In October","In January","In May"],"answer":0},
+      {"q":"What do they do on Sundays in winter?","options":["They go to the park.","They stay at home."],"answer":1}
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "L51", "unit": "Giải trí (2)", "title": "Lễ hội và tiệc tùng", "titleEn": "Would you like to come?",
+  "words": [
+    {"id":"a1-celebrate","en":"celebrate","ipa":"ˈseləbreɪt","pos":"động từ","vi":"ăn mừng","example":{"en":"We celebrate Tet with our family.","vi":"Chúng tôi ăn Tết cùng gia đình."}},
+    {"id":"a1-celebration","en":"celebration","ipa":"ˌseləˈbreɪʃən","pos":"danh từ","vi":"lễ kỷ niệm","example":{"en":"The celebration is on Saturday.","vi":"Lễ kỷ niệm vào thứ Bảy."}},
+    {"id":"a1-festival","en":"festival","ipa":"ˈfestəvəl","pos":"danh từ","vi":"lễ hội","example":{"en":"There is a flower festival in Da Lat.","vi":"Ở Đà Lạt có lễ hội hoa."}},
+    {"id":"a1-event","en":"event","ipa":"ɪˈvent","pos":"danh từ","vi":"sự kiện","example":{"en":"This is a big event for our school.","vi":"Đây là sự kiện lớn của trường tôi."}},
+    {"id":"a1-surprise","en":"surprise","ipa":"sərˈpraɪz","pos":"danh từ","vi":"sự bất ngờ","example":{"en":"Don't tell her. It is a surprise.","vi":"Đừng nói với cô ấy. Đó là bất ngờ."}},
+    {"id":"a1-wish","en":"wish","ipa":"wɪʃ","pos":"danh từ","vi":"điều ước","example":{"en":"Make a wish!","vi":"Ước một điều đi!"},"tip":"Best wishes: lời chúc tốt đẹp nhất."},
+    {"id":"a1-luck","en":"luck","ipa":"lʌk","pos":"danh từ","vi":"sự may mắn","example":{"en":"Good luck with your test!","vi":"Chúc bạn thi may mắn!"}},
+    {"id":"a1-culture","en":"culture","ipa":"ˈkʌltʃər","pos":"danh từ","vi":"văn hoá","example":{"en":"I want to learn about Vietnamese culture.","vi":"Tôi muốn tìm hiểu văn hoá Việt Nam."}},
+    {"id":"a1-picnic","en":"picnic","ipa":"ˈpɪknɪk","pos":"danh từ","vi":"buổi dã ngoại","example":{"en":"Let's have a picnic in the park.","vi":"Đi dã ngoại ở công viên đi."}},
+    {"id":"a1-fun","en":"fun","ipa":"fʌn","pos":"danh từ","vi":"niềm vui","example":{"en":"We had fun at the party.","vi":"Chúng tôi đã rất vui ở bữa tiệc."},"tip":"have fun là vui chơi, tận hưởng."},
+    {"id":"a1-exciting","en":"exciting","ipa":"ɪkˈsaɪtɪŋ","pos":"tính từ","vi":"sôi động, hấp dẫn","example":{"en":"The match was exciting.","vi":"Trận đấu thật hấp dẫn."},"tip":"Sự việc dùng exciting, người dùng excited."},
+    {"id":"a1-special","en":"special","ipa":"ˈspeʃəl","pos":"tính từ","vi":"đặc biệt","example":{"en":"Today is a special day.","vi":"Hôm nay là một ngày đặc biệt."}},
+    {"id":"a1-welcome","en":"welcome","ipa":"ˈwelkəm","pos":"động từ","vi":"chào mừng","example":{"en":"They welcomed us with flowers.","vi":"Họ chào mừng chúng tôi bằng hoa."},"tip":"You're welcome: không có gì."},
+    {"id":"a1-thank","en":"thank","ipa":"θæŋk","pos":"động từ","vi":"cảm ơn","example":{"en":"I want to thank my teacher.","vi":"Tôi muốn cảm ơn thầy giáo."},"tip":"thank you hoặc thanks. thank someone for + điều gì."},
+    {"id":"a1-olympics","en":"Olympics","ipa":"oʊˈlɪmpɪks","pos":"danh từ","vi":"Thế vận hội","example":{"en":"The Olympics happen every four years.","vi":"Thế vận hội diễn ra bốn năm một lần."}},
+    {"id":"a1-contest","en":"contest","ipa":"ˈkɑːntest","pos":"danh từ","vi":"cuộc thi","example":{"en":"She won the singing contest.","vi":"Cô ấy thắng cuộc thi hát."}}
+  ],
+  "grammar": [
+    {"pattern":"Would you like to …?","meaning":"Mời ai làm gì","explain":"Would you like to + động từ là lời mời lịch sự. Nhận lời: Yes, I'd love to. Từ chối: I'm sorry, I can't. I have to…","note":"Would you like + danh từ là mời đồ ăn, đồ uống: Would you like some tea?","examples":[{"en":"Would you like to come to my party?","vi":"Bạn đến dự tiệc của mình nhé?"},{"en":"Yes, I'd love to.","vi":"Có, mình rất muốn."},{"en":"I'm sorry, I can't. I have to work.","vi":"Tiếc quá, mình không đi được. Mình phải làm việc."}]}
+  ],
+  "writing": [
+    {"vi":"Bạn có muốn đến dự tiệc của tôi không?","en":"Would you like to come to my party?","accept":["Do you want to come to my party?"]},
+    {"vi":"Hôm nay là một ngày đặc biệt.","en":"Today is a special day.","accept":["It is a special day today."]},
+    {"vi":"Chúng tôi ăn mừng cùng gia đình.","en":"We celebrate with our family.","accept":["We celebrate with our families.","We celebrate with family."]},
+    {"vi":"Chúc bạn may mắn!","en":"Good luck!","accept":["Good luck to you!","I wish you luck!","I wish you good luck!"]}
+  ],
+  "reading": {
+    "title": "A surprise party", "titleVi": "Bữa tiệc bất ngờ",
+    "lines": [
+      {"speaker":"Loan","en":"Would you like to come to a party on Sunday?","vi":"Chủ nhật cậu đến dự tiệc nhé?"},
+      {"speaker":"Eric","en":"I'd love to! What are we celebrating?","vi":"Mình rất muốn! Ăn mừng gì vậy?"},
+      {"speaker":"Loan","en":"Mai won the art contest. But it's a surprise!","vi":"Mai thắng cuộc thi mỹ thuật. Nhưng đây là bất ngờ đấy!"},
+      {"speaker":"Eric","en":"Great! I can bring food for a picnic.","vi":"Tuyệt! Mình có thể mang đồ ăn để dã ngoại."},
+      {"speaker":"Loan","en":"Thank you. Please don't tell Mai!","vi":"Cảm ơn cậu. Đừng nói với Mai nhé!"}
+    ],
+    "questions": [
+      {"q":"When is the party?","options":["On Friday","On Saturday","On Sunday"],"answer":2},
+      {"q":"Why is there a party?","options":["Mai won a contest.","It is Mai's birthday.","It is Tet."],"answer":0},
+      {"q":"What is Eric going to bring?","options":["Food","Music"],"answer":0}
+    ]
+  }
+}

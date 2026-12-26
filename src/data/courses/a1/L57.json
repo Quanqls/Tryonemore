@@ -1,0 +1,45 @@
+{
+  "id": "L57", "unit": "Hành động và suy nghĩ", "title": "Suy nghĩ và ý kiến", "titleEn": "I think so",
+  "words": [
+    {"id":"a1-believe","en":"believe","ipa":"bɪˈliːv","pos":"động từ","vi":"tin","example":{"en":"I believe you.","vi":"Tôi tin bạn."}},
+    {"id":"a1-agree","en":"agree","ipa":"əˈɡriː","pos":"động từ","vi":"đồng ý","example":{"en":"I agree with you.","vi":"Tôi đồng ý với bạn."},"tip":"agree là động từ: I agree, không nói I am agree."},
+    {"id":"a1-guess","en":"guess","ipa":"ɡes","pos":"động từ","vi":"đoán","example":{"en":"Guess how old I am.","vi":"Đoán xem tôi bao nhiêu tuổi."},"tip":"u câm."},
+    {"id":"a1-imagine","en":"imagine","ipa":"ɪˈmædʒɪn","pos":"động từ","vi":"tưởng tượng","example":{"en":"Imagine you are on a beach.","vi":"Hãy tưởng tượng bạn đang ở bãi biển."}},
+    {"id":"a1-hope","en":"hope","ipa":"hoʊp","pos":"động từ","vi":"hy vọng","example":{"en":"I hope you feel better soon.","vi":"Tôi mong bạn sớm khoẻ."}},
+    {"id":"a1-dream","en":"dream","ipa":"driːm","pos":"danh từ","vi":"giấc mơ, ước mơ","example":{"en":"I had a strange dream.","vi":"Tôi có một giấc mơ lạ."}},
+    {"id":"a1-worry","en":"worry","ipa":"ˈwɜːri","pos":"động từ","vi":"lo lắng","example":{"en":"Don't worry about the test.","vi":"Đừng lo về bài kiểm tra."},"tip":"worry about + điều gì."},
+    {"id":"a1-judge","en":"judge","ipa":"dʒʌdʒ","pos":"động từ","vi":"phán xét, đánh giá","example":{"en":"Don't judge a book by its cover.","vi":"Đừng đánh giá sách qua cái bìa."},"tip":"Câu này là thành ngữ: đừng trông mặt mà bắt hình dong."},
+    {"id":"a1-like","en":"like","ipa":"laɪk","pos":"động từ","vi":"thích","example":{"en":"I like your idea.","vi":"Tôi thích ý tưởng của bạn."}},
+    {"id":"a1-let","en":"let","ipa":"let","pos":"động từ","vi":"để cho, cho phép","example":{"en":"Let me help you.","vi":"Để tôi giúp bạn."},"tip":"let + người + động từ nguyên thể, không có to."},
+    {"id":"a1-become","en":"become","ipa":"bɪˈkʌm","pos":"động từ","vi":"trở thành","example":{"en":"He became a doctor.","vi":"Anh ấy đã trở thành bác sĩ."},"tip":"Quá khứ: became."},
+    {"id":"a1-happen","en":"happen","ipa":"ˈhæpən","pos":"động từ","vi":"xảy ra","example":{"en":"What happened?","vi":"Chuyện gì đã xảy ra?"}},
+    {"id":"a1-mind","en":"mind","ipa":"maɪnd","pos":"danh từ","vi":"tâm trí, đầu óc","example":{"en":"I changed my mind.","vi":"Tôi đổi ý rồi."},"tip":"change my mind là đổi ý."},
+    {"id":"a1-feeling","en":"feeling","ipa":"ˈfiːlɪŋ","pos":"danh từ","vi":"cảm xúc","example":{"en":"I have a good feeling about this.","vi":"Tôi có linh cảm tốt về chuyện này."}},
+    {"id":"a1-maybe","en":"maybe","ipa":"ˈmeɪbi","pos":"trạng từ","vi":"có lẽ","example":{"en":"Maybe he is busy.","vi":"Có lẽ anh ấy bận."}},
+    {"id":"a1-really","en":"really","ipa":"ˈrɪli","pos":"trạng từ","vi":"thật sự","example":{"en":"I really like this song.","vi":"Tôi thật sự thích bài hát này."},"tip":"Really? dùng để tỏ ra ngạc nhiên: Thật á?"}
+  ],
+  "grammar": [
+    {"pattern":"I think (that) …","meaning":"Nêu ý kiến","explain":"I think + câu: I think it is a good idea. that có thể bỏ. Khi không tán thành, phủ định think chứ không phủ định vế sau: I don't think it's good. Đáp ngắn: I think so. / I don't think so.","examples":[{"en":"I think she is right.","vi":"Tôi nghĩ cô ấy đúng."},{"en":"I don't think it is a good idea.","vi":"Tôi không nghĩ đó là ý hay."},{"en":"Is he at home? I think so.","vi":"Anh ấy ở nhà à? Tôi nghĩ vậy."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi đồng ý với bạn.","en":"I agree with you.","hint":"Không có am."},
+    {"vi":"Tôi nghĩ đó là một ý hay.","en":"I think it is a good idea.","accept":["I think that is a good idea.","I think that it is a good idea.","I think this is a good idea."]},
+    {"vi":"Đừng lo lắng về bài kiểm tra.","en":"Don't worry about the test."},
+    {"vi":"Chuyện gì đã xảy ra?","en":"What happened?","hint":"Không cần did vì what là chủ ngữ."}
+  ],
+  "reading": {
+    "title": "A strange dream", "titleVi": "Giấc mơ kỳ lạ",
+    "lines": [
+      {"speaker":"Bao","en":"I had a strange dream last night. Guess what happened!","vi":"Tối qua mình mơ một giấc lạ lắm. Đoán xem có gì!"},
+      {"speaker":"Quynh","en":"Maybe you became rich?","vi":"Có lẽ cậu trở nên giàu có?"},
+      {"speaker":"Bao","en":"No! I was a cat, and I really liked fish.","vi":"Không! Mình là một con mèo, và mình thích cá kinh khủng."},
+      {"speaker":"Quynh","en":"I don't think it is strange. You sleep all day!","vi":"Mình thấy không lạ. Cậu ngủ cả ngày mà!"},
+      {"speaker":"Bao","en":"I don't agree! I only sleep until noon.","vi":"Mình không đồng ý! Mình chỉ ngủ đến trưa thôi."}
+    ],
+    "questions": [
+      {"q":"What was Bao in the dream?","options":["A cat","A fish","A king"],"answer":0},
+      {"q":"Does Quynh think the dream is strange?","options":["Yes, she does.","No, she doesn't."],"answer":1},
+      {"q":"What does Bao often do?","options":["Sleep a lot","Eat a lot"],"answer":0}
+    ]
+  }
+}

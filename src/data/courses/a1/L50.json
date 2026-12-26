@@ -1,0 +1,45 @@
+{
+  "id": "L50", "unit": "Giải trí (2)", "title": "Phim và sách", "titleEn": "What kind of movies do you like?",
+  "words": [
+    {"id":"a1-video","en":"video","ipa":"ˈvɪdioʊ","pos":"danh từ","vi":"video","example":{"en":"I watched a funny video.","vi":"Tôi đã xem một video hài."}},
+    {"id":"a1-cartoon","en":"cartoon","ipa":"kɑːrˈtuːn","pos":"danh từ","vi":"phim hoạt hình","example":{"en":"Kids love cartoons.","vi":"Trẻ con thích phim hoạt hình."}},
+    {"id":"a1-program","en":"program","ipa":"ˈproʊɡræm","pos":"danh từ","vi":"chương trình","example":{"en":"What is your favorite TV program?","vi":"Chương trình TV yêu thích của bạn là gì?"},"tip":"Anh-Anh viết programme."},
+    {"id":"a1-magazine","en":"magazine","ipa":"ˈmæɡəziːn","pos":"danh từ","vi":"tạp chí","example":{"en":"This magazine is about fashion.","vi":"Tạp chí này về thời trang."}},
+    {"id":"a1-article","en":"article","ipa":"ˈɑːrtəkəl","pos":"danh từ","vi":"bài báo","example":{"en":"I read an interesting article today.","vi":"Hôm nay tôi đọc một bài báo hay."}},
+    {"id":"a1-page","en":"page","ipa":"peɪdʒ","pos":"danh từ","vi":"trang (sách)","example":{"en":"Open your book to page ten.","vi":"Mở sách trang mười."}},
+    {"id":"a1-character","en":"character","ipa":"ˈkerɪktər","pos":"danh từ","vi":"nhân vật","example":{"en":"Who is your favorite character?","vi":"Nhân vật bạn thích nhất là ai?"},"tip":"ch đọc là /k/."},
+    {"id":"a1-writer","en":"writer","ipa":"ˈraɪtər","pos":"danh từ","vi":"nhà văn","example":{"en":"She wants to be a writer.","vi":"Cô ấy muốn trở thành nhà văn."}},
+    {"id":"a1-reader","en":"reader","ipa":"ˈriːdər","pos":"danh từ","vi":"người đọc","example":{"en":"He is a fast reader.","vi":"Anh ấy đọc rất nhanh."}},
+    {"id":"a1-reporter","en":"reporter","ipa":"rɪˈpɔːrtər","pos":"danh từ","vi":"phóng viên","example":{"en":"The reporter asked many questions.","vi":"Phóng viên hỏi nhiều câu."}},
+    {"id":"a1-king","en":"king","ipa":"kɪŋ","pos":"danh từ","vi":"vua","example":{"en":"The king had three daughters.","vi":"Nhà vua có ba cô con gái."}},
+    {"id":"a1-prince","en":"prince","ipa":"prɪns","pos":"danh từ","vi":"hoàng tử","example":{"en":"The prince lived in a big palace.","vi":"Hoàng tử sống trong một cung điện lớn."}},
+    {"id":"a1-princess","en":"princess","ipa":"ˈprɪnses","pos":"danh từ","vi":"công chúa","example":{"en":"My daughter wants to be a princess.","vi":"Con gái tôi muốn làm công chúa."}},
+    {"id":"a1-fairy","en":"fairy","ipa":"ˈferi","pos":"danh từ","vi":"nàng tiên","example":{"en":"The fairy gave her a new dress.","vi":"Nàng tiên cho cô ấy một chiếc váy mới."},"tip":"fairy tale là truyện cổ tích."},
+    {"id":"a1-ghost","en":"ghost","ipa":"ɡoʊst","pos":"danh từ","vi":"con ma","example":{"en":"Do you believe in ghosts?","vi":"Bạn có tin có ma không?"},"tip":"h câm: /ɡoʊst/."},
+    {"id":"a1-spy","en":"spy","ipa":"spaɪ","pos":"danh từ","vi":"điệp viên","example":{"en":"This movie is about a spy.","vi":"Phim này kể về một điệp viên."},"tip":"Số nhiều: spies."}
+  ],
+  "grammar": [
+    {"pattern":"What kind of …?","meaning":"Loại nào?","explain":"What kind of + danh từ + do you like? hỏi thể loại. Trả lời: I like… Nói nội dung: It's about + danh từ.","examples":[{"en":"What kind of movies do you like?","vi":"Bạn thích thể loại phim nào?"},{"en":"I like cartoons.","vi":"Tôi thích phim hoạt hình."},{"en":"The story is about a king and a ghost.","vi":"Câu chuyện kể về một ông vua và một con ma."}]}
+  ],
+  "writing": [
+    {"vi":"Bạn thích thể loại phim nào?","en":"What kind of movies do you like?","accept":["What kind of movie do you like?","What kind of films do you like?","What kinds of movies do you like?","What type of movies do you like?"]},
+    {"vi":"Câu chuyện này kể về một công chúa.","en":"This story is about a princess.","accept":["The story is about a princess."],"hint":"It's about …"},
+    {"vi":"Cô ấy muốn trở thành nhà văn.","en":"She wants to be a writer.","accept":["She wants to become a writer."]},
+    {"vi":"Mở sách trang mười.","en":"Open your book to page ten.","accept":["Open your books to page ten.","Open your book to page 10.","Open your book at page ten.","Open the book to page ten.","Please open your book to page ten."]}
+  ],
+  "reading": {
+    "title": "Movie night", "titleVi": "Tối xem phim",
+    "lines": [
+      {"speaker":"Lien","en":"What kind of movies do you like?","vi":"Cậu thích thể loại phim nào?"},
+      {"speaker":"Max","en":"I like ghost stories. And you?","vi":"Mình thích truyện ma. Còn cậu?"},
+      {"speaker":"Lien","en":"No ghosts, please! I like cartoons.","vi":"Đừng ma mà! Mình thích phim hoạt hình."},
+      {"speaker":"Max","en":"This one is about a princess and a lazy spy.","vi":"Phim này kể về một công chúa và một điệp viên lười."},
+      {"speaker":"Lien","en":"It sounds funny. Let's watch it!","vi":"Nghe vui đấy. Xem phim đó đi!"}
+    ],
+    "questions": [
+      {"q":"What does Max like?","options":["Cartoons","Ghost stories","Love stories"],"answer":1},
+      {"q":"Who is afraid of ghosts?","options":["Lien","Max"],"answer":0},
+      {"q":"What is the movie about?","options":["A king and a fairy","A princess and a spy","A reporter"],"answer":1}
+    ]
+  }
+}

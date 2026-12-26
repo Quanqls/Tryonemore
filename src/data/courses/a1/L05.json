@@ -1,0 +1,41 @@
+{
+  "id": "L05", "unit": "Ra ngoài", "title": "Trong thành phố", "titleEn": "Around town",
+  "words": [
+    {"id":"a1-city","en":"city","ipa":"ˈsɪti","pos":"danh từ","vi":"thành phố","example":{"en":"Hanoi is a big city.","vi":"Hà Nội là một thành phố lớn."},"tip":"Số nhiều đổi y thành ies: cities."},
+    {"id":"a1-street","en":"street","ipa":"striːt","pos":"danh từ","vi":"con phố, đường","example":{"en":"The bank is on this street.","vi":"Ngân hàng ở trên con phố này."},"tip":"Đọc liền cụm /str/, đừng chèn thêm nguyên âm thành \"sờ-trít\"."},
+    {"id":"a1-hospital","en":"hospital","ipa":"ˈhɑːspɪtl","pos":"danh từ","vi":"bệnh viện","example":{"en":"The hospital is near my house.","vi":"Bệnh viện ở gần nhà tôi."},"tip":"Trọng âm ở âm tiết đầu: HOS-pi-tal."},
+    {"id":"a1-market","en":"market","ipa":"ˈmɑːrkɪt","pos":"danh từ","vi":"chợ","example":{"en":"My mother goes to the market.","vi":"Mẹ tôi đi chợ."}},
+    {"id":"a1-station","en":"station","ipa":"ˈsteɪʃn","pos":"danh từ","vi":"nhà ga, trạm","example":{"en":"Where is the train station?","vi":"Ga tàu ở đâu?"}},
+    {"id":"a1-go","en":"go","ipa":"ɡoʊ","pos":"động từ","vi":"đi","example":{"en":"We go to school by bus.","vi":"Chúng tôi đi học bằng xe buýt."},"tip":"go to + nơi chốn, nhưng go home không có to."},
+    {"id":"a1-near","en":"near","ipa":"nɪr","pos":"giới từ","vi":"gần","example":{"en":"The market is near the station.","vi":"Chợ ở gần nhà ga."},"tip":"near đi thẳng với danh từ, không nói near to hay near from."},
+    {"id":"a1-behind","en":"behind","ipa":"bɪˈhaɪnd","pos":"giới từ","vi":"phía sau","example":{"en":"The park is behind the hospital.","vi":"Công viên ở phía sau bệnh viện."},"tip":"Ngược nghĩa: in front of (phía trước)."},
+    {"id":"a1-between","en":"between","ipa":"bɪˈtwiːn","pos":"giới từ","vi":"ở giữa (hai vật)","example":{"en":"The bank is between the hotel and the school.","vi":"Ngân hàng ở giữa khách sạn và trường học."},"tip":"Luôn đi với and: between A and B."},
+    {"id":"a1-quiet","en":"quiet","ipa":"ˈkwaɪət","pos":"tính từ","vi":"yên tĩnh","example":{"en":"This street is quiet at night.","vi":"Con phố này yên tĩnh vào ban đêm."},"tip":"Đừng nhầm với quite /kwaɪt/ (khá là)."}
+  ],
+  "grammar": [
+    {"pattern":"There is / There are","meaning":"Có … (ở đâu đó)","explain":"Nói sự tồn tại của người hoặc vật. there is + số ít hoặc không đếm được; there are + số nhiều.","note":"\"Ở đây có một ngân hàng\" là There is a bank here, không nói Here has a bank.","examples":[{"en":"There is a market near my house.","vi":"Có một cái chợ gần nhà tôi."},{"en":"There are two hotels on this street.","vi":"Có hai khách sạn trên con phố này."},{"en":"Is there a hospital near here?","vi":"Gần đây có bệnh viện không?"}]},
+    {"pattern":"in / on / at","meaning":"Ở (chỉ nơi chốn)","explain":"in: bên trong một không gian, thành phố, đất nước. on: trên bề mặt, trên con phố. at: tại một điểm cụ thể.","note":"Số nhà dùng at: at 25 Hang Bac Street; chỉ tên phố dùng on: on Hang Bac Street.","examples":[{"en":"She lives in Hanoi.","vi":"Cô ấy sống ở Hà Nội."},{"en":"The shop is on this street.","vi":"Cửa hàng ở trên con phố này."},{"en":"I am at the station.","vi":"Tôi đang ở nhà ga."}]}
+  ],
+  "writing": [
+    {"vi":"Có một bệnh viện gần nhà tôi.","en":"There is a hospital near my house.","accept":["There is a hospital near my home."]},
+    {"vi":"Nhà ga ở đâu?","en":"Where is the station?","accept":["Where is the train station?"]},
+    {"vi":"Có hai cái chợ trong thành phố này.","en":"There are two markets in this city.","hint":"Số nhiều: is hay are?"},
+    {"vi":"Tôi đi chợ vào buổi sáng.","en":"I go to the market in the morning.","accept":["In the morning, I go to the market.","I go to the market in the mornings."]},
+    {"vi":"Công viên ở phía sau trường học.","en":"The park is behind the school."}
+  ],
+  "reading": {
+    "title":"Lost in the city","titleVi":"Lạc đường trong thành phố",
+    "lines":[
+      {"speaker":"Tom","en":"Excuse me. Where is the train station?","vi":"Xin lỗi, ga tàu ở đâu ạ?"},
+      {"speaker":"Linh","en":"It's on the next street, behind the market.","vi":"Ở con phố tiếp theo, phía sau chợ."},
+      {"speaker":"Tom","en":"Is there a hotel near the station?","vi":"Gần ga có khách sạn nào không?"},
+      {"speaker":"Linh","en":"Yes, there are two. The small hotel is very quiet.","vi":"Có, có hai cái. Khách sạn nhỏ rất yên tĩnh."},
+      {"speaker":"Tom","en":"Great! Thank you very much.","vi":"Tuyệt quá! Cảm ơn bạn nhiều."}
+    ],
+    "questions":[
+      {"q":"Where is the station?","options":["Behind the market","Behind the hospital","Between two hotels"],"answer":0},
+      {"q":"How many hotels are near the station?","options":["One","Two","Three"],"answer":1},
+      {"q":"Which hotel is quiet?","options":["The big one","The small one"],"answer":1}
+    ]
+  }
+}

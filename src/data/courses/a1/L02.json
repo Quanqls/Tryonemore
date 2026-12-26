@@ -1,0 +1,41 @@
+{
+  "id": "L02", "unit": "Làm quen", "title": "Gia đình", "titleEn": "My family",
+  "words": [
+    {"id":"a1-family","en":"family","ipa":"ˈfæməli","pos":"danh từ","vi":"gia đình","example":{"en":"I have a big family.","vi":"Tôi có một gia đình đông người."}},
+    {"id":"a1-mother","en":"mother","ipa":"ˈmʌðər","pos":"danh từ","vi":"mẹ","example":{"en":"My mother is a doctor.","vi":"Mẹ tôi là bác sĩ."},"tip":"th ở đây là /ð/: đặt đầu lưỡi giữa hai hàm răng và rung giọng."},
+    {"id":"a1-father","en":"father","ipa":"ˈfɑːðər","pos":"danh từ","vi":"bố","example":{"en":"His father is very tall.","vi":"Bố anh ấy rất cao."}},
+    {"id":"a1-brother","en":"brother","ipa":"ˈbrʌðər","pos":"danh từ","vi":"anh trai, em trai","example":{"en":"I have one brother.","vi":"Tôi có một người anh trai."},"tip":"Tiếng Anh không phân biệt anh hay em. Cần rõ thì nói older brother (anh), younger brother (em)."},
+    {"id":"a1-sister","en":"sister","ipa":"ˈsɪstər","pos":"danh từ","vi":"chị gái, em gái","example":{"en":"Her sister lives in Hue.","vi":"Chị gái cô ấy sống ở Huế."}},
+    {"id":"a1-child","en":"child","ipa":"tʃaɪld","pos":"danh từ","vi":"đứa trẻ, con","example":{"en":"They have one child.","vi":"Họ có một đứa con."},"tip":"Số nhiều bất quy tắc: one child, two children."},
+    {"id":"a1-husband","en":"husband","ipa":"ˈhʌzbənd","pos":"danh từ","vi":"chồng","example":{"en":"Her husband is a cook.","vi":"Chồng cô ấy là đầu bếp."}},
+    {"id":"a1-wife","en":"wife","ipa":"waɪf","pos":"danh từ","vi":"vợ","example":{"en":"His wife is from Da Nang.","vi":"Vợ anh ấy đến từ Đà Nẵng."},"tip":"Âm /f/ cuối phải bật hơi, dễ nhầm với why hoặc white. Số nhiều: wives."},
+    {"id":"a1-young","en":"young","ipa":"jʌŋ","pos":"tính từ","vi":"trẻ","example":{"en":"My teacher is young.","vi":"Giáo viên của tôi còn trẻ."}},
+    {"id":"a1-old","en":"old","ipa":"oʊld","pos":"tính từ","vi":"già, cũ","example":{"en":"This house is old.","vi":"Ngôi nhà này cũ."},"tip":"Hỏi tuổi: How old are you? Trả lời dùng am: I am twenty."}
+  ],
+  "grammar": [
+    {"pattern":"my, your, his, her, our, their","meaning":"Của tôi, của bạn, của anh ấy…","explain":"Từ chỉ sở hữu đứng TRƯỚC danh từ, ngược với tiếng Việt: \"mẹ của tôi\" → my mother. Với tên người, thêm 's: Lan's brother.","note":"his là của nam, her là của nữ. Chọn theo người sở hữu, không theo vật.","examples":[{"en":"My father is a teacher.","vi":"Bố tôi là giáo viên."},{"en":"Her brother is young.","vi":"Em trai cô ấy còn trẻ."},{"en":"This is Lan's sister.","vi":"Đây là em gái của Lan."}]},
+    {"pattern":"I have / She has","meaning":"Có (sở hữu)","explain":"I, you, we, they dùng have. He, she, it dùng has.","note":"\"Có\" mang nghĩa tồn tại (trên bàn có…) dùng there is, không dùng have.","examples":[{"en":"I have two sisters.","vi":"Tôi có hai chị gái."},{"en":"He has a big family.","vi":"Anh ấy có một gia đình đông người."},{"en":"They have three children.","vi":"Họ có ba đứa con."}]}
+  ],
+  "writing": [
+    {"vi":"Mẹ tôi là giáo viên.","en":"My mother is a teacher.","accept":["My mom is a teacher.","My mum is a teacher."]},
+    {"vi":"Anh ấy có hai đứa con.","en":"He has two children.","accept":["He has two kids.","He has got two children."],"hint":"Số nhiều của child?"},
+    {"vi":"Vợ anh ấy còn trẻ.","en":"His wife is young."},
+    {"vi":"Tôi có một em gái.","en":"I have one sister.","accept":["I have a sister.","I have a younger sister.","I have one younger sister.","I have a little sister.","I have got a sister."]},
+    {"vi":"Đây là bố của Lan.","en":"This is Lan's father.","accept":["This is Lan's dad."],"hint":"Dùng 's sau tên người."}
+  ],
+  "reading": {
+    "title":"My family photo","titleVi":"Ảnh gia đình tôi",
+    "lines":[
+      {"en":"This is a photo of my family.","vi":"Đây là ảnh gia đình tôi."},
+      {"en":"My father is a doctor, and my mother is a teacher.","vi":"Bố tôi là bác sĩ, còn mẹ tôi là giáo viên."},
+      {"en":"I have one brother. His name is Nam.","vi":"Tôi có một người anh trai. Anh ấy tên là Nam."},
+      {"en":"Nam has a wife and two children.","vi":"Anh Nam có vợ và hai con."},
+      {"en":"The children are young and very happy.","vi":"Bọn trẻ còn nhỏ và rất vui vẻ."}
+    ],
+    "questions":[
+      {"q":"What does the mother do?","options":["She is a doctor.","She is a teacher.","She is a student."],"answer":1},
+      {"q":"Who is Nam?","options":["The writer's father","The writer's friend","The writer's brother"],"answer":2},
+      {"q":"How many children does Nam have?","options":["One","Two","Three"],"answer":1}
+    ]
+  }
+}

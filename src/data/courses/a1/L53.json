@@ -1,0 +1,45 @@
+{
+  "id": "L53", "unit": "Học tập và công việc (2)", "title": "Làm bài và thảo luận", "titleEn": "What does it mean?",
+  "words": [
+    {"id":"a1-correct","en":"correct","ipa":"kəˈrekt","pos":"tính từ","vi":"chính xác","example":{"en":"Your answer is correct.","vi":"Câu trả lời của bạn chính xác."}},
+    {"id":"a1-wrong","en":"wrong","ipa":"rɔːŋ","pos":"tính từ","vi":"sai, nhầm","example":{"en":"This is the wrong number.","vi":"Nhầm số rồi."},"tip":"w câm."},
+    {"id":"a1-true","en":"true","ipa":"truː","pos":"tính từ","vi":"đúng sự thật","example":{"en":"Is it a true story?","vi":"Đó có phải chuyện thật không?"}},
+    {"id":"a1-false","en":"false","ipa":"fɔːls","pos":"tính từ","vi":"sai sự thật, giả","example":{"en":"Is this sentence true or false?","vi":"Câu này đúng hay sai?"}},
+    {"id":"a1-blank","en":"blank","ipa":"blæŋk","pos":"danh từ","vi":"chỗ trống","example":{"en":"Fill in the blanks.","vi":"Điền vào chỗ trống."}},
+    {"id":"a1-fill","en":"fill","ipa":"fɪl","pos":"động từ","vi":"làm đầy, điền","example":{"en":"Please fill in this form.","vi":"Hãy điền vào mẫu đơn này."}},
+    {"id":"a1-form","en":"form","ipa":"fɔːrm","pos":"danh từ","vi":"mẫu đơn","example":{"en":"Write your address on the form.","vi":"Viết địa chỉ của bạn vào mẫu đơn."}},
+    {"id":"a1-circle","en":"circle","ipa":"ˈsɜːrkəl","pos":"danh từ","vi":"hình tròn","example":{"en":"Draw a big circle.","vi":"Vẽ một hình tròn to."},"tip":"Làm động từ là khoanh tròn: Circle the correct answer."},
+    {"id":"a1-line","en":"line","ipa":"laɪn","pos":"danh từ","vi":"đường kẻ, dòng","example":{"en":"Write your name on the first line.","vi":"Viết tên bạn vào dòng đầu tiên."}},
+    {"id":"a1-section","en":"section","ipa":"ˈsekʃən","pos":"danh từ","vi":"phần, mục","example":{"en":"The test has three sections.","vi":"Bài kiểm tra có ba phần."}},
+    {"id":"a1-topic","en":"topic","ipa":"ˈtɑːpɪk","pos":"danh từ","vi":"chủ đề","example":{"en":"Today's topic is food.","vi":"Chủ đề hôm nay là đồ ăn."}},
+    {"id":"a1-mean","en":"mean","ipa":"miːn","pos":"động từ","vi":"có nghĩa là","example":{"en":"What does this sign mean?","vi":"Biển báo này có nghĩa là gì?"}},
+    {"id":"a1-describe","en":"describe","ipa":"dɪˈskraɪb","pos":"động từ","vi":"miêu tả","example":{"en":"Describe your house in five sentences.","vi":"Miêu tả nhà bạn trong năm câu."}},
+    {"id":"a1-discuss","en":"discuss","ipa":"dɪˈskʌs","pos":"động từ","vi":"thảo luận","example":{"en":"Discuss the question with your partner.","vi":"Thảo luận câu hỏi với bạn cùng cặp."},"tip":"Không có about: discuss the plan."},
+    {"id":"a1-result","en":"result","ipa":"rɪˈzʌlt","pos":"danh từ","vi":"kết quả","example":{"en":"I got my test results today.","vi":"Hôm nay tôi nhận kết quả kiểm tra."}},
+    {"id":"a1-review","en":"review","ipa":"rɪˈvjuː","pos":"động từ","vi":"ôn lại, xem lại","example":{"en":"Let's review the last lesson.","vi":"Hãy ôn lại bài trước."}}
+  ],
+  "grammar": [
+    {"pattern":"Is it …? / Isn't it …?","meaning":"Kiểm tra lại thông tin","explain":"Muốn xác nhận điều mình nghĩ là đúng, dùng câu hỏi phủ định hoặc thêm right? ở cuối câu.","note":"Trả lời theo sự thật: đúng thì Yes, sai thì No, bất kể câu hỏi có not hay không.","examples":[{"en":"The answer is B, right?","vi":"Đáp án là B, đúng không?"},{"en":"Isn't this the wrong page?","vi":"Không phải nhầm trang rồi sao?"},{"en":"Yes, it is. / No, it isn't.","vi":"Đúng vậy. / Không phải."}]}
+  ],
+  "writing": [
+    {"vi":"Biển báo này có nghĩa là gì?","en":"What does this sign mean?","hint":"Đừng quên does."},
+    {"vi":"Câu trả lời của bạn chính xác.","en":"Your answer is correct.","accept":["Your answer is right."]},
+    {"vi":"Câu này đúng hay sai?","en":"Is this sentence true or false?","accept":["Is this sentence right or wrong?","Is this sentence correct or incorrect?"]},
+    {"vi":"Hãy ôn lại bài trước nào.","en":"Let's review the last lesson.","accept":["Let's review the previous lesson."]}
+  ],
+  "reading": {
+    "title": "True or false?", "titleVi": "Đúng hay sai?",
+    "lines": [
+      {"speaker":"Teacher","en":"The test has two sections. First, fill in the blanks.","vi":"Bài kiểm tra có hai phần. Đầu tiên, điền vào chỗ trống."},
+      {"speaker":"Phuc","en":"What is the second section?","vi":"Phần hai là gì ạ?"},
+      {"speaker":"Teacher","en":"Read the story and circle true or false.","vi":"Đọc câu chuyện rồi khoanh đúng hoặc sai."},
+      {"speaker":"Phuc","en":"Is this sentence true? \"Phuc always reviews his lessons.\"","vi":"Câu này đúng không ạ? \"Phúc luôn ôn bài.\""},
+      {"speaker":"Teacher","en":"I think that is false!","vi":"Cô nghĩ câu đó sai!"}
+    ],
+    "questions": [
+      {"q":"How many sections does the test have?","options":["One","Two","Three"],"answer":1},
+      {"q":"What do students do first?","options":["Fill in the blanks","Read a story","Draw a circle"],"answer":0},
+      {"q":"Does Phuc always review his lessons?","options":["Yes, he does.","No, he doesn't."],"answer":1}
+    ]
+  }
+}

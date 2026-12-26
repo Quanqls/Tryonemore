@@ -1,0 +1,46 @@
+{
+  "id": "L58", "unit": "Hành động và suy nghĩ", "title": "Khen và chê", "titleEn": "Good, better, best",
+  "words": [
+    {"id":"a1-good","en":"good","ipa":"ɡʊd","pos":"tính từ","vi":"tốt, hay","example":{"en":"This is a good book.","vi":"Đây là một quyển sách hay."}},
+    {"id":"a1-bad","en":"bad","ipa":"bæd","pos":"tính từ","vi":"xấu, tệ","example":{"en":"The weather is bad today.","vi":"Hôm nay thời tiết xấu."}},
+    {"id":"a1-better","en":"better","ipa":"ˈbetər","pos":"tính từ","vi":"tốt hơn","example":{"en":"Your phone is better than mine.","vi":"Điện thoại của bạn tốt hơn của tôi."}},
+    {"id":"a1-best","en":"best","ipa":"best","pos":"tính từ","vi":"tốt nhất","example":{"en":"She is my best friend.","vi":"Cô ấy là bạn thân nhất của tôi."}},
+    {"id":"a1-great","en":"great","ipa":"ɡreɪt","pos":"tính từ","vi":"tuyệt, vĩ đại","example":{"en":"You did a great job!","vi":"Bạn làm tuyệt lắm!"}},
+    {"id":"a1-excellent","en":"excellent","ipa":"ˈeksələnt","pos":"tính từ","vi":"xuất sắc","example":{"en":"Her English is excellent.","vi":"Tiếng Anh của cô ấy xuất sắc."}},
+    {"id":"a1-terrible","en":"terrible","ipa":"ˈterəbəl","pos":"tính từ","vi":"kinh khủng","example":{"en":"The food was terrible.","vi":"Đồ ăn kinh khủng."}},
+    {"id":"a1-boring","en":"boring","ipa":"ˈbɔːrɪŋ","pos":"tính từ","vi":"nhàm chán","example":{"en":"This movie is boring.","vi":"Phim này chán."},"tip":"Vật gây chán dùng boring, người thấy chán dùng bored."},
+    {"id":"a1-different","en":"different","ipa":"ˈdɪfərənt","pos":"tính từ","vi":"khác nhau","example":{"en":"My sister and I are very different.","vi":"Chị tôi và tôi rất khác nhau."},"tip":"different from: khác với."},
+    {"id":"a1-same","en":"same","ipa":"seɪm","pos":"tính từ","vi":"giống nhau, cùng","example":{"en":"We go to the same school.","vi":"Chúng tôi học cùng trường."},"tip":"Luôn có the: the same."},
+    {"id":"a1-strange","en":"strange","ipa":"streɪndʒ","pos":"tính từ","vi":"kỳ lạ","example":{"en":"I heard a strange noise.","vi":"Tôi nghe thấy tiếng động kỳ lạ."}},
+    {"id":"a1-real","en":"real","ipa":"riːl","pos":"tính từ","vi":"thật","example":{"en":"Is this a real flower?","vi":"Đây có phải hoa thật không?"}},
+    {"id":"a1-ideal","en":"ideal","ipa":"aɪˈdiːl","pos":"tính từ","vi":"lý tưởng","example":{"en":"This is an ideal place for a picnic.","vi":"Đây là nơi lý tưởng để dã ngoại."}},
+    {"id":"a1-interested","en":"interested","ipa":"ˈɪntrəstɪd","pos":"tính từ","vi":"quan tâm, hứng thú","example":{"en":"I am interested in history.","vi":"Tôi hứng thú với lịch sử."},"tip":"interested in. Người dùng interested, vật dùng interesting."},
+    {"id":"a1-glad","en":"glad","ipa":"ɡlæd","pos":"tính từ","vi":"mừng","example":{"en":"I am glad to see you.","vi":"Tôi mừng được gặp bạn."}},
+    {"id":"a1-fair","en":"fair","ipa":"fer","pos":"tính từ","vi":"công bằng","example":{"en":"That is not fair!","vi":"Thế là không công bằng!"}}
+  ],
+  "grammar": [
+    {"pattern":"good – better – the best","meaning":"So sánh bất quy tắc","explain":"good → better → the best. bad → worse → the worst. many, much → more → the most. Không nói gooder hay more better.","examples":[{"en":"This cafe is better than that one.","vi":"Quán này tốt hơn quán kia."},{"en":"It was the worst day of the year.","vi":"Đó là ngày tệ nhất trong năm."},{"en":"She has more books than me.","vi":"Cô ấy có nhiều sách hơn tôi."}]},
+    {"pattern":"the same as / different from","meaning":"Giống / khác với","explain":"the same as + danh từ: giống như. different from + danh từ: khác với. Nói cùng một thứ: the same + danh từ.","examples":[{"en":"Your bag is the same as mine.","vi":"Túi của bạn giống túi của tôi."},{"en":"Hue is different from Hanoi.","vi":"Huế khác với Hà Nội."}]}
+  ],
+  "writing": [
+    {"vi":"Cô ấy là bạn thân nhất của tôi.","en":"She is my best friend."},
+    {"vi":"Điện thoại này tốt hơn cái kia.","en":"This phone is better than that one.","accept":["This phone is better than that phone."],"hint":"good so sánh hơn là gì?"},
+    {"vi":"Tôi hứng thú với lịch sử.","en":"I am interested in history.","accept":["I am really interested in history."]},
+    {"vi":"Chúng tôi học cùng trường.","en":"We go to the same school.","accept":["We study at the same school.","We are in the same school."]}
+  ],
+  "reading": {
+    "title": "Two restaurants", "titleVi": "Hai nhà hàng",
+    "lines": [
+      {"en":"There are two restaurants on my street, and they are very different.","vi":"Phố tôi có hai nhà hàng, và chúng rất khác nhau."},
+      {"en":"The first one is beautiful, but the food is terrible.","vi":"Quán thứ nhất đẹp, nhưng đồ ăn kinh khủng."},
+      {"en":"The second one is old and small.","vi":"Quán thứ hai cũ và nhỏ."},
+      {"en":"But it has the best noodles in the city!","vi":"Nhưng ở đó có món phở ngon nhất thành phố!"},
+      {"en":"The strange thing is that they have the same owner.","vi":"Điều kỳ lạ là hai quán cùng một chủ."}
+    ],
+    "questions": [
+      {"q":"What is good about the first restaurant?","options":["It is beautiful.","The food is good.","It is cheap."],"answer":0},
+      {"q":"Which restaurant has better food?","options":["The first one","The second one"],"answer":1},
+      {"q":"What is the same?","options":["The owner","The food","The size"],"answer":0}
+    ]
+  }
+}

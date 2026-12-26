@@ -1,0 +1,43 @@
+{
+  "id": "L15", "unit": "Nhà cửa", "title": "Việc nhà", "titleEn": "How often do you cook?",
+  "words": [
+    {"id":"a1-cook","en":"cook","ipa":"kʊk","pos":"động từ","vi":"nấu ăn","example":{"en":"My father cooks very well.","vi":"Bố tôi nấu ăn rất ngon."},"tip":"cook cũng là người nấu ăn. cooker là cái bếp, không phải người."},
+    {"id":"a1-clean","en":"clean","ipa":"kliːn","pos":"động từ","vi":"dọn dẹp, làm sạch","example":{"en":"I clean my room on Sunday.","vi":"Tôi dọn phòng vào Chủ nhật."}},
+    {"id":"a1-wash","en":"wash","ipa":"wɑːʃ","pos":"động từ","vi":"rửa, giặt","example":{"en":"She washes the dishes after dinner.","vi":"Cô ấy rửa bát sau bữa tối."}},
+    {"id":"a1-help","en":"help","ipa":"help","pos":"động từ","vi":"giúp đỡ","example":{"en":"Can you help me?","vi":"Bạn giúp tôi được không?"}},
+    {"id":"a1-open","en":"open","ipa":"ˈoʊpən","pos":"động từ","vi":"mở","example":{"en":"The shop opens at nine.","vi":"Cửa hàng mở cửa lúc chín giờ."}},
+    {"id":"a1-close","en":"close","ipa":"kloʊz","pos":"động từ","vi":"đóng","example":{"en":"Please close the window.","vi":"Làm ơn đóng cửa sổ."},"tip":"Động từ đọc /kloʊz/, tính từ close (gần) đọc /kloʊs/."},
+    {"id":"a1-make","en":"make","ipa":"meɪk","pos":"động từ","vi":"làm ra, tạo ra","example":{"en":"I make breakfast for my family.","vi":"Tôi làm bữa sáng cho gia đình."},"tip":"make tạo ra thứ mới (make a cake), do là thực hiện việc (do homework)."},
+    {"id":"a1-carry","en":"carry","ipa":"ˈkæri","pos":"động từ","vi":"mang, vác","example":{"en":"He carries two bags.","vi":"Anh ấy xách hai cái túi."}},
+    {"id":"a1-dish","en":"dish","ipa":"dɪʃ","pos":"danh từ","vi":"cái đĩa, món ăn","example":{"en":"The dishes are dirty.","vi":"Bát đĩa bẩn rồi."}},
+    {"id":"a1-dirty","en":"dirty","ipa":"ˈdɜːrti","pos":"tính từ","vi":"bẩn","example":{"en":"Your shoes are dirty.","vi":"Giày của bạn bẩn."}},
+    {"id":"a1-often","en":"often","ipa":"ˈɔːfən","pos":"trạng từ","vi":"thường xuyên","example":{"en":"We often eat at home.","vi":"Chúng tôi thường ăn ở nhà."},"tip":"Nhiều người không đọc âm t."},
+    {"id":"a1-usually","en":"usually","ipa":"ˈjuːʒuəli","pos":"trạng từ","vi":"thường, hầu hết các lần","example":{"en":"I usually wake up at six.","vi":"Tôi thường dậy lúc sáu giờ."},"tip":"usually nhiều hơn often một chút: khoảng 80% số lần."},
+    {"id":"a1-together","en":"together","ipa":"təˈɡeðər","pos":"trạng từ","vi":"cùng nhau","example":{"en":"They cook together.","vi":"Họ nấu ăn cùng nhau."}},
+    {"id":"a1-once","en":"once","ipa":"wʌns","pos":"trạng từ","vi":"một lần","example":{"en":"I clean the kitchen once a day.","vi":"Tôi dọn bếp mỗi ngày một lần."},"tip":"once một lần, twice hai lần, three times ba lần."}
+  ],
+  "grammar": [
+    {"pattern":"How often …? / trạng từ tần suất","meaning":"Bao lâu một lần?","explain":"always (100%), usually, often, sometimes, never (0%) đứng trước động từ thường và sau to be. Cụm như once a week, every day đứng cuối câu.","examples":[{"en":"How often do you clean your room?","vi":"Bao lâu bạn dọn phòng một lần?"},{"en":"She usually cooks dinner.","vi":"Cô ấy thường nấu bữa tối."},{"en":"I wash my car twice a month.","vi":"Tôi rửa xe hai lần một tháng."}]}
+  ],
+  "writing": [
+    {"vi":"Bao lâu bạn nấu ăn một lần?","en":"How often do you cook?"},
+    {"vi":"Tôi dọn phòng một lần một tuần.","en":"I clean my room once a week.","accept":["Once a week, I clean my room.","I clean the room once a week."]},
+    {"vi":"Bạn giúp tôi được không?","en":"Can you help me?","accept":["Could you help me?","Can you help me please?","Could you help me please?"]},
+    {"vi":"Bố tôi thường rửa bát.","en":"My father often washes the dishes.","accept":["My father usually washes the dishes.","My dad often washes the dishes.","My dad usually washes the dishes.","My father often does the dishes.","My father usually does the dishes."]}
+  ],
+  "reading": {
+    "title": "We do it together", "titleVi": "Chúng tôi cùng làm",
+    "lines": [
+      {"en":"In my family, everyone helps at home.","vi":"Trong gia đình tôi, ai cũng làm việc nhà."},
+      {"en":"My father usually cooks, and my mother washes the dishes.","vi":"Bố tôi thường nấu ăn, còn mẹ tôi rửa bát."},
+      {"en":"I clean the living room twice a week.","vi":"Tôi dọn phòng khách hai lần một tuần."},
+      {"en":"My little brother is only five, but he often carries the cups.","vi":"Em trai tôi mới năm tuổi nhưng thường bê tách."},
+      {"en":"We finish early and watch TV together.","vi":"Chúng tôi làm xong sớm và cùng nhau xem TV."}
+    ],
+    "questions": [
+      {"q":"Who usually cooks?","options":["The mother","The father","The writer"],"answer":1},
+      {"q":"How often does the writer clean the living room?","options":["Every day","Once a week","Twice a week"],"answer":2},
+      {"q":"What does the little brother carry?","options":["The cups","The chairs"],"answer":0}
+    ]
+  }
+}

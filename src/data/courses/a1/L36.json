@@ -1,0 +1,45 @@
+{
+  "id": "L36", "unit": "Sức khoẻ và nhà ở", "title": "Cơ thể và sức khoẻ (2)", "titleEn": "Take care of your body",
+  "words": [
+    {"id":"a1-body","en":"body","ipa":"ˈbɑːdi","pos":"danh từ","vi":"cơ thể","example":{"en":"Water is good for your body.","vi":"Nước tốt cho cơ thể bạn."}},
+    {"id":"a1-arm","en":"arm","ipa":"ɑːrm","pos":"danh từ","vi":"cánh tay","example":{"en":"He has strong arms.","vi":"Anh ấy có cánh tay khoẻ."}},
+    {"id":"a1-shoulder","en":"shoulder","ipa":"ˈʃoʊldər","pos":"danh từ","vi":"vai","example":{"en":"My shoulder hurts today.","vi":"Hôm nay vai tôi đau."}},
+    {"id":"a1-neck","en":"neck","ipa":"nek","pos":"danh từ","vi":"cổ","example":{"en":"She has a long neck.","vi":"Cô ấy có cái cổ dài."}},
+    {"id":"a1-back","en":"back","ipa":"bæk","pos":"danh từ","vi":"lưng","example":{"en":"My back hurts after work.","vi":"Lưng tôi đau sau giờ làm."},"tip":"Còn nghĩa là trở lại: come back."},
+    {"id":"a1-knee","en":"knee","ipa":"niː","pos":"danh từ","vi":"đầu gối","example":{"en":"I fell and hurt my knee.","vi":"Tôi ngã và bị đau đầu gối."},"tip":"k câm."},
+    {"id":"a1-bone","en":"bone","ipa":"boʊn","pos":"danh từ","vi":"xương","example":{"en":"Milk is good for your bones.","vi":"Sữa tốt cho xương."}},
+    {"id":"a1-brain","en":"brain","ipa":"breɪn","pos":"danh từ","vi":"não","example":{"en":"Sleep is good for the brain.","vi":"Giấc ngủ tốt cho não."}},
+    {"id":"a1-heart","en":"heart","ipa":"hɑːrt","pos":"danh từ","vi":"tim, trái tim","example":{"en":"Running is good for your heart.","vi":"Chạy bộ tốt cho tim."},"tip":"ear ở đây đọc là /ɑːr/: /hɑːrt/."},
+    {"id":"a1-health","en":"health","ipa":"helθ","pos":"danh từ","vi":"sức khoẻ","example":{"en":"Smoking is bad for your health.","vi":"Hút thuốc có hại cho sức khoẻ."},"tip":"health là danh từ, healthy là tính từ."},
+    {"id":"a1-fever","en":"fever","ipa":"ˈfiːvər","pos":"danh từ","vi":"cơn sốt","example":{"en":"The baby has a fever.","vi":"Em bé bị sốt."}},
+    {"id":"a1-breathe","en":"breathe","ipa":"briːð","pos":"động từ","vi":"thở","example":{"en":"Breathe slowly, please.","vi":"Hãy thở chậm lại."},"tip":"Động từ breathe /briːð/, danh từ breath /breθ/."},
+    {"id":"a1-exercise","en":"exercise","ipa":"ˈeksərsaɪz","pos":"động từ","vi":"tập thể dục","example":{"en":"I exercise three times a week.","vi":"Tôi tập thể dục ba lần một tuần."},"tip":"Làm danh từ thì là bài tập."},
+    {"id":"a1-fine","en":"fine","ipa":"faɪn","pos":"tính từ","vi":"ổn, khoẻ","example":{"en":"I am fine, thank you.","vi":"Tôi khoẻ, cảm ơn bạn."}},
+    {"id":"a1-awake","en":"awake","ipa":"əˈweɪk","pos":"tính từ","vi":"tỉnh giấc, còn thức","example":{"en":"Are you awake?","vi":"Bạn còn thức không?"},"tip":"Chỉ đứng sau to be: She is awake."},
+    {"id":"a1-smoke","en":"smoke","ipa":"smoʊk","pos":"động từ","vi":"hút thuốc","example":{"en":"My father doesn't smoke.","vi":"Bố tôi không hút thuốc."},"tip":"No smoking: cấm hút thuốc."}
+  ],
+  "grammar": [
+    {"pattern":"good for / bad for","meaning":"Tốt cho / có hại cho","explain":"be good for + danh từ: có lợi. be bad for: có hại. Muốn dùng một hành động làm chủ ngữ thì thêm -ing: Swimming is good for you.","note":"Đừng nhầm với good at (giỏi về).","examples":[{"en":"Fruit is good for you.","vi":"Hoa quả tốt cho bạn."},{"en":"Too much sugar is bad for your teeth.","vi":"Quá nhiều đường có hại cho răng."},{"en":"Walking is good for your heart.","vi":"Đi bộ tốt cho tim."}]}
+  ],
+  "writing": [
+    {"vi":"Em bé bị sốt.","en":"The baby has a fever."},
+    {"vi":"Sữa tốt cho xương của bạn.","en":"Milk is good for your bones."},
+    {"vi":"Tôi tập thể dục mỗi sáng.","en":"I exercise every morning.","accept":["I do exercise every morning.","Every morning, I exercise."]},
+    {"vi":"Đi bộ tốt cho sức khoẻ.","en":"Walking is good for your health.","accept":["Walking is good for health.","Walking is healthy."],"hint":"Hành động làm chủ ngữ thì thêm -ing."}
+  ],
+  "reading": {
+    "title": "Doctor Mai's advice", "titleVi": "Lời khuyên của bác sĩ Mai",
+    "lines": [
+      {"en":"Do you want a strong body and a happy brain?","vi":"Bạn muốn cơ thể khoẻ và đầu óc vui vẻ?"},
+      {"en":"First, exercise every day. Walking is good for your heart.","vi":"Trước hết, hãy tập thể dục mỗi ngày. Đi bộ tốt cho tim."},
+      {"en":"Don't smoke. It is very bad for your health.","vi":"Đừng hút thuốc. Nó rất hại cho sức khoẻ."},
+      {"en":"If you work on a computer, move your neck and shoulders every hour.","vi":"Nếu bạn làm việc với máy tính, hãy cử động cổ và vai mỗi giờ."},
+      {"en":"And please don't stay awake after midnight!","vi":"Và xin đừng thức quá nửa đêm!"}
+    ],
+    "questions": [
+      {"q":"What is good for your heart?","options":["Walking","Smoking","Working"],"answer":0},
+      {"q":"What should computer workers move every hour?","options":["Their legs","Their neck and shoulders","Their eyes"],"answer":1},
+      {"q":"What should you not do?","options":["Stay awake after midnight","Drink water"],"answer":0}
+    ]
+  }
+}

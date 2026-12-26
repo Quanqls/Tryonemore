@@ -1,0 +1,46 @@
+{
+  "id": "L45", "unit": "Thành phố và đi lại (2)", "title": "Vị trí và trình tự", "titleEn": "Before and after",
+  "words": [
+    {"id":"a1-above","en":"above","ipa":"əˈbʌv","pos":"giới từ","vi":"phía trên","example":{"en":"The clock is above the door.","vi":"Đồng hồ ở phía trên cửa."},"tip":"on là chạm bề mặt, above là ở cao hơn, không chạm."},
+    {"id":"a1-below","en":"below","ipa":"bɪˈloʊ","pos":"giới từ","vi":"phía dưới, thấp hơn","example":{"en":"My room is below yours.","vi":"Phòng tôi ở phía dưới phòng bạn."}},
+    {"id":"a1-beside","en":"beside","ipa":"bɪˈsaɪd","pos":"giới từ","vi":"bên cạnh","example":{"en":"Sit beside me.","vi":"Ngồi cạnh tôi này."},"tip":"Cùng nghĩa với next to."},
+    {"id":"a1-outside","en":"outside","ipa":"ˌaʊtˈsaɪd","pos":"trạng từ","vi":"bên ngoài","example":{"en":"The kids are playing outside.","vi":"Bọn trẻ đang chơi bên ngoài."}},
+    {"id":"a1-away","en":"away","ipa":"əˈweɪ","pos":"trạng từ","vi":"xa, đi khỏi","example":{"en":"The station is far away.","vi":"Nhà ga ở xa lắm."}},
+    {"id":"a1-down","en":"down","ipa":"daʊn","pos":"trạng từ","vi":"xuống","example":{"en":"Sit down, please.","vi":"Mời ngồi xuống."},"tip":"Ngược nghĩa: up. Stand up, sit down."},
+    {"id":"a1-everywhere","en":"everywhere","ipa":"ˈevriwer","pos":"trạng từ","vi":"khắp nơi","example":{"en":"There are flowers everywhere.","vi":"Hoa ở khắp nơi."}},
+    {"id":"a1-after","en":"after","ipa":"ˈæftər","pos":"giới từ","vi":"sau, sau khi","example":{"en":"Let's have coffee after lunch.","vi":"Uống cà phê sau bữa trưa nhé."}},
+    {"id":"a1-until","en":"until","ipa":"ʌnˈtɪl","pos":"giới từ","vi":"cho đến khi","example":{"en":"The shop is open until ten.","vi":"Cửa hàng mở đến mười giờ."},"tip":"Một chữ l: until."},
+    {"id":"a1-then","en":"then","ipa":"ðen","pos":"trạng từ","vi":"sau đó","example":{"en":"I eat dinner, then I watch TV.","vi":"Tôi ăn tối, sau đó xem TV."},"tip":"Đừng nhầm với than (hơn)."},
+    {"id":"a1-soon","en":"soon","ipa":"suːn","pos":"trạng từ","vi":"sớm thôi, chẳng bao lâu","example":{"en":"See you soon!","vi":"Hẹn sớm gặp lại!"}},
+    {"id":"a1-later","en":"later","ipa":"ˈleɪtər","pos":"trạng từ","vi":"để sau, lát nữa","example":{"en":"I am busy now. Call me later.","vi":"Giờ tôi bận. Gọi tôi sau nhé."}},
+    {"id":"a1-still","en":"still","ipa":"stɪl","pos":"trạng từ","vi":"vẫn còn","example":{"en":"It is still raining.","vi":"Trời vẫn còn mưa."}},
+    {"id":"a1-already","en":"already","ipa":"ɔːlˈredi","pos":"trạng từ","vi":"đã … rồi","example":{"en":"It is already ten o'clock.","vi":"Đã mười giờ rồi."}},
+    {"id":"a1-almost","en":"almost","ipa":"ˈɔːlmoʊst","pos":"trạng từ","vi":"gần như, suýt","example":{"en":"Dinner is almost ready.","vi":"Bữa tối gần xong rồi."}},
+    {"id":"a1-tonight","en":"tonight","ipa":"təˈnaɪt","pos":"trạng từ","vi":"tối nay","example":{"en":"What are you doing tonight?","vi":"Tối nay bạn làm gì?"},"tip":"Không nói this night."}
+  ],
+  "grammar": [
+    {"pattern":"before / after + mệnh đề hoặc V-ing","meaning":"Trước khi / sau khi","explain":"Có thể đi với danh từ (after lunch), với V-ing (after eating), hoặc cả câu (after I eat lunch).","examples":[{"en":"Wash your hands before you eat.","vi":"Hãy rửa tay trước khi ăn."},{"en":"I read a book before going to bed.","vi":"Tôi đọc sách trước khi đi ngủ."},{"en":"After dinner, we walk in the park.","vi":"Sau bữa tối, chúng tôi đi dạo công viên."}]},
+    {"pattern":"first, then, after that","meaning":"Kể theo trình tự","explain":"Kể các bước bằng first (đầu tiên), then (rồi), after that (sau đó), finally (cuối cùng). Chúng thường đứng đầu câu.","examples":[{"en":"First, wash the rice. Then add water.","vi":"Đầu tiên, vo gạo. Rồi thêm nước."},{"en":"After that, cook it for twenty minutes.","vi":"Sau đó, nấu hai mươi phút."}]}
+  ],
+  "writing": [
+    {"vi":"Trời vẫn đang mưa.","en":"It is still raining.","hint":"still đứng sau is."},
+    {"vi":"Cửa hàng mở đến mười giờ.","en":"The shop is open until ten.","accept":["The store is open until ten.","The shop opens until ten.","The shop is open until ten o'clock.","The shop is open until 10."]},
+    {"vi":"Tôi rửa tay trước khi ăn.","en":"I wash my hands before I eat.","accept":["I wash my hands before eating."]},
+    {"vi":"Tối nay bạn làm gì?","en":"What are you doing tonight?","accept":["What will you do tonight?","What are you going to do tonight?","What do you do tonight?"]}
+  ],
+  "reading": {
+    "title": "An easy night", "titleVi": "Một buổi tối nhẹ nhàng",
+    "lines": [
+      {"en":"I finish work at six, but it is still sunny outside.","vi":"Tôi tan làm lúc sáu giờ, nhưng bên ngoài trời vẫn nắng."},
+      {"en":"First, I run for half an hour. Then I take a shower.","vi":"Đầu tiên, tôi chạy nửa tiếng. Rồi tôi tắm."},
+      {"en":"After that, I cook dinner and listen to the radio.","vi":"Sau đó, tôi nấu bữa tối và nghe đài."},
+      {"en":"I read in bed until ten.","vi":"Tôi nằm trên giường đọc sách đến mười giờ."},
+      {"en":"My cat sleeps beside me. She is almost bigger than my pillow!","vi":"Con mèo ngủ cạnh tôi. Nó gần như to hơn cả cái gối!"}
+    ],
+    "questions": [
+      {"q":"What does the writer do first?","options":["Cook dinner","Run","Take a shower"],"answer":1},
+      {"q":"When does the writer stop reading?","options":["At six","At eight","At ten"],"answer":2},
+      {"q":"Where does the cat sleep?","options":["Beside the writer","Outside"],"answer":0}
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "L13", "unit": "Nhà cửa", "title": "Phòng và đồ đạc", "titleEn": "This is my house",
+  "words": [
+    {"id":"a1-house","en":"house","ipa":"haʊs","pos":"danh từ","vi":"ngôi nhà","example":{"en":"Our house is small.","vi":"Nhà chúng tôi nhỏ."},"tip":"house là ngôi nhà (vật), home là tổ ấm, nơi mình sống."},
+    {"id":"a1-room","en":"room","ipa":"ruːm","pos":"danh từ","vi":"căn phòng","example":{"en":"This room is very big.","vi":"Căn phòng này rất rộng."}},
+    {"id":"a1-kitchen","en":"kitchen","ipa":"ˈkɪtʃɪn","pos":"danh từ","vi":"nhà bếp","example":{"en":"My mother is in the kitchen.","vi":"Mẹ tôi ở trong bếp."},"tip":"Chữ t câm."},
+    {"id":"a1-bedroom","en":"bedroom","ipa":"ˈbedruːm","pos":"danh từ","vi":"phòng ngủ","example":{"en":"The house has three bedrooms.","vi":"Ngôi nhà có ba phòng ngủ."}},
+    {"id":"a1-bathroom","en":"bathroom","ipa":"ˈbæθruːm","pos":"danh từ","vi":"phòng tắm","example":{"en":"Where is the bathroom?","vi":"Phòng tắm ở đâu?"}},
+    {"id":"a1-door","en":"door","ipa":"dɔːr","pos":"danh từ","vi":"cửa ra vào","example":{"en":"Please close the door.","vi":"Làm ơn đóng cửa."}},
+    {"id":"a1-window","en":"window","ipa":"ˈwɪndoʊ","pos":"danh từ","vi":"cửa sổ","example":{"en":"Open the window, please.","vi":"Làm ơn mở cửa sổ."}},
+    {"id":"a1-table","en":"table","ipa":"ˈteɪbəl","pos":"danh từ","vi":"cái bàn","example":{"en":"The food is on the table.","vi":"Thức ăn ở trên bàn."},"tip":"table là bàn nói chung, desk là bàn học, bàn làm việc."},
+    {"id":"a1-chair","en":"chair","ipa":"tʃer","pos":"danh từ","vi":"cái ghế","example":{"en":"There are six chairs in the room.","vi":"Có sáu cái ghế trong phòng."}},
+    {"id":"a1-bed","en":"bed","ipa":"bed","pos":"danh từ","vi":"cái giường","example":{"en":"The cat is on my bed.","vi":"Con mèo ở trên giường tôi."}},
+    {"id":"a1-wall","en":"wall","ipa":"wɔːl","pos":"danh từ","vi":"bức tường","example":{"en":"The walls are white.","vi":"Những bức tường màu trắng."}},
+    {"id":"a1-garden","en":"garden","ipa":"ˈɡɑːrdən","pos":"danh từ","vi":"khu vườn","example":{"en":"There is a tree in the garden.","vi":"Có một cái cây trong vườn."}},
+    {"id":"a1-under","en":"under","ipa":"ˈʌndər","pos":"giới từ","vi":"ở dưới","example":{"en":"The shoes are under the bed.","vi":"Đôi giày ở dưới giường."}},
+    {"id":"a1-big","en":"big","ipa":"bɪɡ","pos":"tính từ","vi":"to, lớn","example":{"en":"They live in a big house.","vi":"Họ sống trong một ngôi nhà to."}}
+  ],
+  "grammar": [
+    {"pattern":"Where is …? It's in / on / under …","meaning":"Hỏi và chỉ vị trí đồ vật","explain":"Trả lời bằng It's (một vật) hoặc They're (nhiều vật) rồi tới giới từ: in (trong), on (trên bề mặt), under (dưới), next to (bên cạnh), in front of (phía trước).","note":"Đừng bỏ is: The book is on the table, không nói The book on the table.","examples":[{"en":"Where is my phone? It's on the bed.","vi":"Điện thoại tôi đâu? Nó ở trên giường."},{"en":"The chair is next to the window.","vi":"Cái ghế ở cạnh cửa sổ."},{"en":"The dog is under the table.","vi":"Con chó ở dưới gầm bàn."}]}
+  ],
+  "writing": [
+    {"vi":"Con mèo ở dưới cái ghế.","en":"The cat is under the chair."},
+    {"vi":"Phòng tắm ở đâu?","en":"Where is the bathroom?","accept":["Where is the restroom?","Where is the toilet?"]},
+    {"vi":"Nhà tôi có hai phòng ngủ.","en":"My house has two bedrooms.","accept":["There are two bedrooms in my house.","Our house has two bedrooms."]},
+    {"vi":"Làm ơn mở cửa sổ.","en":"Please open the window.","accept":["Open the window, please.","Open the window please."]}
+  ],
+  "reading": {
+    "title": "My new home", "titleVi": "Nhà mới của tôi",
+    "lines": [
+      {"en":"My new house is small but very nice.","vi":"Ngôi nhà mới của tôi nhỏ nhưng rất đẹp."},
+      {"en":"There are two bedrooms, a kitchen, and one bathroom.","vi":"Có hai phòng ngủ, một bếp và một phòng tắm."},
+      {"en":"My desk is next to a big window.","vi":"Bàn làm việc của tôi ở cạnh một cửa sổ lớn."},
+      {"en":"I can see the garden from my chair.","vi":"Từ ghế ngồi tôi có thể nhìn thấy khu vườn."},
+      {"en":"My cat sleeps under the bed.","vi":"Con mèo của tôi ngủ dưới gầm giường."}
+    ],
+    "questions": [
+      {"q":"How many bedrooms are there?","options":["One","Two","Three"],"answer":1},
+      {"q":"Where is the desk?","options":["Next to the window","In the kitchen","Under the bed"],"answer":0},
+      {"q":"Where does the cat sleep?","options":["On the chair","Under the bed"],"answer":1}
+    ]
+  }
+}

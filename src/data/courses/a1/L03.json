@@ -1,0 +1,41 @@
+{
+  "id": "L03", "unit": "Mỗi ngày", "title": "Một ngày của tôi", "titleEn": "My day",
+  "words": [
+    {"id":"a1-wake-up","en":"wake up","ipa":"ˌweɪk ˈʌp","pos":"động từ","vi":"thức dậy","example":{"en":"I wake up at six.","vi":"Tôi thức dậy lúc sáu giờ."},"tip":"wake up là mở mắt tỉnh giấc; get up là ra khỏi giường."},
+    {"id":"a1-work","en":"work","ipa":"wɜːrk","pos":"động từ","vi":"làm việc","example":{"en":"She works in an office.","vi":"Cô ấy làm việc ở văn phòng."},"tip":"Đừng nhầm với walk /wɔːk/ (đi bộ)."},
+    {"id":"a1-study","en":"study","ipa":"ˈstʌdi","pos":"động từ","vi":"học bài","example":{"en":"I study English every day.","vi":"Tôi học tiếng Anh mỗi ngày."},"tip":"Ngôi thứ ba đổi y thành ies: he studies."},
+    {"id":"a1-sleep","en":"sleep","ipa":"sliːp","pos":"động từ","vi":"ngủ","example":{"en":"The children sleep at nine.","vi":"Bọn trẻ ngủ lúc chín giờ."},"tip":"Âm /iː/ kéo dài. Đọc ngắn sẽ thành slip (trượt chân)."},
+    {"id":"a1-morning","en":"morning","ipa":"ˈmɔːrnɪŋ","pos":"danh từ","vi":"buổi sáng","example":{"en":"I drink coffee in the morning.","vi":"Tôi uống cà phê vào buổi sáng."},"tip":"in the morning, in the afternoon, in the evening, nhưng at night."},
+    {"id":"a1-evening","en":"evening","ipa":"ˈiːvnɪŋ","pos":"danh từ","vi":"buổi tối","example":{"en":"We watch TV in the evening.","vi":"Chúng tôi xem TV vào buổi tối."},"tip":"Good evening là lời chào khi gặp; Good night là lời chúc ngủ ngon khi chia tay."},
+    {"id":"a1-early","en":"early","ipa":"ˈɜːrli","pos":"trạng từ","vi":"sớm","example":{"en":"He wakes up early.","vi":"Anh ấy thức dậy sớm."}},
+    {"id":"a1-late","en":"late","ipa":"leɪt","pos":"trạng từ","vi":"muộn, trễ","example":{"en":"She works late on Friday.","vi":"Cô ấy làm việc muộn vào thứ Sáu."},"tip":"lately không có nghĩa là muộn mà là dạo gần đây."},
+    {"id":"a1-always","en":"always","ipa":"ˈɔːlweɪz","pos":"trạng từ","vi":"luôn luôn","example":{"en":"I always eat breakfast.","vi":"Tôi luôn ăn sáng."},"tip":"Đứng trước động từ thường nhưng sau to be: She is always happy."},
+    {"id":"a1-never","en":"never","ipa":"ˈnevər","pos":"trạng từ","vi":"không bao giờ","example":{"en":"He never drinks coffee.","vi":"Anh ấy không bao giờ uống cà phê."},"tip":"never đã mang nghĩa phủ định, không dùng thêm not."}
+  ],
+  "grammar": [
+    {"pattern":"I work / She works","meaning":"Thì hiện tại đơn: việc lặp lại, thói quen","explain":"Với he, she, it, động từ thêm s: works, sleeps. Động từ tận cùng o, ch, sh, s, x thêm es: goes, watches. Phụ âm + y đổi thành ies: studies.","note":"Âm s cuối rất hay bị bỏ khi nói. Hãy đọc rõ: she works /wɜːrks/.","examples":[{"en":"I wake up at six.","vi":"Tôi thức dậy lúc sáu giờ."},{"en":"My sister studies in the evening.","vi":"Chị tôi học bài vào buổi tối."},{"en":"He always works late.","vi":"Anh ấy luôn làm việc muộn."}]},
+    {"pattern":"don't / doesn't + động từ","meaning":"Phủ định ở hiện tại đơn","explain":"I, you, we, they dùng don't. He, she, it dùng doesn't. Sau đó động từ trở về nguyên thể, không còn s.","note":"Câu hỏi: Do you…? Does she…? Động từ cũng ở nguyên thể.","examples":[{"en":"I don't work on Sunday.","vi":"Tôi không làm việc vào Chủ nhật."},{"en":"She doesn't sleep early.","vi":"Cô ấy không ngủ sớm."},{"en":"Do you study at night?","vi":"Bạn có học bài vào ban đêm không?"}]}
+  ],
+  "writing": [
+    {"vi":"Tôi thức dậy sớm.","en":"I wake up early.","accept":["I get up early."]},
+    {"vi":"Cô ấy học tiếng Anh mỗi ngày.","en":"She studies English every day.","accept":["She learns English every day.","Every day, she studies English.","Every day, she learns English."],"hint":"study đổi thế nào với she?"},
+    {"vi":"Anh ấy không làm việc vào buổi tối.","en":"He doesn't work in the evening.","accept":["He doesn't work in the evenings."]},
+    {"vi":"Tôi không bao giờ ngủ muộn.","en":"I never sleep late.","accept":["I never go to bed late.","I never go to sleep late."]},
+    {"vi":"Bạn có làm việc vào buổi sáng không?","en":"Do you work in the morning?","accept":["Do you work in the mornings?"]}
+  ],
+  "reading": {
+    "title":"Hoa's day","titleVi":"Một ngày của Hoa",
+    "lines":[
+      {"en":"Hoa is a nurse. She works in a hospital.","vi":"Hoa là y tá. Cô ấy làm việc ở bệnh viện."},
+      {"en":"She wakes up early, and she always eats breakfast.","vi":"Cô ấy thức dậy sớm và luôn ăn sáng."},
+      {"en":"In the evening, she studies English.","vi":"Buổi tối, cô ấy học tiếng Anh."},
+      {"en":"She doesn't watch TV, and she never drinks coffee at night.","vi":"Cô ấy không xem TV và không bao giờ uống cà phê vào ban đêm."},
+      {"en":"She sleeps at ten.","vi":"Cô ấy ngủ lúc mười giờ."}
+    ],
+    "questions":[
+      {"q":"Where does Hoa work?","options":["In a school","In a hospital","In an office"],"answer":1},
+      {"q":"What does she do in the evening?","options":["She studies English.","She watches TV.","She drinks coffee."],"answer":0},
+      {"q":"Does she eat breakfast?","options":["Yes, always.","No, never."],"answer":0}
+    ]
+  }
+}

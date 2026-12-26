@@ -1,0 +1,44 @@
+{
+  "id": "L27", "unit": "Mua sắm và ăn uống", "title": "Quần áo", "titleEn": "This is too small",
+  "words": [
+    {"id":"a1-clothes","en":"clothes","ipa":"kloʊz","pos":"danh từ","vi":"quần áo","example":{"en":"She buys new clothes every month.","vi":"Cô ấy mua quần áo mới mỗi tháng."},"tip":"Luôn số nhiều. Người bản xứ thường đọc giống close (đóng)."},
+    {"id":"a1-dress","en":"dress","ipa":"dres","pos":"danh từ","vi":"váy liền","example":{"en":"Your dress is beautiful.","vi":"Váy của bạn đẹp quá."},"tip":"dress là váy liền, skirt là chân váy."},
+    {"id":"a1-skirt","en":"skirt","ipa":"skɜːrt","pos":"danh từ","vi":"chân váy","example":{"en":"This skirt is too short.","vi":"Cái chân váy này ngắn quá."}},
+    {"id":"a1-pants","en":"pants","ipa":"pænts","pos":"danh từ","vi":"quần dài","example":{"en":"These pants are too long.","vi":"Cái quần này dài quá."},"tip":"Một cái quần vẫn là số nhiều: these pants. Người Anh nói trousers."},
+    {"id":"a1-jacket","en":"jacket","ipa":"ˈdʒækɪt","pos":"danh từ","vi":"áo khoác","example":{"en":"Take your jacket. It is cold.","vi":"Mang áo khoác đi. Trời lạnh."}},
+    {"id":"a1-hat","en":"hat","ipa":"hæt","pos":"danh từ","vi":"cái mũ","example":{"en":"He wears a hat in the sun.","vi":"Ông ấy đội mũ khi trời nắng."}},
+    {"id":"a1-shop","en":"shop","ipa":"ʃɑːp","pos":"danh từ","vi":"cửa hàng","example":{"en":"This shop sells hats.","vi":"Cửa hàng này bán mũ."},"tip":"Người Mỹ thường nói store."},
+    {"id":"a1-size","en":"size","ipa":"saɪz","pos":"danh từ","vi":"cỡ, kích cỡ","example":{"en":"What size are you?","vi":"Bạn mặc cỡ nào?"}},
+    {"id":"a1-small","en":"small","ipa":"smɔːl","pos":"tính từ","vi":"nhỏ","example":{"en":"Do you have a small size?","vi":"Bạn có cỡ nhỏ không?"}},
+    {"id":"a1-red","en":"red","ipa":"red","pos":"tính từ","vi":"đỏ","example":{"en":"She is wearing a red dress.","vi":"Cô ấy đang mặc váy đỏ."}},
+    {"id":"a1-green","en":"green","ipa":"ɡriːn","pos":"tính từ","vi":"xanh lá cây","example":{"en":"I like the green jacket.","vi":"Tôi thích cái áo khoác xanh lá."}},
+    {"id":"a1-yellow","en":"yellow","ipa":"ˈjeloʊ","pos":"tính từ","vi":"vàng (màu)","example":{"en":"My yellow hat is new.","vi":"Cái mũ vàng của tôi mới."}},
+    {"id":"a1-nice","en":"nice","ipa":"naɪs","pos":"tính từ","vi":"dễ mến, tử tế","example":{"en":"The seller is very nice.","vi":"Người bán hàng rất dễ mến."},"tip":"Khen đồ vật thì nice nghĩa là đẹp: a nice hat."},
+    {"id":"a1-sell","en":"sell","ipa":"sel","pos":"động từ","vi":"bán","example":{"en":"Do you sell shoes?","vi":"Ở đây có bán giày không?"},"tip":"Ngược nghĩa với buy."}
+  ],
+  "grammar": [
+    {"pattern":"too + tính từ","meaning":"Quá (mức cần thiết)","explain":"too mang ý chê, vượt quá mức mong muốn: This hat is too big (nên không đội được). very chỉ mức độ cao, không chê.","note":"Không khen bằng too: khen đẹp thì nói very nice hoặc so nice.","examples":[{"en":"These pants are too long for me.","vi":"Cái quần này dài quá so với tôi."},{"en":"The jacket is very nice, but it is too expensive.","vi":"Cái áo khoác rất đẹp nhưng đắt quá."}]},
+    {"pattern":"one / ones","meaning":"Cái, chiếc (thay danh từ)","explain":"Dùng one thay danh từ số ít, ones thay danh từ số nhiều để khỏi nhắc lại: this shirt or the blue one?","examples":[{"en":"I don't like this hat. I want the red one.","vi":"Tôi không thích cái mũ này. Tôi muốn cái màu đỏ."},{"en":"Those shoes are nice, but the black ones are cheaper.","vi":"Đôi giày kia đẹp, nhưng đôi đen rẻ hơn."}]}
+  ],
+  "writing": [
+    {"vi":"Cái mũ này quá nhỏ.","en":"This hat is too small."},
+    {"vi":"Tôi muốn cái màu đỏ.","en":"I want the red one.","accept":["I would like the red one."]},
+    {"vi":"Cô ấy đang mặc váy vàng.","en":"She is wearing a yellow dress.","accept":["She is wearing a yellow skirt."]},
+    {"vi":"Bạn có cỡ lớn không?","en":"Do you have a big size?","accept":["Do you have a large size?","Do you have a large?","Do you have a bigger size?","Do you have a larger size?"]}
+  ],
+  "reading": {
+    "title": "In the clothes shop", "titleVi": "Ở cửa hàng quần áo",
+    "lines": [
+      {"speaker":"Trang","en":"Hello. Do you sell jackets?","vi":"Chào anh. Ở đây có bán áo khoác không?"},
+      {"speaker":"Seller","en":"Yes. This green one is very nice.","vi":"Có ạ. Cái màu xanh lá này rất đẹp."},
+      {"speaker":"Trang","en":"It's nice, but it's too big for me.","vi":"Đẹp, nhưng to quá so với tôi."},
+      {"speaker":"Seller","en":"Here is a small one. It's the same price.","vi":"Đây là cái cỡ nhỏ. Giá bằng nhau."},
+      {"speaker":"Trang","en":"Great. I'm going to wear it now!","vi":"Tuyệt. Tôi sẽ mặc luôn bây giờ!"}
+    ],
+    "questions": [
+      {"q":"What does Trang want to buy?","options":["A hat","A dress","A jacket"],"answer":2},
+      {"q":"What is wrong with the first one?","options":["It is too big.","It is too expensive.","It is too short."],"answer":0},
+      {"q":"What color is it?","options":["Green","Red"],"answer":0}
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "L61", "unit": "Hành động và suy nghĩ", "title": "Những từ hay gặp khác", "titleEn": "Something or nothing?",
+  "words": [
+    {"id":"a1-hurry","en":"hurry","ipa":"ˈhɜːri","pos":"động từ","vi":"vội, nhanh lên","example":{"en":"Hurry up! We are late.","vi":"Nhanh lên! Mình muộn rồi."},"tip":"in a hurry: đang vội."},
+    {"id":"a1-excuse","en":"excuse","ipa":"ɪkˈskjuːz","pos":"động từ","vi":"thứ lỗi, bỏ qua","example":{"en":"Excuse me, where is the bank?","vi":"Xin lỗi, ngân hàng ở đâu ạ?"},"tip":"Excuse me để gọi hoặc hỏi ai, sorry để nhận lỗi. Không nghe rõ thì nói Pardon?"},
+    {"id":"a1-pleasure","en":"pleasure","ipa":"ˈpleʒər","pos":"danh từ","vi":"niềm hân hạnh","example":{"en":"It was a pleasure to meet you.","vi":"Rất hân hạnh được gặp bạn."},"tip":"s đọc là /ʒ/."},
+    {"id":"a1-period","en":"period","ipa":"ˈpɪriəd","pos":"danh từ","vi":"giai đoạn, tiết học","example":{"en":"I have math in the first period.","vi":"Tôi học toán tiết đầu."},"tip":"Ở Mỹ, period còn là dấu chấm câu."},
+    {"id":"a1-design","en":"design","ipa":"dɪˈzaɪn","pos":"danh từ","vi":"thiết kế","example":{"en":"I like the design of this chair.","vi":"Tôi thích thiết kế của cái ghế này."},"tip":"g câm."},
+    {"id":"a1-case","en":"case","ipa":"keɪs","pos":"danh từ","vi":"hộp đựng, trường hợp","example":{"en":"My glasses are in the case.","vi":"Kính của tôi ở trong hộp đựng."},"tip":"in this case: trong trường hợp này."},
+    {"id":"a1-cover","en":"cover","ipa":"ˈkʌvər","pos":"danh từ","vi":"bìa, vỏ bọc","example":{"en":"The cover of this book is red.","vi":"Bìa quyển sách này màu đỏ."}},
+    {"id":"a1-front","en":"front","ipa":"frʌnt","pos":"danh từ","vi":"phía trước","example":{"en":"I like to sit at the front.","vi":"Tôi thích ngồi phía trước."}},
+    {"id":"a1-row","en":"row","ipa":"roʊ","pos":"danh từ","vi":"hàng (ghế, cây)","example":{"en":"Our seats are in row five.","vi":"Ghế của chúng ta ở hàng năm."}},
+    {"id":"a1-spot","en":"spot","ipa":"spɑːt","pos":"danh từ","vi":"chỗ, đốm","example":{"en":"This is my favorite spot.","vi":"Đây là chỗ tôi thích nhất."}},
+    {"id":"a1-sight","en":"sight","ipa":"saɪt","pos":"danh từ","vi":"cảnh tượng, thị giác","example":{"en":"The mountains are a beautiful sight.","vi":"Những ngọn núi là một cảnh đẹp."},"tip":"gh câm. Đọc giống site."},
+    {"id":"a1-sum","en":"sum","ipa":"sʌm","pos":"danh từ","vi":"tổng, phép tính","example":{"en":"The sum of two and three is five.","vi":"Tổng của hai và ba là năm."},"tip":"Đọc giống some."},
+    {"id":"a1-else","en":"else","ipa":"els","pos":"trạng từ","vi":"khác, nữa","example":{"en":"Do you want anything else?","vi":"Bạn muốn gì khác nữa không?"},"tip":"Đứng sau something, anything, who, what: What else?"},
+    {"id":"a1-past","en":"past","ipa":"pæst","pos":"danh từ","vi":"quá khứ","example":{"en":"Don't think about the past.","vi":"Đừng nghĩ về quá khứ."}},
+    {"id":"a1-merry","en":"merry","ipa":"ˈmeri","pos":"tính từ","vi":"vui vẻ (lời chúc)","example":{"en":"Merry Christmas!","vi":"Giáng sinh vui vẻ!"},"tip":"Hầu như chỉ dùng với Christmas."},
+    {"id":"a1-vote","en":"vote","ipa":"voʊt","pos":"động từ","vi":"bỏ phiếu","example":{"en":"We voted for a new leader.","vi":"Chúng tôi bỏ phiếu chọn trưởng nhóm mới."},"tip":"vote for + người hoặc điều mình chọn."}
+  ],
+  "grammar": [
+    {"pattern":"something, anything, nothing","meaning":"Cái gì đó, bất cứ cái gì, không gì cả","explain":"some- dùng trong câu khẳng định, any- trong câu hỏi và phủ định, no- mang nghĩa phủ định sẵn. Chỉ người thêm -one hoặc -body, chỉ nơi thêm -where.","note":"Tính từ đứng sau: something new, không nói new something. Các từ này là số ít: Everyone is here.","examples":[{"en":"I want something cold.","vi":"Tôi muốn thứ gì đó lạnh."},{"en":"Is anyone at home?","vi":"Có ai ở nhà không?"},{"en":"There is nothing in the box.","vi":"Trong hộp không có gì."}]}
+  ],
+  "writing": [
+    {"vi":"Bạn muốn gì khác nữa không?","en":"Do you want anything else?","accept":["Do you want something else?","Would you like anything else?","Would you like something else?"]},
+    {"vi":"Nhanh lên! Chúng ta muộn rồi.","en":"Hurry up! We are late.","accept":["Hurry! We are late."]},
+    {"vi":"Trong hộp không có gì.","en":"There is nothing in the box.","accept":["There isn't anything in the box."]},
+    {"vi":"Tôi thích ngồi phía trước.","en":"I like to sit at the front.","accept":["I like sitting at the front.","I like to sit in the front.","I like sitting in the front.","I like to sit in front."]}
+  ],
+  "reading": {
+    "title": "You finished A1!", "titleVi": "Bạn đã học xong A1!",
+    "lines": [
+      {"en":"In the past, you knew only a few English words.","vi":"Trước đây, bạn chỉ biết vài từ tiếng Anh."},
+      {"en":"Now you can talk about your family, your job, and your dreams.","vi":"Giờ bạn có thể nói về gia đình, công việc và ước mơ."},
+      {"en":"Is there anything else to learn? Of course!","vi":"Còn gì khác để học không? Tất nhiên rồi!"},
+      {"en":"But don't hurry. Review a little every day.","vi":"Nhưng đừng vội. Hãy ôn một chút mỗi ngày."},
+      {"en":"And when you feel tired, try one more.","vi":"Và khi thấy mệt, hãy thử thêm một lần nữa."}
+    ],
+    "questions": [
+      {"q":"What can you talk about now?","options":["Only food","Family, job, and dreams","Nothing"],"answer":1},
+      {"q":"What should you do every day?","options":["Review a little","Learn a hundred words","Hurry"],"answer":0},
+      {"q":"What should you do when you feel tired?","options":["Stop","Try one more"],"answer":1}
+    ]
+  }
+}

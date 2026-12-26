@@ -1,0 +1,45 @@
+{
+  "id": "L47", "unit": "Thiên nhiên và động vật (2)", "title": "Động vật (2)", "titleEn": "As big as a lion",
+  "words": [
+    {"id":"a1-bear","en":"bear","ipa":"ber","pos":"danh từ","vi":"con gấu","example":{"en":"The bear is eating fish.","vi":"Con gấu đang ăn cá."}},
+    {"id":"a1-lion","en":"lion","ipa":"ˈlaɪən","pos":"danh từ","vi":"sư tử","example":{"en":"The lion is sleeping under a tree.","vi":"Sư tử đang ngủ dưới gốc cây."}},
+    {"id":"a1-rabbit","en":"rabbit","ipa":"ˈræbət","pos":"danh từ","vi":"con thỏ","example":{"en":"My rabbit eats carrots.","vi":"Con thỏ của tôi ăn cà rốt."}},
+    {"id":"a1-sheep","en":"sheep","ipa":"ʃiːp","pos":"danh từ","vi":"con cừu","example":{"en":"There are fifty sheep on the farm.","vi":"Nông trại có năm mươi con cừu."},"tip":"Số nhiều vẫn là sheep."},
+    {"id":"a1-frog","en":"frog","ipa":"frɑːɡ","pos":"danh từ","vi":"con ếch","example":{"en":"A frog can jump very far.","vi":"Ếch nhảy được rất xa."}},
+    {"id":"a1-snake","en":"snake","ipa":"sneɪk","pos":"danh từ","vi":"con rắn","example":{"en":"She is afraid of snakes.","vi":"Cô ấy sợ rắn."}},
+    {"id":"a1-rat","en":"rat","ipa":"ræt","pos":"danh từ","vi":"chuột cống","example":{"en":"There is a rat in the garbage!","vi":"Có con chuột cống trong đống rác!"},"tip":"rat to hơn mouse."},
+    {"id":"a1-bee","en":"bee","ipa":"biː","pos":"danh từ","vi":"con ong","example":{"en":"Bees love flowers.","vi":"Ong thích hoa."}},
+    {"id":"a1-butterfly","en":"butterfly","ipa":"ˈbʌtərflaɪ","pos":"danh từ","vi":"con bướm","example":{"en":"A yellow butterfly is on the leaf.","vi":"Có con bướm vàng trên chiếc lá."},"tip":"Số nhiều: butterflies."},
+    {"id":"a1-pet","en":"pet","ipa":"pet","pos":"danh từ","vi":"thú cưng","example":{"en":"Do you have a pet?","vi":"Bạn có nuôi thú cưng không?"}},
+    {"id":"a1-feed","en":"feed","ipa":"fiːd","pos":"động từ","vi":"cho ăn","example":{"en":"I feed my cat twice a day.","vi":"Tôi cho mèo ăn hai lần một ngày."},"tip":"Quá khứ: fed."},
+    {"id":"a1-catch","en":"catch","ipa":"kætʃ","pos":"động từ","vi":"bắt, bắt kịp","example":{"en":"My cat can catch mice.","vi":"Mèo của tôi biết bắt chuột."},"tip":"Quá khứ: caught. catch the bus là bắt kịp xe buýt."},
+    {"id":"a1-hide","en":"hide","ipa":"haɪd","pos":"động từ","vi":"trốn, giấu","example":{"en":"The rabbit is hiding in the grass.","vi":"Con thỏ đang trốn trong bụi cỏ."},"tip":"Quá khứ: hid."},
+    {"id":"a1-kill","en":"kill","ipa":"kɪl","pos":"động từ","vi":"giết","example":{"en":"Don't kill the spider!","vi":"Đừng giết con nhện!"}},
+    {"id":"a1-hole","en":"hole","ipa":"hoʊl","pos":"danh từ","vi":"cái lỗ","example":{"en":"The mouse lives in that hole.","vi":"Con chuột sống trong cái lỗ kia."},"tip":"Đọc giống whole."},
+    {"id":"a1-grow","en":"grow","ipa":"ɡroʊ","pos":"động từ","vi":"lớn lên, trồng","example":{"en":"Puppies grow very fast.","vi":"Chó con lớn rất nhanh."},"tip":"Quá khứ: grew."}
+  ],
+  "grammar": [
+    {"pattern":"as … as","meaning":"Bằng nhau","explain":"as + tính từ + as: bằng, như. Tính từ giữ nguyên, không thêm -er. Phủ định not as … as nghĩa là không bằng.","examples":[{"en":"My dog is as big as a bear.","vi":"Con chó của tôi to bằng con gấu."},{"en":"A cat is not as fast as a rabbit.","vi":"Mèo không nhanh bằng thỏ."},{"en":"Are lions as strong as tigers?","vi":"Sư tử có khoẻ bằng hổ không?"}]}
+  ],
+  "writing": [
+    {"vi":"Bạn có nuôi thú cưng không?","en":"Do you have a pet?","accept":["Do you have any pets?","Do you have pets?"]},
+    {"vi":"Con chó của tôi to bằng con cừu.","en":"My dog is as big as a sheep.","accept":["My dog is as large as a sheep."],"hint":"as … as"},
+    {"vi":"Cô ấy sợ rắn.","en":"She is afraid of snakes.","accept":["She is scared of snakes."]},
+    {"vi":"Tôi cho mèo ăn mỗi sáng.","en":"I feed my cat every morning.","accept":["I feed the cat every morning.","Every morning, I feed my cat."]}
+  ],
+  "reading": {
+    "title": "Grandpa's farm", "titleVi": "Nông trại của ông",
+    "lines": [
+      {"en":"My grandfather has a small farm with ten sheep.","vi":"Ông tôi có một nông trại nhỏ với mười con cừu."},
+      {"en":"I feed the rabbits every morning.","vi":"Sáng nào tôi cũng cho thỏ ăn."},
+      {"en":"His dog is as big as a sheep, but it is afraid of frogs.","vi":"Con chó của ông to bằng con cừu nhưng lại sợ ếch."},
+      {"en":"When it sees a frog, it hides behind my grandfather.","vi":"Hễ thấy ếch là nó trốn sau lưng ông."},
+      {"en":"The cat catches rats at night and sleeps all day.","vi":"Con mèo bắt chuột ban đêm và ngủ cả ngày."}
+    ],
+    "questions": [
+      {"q":"How many sheep are there?","options":["Two","Ten","Twelve"],"answer":1},
+      {"q":"What is the dog afraid of?","options":["Rats","Rabbits","Frogs"],"answer":2},
+      {"q":"What does the cat do at night?","options":["It catches rats.","It sleeps."],"answer":0}
+    ]
+  }
+}

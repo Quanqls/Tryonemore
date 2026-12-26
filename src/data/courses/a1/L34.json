@@ -1,0 +1,45 @@
+{
+  "id": "L34", "unit": "Người thân và bạn bè", "title": "Làm quen bạn mới", "titleEn": "Let me introduce my friend",
+  "words": [
+    {"id":"a1-boyfriend","en":"boyfriend","ipa":"ˈbɔɪfrend","pos":"danh từ","vi":"bạn trai","example":{"en":"Her boyfriend plays the guitar.","vi":"Bạn trai cô ấy chơi ghi-ta."},"tip":"Chỉ người yêu. Bạn là nam bình thường thì nói a friend."},
+    {"id":"a1-girlfriend","en":"girlfriend","ipa":"ˈɡɜːrlfrend","pos":"danh từ","vi":"bạn gái","example":{"en":"He is having lunch with his girlfriend.","vi":"Anh ấy đang ăn trưa với bạn gái."}},
+    {"id":"a1-classmate","en":"classmate","ipa":"ˈklæsmeɪt","pos":"danh từ","vi":"bạn cùng lớp","example":{"en":"My classmates are friendly.","vi":"Các bạn cùng lớp của tôi thân thiện."}},
+    {"id":"a1-partner","en":"partner","ipa":"ˈpɑːrtnər","pos":"danh từ","vi":"bạn cùng làm, đối tác","example":{"en":"Talk to your partner in English.","vi":"Hãy nói chuyện với bạn cùng cặp bằng tiếng Anh."}},
+    {"id":"a1-group","en":"group","ipa":"ɡruːp","pos":"danh từ","vi":"nhóm","example":{"en":"Work in groups of four.","vi":"Hãy làm việc theo nhóm bốn người."}},
+    {"id":"a1-club","en":"club","ipa":"klʌb","pos":"danh từ","vi":"câu lạc bộ","example":{"en":"I am in the English club.","vi":"Tôi ở trong câu lạc bộ tiếng Anh."}},
+    {"id":"a1-guest","en":"guest","ipa":"ɡest","pos":"danh từ","vi":"khách mời","example":{"en":"We have guests tonight.","vi":"Tối nay nhà có khách."},"tip":"u câm. Đọc giống guessed."},
+    {"id":"a1-foreigner","en":"foreigner","ipa":"ˈfɔːrənər","pos":"danh từ","vi":"người nước ngoài","example":{"en":"Many foreigners visit Hoi An.","vi":"Nhiều người nước ngoài đến thăm Hội An."},"tip":"g câm: /ˈfɔːrənər/."},
+    {"id":"a1-nationality","en":"nationality","ipa":"ˌnæʃəˈnæləti","pos":"danh từ","vi":"quốc tịch","example":{"en":"What is your nationality?","vi":"Quốc tịch của bạn là gì?"}},
+    {"id":"a1-last-name","en":"last name","ipa":"læst neɪm","pos":"danh từ","vi":"họ (trong tên)","example":{"en":"My last name is Nguyen.","vi":"Họ của tôi là Nguyễn."},"tip":"Tên người Việt viết họ trước, tiếng Anh viết họ sau: first name + last name."},
+    {"id":"a1-hometown","en":"hometown","ipa":"ˈhoʊmtaʊn","pos":"danh từ","vi":"quê hương","example":{"en":"My hometown is near the sea.","vi":"Quê tôi ở gần biển."}},
+    {"id":"a1-introduce","en":"introduce","ipa":"ˌɪntrəˈduːs","pos":"động từ","vi":"giới thiệu","example":{"en":"Let me introduce my friend.","vi":"Để tôi giới thiệu bạn tôi."},"tip":"Giới thiệu với ai phải có to: introduce me to her."},
+    {"id":"a1-greet","en":"greet","ipa":"ɡriːt","pos":"động từ","vi":"chào đón","example":{"en":"She greets every guest with a smile.","vi":"Cô ấy chào đón từng vị khách bằng nụ cười."}},
+    {"id":"a1-join","en":"join","ipa":"dʒɔɪn","pos":"động từ","vi":"tham gia","example":{"en":"Do you want to join us?","vi":"Bạn có muốn tham gia với chúng tôi không?"},"tip":"Không có to hay in: join a club."},
+    {"id":"a1-miss","en":"miss","ipa":"mɪs","pos":"động từ","vi":"nhớ nhung, lỡ","example":{"en":"I miss my family.","vi":"Tôi nhớ gia đình."},"tip":"Miss viết hoa trước họ là cách gọi cô gái chưa chồng: Miss Lan."},
+    {"id":"a1-kiss","en":"kiss","ipa":"kɪs","pos":"động từ","vi":"hôn","example":{"en":"She kisses her son every morning.","vi":"Cô ấy hôn con trai mỗi sáng."}}
+  ],
+  "grammar": [
+    {"pattern":"This is … / Let me introduce …","meaning":"Giới thiệu người khác","explain":"Giới thiệu bằng This is + tên, không dùng He is hay She is. Trang trọng hơn: Let me introduce… Gọi lịch sự: Mr. (ông), Mrs. (bà đã có chồng), Ms. (phụ nữ nói chung) + họ.","note":"Trong tiếng Anh không nói Teacher Lan. Hãy gọi Ms. Lan hoặc tên.","examples":[{"en":"Mom, this is my classmate, Ben.","vi":"Mẹ ơi, đây là Ben, bạn cùng lớp con."},{"en":"Let me introduce Mr. Brown.","vi":"Xin giới thiệu ông Brown."},{"en":"Nice to meet you, Mrs. Hoa.","vi":"Rất vui được gặp bà, bà Hoa."}]}
+  ],
+  "writing": [
+    {"vi":"Để tôi giới thiệu bạn tôi.","en":"Let me introduce my friend."},
+    {"vi":"Quê bạn ở đâu?","en":"Where is your hometown?","accept":["What is your hometown?"]},
+    {"vi":"Tôi nhớ gia đình tôi.","en":"I miss my family.","hint":"Nhớ nhung, không phải nhớ ra."},
+    {"vi":"Bạn có muốn tham gia với chúng tôi không?","en":"Do you want to join us?","accept":["Would you like to join us?"]}
+  ],
+  "reading": {
+    "title": "The English club", "titleVi": "Câu lạc bộ tiếng Anh",
+    "lines": [
+      {"speaker":"Vinh","en":"Welcome! Let me introduce our group. This is Sofia.","vi":"Chào mừng bạn! Để mình giới thiệu nhóm. Đây là Sofia."},
+      {"speaker":"Tam","en":"Hi, Sofia. What is your nationality?","vi":"Chào Sofia. Bạn là người nước nào?"},
+      {"speaker":"Sofia","en":"I'm from Spain, but my boyfriend is Vietnamese.","vi":"Mình đến từ Tây Ban Nha, nhưng bạn trai mình là người Việt."},
+      {"speaker":"Tam","en":"Do you miss your hometown?","vi":"Bạn có nhớ quê không?"},
+      {"speaker":"Sofia","en":"Sometimes. But my classmates here are like a family.","vi":"Thỉnh thoảng. Nhưng các bạn cùng lớp ở đây như gia đình vậy."}
+    ],
+    "questions": [
+      {"q":"Where is Sofia from?","options":["Vietnam","Spain","France"],"answer":1},
+      {"q":"Who is Vietnamese?","options":["Sofia's boyfriend","Sofia's mother","Sofia's teacher"],"answer":0},
+      {"q":"Does Sofia miss her hometown?","options":["Yes, sometimes.","No, never."],"answer":0}
+    ]
+  }
+}

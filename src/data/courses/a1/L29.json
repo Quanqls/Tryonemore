@@ -1,0 +1,44 @@
+{
+  "id": "L29", "unit": "Công việc và quá khứ", "title": "Hôm qua ở đâu?", "titleEn": "Where were you?",
+  "words": [
+    {"id":"a1-yesterday","en":"yesterday","ipa":"ˈjestərdeɪ","pos":"trạng từ","vi":"hôm qua","example":{"en":"It was cold yesterday.","vi":"Hôm qua trời lạnh."}},
+    {"id":"a1-ago","en":"ago","ipa":"əˈɡoʊ","pos":"trạng từ","vi":"cách đây","example":{"en":"He was here two hours ago.","vi":"Anh ấy ở đây hai tiếng trước."},"tip":"Đứng sau khoảng thời gian: two days ago, không nói ago two days."},
+    {"id":"a1-last","en":"last","ipa":"læst","pos":"tính từ","vi":"vừa rồi, cuối cùng","example":{"en":"We were in Hue last week.","vi":"Tuần trước chúng tôi ở Huế."},"tip":"last week, last year không có giới từ in hay on."},
+    {"id":"a1-before","en":"before","ipa":"bɪˈfɔːr","pos":"trạng từ","vi":"trước đó","example":{"en":"I was a teacher before.","vi":"Trước đó tôi là giáo viên."}},
+    {"id":"a1-again","en":"again","ipa":"əˈɡen","pos":"trạng từ","vi":"lại, lần nữa","example":{"en":"Can you say that again?","vi":"Bạn nói lại lần nữa được không?"}},
+    {"id":"a1-here","en":"here","ipa":"hɪr","pos":"trạng từ","vi":"ở đây","example":{"en":"Is anyone here?","vi":"Có ai ở đây không?"},"tip":"Đọc giống hear (nghe thấy)."},
+    {"id":"a1-there","en":"there","ipa":"ðer","pos":"trạng từ","vi":"ở đó","example":{"en":"My keys were there yesterday.","vi":"Hôm qua chìa khoá của tôi còn ở đó."}},
+    {"id":"a1-home","en":"home","ipa":"hoʊm","pos":"danh từ","vi":"nhà, tổ ấm","example":{"en":"Were you at home last night?","vi":"Tối qua bạn có ở nhà không?"},"tip":"at home (ở nhà), go home (về nhà, không có to)."},
+    {"id":"a1-alone","en":"alone","ipa":"əˈloʊn","pos":"trạng từ","vi":"một mình","example":{"en":"She was alone in the house.","vi":"Cô ấy ở nhà một mình."}},
+    {"id":"a1-restaurant","en":"restaurant","ipa":"ˈrestrɑːnt","pos":"danh từ","vi":"nhà hàng","example":{"en":"The restaurant was full.","vi":"Nhà hàng kín chỗ."}},
+    {"id":"a1-library","en":"library","ipa":"ˈlaɪbreri","pos":"danh từ","vi":"thư viện","example":{"en":"I was at the library all day.","vi":"Tôi ở thư viện cả ngày."}},
+    {"id":"a1-museum","en":"museum","ipa":"mjuˈziːəm","pos":"danh từ","vi":"bảo tàng","example":{"en":"The museum was very quiet.","vi":"Bảo tàng rất yên tĩnh."},"tip":"Trọng âm ở âm tiết hai: mu-SE-um."},
+    {"id":"a1-full","en":"full","ipa":"fʊl","pos":"tính từ","vi":"đầy, no","example":{"en":"I am full, thank you.","vi":"Tôi no rồi, cảm ơn."}},
+    {"id":"a1-wonderful","en":"wonderful","ipa":"ˈwʌndərfəl","pos":"tính từ","vi":"tuyệt vời","example":{"en":"The trip was wonderful.","vi":"Chuyến đi thật tuyệt vời."}}
+  ],
+  "grammar": [
+    {"pattern":"was / were","meaning":"Quá khứ của to be","explain":"I, he, she, it dùng was. You, we, they dùng were. Phủ định: wasn't, weren't. Câu hỏi đưa was, were lên trước.","note":"Tiếng Việt dùng \"đã\" hoặc chỉ cần \"hôm qua\". Tiếng Anh bắt buộc phải đổi động từ.","examples":[{"en":"I was at home yesterday.","vi":"Hôm qua tôi ở nhà."},{"en":"They weren't tired.","vi":"Họ đã không mệt."},{"en":"Where were you last night?","vi":"Tối qua bạn ở đâu?"}]},
+    {"pattern":"There was / There were","meaning":"Đã có …","explain":"Quá khứ của there is, there are. There was + số ít hoặc không đếm được, there were + số nhiều.","examples":[{"en":"There was a party last night.","vi":"Tối qua có một bữa tiệc."},{"en":"There were many people in the park.","vi":"Trong công viên có nhiều người."}]}
+  ],
+  "writing": [
+    {"vi":"Hôm qua bạn ở đâu?","en":"Where were you yesterday?"},
+    {"vi":"Tôi đã ở nhà tối qua.","en":"I was at home last night.","accept":["I was home last night.","Last night, I was at home.","I stayed at home last night.","I stayed home last night."]},
+    {"vi":"Đã có nhiều người ở nhà hàng.","en":"There were many people at the restaurant.","accept":["There were many people in the restaurant.","There were a lot of people at the restaurant.","There were a lot of people in the restaurant."],"hint":"Chuyện đã qua, people là số nhiều."},
+    {"vi":"Họ đã không ở đây hôm qua.","en":"They weren't here yesterday.","accept":["Yesterday, they weren't here."]}
+  ],
+  "reading": {
+    "title": "Where were you?", "titleVi": "Cậu đã ở đâu?",
+    "lines": [
+      {"speaker":"Jane","en":"Where were you last night? I was worried.","vi":"Tối qua cậu ở đâu? Mình lo lắm."},
+      {"speaker":"Quan","en":"Sorry! I was at a restaurant with my family.","vi":"Xin lỗi! Mình ở nhà hàng với gia đình."},
+      {"speaker":"Jane","en":"Was the food good?","vi":"Đồ ăn có ngon không?"},
+      {"speaker":"Quan","en":"It was wonderful, but there were too many people.","vi":"Tuyệt vời, nhưng đông người quá."},
+      {"speaker":"Jane","en":"I was at home alone with my cat again!","vi":"Mình thì lại ở nhà một mình với con mèo!"}
+    ],
+    "questions": [
+      {"q":"Where was Quan last night?","options":["At home","At a restaurant","At the library"],"answer":1},
+      {"q":"How was the food?","options":["Wonderful","Bad","Cold"],"answer":0},
+      {"q":"Who was with Jane?","options":["Her family","Her cat"],"answer":1}
+    ]
+  }
+}

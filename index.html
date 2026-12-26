@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Học tiếng Anh từ A1 cho người Việt: từ vựng có phiên âm, ngữ pháp, viết câu, đọc, nghe chép và ôn tập ngắt quãng." />
+    <title>TryOneMore – Học tiếng Anh mỗi ngày</title>
+    <!-- Đặt chủ đề đã lưu trước khi app tải để không nháy sáng -->
+    <script>
+      try {
+        var t = JSON.parse(localStorage.getItem('tom_theme') || 'null')
+        if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', t)
+      } catch (e) {}
+    </script>
+    <!-- Noto Sans: phiên âm IPA -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

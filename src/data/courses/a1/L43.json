@@ -1,0 +1,45 @@
+{
+  "id": "L43", "unit": "Thành phố và đi lại (2)", "title": "Địa điểm (2)", "titleEn": "There is a temple near here",
+  "words": [
+    {"id":"a1-town","en":"town","ipa":"taʊn","pos":"danh từ","vi":"thị trấn","example":{"en":"I live in a small town.","vi":"Tôi sống ở một thị trấn nhỏ."}},
+    {"id":"a1-place","en":"place","ipa":"pleɪs","pos":"danh từ","vi":"địa điểm, nơi","example":{"en":"This is a good place to read.","vi":"Đây là nơi thích hợp để đọc sách."}},
+    {"id":"a1-building","en":"building","ipa":"ˈbɪldɪŋ","pos":"danh từ","vi":"toà nhà","example":{"en":"My office is in that tall building.","vi":"Văn phòng tôi ở toà nhà cao kia."},"tip":"u câm: /ˈbɪldɪŋ/."},
+    {"id":"a1-bank","en":"bank","ipa":"bæŋk","pos":"danh từ","vi":"ngân hàng","example":{"en":"The bank closes at four.","vi":"Ngân hàng đóng cửa lúc bốn giờ."},"tip":"bank còn là bờ sông."},
+    {"id":"a1-church","en":"church","ipa":"tʃɜːrtʃ","pos":"danh từ","vi":"nhà thờ","example":{"en":"The church is very old.","vi":"Nhà thờ này rất cổ."}},
+    {"id":"a1-temple","en":"temple","ipa":"ˈtempəl","pos":"danh từ","vi":"đền, chùa","example":{"en":"Many people visit this temple.","vi":"Nhiều người đến thăm ngôi chùa này."}},
+    {"id":"a1-palace","en":"palace","ipa":"ˈpæləs","pos":"danh từ","vi":"cung điện","example":{"en":"The king lived in this palace.","vi":"Nhà vua từng sống trong cung điện này."}},
+    {"id":"a1-tower","en":"tower","ipa":"ˈtaʊər","pos":"danh từ","vi":"toà tháp","example":{"en":"You can see the city from the tower.","vi":"Bạn có thể ngắm thành phố từ toà tháp."}},
+    {"id":"a1-college","en":"college","ipa":"ˈkɑːlɪdʒ","pos":"danh từ","vi":"trường cao đẳng, đại học","example":{"en":"My brother is in college.","vi":"Anh trai tôi đang học đại học."}},
+    {"id":"a1-theater","en":"theater","ipa":"ˈθiːətər","pos":"danh từ","vi":"nhà hát, rạp","example":{"en":"The theater is next to the park.","vi":"Nhà hát ở cạnh công viên."},"tip":"Rạp phim ở Mỹ là movie theater, ở Anh là cinema."},
+    {"id":"a1-block","en":"block","ipa":"blɑːk","pos":"danh từ","vi":"dãy nhà, khối","example":{"en":"Walk two blocks and turn left.","vi":"Đi bộ qua hai dãy nhà rồi rẽ trái."}},
+    {"id":"a1-bar","en":"bar","ipa":"bɑːr","pos":"danh từ","vi":"quán rượu, quầy bar","example":{"en":"They met in a bar.","vi":"Họ gặp nhau ở một quán bar."}},
+    {"id":"a1-farm","en":"farm","ipa":"fɑːrm","pos":"danh từ","vi":"nông trại","example":{"en":"There are cows on the farm.","vi":"Trong nông trại có bò."},"tip":"on the farm, không nói in the farm."},
+    {"id":"a1-camp","en":"camp","ipa":"kæmp","pos":"danh từ","vi":"trại, khu cắm trại","example":{"en":"The kids are at summer camp.","vi":"Bọn trẻ đang ở trại hè."}},
+    {"id":"a1-sign","en":"sign","ipa":"saɪn","pos":"danh từ","vi":"biển báo","example":{"en":"The sign says \"No smoking\".","vi":"Biển báo ghi \"Cấm hút thuốc\"."},"tip":"g câm."},
+    {"id":"a1-site","en":"site","ipa":"saɪt","pos":"danh từ","vi":"địa điểm (công trình, di tích)","example":{"en":"This is a famous historical site.","vi":"Đây là một di tích lịch sử nổi tiếng."},"tip":"Đọc giống sight."}
+  ],
+  "grammar": [
+    {"pattern":"next to / across from / in front of","meaning":"Chỉ đường bằng vị trí","explain":"next to: sát cạnh. across from: đối diện, bên kia đường. in front of: ngay phía trước. on the corner of: ở góc phố.","note":"in front of (trước mặt, cùng phía) khác across from (bên kia đường).","examples":[{"en":"The bank is across from the church.","vi":"Ngân hàng ở đối diện nhà thờ."},{"en":"There is a tree in front of the temple.","vi":"Có một cái cây trước ngôi chùa."},{"en":"The bar is next to the theater.","vi":"Quán bar ở cạnh nhà hát."}]}
+  ],
+  "writing": [
+    {"vi":"Ngân hàng ở cạnh nhà thờ.","en":"The bank is next to the church.","accept":["The bank is beside the church."]},
+    {"vi":"Tôi sống ở một thị trấn nhỏ.","en":"I live in a small town."},
+    {"vi":"Có một cái cây trước toà nhà.","en":"There is a tree in front of the building."},
+    {"vi":"Ngân hàng đóng cửa lúc bốn giờ.","en":"The bank closes at four.","accept":["The bank closes at four o'clock.","The bank closes at 4."],"hint":"Chủ ngữ là it nên động từ thêm s."}
+  ],
+  "reading": {
+    "title": "My little town", "titleVi": "Thị trấn nhỏ của tôi",
+    "lines": [
+      {"en":"I live in a quiet town near the mountains.","vi":"Tôi sống ở một thị trấn yên tĩnh gần núi."},
+      {"en":"There is an old temple across from my house.","vi":"Có một ngôi chùa cổ đối diện nhà tôi."},
+      {"en":"The bank, the bookstore, and the theater are on one street.","vi":"Ngân hàng, hiệu sách và nhà hát nằm trên cùng một con phố."},
+      {"en":"The tallest building has only four floors!","vi":"Toà nhà cao nhất chỉ có bốn tầng!"},
+      {"en":"My uncle's farm is two kilometers from the town.","vi":"Nông trại của chú tôi cách thị trấn hai cây số."}
+    ],
+    "questions": [
+      {"q":"What is across from the writer's house?","options":["A bank","A temple","A theater"],"answer":1},
+      {"q":"How many floors does the tallest building have?","options":["Four","Fourteen","Forty"],"answer":0},
+      {"q":"Who has a farm?","options":["The writer","The writer's uncle"],"answer":1}
+    ]
+  }
+}

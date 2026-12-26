@@ -1,0 +1,45 @@
+{
+  "id": "L54", "unit": "Học tập và công việc (2)", "title": "Công việc (2)", "titleEn": "I want to be a scientist",
+  "words": [
+    {"id":"a1-business","en":"business","ipa":"ˈbɪznəs","pos":"danh từ","vi":"kinh doanh, doanh nghiệp","example":{"en":"My parents have a small business.","vi":"Bố mẹ tôi có một doanh nghiệp nhỏ."},"tip":"Chữ i câm: /ˈbɪznəs/."},
+    {"id":"a1-worker","en":"worker","ipa":"ˈwɜːrkər","pos":"danh từ","vi":"công nhân, người lao động","example":{"en":"The factory has ninety workers.","vi":"Nhà máy có chín mươi công nhân."}},
+    {"id":"a1-scientist","en":"scientist","ipa":"ˈsaɪəntɪst","pos":"danh từ","vi":"nhà khoa học","example":{"en":"She is a famous scientist.","vi":"Bà ấy là nhà khoa học nổi tiếng."}},
+    {"id":"a1-officer","en":"officer","ipa":"ˈɔːfəsər","pos":"danh từ","vi":"sĩ quan, cảnh sát","example":{"en":"Ask the police officer for help.","vi":"Nhờ anh cảnh sát giúp đi."},"tip":"cop là cách gọi cảnh sát thân mật."},
+    {"id":"a1-sailor","en":"sailor","ipa":"ˈseɪlər","pos":"danh từ","vi":"thuỷ thủ","example":{"en":"The sailor lived on a ship for a year.","vi":"Người thuỷ thủ sống trên tàu một năm."}},
+    {"id":"a1-leader","en":"leader","ipa":"ˈliːdər","pos":"danh từ","vi":"người lãnh đạo","example":{"en":"A good leader listens to people.","vi":"Người lãnh đạo giỏi biết lắng nghe."}},
+    {"id":"a1-role","en":"role","ipa":"roʊl","pos":"danh từ","vi":"vai trò, vai diễn","example":{"en":"What is your role in the team?","vi":"Vai trò của bạn trong đội là gì?"}},
+    {"id":"a1-skill","en":"skill","ipa":"skɪl","pos":"danh từ","vi":"kỹ năng","example":{"en":"Speaking is an important skill.","vi":"Nói là một kỹ năng quan trọng."}},
+    {"id":"a1-interview","en":"interview","ipa":"ˈɪntərvjuː","pos":"danh từ","vi":"buổi phỏng vấn","example":{"en":"I have a job interview tomorrow.","vi":"Ngày mai tôi có buổi phỏng vấn xin việc."}},
+    {"id":"a1-information","en":"information","ipa":"ˌɪnfərˈmeɪʃən","pos":"danh từ","vi":"thông tin","example":{"en":"I need more information.","vi":"Tôi cần thêm thông tin."},"tip":"Không đếm được: không nói informations."},
+    {"id":"a1-problem","en":"problem","ipa":"ˈprɑːbləm","pos":"danh từ","vi":"vấn đề","example":{"en":"We have a small problem.","vi":"Chúng ta có một vấn đề nhỏ."},"tip":"No problem: không sao đâu."},
+    {"id":"a1-solve","en":"solve","ipa":"sɑːlv","pos":"động từ","vi":"giải quyết","example":{"en":"He can solve this problem.","vi":"Anh ấy giải quyết được vấn đề này."}},
+    {"id":"a1-focus","en":"focus","ipa":"ˈfoʊkəs","pos":"động từ","vi":"tập trung","example":{"en":"Focus on your work.","vi":"Hãy tập trung vào công việc."},"tip":"focus on + việc."},
+    {"id":"a1-speech","en":"speech","ipa":"spiːtʃ","pos":"danh từ","vi":"bài phát biểu","example":{"en":"Her speech was very good.","vi":"Bài phát biểu của cô ấy rất hay."}},
+    {"id":"a1-survey","en":"survey","ipa":"ˈsɜːrveɪ","pos":"danh từ","vi":"cuộc khảo sát","example":{"en":"We did a survey of fifty students.","vi":"Chúng tôi khảo sát năm mươi học sinh."}},
+    {"id":"a1-action","en":"action","ipa":"ˈækʃən","pos":"danh từ","vi":"hành động","example":{"en":"We need action, not words.","vi":"Chúng ta cần hành động, không phải lời nói."}}
+  ],
+  "grammar": [
+    {"pattern":"want to be / would like to be","meaning":"Muốn trở thành","explain":"want to be + a/an + nghề. would like to be trang trọng hơn, hợp khi phỏng vấn. Với he, she: wants to be.","examples":[{"en":"I want to be a scientist.","vi":"Tôi muốn trở thành nhà khoa học."},{"en":"My son wants to be a police officer.","vi":"Con trai tôi muốn làm cảnh sát."},{"en":"What do you want to be?","vi":"Bạn muốn làm nghề gì?"}]}
+  ],
+  "writing": [
+    {"vi":"Tôi muốn trở thành nhà khoa học.","en":"I want to be a scientist.","accept":["I want to become a scientist.","I would like to be a scientist.","I would like to become a scientist."]},
+    {"vi":"Tôi cần thêm thông tin.","en":"I need more information.","accept":["I need some more information."]},
+    {"vi":"Ngày mai tôi có buổi phỏng vấn.","en":"I have an interview tomorrow.","accept":["I have a job interview tomorrow.","Tomorrow I have an interview.","Tomorrow I have a job interview."],"hint":"a hay an?"},
+    {"vi":"Anh ấy có thể giải quyết vấn đề này.","en":"He can solve this problem.","accept":["He can solve the problem."]}
+  ],
+  "reading": {
+    "title": "The job interview", "titleVi": "Buổi phỏng vấn",
+    "lines": [
+      {"speaker":"Manager","en":"Tell me about your skills, please.","vi":"Anh hãy nói về kỹ năng của mình."},
+      {"speaker":"Hung","en":"I speak English, and I am good at solving problems.","vi":"Tôi nói được tiếng Anh và giỏi giải quyết vấn đề."},
+      {"speaker":"Manager","en":"What do you want to be in five years?","vi":"Năm năm nữa anh muốn trở thành gì?"},
+      {"speaker":"Hung","en":"I want to be a team leader.","vi":"Tôi muốn làm trưởng nhóm."},
+      {"speaker":"Manager","en":"Good. Here is our first problem: the coffee machine is broken!","vi":"Tốt. Vấn đề đầu tiên đây: máy pha cà phê bị hỏng!"}
+    ],
+    "questions": [
+      {"q":"What is Hung good at?","options":["Solving problems","Making coffee","Drawing"],"answer":0},
+      {"q":"What does Hung want to be?","options":["A scientist","A team leader","A sailor"],"answer":1},
+      {"q":"What is broken?","options":["The computer","The coffee machine"],"answer":1}
+    ]
+  }
+}

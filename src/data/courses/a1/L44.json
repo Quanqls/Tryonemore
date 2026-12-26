@@ -1,0 +1,45 @@
+{
+  "id": "L44", "unit": "Thành phố và đi lại (2)", "title": "Đi đường", "titleEn": "How long does it take?",
+  "words": [
+    {"id":"a1-truck","en":"truck","ipa":"trʌk","pos":"danh từ","vi":"xe tải","example":{"en":"The truck is carrying fruit.","vi":"Xe tải đang chở hoa quả."},"tip":"Người Anh nói lorry."},
+    {"id":"a1-ship","en":"ship","ipa":"ʃɪp","pos":"danh từ","vi":"tàu thuỷ","example":{"en":"The ship is bigger than a building.","vi":"Con tàu to hơn cả một toà nhà."},"tip":"Đọc ngắn /ɪ/. Kéo dài sẽ thành sheep (con cừu)."},
+    {"id":"a1-jet","en":"jet","ipa":"dʒet","pos":"danh từ","vi":"máy bay phản lực","example":{"en":"The jet is very fast.","vi":"Máy bay phản lực rất nhanh."}},
+    {"id":"a1-subway","en":"subway","ipa":"ˈsʌbweɪ","pos":"danh từ","vi":"tàu điện ngầm","example":{"en":"I take the subway to work.","vi":"Tôi đi làm bằng tàu điện ngầm."},"tip":"Ở London gọi là the tube."},
+    {"id":"a1-wheel","en":"wheel","ipa":"wiːl","pos":"danh từ","vi":"bánh xe","example":{"en":"A bicycle has two wheels.","vi":"Xe đạp có hai bánh."}},
+    {"id":"a1-seat","en":"seat","ipa":"siːt","pos":"danh từ","vi":"chỗ ngồi","example":{"en":"Is this seat free?","vi":"Chỗ này còn trống không?"},"tip":"Âm /iː/ dài. Đọc ngắn sẽ thành sit."},
+    {"id":"a1-way","en":"way","ipa":"weɪ","pos":"danh từ","vi":"con đường, cách","example":{"en":"Is this the way to the station?","vi":"Đây có phải đường ra ga không?"}},
+    {"id":"a1-side","en":"side","ipa":"saɪd","pos":"danh từ","vi":"bên, phía","example":{"en":"My house is on this side of the river.","vi":"Nhà tôi ở bên này sông."}},
+    {"id":"a1-middle","en":"middle","ipa":"ˈmɪdəl","pos":"danh từ","vi":"chính giữa","example":{"en":"The table is in the middle of the room.","vi":"Cái bàn ở chính giữa phòng."}},
+    {"id":"a1-top","en":"top","ipa":"tɑːp","pos":"danh từ","vi":"đỉnh, phần trên cùng","example":{"en":"We walked to the top of the hill.","vi":"Chúng tôi đi bộ lên đỉnh đồi."}},
+    {"id":"a1-bottom","en":"bottom","ipa":"ˈbɑːtəm","pos":"danh từ","vi":"đáy, phần dưới cùng","example":{"en":"Write your name at the bottom.","vi":"Viết tên bạn ở dưới cùng."}},
+    {"id":"a1-fly","en":"fly","ipa":"flaɪ","pos":"động từ","vi":"bay","example":{"en":"This plane flies to Da Nang.","vi":"Máy bay này bay đến Đà Nẵng."},"tip":"Quá khứ: flew. Làm danh từ là con ruồi."},
+    {"id":"a1-step","en":"step","ipa":"step","pos":"động từ","vi":"bước","example":{"en":"Don't step on the grass.","vi":"Đừng giẫm lên cỏ."}},
+    {"id":"a1-along","en":"along","ipa":"əˈlɔːŋ","pos":"giới từ","vi":"dọc theo","example":{"en":"We walked along the river.","vi":"Chúng tôi đi bộ dọc bờ sông."}},
+    {"id":"a1-around","en":"around","ipa":"ərˈaʊnd","pos":"giới từ","vi":"xung quanh","example":{"en":"There are trees around the house.","vi":"Xung quanh nhà có cây."}},
+    {"id":"a1-through","en":"through","ipa":"θruː","pos":"giới từ","vi":"xuyên qua","example":{"en":"The train goes through the city.","vi":"Tàu chạy xuyên qua thành phố."},"tip":"Đọc giống threw. gh câm."}
+  ],
+  "grammar": [
+    {"pattern":"How long does it take?","meaning":"Mất bao lâu?","explain":"Nói thời gian cần để làm gì: It takes + thời gian. Có thêm hành động: It takes ten minutes to walk there. Có thêm người: It takes me ten minutes.","note":"How far is it? hỏi khoảng cách, How long does it take? hỏi thời gian.","examples":[{"en":"How long does it take to get to the airport?","vi":"Ra sân bay mất bao lâu?"},{"en":"It takes an hour by bus.","vi":"Mất một tiếng bằng xe buýt."},{"en":"It takes me twenty minutes to walk home.","vi":"Tôi mất hai mươi phút để đi bộ về nhà."}]}
+  ],
+  "writing": [
+    {"vi":"Ra sân bay mất bao lâu?","en":"How long does it take to get to the airport?","accept":["How long does it take to go to the airport?"]},
+    {"vi":"Mất mười phút bằng tàu điện ngầm.","en":"It takes ten minutes by subway.","accept":["It takes 10 minutes by subway.","It takes ten minutes by metro."]},
+    {"vi":"Chỗ này còn trống không?","en":"Is this seat free?","accept":["Is this seat taken?","Is this seat empty?"]},
+    {"vi":"Chúng tôi đi bộ dọc bờ sông.","en":"We walked along the river.","accept":["We walk along the river.","We are walking along the river."]}
+  ],
+  "reading": {
+    "title": "Two ways home", "titleVi": "Hai đường về nhà",
+    "lines": [
+      {"en":"I have two ways to go home from work.","vi":"Tôi có hai đường từ chỗ làm về nhà."},
+      {"en":"The subway is fast. It takes only fifteen minutes.","vi":"Tàu điện ngầm nhanh. Chỉ mất mười lăm phút."},
+      {"en":"But I can never find a seat.","vi":"Nhưng tôi chẳng bao giờ tìm được chỗ ngồi."},
+      {"en":"So on sunny days, I walk along the river.","vi":"Vì thế những ngày nắng, tôi đi bộ dọc bờ sông."},
+      {"en":"It takes an hour, but I see big ships and old trees.","vi":"Mất một tiếng, nhưng tôi được ngắm tàu lớn và cây cổ thụ."}
+    ],
+    "questions": [
+      {"q":"How long does the subway take?","options":["Fifteen minutes","Fifty minutes","An hour"],"answer":0},
+      {"q":"What is the problem with the subway?","options":["It is slow.","There are no free seats.","It is expensive."],"answer":1},
+      {"q":"What does the writer see by the river?","options":["Ships and trees","Trucks and jets"],"answer":0}
+    ]
+  }
+}

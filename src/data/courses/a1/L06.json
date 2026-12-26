@@ -1,0 +1,41 @@
+{
+  "id": "L06", "unit": "Ra ngoài", "title": "Mua sắm", "titleEn": "Going shopping",
+  "words": [
+    {"id":"a1-buy","en":"buy","ipa":"baɪ","pos":"động từ","vi":"mua","example":{"en":"I want to buy a new shirt.","vi":"Tôi muốn mua một cái áo sơ mi mới."},"tip":"Đọc giống by và bye. Chữ u câm."},
+    {"id":"a1-pay","en":"pay","ipa":"peɪ","pos":"động từ","vi":"trả tiền","example":{"en":"Can I pay by card?","vi":"Tôi trả bằng thẻ được không?"},"tip":"Trả cho món gì thì cần for: pay for the shirt."},
+    {"id":"a1-money","en":"money","ipa":"ˈmʌni","pos":"danh từ","vi":"tiền","example":{"en":"I don't have much money.","vi":"Tôi không có nhiều tiền."},"tip":"Không đếm được: much money, không nói many money."},
+    {"id":"a1-shirt","en":"shirt","ipa":"ʃɜːrt","pos":"danh từ","vi":"áo sơ mi","example":{"en":"This shirt is too small.","vi":"Cái áo sơ mi này quá nhỏ."},"tip":"Âm /ʃ/ chu môi, khác /s/. Áo thun là T-shirt."},
+    {"id":"a1-shoes","en":"shoes","ipa":"ʃuːz","pos":"danh từ","vi":"đôi giày","example":{"en":"These shoes are nice.","vi":"Đôi giày này đẹp."},"tip":"Một đôi vẫn là số nhiều: these shoes are. Đếm: a pair of shoes."},
+    {"id":"a1-bag","en":"bag","ipa":"bæɡ","pos":"danh từ","vi":"túi, cặp","example":{"en":"How much is this bag?","vi":"Cái túi này bao nhiêu tiền?"},"tip":"Đọc rõ âm /ɡ/ cuối, nếu không sẽ nghe như back."},
+    {"id":"a1-cheap","en":"cheap","ipa":"tʃiːp","pos":"tính từ","vi":"rẻ","example":{"en":"The bags at the market are cheap.","vi":"Túi ở chợ rẻ."}},
+    {"id":"a1-expensive","en":"expensive","ipa":"ɪkˈspensɪv","pos":"tính từ","vi":"đắt","example":{"en":"That phone is too expensive.","vi":"Cái điện thoại đó đắt quá."}},
+    {"id":"a1-color","en":"color","ipa":"ˈkʌlər","pos":"danh từ","vi":"màu sắc","example":{"en":"What color do you like?","vi":"Bạn thích màu gì?"},"tip":"Anh-Mỹ viết color, Anh-Anh viết colour."},
+    {"id":"a1-new","en":"new","ipa":"nuː","pos":"tính từ","vi":"mới","example":{"en":"She has a new bag.","vi":"Cô ấy có một cái túi mới."},"tip":"Tính từ đứng trước danh từ: a new bag, không nói a bag new."}
+  ],
+  "grammar": [
+    {"pattern":"this, that, these, those","meaning":"Này, kia (một hoặc nhiều vật)","explain":"Gần người nói: this (một), these (nhiều). Xa người nói: that (một), those (nhiều).","note":"this /ðɪs/ đọc ngắn, these /ðiːz/ kéo dài và rung âm z.","examples":[{"en":"This bag is cheap.","vi":"Cái túi này rẻ."},{"en":"These shoes are new.","vi":"Đôi giày này mới."},{"en":"Those shirts are expensive.","vi":"Mấy cái áo sơ mi kia đắt."}]},
+    {"pattern":"How much is / are …?","meaning":"… bao nhiêu tiền?","explain":"Hỏi giá một món dùng is, nhiều món dùng are. Trả lời: It's… hoặc They're…","note":"Hỏi số lượng vật đếm được thì dùng how many: How many bags?","examples":[{"en":"How much is this shirt?","vi":"Cái áo sơ mi này bao nhiêu tiền?"},{"en":"How much are these shoes?","vi":"Đôi giày này bao nhiêu tiền?"},{"en":"It's ten dollars.","vi":"Mười đô la."}]}
+  ],
+  "writing": [
+    {"vi":"Cái túi này bao nhiêu tiền?","en":"How much is this bag?","accept":["How much does this bag cost?"]},
+    {"vi":"Đôi giày này quá đắt.","en":"These shoes are too expensive.","hint":"shoes là số nhiều."},
+    {"vi":"Tôi muốn mua một cái áo sơ mi mới.","en":"I want to buy a new shirt.","accept":["I would like to buy a new shirt.","I'd like to buy a new shirt."],"hint":"Tính từ đứng trước danh từ."},
+    {"vi":"Cô ấy không có nhiều tiền.","en":"She doesn't have much money.","accept":["She doesn't have a lot of money.","She doesn't have lots of money."]},
+    {"vi":"Bạn thích màu gì?","en":"What color do you like?","accept":["What colour do you like?","Which color do you like?","Which colour do you like?"]}
+  ],
+  "reading": {
+    "title":"A new pair of shoes","titleVi":"Một đôi giày mới",
+    "lines":[
+      {"speaker":"Nga","en":"Excuse me. How much are these shoes?","vi":"Xin lỗi, đôi giày này bao nhiêu tiền?"},
+      {"speaker":"Seller","en":"They're sixty dollars.","vi":"Sáu mươi đô la ạ."},
+      {"speaker":"Nga","en":"Oh, that's too expensive. Do you have a cheap pair?","vi":"Ồ, đắt quá. Anh có đôi nào rẻ không?"},
+      {"speaker":"Seller","en":"Yes. Those black shoes are only twenty dollars.","vi":"Có. Đôi giày đen kia chỉ hai mươi đô la."},
+      {"speaker":"Nga","en":"I like the color. Can I pay by card?","vi":"Tôi thích màu đó. Tôi trả bằng thẻ được không?"}
+    ],
+    "questions":[
+      {"q":"What does Nga want to buy?","options":["A bag","A shirt","Shoes"],"answer":2},
+      {"q":"How much are the black shoes?","options":["Twenty dollars","Sixty dollars","Ten dollars"],"answer":0},
+      {"q":"How does Nga want to pay?","options":["With cash","By card"],"answer":1}
+    ]
+  }
+}

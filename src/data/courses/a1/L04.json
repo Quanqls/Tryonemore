@@ -1,0 +1,41 @@
+{
+  "id": "L04", "unit": "Mỗi ngày", "title": "Ăn và uống", "titleEn": "Food and drinks",
+  "words": [
+    {"id":"a1-eat","en":"eat","ipa":"iːt","pos":"động từ","vi":"ăn","example":{"en":"We eat dinner at seven.","vi":"Chúng tôi ăn tối lúc bảy giờ."},"tip":"Bật âm /t/ cuối. Đọc ngắn sẽ nghe như it."},
+    {"id":"a1-drink","en":"drink","ipa":"drɪŋk","pos":"động từ","vi":"uống","example":{"en":"I drink tea every morning.","vi":"Tôi uống trà mỗi sáng."}},
+    {"id":"a1-water","en":"water","ipa":"ˈwɔːtər","pos":"danh từ","vi":"nước","example":{"en":"Can I have some water?","vi":"Cho tôi xin ít nước được không?"},"tip":"Người Mỹ đọc t giữa từ gần như đ nhẹ: \"wo-đờ\"."},
+    {"id":"a1-rice","en":"rice","ipa":"raɪs","pos":"danh từ","vi":"cơm, gạo","example":{"en":"I eat rice every day.","vi":"Tôi ăn cơm mỗi ngày."},"tip":"Không đếm được: some rice, không nói a rice hay rices."},
+    {"id":"a1-bread","en":"bread","ipa":"bred","pos":"danh từ","vi":"bánh mì","example":{"en":"She buys bread in the morning.","vi":"Cô ấy mua bánh mì vào buổi sáng."},"tip":"ea đọc là /e/. Đếm bằng lát hoặc ổ: a slice of bread, a loaf of bread."},
+    {"id":"a1-egg","en":"egg","ipa":"eɡ","pos":"danh từ","vi":"trứng","example":{"en":"He eats two eggs for breakfast.","vi":"Anh ấy ăn hai quả trứng vào bữa sáng."},"tip":"Bắt đầu bằng nguyên âm nên dùng an: an egg."},
+    {"id":"a1-chicken","en":"chicken","ipa":"ˈtʃɪkɪn","pos":"danh từ","vi":"gà, thịt gà","example":{"en":"I'd like chicken and rice.","vi":"Tôi muốn cơm gà."},"tip":"Đừng nhầm với kitchen /ˈkɪtʃɪn/ (nhà bếp)."},
+    {"id":"a1-hungry","en":"hungry","ipa":"ˈhʌŋɡri","pos":"tính từ","vi":"đói","example":{"en":"Are you hungry?","vi":"Bạn có đói không?"},"tip":"Đừng nhầm với angry (tức giận)."},
+    {"id":"a1-delicious","en":"delicious","ipa":"dɪˈlɪʃəs","pos":"tính từ","vi":"ngon","example":{"en":"This soup is delicious.","vi":"Món súp này ngon."},"tip":"Nghĩa đã là rất ngon nên ít khi nói very delicious; dùng really delicious."},
+    {"id":"a1-want","en":"want","ipa":"wɑːnt","pos":"động từ","vi":"muốn","example":{"en":"I want a cup of tea.","vi":"Tôi muốn một tách trà."},"tip":"Khi gọi món, I'd like… lịch sự hơn I want…"}
+  ],
+  "grammar": [
+    {"pattern":"a / an / some","meaning":"Một, một ít","explain":"Danh từ đếm được số ít cần a hoặc an: a banana, an egg. Dùng an trước nguyên âm. Danh từ không đếm được (water, rice, bread) và số nhiều dùng some.","note":"Xét theo âm đọc, không theo chữ viết: an hour vì h câm.","examples":[{"en":"I want an egg.","vi":"Tôi muốn một quả trứng."},{"en":"She drinks some water.","vi":"Cô ấy uống một ít nước."},{"en":"We have some eggs.","vi":"Chúng tôi có vài quả trứng."}]},
+    {"pattern":"I'd like …","meaning":"Tôi muốn … (lịch sự)","explain":"I'd like là rút gọn của I would like, dùng khi gọi món hoặc nhờ vả. Theo sau là danh từ hoặc to + động từ.","note":"Đừng nhầm: I like tea là tôi thích trà; I'd like tea là cho tôi trà.","examples":[{"en":"I'd like some water, please.","vi":"Cho tôi xin ít nước."},{"en":"I'd like to eat chicken.","vi":"Tôi muốn ăn thịt gà."},{"en":"Would you like some tea?","vi":"Bạn dùng trà nhé?"}]}
+  ],
+  "writing": [
+    {"vi":"Tôi đói.","en":"I am hungry."},
+    {"vi":"Anh ấy muốn một quả trứng.","en":"He wants an egg.","accept":["He wants one egg.","He would like an egg."],"hint":"a hay an?"},
+    {"vi":"Chúng tôi ăn cơm mỗi ngày.","en":"We eat rice every day.","accept":["Every day, we eat rice."]},
+    {"vi":"Cho tôi xin ít nước. (lịch sự)","en":"I'd like some water, please.","accept":["I'd like some water.","I would like some water, please.","I would like some water.","Can I have some water, please?","Can I have some water?","Could I have some water, please?","Could I have some water?"]},
+    {"vi":"Bánh mì này ngon.","en":"This bread is delicious.","accept":["This bread is good.","This bread is tasty."]}
+  ],
+  "reading": {
+    "title":"At a small restaurant","titleVi":"Ở quán ăn nhỏ",
+    "lines":[
+      {"speaker":"Waiter","en":"Good evening. What would you like?","vi":"Chào buổi tối. Quý khách dùng gì ạ?"},
+      {"speaker":"Mai","en":"I'm very hungry. I'd like chicken and rice, please.","vi":"Tôi đói lắm. Cho tôi cơm gà."},
+      {"speaker":"Waiter","en":"Would you like some tea?","vi":"Quý khách dùng trà không ạ?"},
+      {"speaker":"Mai","en":"No, thank you. Just some water.","vi":"Không, cảm ơn. Cho tôi nước thôi."},
+      {"speaker":"Mai","en":"The chicken is delicious!","vi":"Món gà ngon quá!"}
+    ],
+    "questions":[
+      {"q":"What does Mai eat?","options":["Bread and eggs","Chicken and rice","Soup"],"answer":1},
+      {"q":"What does she drink?","options":["Tea","Coffee","Water"],"answer":2},
+      {"q":"Does she like the food?","options":["Yes, she does.","No, she doesn't."],"answer":0}
+    ]
+  }
+}

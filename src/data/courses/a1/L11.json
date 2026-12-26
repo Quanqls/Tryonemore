@@ -1,0 +1,44 @@
+{
+  "id": "L11", "unit": "Con người", "title": "Ngoại hình", "titleEn": "What does she look like?",
+  "words": [
+    {"id":"a1-tall","en":"tall","ipa":"tɔːl","pos":"tính từ","vi":"cao (người)","example":{"en":"My brother is tall.","vi":"Anh trai tôi cao."},"tip":"Người và cây dùng tall, núi dùng high."},
+    {"id":"a1-short","en":"short","ipa":"ʃɔːrt","pos":"tính từ","vi":"thấp, ngắn","example":{"en":"She has short hair.","vi":"Cô ấy có mái tóc ngắn."}},
+    {"id":"a1-long","en":"long","ipa":"lɔːŋ","pos":"tính từ","vi":"dài","example":{"en":"This river is long.","vi":"Con sông này dài."}},
+    {"id":"a1-hair","en":"hair","ipa":"her","pos":"danh từ","vi":"tóc","example":{"en":"Her hair is black.","vi":"Tóc cô ấy màu đen."},"tip":"Tóc trên đầu không đếm được: her hair is, không nói her hairs are."},
+    {"id":"a1-beautiful","en":"beautiful","ipa":"ˈbjuːtəfəl","pos":"tính từ","vi":"đẹp","example":{"en":"What a beautiful day!","vi":"Một ngày thật đẹp!"}},
+    {"id":"a1-handsome","en":"handsome","ipa":"ˈhænsəm","pos":"tính từ","vi":"đẹp trai","example":{"en":"Her husband is handsome.","vi":"Chồng cô ấy đẹp trai."},"tip":"Chữ d câm."},
+    {"id":"a1-cute","en":"cute","ipa":"kjuːt","pos":"tính từ","vi":"dễ thương","example":{"en":"The baby is so cute.","vi":"Em bé dễ thương quá."}},
+    {"id":"a1-strong","en":"strong","ipa":"strɔːŋ","pos":"tính từ","vi":"khoẻ, mạnh","example":{"en":"He is strong and healthy.","vi":"Anh ấy khoẻ mạnh."}},
+    {"id":"a1-thin","en":"thin","ipa":"θɪn","pos":"tính từ","vi":"gầy, mỏng","example":{"en":"The cat is very thin.","vi":"Con mèo rất gầy."},"tip":"Âm đầu là /θ/. Đọc /t/ sẽ thành tin (hộp thiếc)."},
+    {"id":"a1-black","en":"black","ipa":"blæk","pos":"tính từ","vi":"đen","example":{"en":"I like black coffee.","vi":"Tôi thích cà phê đen."}},
+    {"id":"a1-white","en":"white","ipa":"waɪt","pos":"tính từ","vi":"trắng","example":{"en":"He has a white car.","vi":"Anh ấy có một chiếc xe trắng."}},
+    {"id":"a1-blue","en":"blue","ipa":"bluː","pos":"tính từ","vi":"xanh da trời","example":{"en":"The sky is blue today.","vi":"Hôm nay trời xanh."}},
+    {"id":"a1-man","en":"man","ipa":"mæn","pos":"danh từ","vi":"người đàn ông","example":{"en":"Who is that man?","vi":"Người đàn ông kia là ai?"},"tip":"Số nhiều: men /men/."},
+    {"id":"a1-woman","en":"woman","ipa":"ˈwʊmən","pos":"danh từ","vi":"người phụ nữ","example":{"en":"That woman is my boss.","vi":"Người phụ nữ kia là sếp của tôi."},"tip":"Số nhiều women đọc là /ˈwɪmɪn/."}
+  ],
+  "grammar": [
+    {"pattern":"tính từ + danh từ","meaning":"Vị trí của tính từ","explain":"Tính từ đứng trước danh từ (long hair) hoặc sau to be (Her hair is long). Tính từ không thêm s dù danh từ số nhiều: black shoes, không nói blacks shoes.","note":"Có nhiều tính từ thì kích thước đứng trước màu sắc: long black hair.","examples":[{"en":"She has long black hair.","vi":"Cô ấy có mái tóc đen dài."},{"en":"He is a tall man.","vi":"Ông ấy là một người đàn ông cao."},{"en":"They have two white cats.","vi":"Họ có hai con mèo trắng."}]},
+    {"pattern":"What does she look like?","meaning":"Hỏi ngoại hình","explain":"Câu này hỏi trông như thế nào, không phải hỏi sở thích. Trả lời bằng is + tính từ hoặc has + bộ phận.","note":"What does she like? mới là \"Cô ấy thích gì?\".","examples":[{"en":"What does your teacher look like?","vi":"Giáo viên của bạn trông thế nào?"},{"en":"He is tall and has short hair.","vi":"Thầy ấy cao và tóc ngắn."}]}
+  ],
+  "writing": [
+    {"vi":"Cô ấy có mái tóc đen dài.","en":"She has long black hair.","accept":["Her hair is long and black."],"hint":"Kích thước trước, màu sau."},
+    {"vi":"Anh trai tôi cao và khoẻ.","en":"My brother is tall and strong.","accept":["My older brother is tall and strong.","My big brother is tall and strong."]},
+    {"vi":"Người phụ nữ kia là ai?","en":"Who is that woman?"},
+    {"vi":"Cô ấy trông như thế nào?","en":"What does she look like?"}
+  ],
+  "reading": {
+    "title": "Who is she?", "titleVi": "Cô ấy là ai?",
+    "lines": [
+      {"speaker":"An","en":"Look at this photo. Who is the tall woman?","vi":"Nhìn ảnh này đi. Người phụ nữ cao là ai vậy?"},
+      {"speaker":"Vy","en":"That's my aunt. She has beautiful long hair.","vi":"Đó là cô mình. Cô có mái tóc dài rất đẹp."},
+      {"speaker":"An","en":"And the man in the white shirt?","vi":"Còn người đàn ông mặc áo sơ mi trắng?"},
+      {"speaker":"Vy","en":"He's her husband. He's short, but he's very strong.","vi":"Đó là chồng cô. Chú ấy thấp nhưng rất khoẻ."},
+      {"speaker":"An","en":"Their baby is so cute!","vi":"Em bé của họ dễ thương quá!"}
+    ],
+    "questions": [
+      {"q":"Who is the tall woman?","options":["Vy's mother","Vy's aunt","Vy's sister"],"answer":1},
+      {"q":"What does the man look like?","options":["He is tall and thin.","He is short and strong.","He has long hair."],"answer":1},
+      {"q":"What color is the man's shirt?","options":["White","Black"],"answer":0}
+    ]
+  }
+}

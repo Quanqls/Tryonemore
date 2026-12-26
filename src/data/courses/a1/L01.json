@@ -1,0 +1,41 @@
+{
+  "id": "L01", "unit": "Làm quen", "title": "Chào hỏi", "titleEn": "Nice to meet you",
+  "words": [
+    {"id":"a1-hello","en":"hello","ipa":"həˈloʊ","pos":"cụm từ","vi":"xin chào","example":{"en":"Hello, I'm Lan.","vi":"Xin chào, mình là Lan."},"tip":"Trọng âm rơi vào âm tiết hai: he-LLO. Với bạn bè có thể nói ngắn là hi."},
+    {"id":"a1-goodbye","en":"goodbye","ipa":"ˌɡʊdˈbaɪ","pos":"cụm từ","vi":"tạm biệt","example":{"en":"Goodbye, see you tomorrow!","vi":"Tạm biệt, hẹn gặp bạn ngày mai!"},"tip":"Nói thân mật: bye."},
+    {"id":"a1-name","en":"name","ipa":"neɪm","pos":"danh từ","vi":"tên","example":{"en":"My name is Tom.","vi":"Tên tôi là Tom."},"tip":"Nhớ khép môi ở âm /m/ cuối, đừng đọc thành \"nây\"."},
+    {"id":"a1-friend","en":"friend","ipa":"frend","pos":"danh từ","vi":"bạn bè","example":{"en":"This is my friend, Anna.","vi":"Đây là bạn tôi, Anna."},"tip":"Viết có chữ i nhưng không đọc i: /frend/."},
+    {"id":"a1-teacher","en":"teacher","ipa":"ˈtiːtʃər","pos":"danh từ","vi":"giáo viên","example":{"en":"She is a teacher.","vi":"Cô ấy là giáo viên."},"tip":"teach (dạy) + er (người làm việc đó) = teacher."},
+    {"id":"a1-student","en":"student","ipa":"ˈstuːdnt","pos":"danh từ","vi":"học sinh, sinh viên","example":{"en":"I am a student.","vi":"Tôi là sinh viên."},"tip":"Nói nghề nghiệp phải có a/an: I am a student, không nói I am student."},
+    {"id":"a1-country","en":"country","ipa":"ˈkʌntri","pos":"danh từ","vi":"đất nước","example":{"en":"Vietnam is a beautiful country.","vi":"Việt Nam là một đất nước đẹp."},"tip":"ou ở đây đọc là /ʌ/, gần như \"ă\" ngắn, không phải \"ao\"."},
+    {"id":"a1-from","en":"from","ipa":"frʌm","pos":"giới từ","vi":"từ, đến từ","example":{"en":"I am from Hanoi.","vi":"Tôi đến từ Hà Nội."},"tip":"Hỏi quê quán: Where are you from? – from đứng cuối câu."},
+    {"id":"a1-meet","en":"meet","ipa":"miːt","pos":"động từ","vi":"gặp","example":{"en":"Nice to meet you.","vi":"Rất vui được gặp bạn."},"tip":"Cùng cách đọc với meat (thịt)."},
+    {"id":"a1-happy","en":"happy","ipa":"ˈhæpi","pos":"tính từ","vi":"vui, hạnh phúc","example":{"en":"I am happy today.","vi":"Hôm nay tôi vui."},"tip":"Tính từ phải đi với am/is/are: I am happy, không nói I happy."}
+  ],
+  "grammar": [
+    {"pattern":"I am / You are / He is","meaning":"Động từ to be: thì, là, ở","explain":"Tiếng Việt nói \"Tôi vui\" không cần động từ, nhưng tiếng Anh luôn cần am, is hoặc are. I đi với am; he, she, it đi với is; you, we, they đi với are.","note":"Khi nói thường rút gọn: I'm, you're, he's. Phủ định thêm not: I'm not, he isn't.","examples":[{"en":"I am a student.","vi":"Tôi là sinh viên."},{"en":"She is from Japan.","vi":"Cô ấy đến từ Nhật Bản."},{"en":"They are not teachers.","vi":"Họ không phải là giáo viên."}]},
+    {"pattern":"Are you …? / Is he …?","meaning":"Hỏi với to be","explain":"Muốn hỏi, đưa am, is, are lên trước chủ ngữ. Trả lời ngắn: Yes, I am. hoặc No, I'm not.","note":"Câu trả lời Yes không rút gọn: Yes, I am, không nói Yes, I'm.","examples":[{"en":"Are you a teacher?","vi":"Bạn là giáo viên à?"},{"en":"Is he your friend?","vi":"Anh ấy là bạn của bạn à?"},{"en":"Where are you from?","vi":"Bạn đến từ đâu?"}]}
+  ],
+  "writing": [
+    {"vi":"Tôi là sinh viên.","en":"I am a student.","hint":"Đừng quên a trước nghề nghiệp."},
+    {"vi":"Cô ấy là bạn của tôi.","en":"She is my friend.","accept":["She is a friend of mine."]},
+    {"vi":"Bạn đến từ đâu?","en":"Where are you from?","accept":["Where do you come from?"],"hint":"from đứng cuối câu."},
+    {"vi":"Tôi không phải là giáo viên.","en":"I am not a teacher."},
+    {"vi":"Rất vui được gặp bạn.","en":"Nice to meet you.","accept":["It is nice to meet you.","Pleased to meet you."]}
+  ],
+  "reading": {
+    "title":"The first day","titleVi":"Ngày đầu tiên",
+    "lines":[
+      {"speaker":"Minh","en":"Hello! My name is Minh.","vi":"Xin chào! Mình tên là Minh."},
+      {"speaker":"Anna","en":"Hi, Minh. I'm Anna. Nice to meet you.","vi":"Chào Minh. Mình là Anna. Rất vui được gặp bạn."},
+      {"speaker":"Minh","en":"Nice to meet you, too. Where are you from?","vi":"Mình cũng rất vui được gặp bạn. Bạn đến từ đâu?"},
+      {"speaker":"Anna","en":"I'm from Canada. Are you a student?","vi":"Mình đến từ Canada. Bạn là sinh viên à?"},
+      {"speaker":"Minh","en":"No, I'm not. I'm a teacher.","vi":"Không, mình là giáo viên."}
+    ],
+    "questions":[
+      {"q":"Where is Anna from?","options":["Vietnam","Canada","Japan"],"answer":1},
+      {"q":"What does Minh do?","options":["He is a teacher.","He is a student.","He is a doctor."],"answer":0},
+      {"q":"Are Minh and Anna old friends?","options":["Yes, they are.","No, they meet for the first time."],"answer":1}
+    ]
+  }
+}

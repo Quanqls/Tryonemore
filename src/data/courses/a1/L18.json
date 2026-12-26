@@ -1,0 +1,44 @@
+{
+  "id": "L18", "unit": "Trường học", "title": "Liên lạc", "titleEn": "Send me a message",
+  "words": [
+    {"id":"a1-computer","en":"computer","ipa":"kəmˈpjuːtər","pos":"danh từ","vi":"máy tính","example":{"en":"I work on a computer all day.","vi":"Tôi làm việc với máy tính cả ngày."}},
+    {"id":"a1-message","en":"message","ipa":"ˈmesədʒ","pos":"danh từ","vi":"tin nhắn","example":{"en":"I have a message from Mai.","vi":"Tôi có một tin nhắn từ Mai."}},
+    {"id":"a1-email","en":"email","ipa":"iˈmeɪl","pos":"danh từ","vi":"thư điện tử","example":{"en":"Please write me an email.","vi":"Hãy viết cho tôi một email."}},
+    {"id":"a1-letter","en":"letter","ipa":"ˈletər","pos":"danh từ","vi":"lá thư, chữ cái","example":{"en":"There is a letter for you.","vi":"Có một lá thư cho bạn."}},
+    {"id":"a1-address","en":"address","ipa":"ˈædres","pos":"danh từ","vi":"địa chỉ","example":{"en":"What is your address?","vi":"Địa chỉ của bạn là gì?"},"tip":"Viết hai chữ d và hai chữ s."},
+    {"id":"a1-word","en":"word","ipa":"wɜːrd","pos":"danh từ","vi":"từ (từ ngữ)","example":{"en":"What does this word mean?","vi":"Từ này nghĩa là gì?"},"tip":"Đừng nhầm với world (thế giới)."},
+    {"id":"a1-news","en":"news","ipa":"nuːz","pos":"danh từ","vi":"tin tức","example":{"en":"I have good news for you.","vi":"Tôi có tin vui cho bạn."},"tip":"Có s nhưng là số ít: The news is good."},
+    {"id":"a1-call","en":"call","ipa":"kɔːl","pos":"động từ","vi":"gọi điện","example":{"en":"Call me after six.","vi":"Gọi cho tôi sau sáu giờ."},"tip":"Không có to: call me, không nói call to me."},
+    {"id":"a1-send","en":"send","ipa":"send","pos":"động từ","vi":"gửi","example":{"en":"Send me a photo, please.","vi":"Gửi cho tôi một tấm ảnh nhé."}},
+    {"id":"a1-ask","en":"ask","ipa":"æsk","pos":"động từ","vi":"hỏi","example":{"en":"You can ask her.","vi":"Bạn có thể hỏi cô ấy."}},
+    {"id":"a1-tell","en":"tell","ipa":"tel","pos":"động từ","vi":"kể, bảo","example":{"en":"Tell me about your family.","vi":"Kể cho tôi nghe về gia đình bạn."},"tip":"tell cần người nghe ngay sau: tell me. say thì không: say hello."},
+    {"id":"a1-talk","en":"talk","ipa":"tɔːk","pos":"động từ","vi":"nói chuyện","example":{"en":"We talk on the phone every night.","vi":"Chúng tôi nói chuyện điện thoại mỗi tối."},"tip":"l câm."},
+    {"id":"a1-know","en":"know","ipa":"noʊ","pos":"động từ","vi":"biết","example":{"en":"I don't know her.","vi":"Tôi không biết cô ấy."},"tip":"k câm. Đọc giống no."},
+    {"id":"a1-give","en":"give","ipa":"ɡɪv","pos":"động từ","vi":"cho, đưa","example":{"en":"Give me your number.","vi":"Cho tôi số của bạn đi."}}
+  ],
+  "grammar": [
+    {"pattern":"me, you, him, her, it, us, them","meaning":"Đại từ làm tân ngữ","explain":"Sau động từ và giới từ phải dùng me, him, her, us, them thay cho I, he, she, we, they. you và it giữ nguyên.","note":"Tiếng Việt không đổi: \"Tôi yêu cô ấy / Cô ấy yêu tôi\". Tiếng Anh đổi: I love her / She loves me.","examples":[{"en":"I call them every week.","vi":"Tôi gọi cho họ mỗi tuần."},{"en":"Can you help us?","vi":"Bạn giúp chúng tôi được không?"},{"en":"This letter is for him.","vi":"Lá thư này dành cho anh ấy."}]},
+    {"pattern":"send me a photo","meaning":"Động từ + người + vật","explain":"give, send, tell, show có thể đi với hai tân ngữ: người trước, vật sau. Cách khác: vật trước + to + người.","examples":[{"en":"Give me the key.","vi":"Đưa tôi chìa khoá."},{"en":"I send her an email every day.","vi":"Tôi gửi cho cô ấy một email mỗi ngày."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi không biết anh ấy.","en":"I don't know him.","hint":"he đứng sau động từ thì đổi thành gì?"},
+    {"vi":"Gửi cho tôi một tin nhắn nhé.","en":"Send me a message.","accept":["Please send me a message.","Send me a message please.","Send a message to me.","Please send a message to me."]},
+    {"vi":"Cô ấy gọi cho họ mỗi tối.","en":"She calls them every night.","accept":["She calls them every evening.","She phones them every night.","She phones them every evening."]},
+    {"vi":"Địa chỉ của bạn là gì?","en":"What is your address?"}
+  ],
+  "reading": {
+    "title": "A message from Kate", "titleVi": "Tin nhắn của Kate",
+    "lines": [
+      {"en":"Hi Linh! I am in Da Nang now.","vi":"Chào Linh! Mình đang ở Đà Nẵng."},
+      {"en":"Can you send me your new address?","vi":"Bạn gửi cho mình địa chỉ mới của bạn được không?"},
+      {"en":"I have a small gift for you and your sister.","vi":"Mình có một món quà nhỏ cho bạn và em gái bạn."},
+      {"en":"Don't tell her about it!","vi":"Đừng nói cho em ấy biết nhé!"},
+      {"en":"Call me after seven. I want to talk to you.","vi":"Gọi cho mình sau bảy giờ. Mình muốn nói chuyện với bạn."}
+    ],
+    "questions": [
+      {"q":"What does Kate need?","options":["Linh's phone","Linh's address","Linh's computer"],"answer":1},
+      {"q":"What does Kate have for Linh?","options":["A letter","A gift","A photo"],"answer":1},
+      {"q":"When should Linh call?","options":["After seven","Before seven"],"answer":0}
+    ]
+  }
+}

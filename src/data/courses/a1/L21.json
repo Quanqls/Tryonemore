@@ -1,0 +1,43 @@
+{
+  "id": "L21", "unit": "Giải trí", "title": "Kỳ nghỉ", "titleEn": "We are going to travel",
+  "words": [
+    {"id":"a1-travel","en":"travel","ipa":"ˈtrævəl","pos":"động từ","vi":"đi du lịch","example":{"en":"We travel every summer.","vi":"Chúng tôi đi du lịch mỗi mùa hè."},"tip":"travel là động từ, trip là danh từ chỉ chuyến đi."},
+    {"id":"a1-trip","en":"trip","ipa":"trɪp","pos":"danh từ","vi":"chuyến đi","example":{"en":"Have a good trip!","vi":"Chúc bạn đi vui vẻ!"}},
+    {"id":"a1-holiday","en":"holiday","ipa":"ˈhɑːlədeɪ","pos":"danh từ","vi":"kỳ nghỉ, ngày lễ","example":{"en":"Tet is a big holiday in Vietnam.","vi":"Tết là ngày lễ lớn ở Việt Nam."},"tip":"Người Mỹ gọi kỳ nghỉ đi chơi là vacation."},
+    {"id":"a1-beach","en":"beach","ipa":"biːtʃ","pos":"danh từ","vi":"bãi biển","example":{"en":"The children play on the beach.","vi":"Bọn trẻ chơi trên bãi biển."},"tip":"Âm /iː/ phải kéo dài."},
+    {"id":"a1-hotel","en":"hotel","ipa":"hoʊˈtel","pos":"danh từ","vi":"khách sạn","example":{"en":"The hotel is near the beach.","vi":"Khách sạn ở gần bãi biển."},"tip":"Trọng âm ở âm tiết hai: ho-TEL."},
+    {"id":"a1-ticket","en":"ticket","ipa":"ˈtɪkɪt","pos":"danh từ","vi":"vé","example":{"en":"I need two tickets to Hue.","vi":"Tôi cần hai vé đi Huế."}},
+    {"id":"a1-map","en":"map","ipa":"mæp","pos":"danh từ","vi":"bản đồ","example":{"en":"Can you find it on the map?","vi":"Bạn tìm được nó trên bản đồ không?"}},
+    {"id":"a1-plan","en":"plan","ipa":"plæn","pos":"danh từ","vi":"kế hoạch","example":{"en":"What are your plans for the weekend?","vi":"Kế hoạch cuối tuần của bạn là gì?"}},
+    {"id":"a1-island","en":"island","ipa":"ˈaɪlənd","pos":"danh từ","vi":"hòn đảo","example":{"en":"Phu Quoc is a beautiful island.","vi":"Phú Quốc là một hòn đảo đẹp."},"tip":"s câm: /ˈaɪlənd/."},
+    {"id":"a1-visit","en":"visit","ipa":"ˈvɪzɪt","pos":"động từ","vi":"thăm","example":{"en":"I visit my grandmother every month.","vi":"Tôi thăm bà mỗi tháng."},"tip":"Không có to: visit Hue, không nói visit to Hue."},
+    {"id":"a1-stay","en":"stay","ipa":"steɪ","pos":"động từ","vi":"ở lại","example":{"en":"We stay in a small hotel.","vi":"Chúng tôi ở một khách sạn nhỏ."}},
+    {"id":"a1-arrive","en":"arrive","ipa":"əˈraɪv","pos":"động từ","vi":"đến nơi","example":{"en":"The train arrives at nine.","vi":"Tàu đến lúc chín giờ."},"tip":"arrive at + địa điểm, arrive in + thành phố, nước."},
+    {"id":"a1-leave","en":"leave","ipa":"liːv","pos":"động từ","vi":"rời đi","example":{"en":"We leave the hotel at ten.","vi":"Chúng tôi rời khách sạn lúc mười giờ."},"tip":"Âm /iː/ dài. Đọc ngắn sẽ thành live (sống)."},
+    {"id":"a1-ready","en":"ready","ipa":"ˈredi","pos":"tính từ","vi":"sẵn sàng","example":{"en":"Are you ready?","vi":"Bạn sẵn sàng chưa?"}}
+  ],
+  "grammar": [
+    {"pattern":"be going to + động từ","meaning":"Sắp, định làm gì","explain":"Nói về kế hoạch đã định trước. Chia am, is, are theo chủ ngữ, động từ phía sau ở nguyên thể.","note":"Khi nói nhanh, going to thường đọc thành gonna.","examples":[{"en":"I am going to visit my parents.","vi":"Tôi định đi thăm bố mẹ."},{"en":"She isn't going to come.","vi":"Cô ấy sẽ không đến."},{"en":"What are you going to do tomorrow?","vi":"Ngày mai bạn định làm gì?"}]}
+  ],
+  "writing": [
+    {"vi":"Chúng tôi định đi thăm Huế.","en":"We are going to visit Hue.","hint":"visit không đi với to."},
+    {"vi":"Bạn sẵn sàng chưa?","en":"Are you ready?"},
+    {"vi":"Tôi sẽ ở một khách sạn gần bãi biển.","en":"I am going to stay in a hotel near the beach.","accept":["I am going to stay at a hotel near the beach.","I will stay in a hotel near the beach.","I will stay at a hotel near the beach."]},
+    {"vi":"Ngày mai bạn định làm gì?","en":"What are you going to do tomorrow?","accept":["What will you do tomorrow?","What are you doing tomorrow?"]}
+  ],
+  "reading": {
+    "title": "Summer plans", "titleVi": "Kế hoạch mùa hè",
+    "lines": [
+      {"speaker":"Emma","en":"What are you going to do this summer?","vi":"Hè này bạn định làm gì?"},
+      {"speaker":"Khoa","en":"We are going to visit an island for five days.","vi":"Nhà mình định đi thăm một hòn đảo năm ngày."},
+      {"speaker":"Emma","en":"Great! Where are you going to stay?","vi":"Tuyệt! Nhà bạn định ở đâu?"},
+      {"speaker":"Khoa","en":"In a small hotel on the beach. I have the tickets!","vi":"Ở một khách sạn nhỏ trên bãi biển. Mình có vé rồi!"},
+      {"speaker":"Emma","en":"I'm going to stay at home and learn to swim.","vi":"Mình thì sẽ ở nhà và học bơi."}
+    ],
+    "questions": [
+      {"q":"Where is Khoa going to go?","options":["To a big city","To an island","To a mountain"],"answer":1},
+      {"q":"How long is his trip?","options":["Two days","Five days","One week"],"answer":1},
+      {"q":"What is Emma going to learn?","options":["To swim","To cook"],"answer":0}
+    ]
+  }
+}

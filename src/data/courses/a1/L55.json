@@ -1,0 +1,45 @@
+{
+  "id": "L55", "unit": "Học tập và công việc (2)", "title": "Mạng và thiết bị", "titleEn": "Could you send me the file?",
+  "words": [
+    {"id":"a1-internet","en":"Internet","ipa":"ˈɪntərnet","pos":"danh từ","vi":"mạng Internet","example":{"en":"The Internet is slow today.","vi":"Hôm nay mạng chậm."},"tip":"on the Internet, không nói in the Internet."},
+    {"id":"a1-technology","en":"technology","ipa":"tekˈnɑːlədʒi","pos":"danh từ","vi":"công nghệ","example":{"en":"Technology changes very fast.","vi":"Công nghệ thay đổi rất nhanh."},"tip":"ch đọc là /k/."},
+    {"id":"a1-file","en":"file","ipa":"faɪl","pos":"danh từ","vi":"tệp tin","example":{"en":"Please open this file.","vi":"Hãy mở tệp này."}},
+    {"id":"a1-code","en":"code","ipa":"koʊd","pos":"danh từ","vi":"mã, mật mã","example":{"en":"Enter the code to open the door.","vi":"Nhập mã để mở cửa."}},
+    {"id":"a1-note","en":"note","ipa":"noʊt","pos":"danh từ","vi":"ghi chú","example":{"en":"I left a note on your desk.","vi":"Tôi để một tờ ghi chú trên bàn bạn."},"tip":"take notes: ghi chép."},
+    {"id":"a1-mail","en":"mail","ipa":"meɪl","pos":"danh từ","vi":"thư từ, bưu phẩm","example":{"en":"Is there any mail for me?","vi":"Có thư nào cho tôi không?"},"tip":"Không đếm được. Đọc giống male."},
+    {"id":"a1-post","en":"post","ipa":"poʊst","pos":"động từ","vi":"đăng (bài)","example":{"en":"She posts photos every day.","vi":"Cô ấy đăng ảnh mỗi ngày."}},
+    {"id":"a1-share","en":"share","ipa":"ʃer","pos":"động từ","vi":"chia sẻ","example":{"en":"Share this photo with your friends.","vi":"Chia sẻ ảnh này với bạn bè."}},
+    {"id":"a1-show","en":"show","ipa":"ʃoʊ","pos":"động từ","vi":"cho xem","example":{"en":"Show me your new phone.","vi":"Cho tôi xem điện thoại mới của bạn đi."}},
+    {"id":"a1-check","en":"check","ipa":"tʃek","pos":"động từ","vi":"kiểm tra lại","example":{"en":"Check your email, please.","vi":"Hãy kiểm tra email của bạn."}},
+    {"id":"a1-set","en":"set","ipa":"set","pos":"động từ","vi":"đặt, cài đặt","example":{"en":"I set the clock for six.","vi":"Tôi đặt đồng hồ lúc sáu giờ."},"tip":"Quá khứ vẫn là set."},
+    {"id":"a1-push","en":"push","ipa":"pʊʃ","pos":"động từ","vi":"đẩy, ấn","example":{"en":"Push the door to open it.","vi":"Đẩy cửa để mở."},"tip":"Ngược nghĩa: pull (kéo)."},
+    {"id":"a1-conversation","en":"conversation","ipa":"ˌkɑːnvərˈseɪʃən","pos":"danh từ","vi":"cuộc trò chuyện","example":{"en":"We had a long conversation.","vi":"Chúng tôi đã có cuộc trò chuyện dài."}},
+    {"id":"a1-suggestion","en":"suggestion","ipa":"səˈdʒestʃən","pos":"danh từ","vi":"lời gợi ý","example":{"en":"Do you have any suggestions?","vi":"Bạn có gợi ý nào không?"}},
+    {"id":"a1-reason","en":"reason","ipa":"ˈriːzən","pos":"danh từ","vi":"lý do","example":{"en":"What is the reason?","vi":"Lý do là gì?"}},
+    {"id":"a1-matter","en":"matter","ipa":"ˈmætər","pos":"danh từ","vi":"chuyện, vấn đề (rắc rối)","example":{"en":"What's the matter?","vi":"Có chuyện gì vậy?"},"tip":"It doesn't matter: không sao, không quan trọng."}
+  ],
+  "grammar": [
+    {"pattern":"Could you …, please?","meaning":"Nhờ vả lịch sự","explain":"Could you + động từ nguyên thể lịch sự hơn Can you. Nhận lời: Sure. / Of course. Từ chối: Sorry, I can't right now.","note":"Xin phép cho mình thì đổi chủ ngữ: Could I use your phone?","examples":[{"en":"Could you send me the file, please?","vi":"Bạn gửi cho tôi tệp đó được không?"},{"en":"Could you show me how to do it?","vi":"Bạn chỉ cho tôi cách làm được không?"},{"en":"Could I use your computer?","vi":"Tôi dùng máy tính của bạn được không?"}]}
+  ],
+  "writing": [
+    {"vi":"Bạn gửi cho tôi tệp đó được không?","en":"Could you send me the file?","accept":["Could you send me the file, please?","Can you send me the file?","Can you send me the file, please?","Could you send me that file?","Could you please send me the file?","Could you send me that file, please?"]},
+    {"vi":"Hôm nay mạng chậm.","en":"The Internet is slow today.","accept":["Today the Internet is slow.","The Internet is very slow today."]},
+    {"vi":"Hãy kiểm tra email của bạn.","en":"Check your email.","accept":["Check your email, please.","Please check your email."]},
+    {"vi":"Có chuyện gì vậy?","en":"What's the matter?","accept":["What is wrong?","What is the problem?","What happened?"]}
+  ],
+  "reading": {
+    "title": "No Internet!", "titleVi": "Mất mạng!",
+    "lines": [
+      {"speaker":"Hieu","en":"What's the matter? You look angry.","vi":"Có chuyện gì vậy? Trông cậu bực thế."},
+      {"speaker":"Van","en":"I can't send this file. The Internet is very slow.","vi":"Mình không gửi được tệp này. Mạng chậm quá."},
+      {"speaker":"Hieu","en":"Could you show me? Did you check the code?","vi":"Cho mình xem được không? Cậu kiểm tra mật mã chưa?"},
+      {"speaker":"Van","en":"Yes, twice. Do you have any suggestions?","vi":"Rồi, hai lần. Cậu có gợi ý nào không?"},
+      {"speaker":"Hieu","en":"Yes. Turn it off, have a coffee, and turn it on again!","vi":"Có. Tắt đi, uống cà phê, rồi bật lại!"}
+    ],
+    "questions": [
+      {"q":"What is the problem?","options":["The Internet is slow.","The phone is broken.","The file is lost."],"answer":0},
+      {"q":"How many times did Van check the code?","options":["Once","Twice","Three times"],"answer":1},
+      {"q":"What should Van do?","options":["Turn it off and on again","Buy a new computer"],"answer":0}
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "L39", "unit": "Ăn uống và mua sắm (2)", "title": "Món ăn", "titleEn": "A bowl of soup",
+  "words": [
+    {"id":"a1-beef","en":"beef","ipa":"biːf","pos":"danh từ","vi":"thịt bò","example":{"en":"I want beef noodles.","vi":"Tôi muốn phở bò."}},
+    {"id":"a1-potato","en":"potato","ipa":"pəˈteɪtoʊ","pos":"danh từ","vi":"khoai tây","example":{"en":"We need two big potatoes.","vi":"Chúng tôi cần hai củ khoai tây to."},"tip":"Số nhiều thêm es."},
+    {"id":"a1-corn","en":"corn","ipa":"kɔːrn","pos":"danh từ","vi":"ngô, bắp","example":{"en":"The children like sweet corn.","vi":"Bọn trẻ thích ngô ngọt."}},
+    {"id":"a1-bean","en":"bean","ipa":"biːn","pos":"danh từ","vi":"hạt đậu","example":{"en":"There are beans in this soup.","vi":"Trong món súp này có đậu."}},
+    {"id":"a1-soup","en":"soup","ipa":"suːp","pos":"danh từ","vi":"món súp","example":{"en":"The soup is too hot.","vi":"Súp nóng quá."},"tip":"Người bản xứ nói eat soup khi dùng thìa, không nói drink soup."},
+    {"id":"a1-salad","en":"salad","ipa":"ˈsæləd","pos":"danh từ","vi":"rau trộn","example":{"en":"I usually have salad for lunch.","vi":"Tôi thường ăn salad vào bữa trưa."}},
+    {"id":"a1-sandwich","en":"sandwich","ipa":"ˈsændwɪtʃ","pos":"danh từ","vi":"bánh mì kẹp","example":{"en":"She made a chicken sandwich.","vi":"Cô ấy làm bánh mì kẹp gà."}},
+    {"id":"a1-pizza","en":"pizza","ipa":"ˈpiːtsə","pos":"danh từ","vi":"bánh pizza","example":{"en":"Let's order a pizza.","vi":"Gọi một cái pizza đi."},"tip":"zz đọc là /ts/."},
+    {"id":"a1-burger","en":"burger","ipa":"ˈbɜːrɡər","pos":"danh từ","vi":"bánh kẹp thịt","example":{"en":"One burger and a coke, please.","vi":"Cho tôi một burger và một coca."},"tip":"Tên đầy đủ: hamburger."},
+    {"id":"a1-cheese","en":"cheese","ipa":"tʃiːz","pos":"danh từ","vi":"phô mai","example":{"en":"I don't like cheese.","vi":"Tôi không thích phô mai."}},
+    {"id":"a1-butter","en":"butter","ipa":"ˈbʌtər","pos":"danh từ","vi":"bơ (sữa)","example":{"en":"Put some butter on the bread.","vi":"Phết ít bơ lên bánh mì."},"tip":"Quả bơ là avocado."},
+    {"id":"a1-cookie","en":"cookie","ipa":"ˈkʊki","pos":"danh từ","vi":"bánh quy","example":{"en":"These cookies are for the kids.","vi":"Chỗ bánh quy này cho bọn trẻ."},"tip":"Người Anh nói biscuit."},
+    {"id":"a1-chocolate","en":"chocolate","ipa":"ˈtʃɔːklət","pos":"danh từ","vi":"sô-cô-la","example":{"en":"He gave me a box of chocolate.","vi":"Anh ấy tặng tôi một hộp sô-cô-la."},"tip":"Chỉ đọc hai âm tiết: /ˈtʃɔːklət/."},
+    {"id":"a1-candy","en":"candy","ipa":"ˈkændi","pos":"danh từ","vi":"kẹo","example":{"en":"Too much candy is bad for you.","vi":"Ăn quá nhiều kẹo không tốt cho bạn."},"tip":"Người Anh nói sweets."},
+    {"id":"a1-yogurt","en":"yogurt","ipa":"ˈjoʊɡərt","pos":"danh từ","vi":"sữa chua","example":{"en":"I have yogurt for breakfast.","vi":"Tôi ăn sữa chua vào bữa sáng."}},
+    {"id":"a1-noodle","en":"noodle","ipa":"ˈnuːdəl","pos":"danh từ","vi":"mì, bún, phở (sợi)","example":{"en":"Vietnamese noodles are famous.","vi":"Các món bún phở Việt Nam nổi tiếng."},"tip":"Thường dùng số nhiều: noodles."}
+  ],
+  "grammar": [
+    {"pattern":"a bowl of soup","meaning":"Đếm thứ không đếm được","explain":"Thứ không đếm được thì đếm bằng đồ đựng hoặc phần: a bowl of soup, a glass of milk, a piece of cheese, a bottle of water, a box of chocolate. Số nhiều thêm s vào đồ đựng: two bowls of soup.","examples":[{"en":"I'd like a bowl of noodles.","vi":"Cho tôi một bát phở."},{"en":"She drinks two glasses of milk a day.","vi":"Cô ấy uống hai cốc sữa mỗi ngày."},{"en":"Do you want a piece of cheese?","vi":"Bạn muốn một miếng phô mai không?"}]}
+  ],
+  "writing": [
+    {"vi":"Tôi muốn một bát súp.","en":"I want a bowl of soup.","accept":["I would like a bowl of soup.","I'd like a bowl of soup, please."]},
+    {"vi":"Tôi không thích phô mai.","en":"I don't like cheese."},
+    {"vi":"Cô ấy ăn hai cái bánh mì kẹp.","en":"She eats two sandwiches.","accept":["She ate two sandwiches.","She is eating two sandwiches.","She has two sandwiches."],"hint":"Tận cùng ch thì thêm es."},
+    {"vi":"Súp nóng quá.","en":"The soup is too hot.","accept":["The soup is so hot.","The soup is very hot."]}
+  ],
+  "reading": {
+    "title": "Lunch orders", "titleVi": "Đặt bữa trưa",
+    "lines": [
+      {"speaker":"Ken","en":"I'm ordering lunch. What would you like?","vi":"Mình đang đặt bữa trưa. Cậu muốn ăn gì?"},
+      {"speaker":"Diep","en":"A bowl of beef noodles, please. And you?","vi":"Cho mình một bát phở bò. Còn cậu?"},
+      {"speaker":"Ken","en":"I want a burger with cheese and some potatoes.","vi":"Mình muốn burger phô mai với ít khoai tây."},
+      {"speaker":"Diep","en":"Again? You should eat some salad!","vi":"Lại nữa à? Cậu nên ăn ít salad đi!"},
+      {"speaker":"Ken","en":"OK, one salad. But chocolate cookies after that!","vi":"Được, một salad. Nhưng sau đó là bánh quy sô-cô-la nhé!"}
+    ],
+    "questions": [
+      {"q":"What does Diep want?","options":["Beef noodles","A burger","Pizza"],"answer":0},
+      {"q":"What should Ken eat?","options":["Potatoes","Salad","Cheese"],"answer":1},
+      {"q":"What does Ken want after the salad?","options":["Cookies","Yogurt"],"answer":0}
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "L12", "unit": "Con người", "title": "Cảm xúc", "titleEn": "How do you feel?",
+  "words": [
+    {"id":"a1-feel","en":"feel","ipa":"fiːl","pos":"động từ","vi":"cảm thấy","example":{"en":"I feel good today.","vi":"Hôm nay tôi thấy khoẻ."},"tip":"Âm /iː/ dài. Đọc ngắn sẽ thành fill (làm đầy)."},
+    {"id":"a1-sad","en":"sad","ipa":"sæd","pos":"tính từ","vi":"buồn","example":{"en":"Why are you sad?","vi":"Sao bạn buồn?"}},
+    {"id":"a1-tired","en":"tired","ipa":"ˈtaɪərd","pos":"tính từ","vi":"mệt","example":{"en":"I am tired after work.","vi":"Tôi mệt sau giờ làm."}},
+    {"id":"a1-angry","en":"angry","ipa":"ˈæŋɡri","pos":"tính từ","vi":"tức giận","example":{"en":"My father is angry with me.","vi":"Bố giận tôi."},"tip":"Giận ai: angry with + người."},
+    {"id":"a1-afraid","en":"afraid","ipa":"əˈfreɪd","pos":"tính từ","vi":"sợ","example":{"en":"She is afraid of dogs.","vi":"Cô ấy sợ chó."},"tip":"Luôn đi với be và of: I am afraid of…, không nói I afraid."},
+    {"id":"a1-busy","en":"busy","ipa":"ˈbɪzi","pos":"tính từ","vi":"bận","example":{"en":"Are you busy now?","vi":"Bây giờ bạn có bận không?"},"tip":"u đọc là /ɪ/: /ˈbɪzi/."},
+    {"id":"a1-bored","en":"bored","ipa":"bɔːrd","pos":"tính từ","vi":"chán (thấy chán)","example":{"en":"The students are bored.","vi":"Các học sinh thấy chán."},"tip":"bored là mình thấy chán, boring là thứ gây chán. I am boring nghĩa là \"tôi là người nhạt nhẽo\"."},
+    {"id":"a1-excited","en":"excited","ipa":"ɪkˈsaɪtɪd","pos":"tính từ","vi":"hào hứng","example":{"en":"I am excited about the trip.","vi":"Tôi hào hứng về chuyến đi."},"tip":"Người dùng excited, sự việc dùng exciting."},
+    {"id":"a1-lonely","en":"lonely","ipa":"ˈloʊnli","pos":"tính từ","vi":"cô đơn","example":{"en":"He feels lonely in the big city.","vi":"Anh ấy thấy cô đơn ở thành phố lớn."}},
+    {"id":"a1-sorry","en":"sorry","ipa":"ˈsɑːri","pos":"tính từ","vi":"xin lỗi, lấy làm tiếc","example":{"en":"I am sorry. I am late.","vi":"Xin lỗi, tôi đến muộn."}},
+    {"id":"a1-smile","en":"smile","ipa":"smaɪl","pos":"động từ","vi":"mỉm cười","example":{"en":"She smiles at me every day.","vi":"Cô ấy mỉm cười với tôi mỗi ngày."}},
+    {"id":"a1-cry","en":"cry","ipa":"kraɪ","pos":"động từ","vi":"khóc","example":{"en":"The baby cries at night.","vi":"Em bé khóc vào ban đêm."},"tip":"Với he, she, it đổi y thành ies: cries."},
+    {"id":"a1-laugh","en":"laugh","ipa":"læf","pos":"động từ","vi":"cười thành tiếng","example":{"en":"We laugh a lot in class.","vi":"Chúng tôi cười nhiều trong lớp."},"tip":"gh đọc là /f/."},
+    {"id":"a1-love","en":"love","ipa":"lʌv","pos":"động từ","vi":"yêu","example":{"en":"I love my family.","vi":"Tôi yêu gia đình mình."}}
+  ],
+  "grammar": [
+    {"pattern":"Why …? / because …","meaning":"Tại sao? / Bởi vì","explain":"Why đứng đầu câu hỏi, sau đó là trợ động từ hoặc to be. Trả lời bằng because + một mệnh đề đầy đủ.","note":"Tiếng Việt có cặp \"vì… nên…\", tiếng Anh chỉ dùng một: because hoặc so, không dùng cả hai.","examples":[{"en":"Why are you sad?","vi":"Sao bạn buồn?"},{"en":"I am tired because I work a lot.","vi":"Tôi mệt vì tôi làm việc nhiều."},{"en":"Why does she cry?","vi":"Tại sao cô ấy khóc?"}]}
+  ],
+  "writing": [
+    {"vi":"Tại sao bạn tức giận?","en":"Why are you angry?"},
+    {"vi":"Tôi mệt vì tôi ngủ muộn.","en":"I am tired because I sleep late.","accept":["I am tired because I go to bed late.","I am tired because I go to sleep late."]},
+    {"vi":"Cô ấy sợ chó.","en":"She is afraid of dogs.","accept":["She is scared of dogs."],"hint":"afraid đi với giới từ nào?"},
+    {"vi":"Bây giờ bạn có bận không?","en":"Are you busy now?","accept":["Are you busy right now?"]}
+  ],
+  "reading": {
+    "title": "A bad day", "titleVi": "Một ngày tệ",
+    "lines": [
+      {"speaker":"Lily","en":"Hi, Sam. You look sad. Are you OK?","vi":"Chào Sam. Trông cậu buồn thế. Cậu ổn không?"},
+      {"speaker":"Sam","en":"I'm tired, and I feel lonely. My friends are all busy.","vi":"Mình mệt và thấy cô đơn. Bạn bè mình đều bận cả."},
+      {"speaker":"Lily","en":"Come to my house tonight. My brother is very funny.","vi":"Tối nay đến nhà mình đi. Anh trai mình vui tính lắm."},
+      {"speaker":"Sam","en":"Really? Thank you. I'm excited now!","vi":"Thật à? Cảm ơn cậu. Giờ mình thấy hào hứng rồi!"},
+      {"speaker":"Lily","en":"Good! We always laugh a lot at dinner.","vi":"Tốt! Bữa tối nhà mình lúc nào cũng cười nhiều."}
+    ],
+    "questions": [
+      {"q":"Why is Sam lonely?","options":["His friends are busy.","He is sick.","His brother is angry."],"answer":0},
+      {"q":"Where does Lily want Sam to go?","options":["To school","To her house","To a restaurant"],"answer":1},
+      {"q":"How does Sam feel at the end?","options":["Sad","Excited"],"answer":1}
+    ]
+  }
+}

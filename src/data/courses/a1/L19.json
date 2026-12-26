@@ -1,0 +1,43 @@
+{
+  "id": "L19", "unit": "Giải trí", "title": "Thể thao", "titleEn": "Can you swim?",
+  "words": [
+    {"id":"a1-play","en":"play","ipa":"pleɪ","pos":"động từ","vi":"chơi","example":{"en":"We play football on Sunday.","vi":"Chúng tôi chơi bóng đá vào Chủ nhật."},"tip":"play + môn bóng, không có the. Nhạc cụ thì có the: play the guitar."},
+    {"id":"a1-run","en":"run","ipa":"rʌn","pos":"động từ","vi":"chạy","example":{"en":"I run in the park every morning.","vi":"Tôi chạy ở công viên mỗi sáng."}},
+    {"id":"a1-swim","en":"swim","ipa":"swɪm","pos":"động từ","vi":"bơi","example":{"en":"My son can swim.","vi":"Con trai tôi biết bơi."}},
+    {"id":"a1-walk","en":"walk","ipa":"wɔːk","pos":"động từ","vi":"đi bộ","example":{"en":"I walk to work.","vi":"Tôi đi bộ đi làm."},"tip":"l câm. Đừng nhầm với work."},
+    {"id":"a1-jump","en":"jump","ipa":"dʒʌmp","pos":"động từ","vi":"nhảy (bật lên)","example":{"en":"The cat can jump very high.","vi":"Con mèo nhảy được rất cao."},"tip":"jump là bật lên, dance là nhảy múa."},
+    {"id":"a1-ride","en":"ride","ipa":"raɪd","pos":"động từ","vi":"cưỡi, đạp (xe)","example":{"en":"She rides her bike to school.","vi":"Cô ấy đạp xe đến trường."},"tip":"Dùng cho xe đạp, xe máy, ngựa. Ô tô dùng drive."},
+    {"id":"a1-win","en":"win","ipa":"wɪn","pos":"động từ","vi":"chiến thắng","example":{"en":"Our team can win this game.","vi":"Đội chúng tôi có thể thắng trận này."}},
+    {"id":"a1-ball","en":"ball","ipa":"bɔːl","pos":"danh từ","vi":"quả bóng","example":{"en":"Throw me the ball!","vi":"Ném bóng cho tôi!"}},
+    {"id":"a1-game","en":"game","ipa":"ɡeɪm","pos":"danh từ","vi":"trò chơi, trận đấu","example":{"en":"Do you like this game?","vi":"Bạn có thích trò chơi này không?"}},
+    {"id":"a1-team","en":"team","ipa":"tiːm","pos":"danh từ","vi":"đội","example":{"en":"There are eleven players in a team.","vi":"Một đội có mười một cầu thủ."}},
+    {"id":"a1-soccer","en":"soccer","ipa":"ˈsɑːkər","pos":"danh từ","vi":"bóng đá","example":{"en":"Soccer is popular in Vietnam.","vi":"Bóng đá phổ biến ở Việt Nam."},"tip":"Người Mỹ gọi là soccer, người Anh gọi là football."},
+    {"id":"a1-bicycle","en":"bicycle","ipa":"ˈbaɪsɪkəl","pos":"danh từ","vi":"xe đạp","example":{"en":"His bicycle is new.","vi":"Xe đạp của anh ấy mới."},"tip":"Nói ngắn: bike."},
+    {"id":"a1-fast","en":"fast","ipa":"fæst","pos":"trạng từ","vi":"nhanh","example":{"en":"He runs very fast.","vi":"Anh ấy chạy rất nhanh."},"tip":"Trạng từ của fast vẫn là fast, không có fastly."},
+    {"id":"a1-well","en":"well","ipa":"wel","pos":"trạng từ","vi":"tốt, giỏi","example":{"en":"She swims well.","vi":"Cô ấy bơi giỏi."},"tip":"good là tính từ, well là trạng từ: She is good. She swims well."}
+  ],
+  "grammar": [
+    {"pattern":"can / can't + động từ","meaning":"Biết, có thể / không thể","explain":"can giống nhau với mọi chủ ngữ, động từ phía sau ở nguyên thể: She can swim, không nói She can swims hay She can to swim. Hỏi thì đưa can lên trước.","note":"can đọc lướt /kən/, can't đọc rõ /kænt/. Nghe nguyên âm để phân biệt.","examples":[{"en":"I can ride a bike.","vi":"Tôi biết đi xe đạp."},{"en":"He can't swim.","vi":"Anh ấy không biết bơi."},{"en":"Can you play the piano?","vi":"Bạn biết chơi đàn piano không?"}]}
+  ],
+  "writing": [
+    {"vi":"Bạn có biết bơi không?","en":"Can you swim?","accept":["Do you know how to swim?"]},
+    {"vi":"Anh ấy chạy rất nhanh.","en":"He runs very fast.","accept":["He can run very fast."]},
+    {"vi":"Tôi không biết đi xe đạp.","en":"I can't ride a bike.","accept":["I can't ride a bicycle.","I don't know how to ride a bike.","I don't know how to ride a bicycle."]},
+    {"vi":"Cô ấy bơi giỏi.","en":"She swims well.","accept":["She can swim well.","She is good at swimming.","She swims very well."],"hint":"good hay well?"}
+  ],
+  "reading": {
+    "title": "Weekend sports", "titleVi": "Thể thao cuối tuần",
+    "lines": [
+      {"speaker":"Jack","en":"Can you play tennis, Thu?","vi":"Bạn biết chơi quần vợt không, Thu?"},
+      {"speaker":"Thu","en":"No, I can't, but I can swim well.","vi":"Mình không biết, nhưng mình bơi giỏi."},
+      {"speaker":"Jack","en":"I swim like a stone! I play soccer on Saturday.","vi":"Mình bơi như đá chìm! Mình chơi bóng đá vào thứ Bảy."},
+      {"speaker":"Thu","en":"Is your team good?","vi":"Đội của bạn có giỏi không?"},
+      {"speaker":"Jack","en":"We run fast, but we never win!","vi":"Bọn mình chạy nhanh nhưng chẳng bao giờ thắng!"}
+    ],
+    "questions": [
+      {"q":"What can Thu do well?","options":["Swim","Play tennis","Play soccer"],"answer":0},
+      {"q":"When does Jack play soccer?","options":["On Friday","On Saturday","On Sunday"],"answer":1},
+      {"q":"Does Jack's team often win?","options":["Yes, always.","No, never."],"answer":1}
+    ]
+  }
+}

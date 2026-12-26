@@ -1,0 +1,45 @@
+{
+  "id": "L41", "unit": "Ăn uống và mua sắm (2)", "title": "Trang phục và màu sắc", "titleEn": "A pair of jeans",
+  "words": [
+    {"id":"a1-coat","en":"coat","ipa":"koʊt","pos":"danh từ","vi":"áo choàng dài","example":{"en":"It is cold. Wear your coat.","vi":"Trời lạnh. Mặc áo choàng vào."}},
+    {"id":"a1-t-shirt","en":"T-shirt","ipa":"ˈtiːʃɜːrt","pos":"danh từ","vi":"áo thun","example":{"en":"I wear a T-shirt and shorts at home.","vi":"Ở nhà tôi mặc áo thun và quần đùi."}},
+    {"id":"a1-jeans","en":"jeans","ipa":"dʒiːnz","pos":"danh từ","vi":"quần bò","example":{"en":"My jeans are too tight.","vi":"Quần bò của tôi chật quá."},"tip":"Luôn số nhiều."},
+    {"id":"a1-cap","en":"cap","ipa":"kæp","pos":"danh từ","vi":"mũ lưỡi trai","example":{"en":"He has a blue cap.","vi":"Cậu ấy có một chiếc mũ lưỡi trai xanh."},"tip":"hat là mũ nói chung, cap là mũ có lưỡi trai."},
+    {"id":"a1-pocket","en":"pocket","ipa":"ˈpɑːkət","pos":"danh từ","vi":"túi quần, túi áo","example":{"en":"My keys are in my pocket.","vi":"Chìa khoá ở trong túi quần tôi."}},
+    {"id":"a1-jewelry","en":"jewelry","ipa":"ˈdʒuːəlri","pos":"danh từ","vi":"trang sức","example":{"en":"She doesn't wear jewelry at work.","vi":"Cô ấy không đeo trang sức khi đi làm."},"tip":"Không đếm được. Anh-Anh viết jewellery."},
+    {"id":"a1-pair","en":"pair","ipa":"per","pos":"danh từ","vi":"đôi, cặp","example":{"en":"I need a new pair of shoes.","vi":"Tôi cần một đôi giày mới."}},
+    {"id":"a1-cloth","en":"cloth","ipa":"klɔːθ","pos":"danh từ","vi":"vải, khăn lau","example":{"en":"Clean the table with a wet cloth.","vi":"Lau bàn bằng khăn ướt."},"tip":"cloth là vải, clothes là quần áo."},
+    {"id":"a1-pink","en":"pink","ipa":"pɪŋk","pos":"tính từ","vi":"hồng","example":{"en":"She has a pink phone.","vi":"Cô ấy có một chiếc điện thoại hồng."}},
+    {"id":"a1-brown","en":"brown","ipa":"braʊn","pos":"tính từ","vi":"nâu","example":{"en":"I like your brown shoes.","vi":"Tôi thích đôi giày nâu của bạn."}},
+    {"id":"a1-gray","en":"gray","ipa":"ɡreɪ","pos":"tính từ","vi":"xám","example":{"en":"The sky is gray today.","vi":"Hôm nay trời xám xịt."},"tip":"Anh-Anh viết grey."},
+    {"id":"a1-purple","en":"purple","ipa":"ˈpɜːrpəl","pos":"tính từ","vi":"tím","example":{"en":"These flowers are purple.","vi":"Những bông hoa này màu tím."}},
+    {"id":"a1-gold","en":"gold","ipa":"ɡoʊld","pos":"danh từ","vi":"vàng (kim loại)","example":{"en":"This ring is gold.","vi":"Chiếc nhẫn này bằng vàng."}},
+    {"id":"a1-tight","en":"tight","ipa":"taɪt","pos":"tính từ","vi":"chật","example":{"en":"This skirt is too tight.","vi":"Chân váy này chật quá."},"tip":"gh câm."},
+    {"id":"a1-large","en":"large","ipa":"lɑːrdʒ","pos":"tính từ","vi":"rộng, cỡ lớn","example":{"en":"Do you have this in large?","vi":"Cái này có cỡ lớn không?"},"tip":"Cỡ quần áo: small, medium, large."},
+    {"id":"a1-thick","en":"thick","ipa":"θɪk","pos":"tính từ","vi":"dày","example":{"en":"I need a thick coat for winter.","vi":"Tôi cần một áo khoác dày cho mùa đông."},"tip":"Ngược nghĩa với thin. Âm đầu là /θ/."}
+  ],
+  "grammar": [
+    {"pattern":"a pair of …","meaning":"Một đôi, một chiếc","explain":"Đồ có hai phần luôn ở số nhiều: jeans, pants, glasses, shoes. Muốn đếm phải dùng pair: a pair of jeans, two pairs of glasses. Động từ theo sau danh từ số nhiều dùng are.","examples":[{"en":"These jeans are new.","vi":"Cái quần bò này mới."},{"en":"I bought two pairs of shoes.","vi":"Tôi đã mua hai đôi giày."},{"en":"Where are my glasses?","vi":"Kính của tôi đâu?"}]}
+  ],
+  "writing": [
+    {"vi":"Tôi cần một đôi giày mới.","en":"I need a new pair of shoes.","accept":["I need new shoes.","I need a pair of new shoes."]},
+    {"vi":"Cái quần bò này chật quá.","en":"These jeans are too tight.","accept":["This pair of jeans is too tight."],"hint":"jeans là số nhiều."},
+    {"vi":"Chìa khoá ở trong túi áo tôi.","en":"The keys are in my pocket.","accept":["The key is in my pocket.","My keys are in my pocket.","My key is in my pocket."]},
+    {"vi":"Hôm nay bầu trời màu xám.","en":"The sky is gray today.","accept":["The sky is grey today.","Today the sky is gray.","Today the sky is grey."]}
+  ],
+  "reading": {
+    "title": "Packing for Sapa", "titleVi": "Chuẩn bị đồ đi Sa Pa",
+    "lines": [
+      {"speaker":"Ha","en":"It's five degrees in Sapa. Take a thick coat!","vi":"Sa Pa năm độ thôi. Mang áo khoác dày vào!"},
+      {"speaker":"Leo","en":"I have a gray coat and two pairs of jeans.","vi":"Mình có áo khoác xám và hai cái quần bò."},
+      {"speaker":"Ha","en":"Is that a T-shirt? You are going to be cold!","vi":"Áo thun à? Cậu sẽ lạnh đấy!"},
+      {"speaker":"Leo","en":"I wear it under the coat. Where is my brown cap?","vi":"Mình mặc bên trong áo khoác. Cái mũ nâu của mình đâu nhỉ?"},
+      {"speaker":"Ha","en":"In your coat pocket.","vi":"Trong túi áo khoác của cậu ấy."}
+    ],
+    "questions": [
+      {"q":"What color is Leo's coat?","options":["Brown","Gray","Pink"],"answer":1},
+      {"q":"How many pairs of jeans does he have?","options":["One","Two","Three"],"answer":1},
+      {"q":"Where is the cap?","options":["In the pocket","On the bed"],"answer":0}
+    ]
+  }
+}

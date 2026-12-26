@@ -1,0 +1,45 @@
+{
+  "id": "L32", "unit": "Số và ngày tháng", "title": "Các thứ và các tháng", "titleEn": "What's the date?",
+  "words": [
+    {"id":"a1-tuesday","en":"Tuesday","ipa":"ˈtuːzdeɪ","pos":"danh từ","vi":"thứ Ba","example":{"en":"I have a meeting on Tuesday.","vi":"Tôi có cuộc họp vào thứ Ba."}},
+    {"id":"a1-wednesday","en":"Wednesday","ipa":"ˈwenzdeɪ","pos":"danh từ","vi":"thứ Tư","example":{"en":"We play tennis on Wednesday.","vi":"Chúng tôi chơi quần vợt vào thứ Tư."},"tip":"Chữ d đầu câm: /ˈwenzdeɪ/."},
+    {"id":"a1-thursday","en":"Thursday","ipa":"ˈθɜːrzdeɪ","pos":"danh từ","vi":"thứ Năm","example":{"en":"The shop is closed on Thursday.","vi":"Cửa hàng đóng cửa vào thứ Năm."},"tip":"Âm đầu là /θ/, khác với Tuesday."},
+    {"id":"a1-saturday","en":"Saturday","ipa":"ˈsætərdeɪ","pos":"danh từ","vi":"thứ Bảy","example":{"en":"Saturday is my favorite day.","vi":"Thứ Bảy là ngày tôi thích nhất."}},
+    {"id":"a1-january","en":"January","ipa":"ˈdʒænjuːeri","pos":"danh từ","vi":"tháng Một","example":{"en":"It is cold in January.","vi":"Tháng Một trời lạnh."}},
+    {"id":"a1-february","en":"February","ipa":"ˈfebjəweri","pos":"danh từ","vi":"tháng Hai","example":{"en":"Tet is often in February.","vi":"Tết thường rơi vào tháng Hai."},"tip":"Có chữ r sau b: Feb-ru-ary, dù nhiều người đọc lướt."},
+    {"id":"a1-march","en":"March","ipa":"mɑːrtʃ","pos":"danh từ","vi":"tháng Ba","example":{"en":"March is warm here.","vi":"Tháng Ba ở đây ấm."}},
+    {"id":"a1-april","en":"April","ipa":"ˈeɪprəl","pos":"danh từ","vi":"tháng Tư","example":{"en":"My birthday is in April.","vi":"Sinh nhật tôi vào tháng Tư."}},
+    {"id":"a1-may","en":"May","ipa":"meɪ","pos":"danh từ","vi":"tháng Năm","example":{"en":"The test is in May.","vi":"Bài kiểm tra vào tháng Năm."}},
+    {"id":"a1-june","en":"June","ipa":"dʒuːn","pos":"danh từ","vi":"tháng Sáu","example":{"en":"School ends in June.","vi":"Năm học kết thúc vào tháng Sáu."}},
+    {"id":"a1-july","en":"July","ipa":"dʒuˈlaɪ","pos":"danh từ","vi":"tháng Bảy","example":{"en":"We go to the beach in July.","vi":"Chúng tôi đi biển vào tháng Bảy."},"tip":"Trọng âm ở cuối: ju-LY."},
+    {"id":"a1-august","en":"August","ipa":"ˈɔːɡəst","pos":"danh từ","vi":"tháng Tám","example":{"en":"August is very hot.","vi":"Tháng Tám rất nóng."}},
+    {"id":"a1-september","en":"September","ipa":"sepˈtembər","pos":"danh từ","vi":"tháng Chín","example":{"en":"School starts in September.","vi":"Năm học bắt đầu vào tháng Chín."}},
+    {"id":"a1-october","en":"October","ipa":"ɑːkˈtoʊbər","pos":"danh từ","vi":"tháng Mười","example":{"en":"The weather is cool in October.","vi":"Tháng Mười thời tiết mát mẻ."}},
+    {"id":"a1-november","en":"November","ipa":"noʊˈvembər","pos":"danh từ","vi":"tháng Mười Một","example":{"en":"Teachers' Day is in November.","vi":"Ngày Nhà giáo vào tháng Mười Một."}},
+    {"id":"a1-december","en":"December","ipa":"dɪˈsembər","pos":"danh từ","vi":"tháng Mười Hai","example":{"en":"December is the last month of the year.","vi":"Tháng Mười Hai là tháng cuối cùng trong năm."}}
+  ],
+  "grammar": [
+    {"pattern":"on May fifth / next Tuesday","meaning":"Nói ngày cụ thể","explain":"Ngày trong tháng đọc bằng số thứ tự: May fifth, June twenty-first. Có ngày cụ thể thì dùng on, chỉ có tháng thì dùng in.","note":"Trước next và last không dùng on, in: next Tuesday, last May.","examples":[{"en":"My birthday is on April second.","vi":"Sinh nhật tôi là ngày mùng hai tháng Tư."},{"en":"The party is next Saturday.","vi":"Bữa tiệc vào thứ Bảy tuần tới."},{"en":"We moved here last December.","vi":"Chúng tôi chuyển đến đây tháng Mười Hai năm ngoái."}]}
+  ],
+  "writing": [
+    {"vi":"Sinh nhật tôi vào tháng Mười.","en":"My birthday is in October."},
+    {"vi":"Tôi làm việc vào thứ Ba và thứ Năm.","en":"I work on Tuesday and Thursday.","accept":["I work on Tuesdays and Thursdays.","I work on Tuesday and on Thursday."]},
+    {"vi":"Tháng Tám rất nóng.","en":"August is very hot.","accept":["It is very hot in August."]},
+    {"vi":"Bữa tiệc vào thứ Bảy tuần tới.","en":"The party is next Saturday.","hint":"Trước next không có on."}
+  ],
+  "reading": {
+    "title": "A busy year", "titleVi": "Một năm bận rộn",
+    "lines": [
+      {"en":"I start a new job in January.","vi":"Tôi bắt đầu công việc mới vào tháng Một."},
+      {"en":"In April, my sister is going to visit me.","vi":"Tháng Tư, em gái tôi sẽ đến thăm tôi."},
+      {"en":"We are going to travel together in July.","vi":"Chúng tôi sẽ đi du lịch cùng nhau vào tháng Bảy."},
+      {"en":"From September, I have English class on Tuesday and Saturday.","vi":"Từ tháng Chín, tôi học tiếng Anh vào thứ Ba và thứ Bảy."},
+      {"en":"In December, I want to sleep for a week!","vi":"Đến tháng Mười Hai, tôi muốn ngủ cả tuần!"}
+    ],
+    "questions": [
+      {"q":"When does the writer start a new job?","options":["In January","In June","In July"],"answer":0},
+      {"q":"What happens in July?","options":["They travel.","The sister gets a job.","English class starts."],"answer":0},
+      {"q":"How many days a week is English class?","options":["One","Two"],"answer":1}
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "L46", "unit": "Thiên nhiên và động vật (2)", "title": "Thời tiết và cảnh vật", "titleEn": "What a beautiful day!",
+  "words": [
+    {"id":"a1-rainy","en":"rainy","ipa":"ˈreɪni","pos":"tính từ","vi":"có mưa","example":{"en":"I like rainy days.","vi":"Tôi thích những ngày mưa."}},
+    {"id":"a1-snowy","en":"snowy","ipa":"ˈsnoʊi","pos":"tính từ","vi":"có tuyết","example":{"en":"The mountains are snowy in winter.","vi":"Vùng núi có tuyết vào mùa đông."}},
+    {"id":"a1-foggy","en":"foggy","ipa":"ˈfɑːɡi","pos":"tính từ","vi":"có sương mù","example":{"en":"It is foggy. Drive slowly.","vi":"Trời có sương mù. Lái chậm thôi."}},
+    {"id":"a1-bright","en":"bright","ipa":"braɪt","pos":"tính từ","vi":"sáng, rực rỡ","example":{"en":"The moon is bright tonight.","vi":"Tối nay trăng sáng."}},
+    {"id":"a1-dark","en":"dark","ipa":"dɑːrk","pos":"tính từ","vi":"tối","example":{"en":"It is dark outside.","vi":"Bên ngoài trời tối."}},
+    {"id":"a1-dry","en":"dry","ipa":"draɪ","pos":"tính từ","vi":"khô","example":{"en":"My clothes are dry now.","vi":"Quần áo của tôi khô rồi."}},
+    {"id":"a1-sunshine","en":"sunshine","ipa":"ˈsʌnʃaɪn","pos":"danh từ","vi":"ánh nắng","example":{"en":"I love the morning sunshine.","vi":"Tôi yêu ánh nắng buổi sáng."}},
+    {"id":"a1-fire","en":"fire","ipa":"ˈfaɪər","pos":"danh từ","vi":"lửa, đám cháy","example":{"en":"We sat around the fire.","vi":"Chúng tôi ngồi quanh đống lửa."}},
+    {"id":"a1-stone","en":"stone","ipa":"stoʊn","pos":"danh từ","vi":"hòn đá","example":{"en":"He threw a stone into the river.","vi":"Cậu ấy ném một hòn đá xuống sông."}},
+    {"id":"a1-hill","en":"hill","ipa":"hɪl","pos":"danh từ","vi":"ngọn đồi","example":{"en":"There is a church on the hill.","vi":"Có một nhà thờ trên đồi."}},
+    {"id":"a1-field","en":"field","ipa":"fiːld","pos":"danh từ","vi":"cánh đồng, sân bóng","example":{"en":"The farmers are in the field.","vi":"Nông dân đang ở ngoài đồng."}},
+    {"id":"a1-ground","en":"ground","ipa":"ɡraʊnd","pos":"danh từ","vi":"mặt đất","example":{"en":"The ground is wet.","vi":"Mặt đất ướt."}},
+    {"id":"a1-leaf","en":"leaf","ipa":"liːf","pos":"danh từ","vi":"chiếc lá","example":{"en":"The leaves are yellow in autumn.","vi":"Lá vàng vào mùa thu."},"tip":"Số nhiều: leaves."},
+    {"id":"a1-rose","en":"rose","ipa":"roʊz","pos":"danh từ","vi":"hoa hồng","example":{"en":"He gave her a red rose.","vi":"Anh ấy tặng cô ấy một bông hồng đỏ."}},
+    {"id":"a1-lily","en":"lily","ipa":"ˈlɪli","pos":"danh từ","vi":"hoa loa kèn","example":{"en":"White lilies smell sweet.","vi":"Hoa loa kèn trắng có mùi thơm."}},
+    {"id":"a1-pollution","en":"pollution","ipa":"pəˈluːʃən","pos":"danh từ","vi":"sự ô nhiễm","example":{"en":"Pollution is a big problem in the city.","vi":"Ô nhiễm là vấn đề lớn ở thành phố."},"tip":"Không đếm được."}
+  ],
+  "grammar": [
+    {"pattern":"What a + tính từ + danh từ!","meaning":"Câu cảm thán","explain":"What a + danh từ số ít: What a beautiful day! Danh từ số nhiều hoặc không đếm được thì bỏ a: What lovely flowers! Hoặc dùng How + tính từ: How nice!","examples":[{"en":"What a big fire!","vi":"Đám cháy lớn quá!"},{"en":"What beautiful roses!","vi":"Hoa hồng đẹp quá!"},{"en":"How bright the moon is!","vi":"Trăng sáng quá!"}]}
+  ],
+  "writing": [
+    {"vi":"Một ngày đẹp trời làm sao!","en":"What a beautiful day!","accept":["What a nice day!","What a lovely day!"],"hint":"What a …!"},
+    {"vi":"Bên ngoài trời tối.","en":"It is dark outside.","hint":"Chủ ngữ là it."},
+    {"vi":"Có một nhà thờ trên đồi.","en":"There is a church on the hill."},
+    {"vi":"Tôi thích những ngày mưa.","en":"I like rainy days.","accept":["I love rainy days."]}
+  ],
+  "reading": {
+    "title": "A morning on the hill", "titleVi": "Buổi sáng trên đồi",
+    "lines": [
+      {"en":"We woke up at five and walked up the hill.","vi":"Chúng tôi dậy lúc năm giờ và đi bộ lên đồi."},
+      {"en":"It was dark and foggy, and the ground was wet.","vi":"Trời tối và sương mù, mặt đất thì ướt."},
+      {"en":"We made a small fire and drank hot tea.","vi":"Chúng tôi nhóm một đống lửa nhỏ và uống trà nóng."},
+      {"en":"Then the sun came up over the rice fields.","vi":"Rồi mặt trời mọc trên những cánh đồng lúa."},
+      {"en":"What a beautiful morning!","vi":"Một buổi sáng đẹp biết bao!"}
+    ],
+    "questions": [
+      {"q":"When did they wake up?","options":["At four","At five","At six"],"answer":1},
+      {"q":"What was the weather like at first?","options":["Foggy","Sunny","Snowy"],"answer":0},
+      {"q":"What did they drink?","options":["Hot tea","Coffee"],"answer":0}
+    ]
+  }
+}
