@@ -1,7 +1,8 @@
 import React from 'react'
-import { ArrowRight, Check, Lock, Target } from 'lucide-react'
+import { ArrowRight, Check, Lock, Mic, Target } from 'lucide-react'
 import { Biscuit } from '@/components/Biscuit'
 import { LinkButton } from '@/components/Button'
+import { InstallCard } from '@/components/Install'
 import { BADGE_ICONS, BADGE_TONES } from '@/components/badges'
 import { Bar, IconTile, Pill, Ring } from '@/components/ui'
 import { useBadges } from '@/hooks/useBadges'
@@ -10,7 +11,8 @@ import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useProgress } from '@/hooks/useProgress'
 import { LEVELS, levelOf, lessonNumber, lessonStats, nextLesson, wordById } from '@/services/lessons'
 import { dayKey, isLearned } from '@/services/srs'
-import { recentDays } from '@/services/stats'
+import { SCENES } from '@/services/scenes'
+import { TALK_PASS, recentDays } from '@/services/stats'
 
 const GOALS = [10, 20, 30, 50]
 
@@ -25,7 +27,9 @@ export const HomePage: React.FC = () => {
         <p className="kicker cap">{todayName()}</p>
         <h1>{greeting()}</h1>
       </div>
+      <InstallCard />
       <Hero />
+      <TalkCard />
       <div className="grid-3">
         <Missions />
         <DueCard />
@@ -66,6 +70,19 @@ const Hero: React.FC = () => {
         <p>{left[0] ? <>Gâu! Từ tiếp theo là <b lang="en">{left[0].en}</b> đấy.</> : 'Gâu! Mình tự hào về bạn.'}</p>
         <Biscuit mood={current ? 'hello' : 'happy'} size={156} />
       </div>
+    </section>
+  )
+}
+
+/** Tình huống giao tiếp nên luyện tiếp: tình huống đầu tiên chưa nói được */
+const TalkCard: React.FC = () => {
+  const { progress } = useProgress()
+  const scene = SCENES.find((s) => (progress.scores[s.id]?.real ?? 0) < TALK_PASS)
+  return (
+    <section className="card talk-card">
+      <IconTile tone="coral" size={56}><Mic size={28} aria-hidden /></IconTile>
+      <p className="grow"><b>{scene ? `Tập nói: ${scene.title}` : 'Bạn nói được mọi tình huống rồi'}</b><span className="muted">{scene ? scene.scene : 'Thử Phản xạ nhanh để giữ nhịp nhé.'}</span></p>
+      <LinkButton href={scene ? `#/talk/${scene.id}` : '#/talk'}>Nói ngay <ArrowRight size={18} aria-hidden /></LinkButton>
     </section>
   )
 }

@@ -3,8 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Học tiếng Anh A1, A2 cho người Việt: từ vựng có phiên âm, ngữ pháp, viết câu, đọc, nghe chép và ôn tập ngắt quãng." />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F7FE" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TryOneMore" />
+    <meta name="description" content="Học tiếng Anh A1, A2 cho người Việt: từ vựng có phiên âm, ngữ pháp, luyện nói giao tiếp, viết câu, nghe chép và ôn tập ngắt quãng." />
     <title>TryOneMore – Học tiếng Anh mỗi ngày</title>
     <!-- Đặt chủ đề đã lưu trước khi app tải để không nháy sáng -->
     <script>
@@ -12,6 +17,7 @@
         var t = JSON.parse(localStorage.getItem('tom_theme') || 'null')
         if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         document.documentElement.setAttribute('data-theme', t)
+        if (t === 'dark') document.querySelector('meta[name=theme-color]').content = '#12172B'
       } catch (e) {}
     </script>
     <!-- Noto Sans: phiên âm IPA -->

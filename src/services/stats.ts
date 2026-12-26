@@ -1,11 +1,15 @@
 import { addDays, dayKey } from './srs.ts'
-import type { Lesson, ProgressState, StepId } from '@/types'
+import type { Lesson, ProgressState, StepId, TalkId } from '@/types'
 
 /**
  * XP, cấp và huy hiệu đều tính lại từ tiến độ, không lưu riêng:
  * không phải đồng bộ thêm gì và người đã học từ trước cũng có sẵn điểm.
  */
 const STEP_IDS: StepId[] = ['words', 'grammar', 'practice', 'writing', 'reading', 'dictation']
+
+const TALK_IDS: TalkId[] = ['say', 'read', 'recall', 'real']
+/** Nói như thật đạt từ mức này là coi như nói được tình huống đó */
+export const TALK_PASS = 0.6
 
 export const XP_ANSWER = 10
 /** Điểm tối đa cho mỗi bước của bài, nhân với điểm cao nhất của bước đó */
@@ -14,7 +18,7 @@ export const XP_STEP = 20
 export function computeXp(p: ProgressState): number {
   let xp = 0
   for (const w of Object.values(p.words)) xp += (w.correct ?? 0) * XP_ANSWER
-  for (const s of Object.values(p.scores)) for (const id of STEP_IDS) xp += Math.round((s[id] ?? 0) * XP_STEP)
+  for (const s of Object.values(p.scores)) for (const id of [...STEP_IDS, ...TALK_IDS]) xp += Math.round((s[id] ?? 0) * XP_STEP)
   return xp
 }
 
@@ -45,7 +49,7 @@ export const recentDays = (count: number, now = new Date()) => Array.from({ leng
 /** Còn bao nhiêu ngày tới ngày `due` (âm: đã trễ) */
 export const daysUntil = (due: string, today = dayKey()) => Math.round((Date.parse(due) - Date.parse(today)) / 86_400_000)
 
-export type BadgeIcon = 'book' | 'flame' | 'star' | 'target' | 'layers' | 'pencil' | 'headphones' | 'cap' | 'trophy'
+export type BadgeIcon = 'book' | 'flame' | 'star' | 'target' | 'layers' | 'pencil' | 'headphones' | 'cap' | 'trophy' | 'mic'
 
 export interface Badge {
   id: string
@@ -72,6 +76,7 @@ export function computeBadges({ progress, learned, levels, lessons }: BadgeInput
   const score = (l: Lesson, step: StepId) => progress.scores[l.id]?.[step] ?? 0
   const sentences = (step: StepId, count: (l: Lesson) => number) =>
     lessons.reduce((n, l) => n + Math.round(score(l, step) * count(l)), 0)
+  const talks = Object.entries(progress.scores).filter(([id, s]) => id.startsWith('talk-') && id !== 'talk-quick' && (s.real ?? 0) >= TALK_PASS).length
   const perfect = lessons.some((l) => score(l, 'practice') === 1)
   const b = (id: string, icon: BadgeIcon, title: string, how: string, value: number, goal: number, unit: string): Badge => ({
     id, icon, title, how, unit, goal, value: Math.min(value, goal),
@@ -85,6 +90,7 @@ export function computeBadges({ progress, learned, levels, lessons }: BadgeInput
     b('words100', 'layers', '100 từ', 'Nhớ 100 từ', learned, 100, 'từ'),
     b('write50', 'pencil', 'Cây viết', 'Viết đúng 50 câu', sentences('writing', (l) => l.writing.length), 50, 'câu đúng'),
     b('listen50', 'headphones', 'Tai thính', 'Nghe chép đúng 50 câu', sentences('dictation', (l) => l.reading.lines.length), 50, 'câu nghe chép'),
+    b('talk5', 'mic', 'Dám nói', 'Nói như thật 5 tình huống', talks, 5, 'tình huống'),
     b('streak30', 'flame', 'Chuỗi 30', 'Học 30 ngày liền', streak, 30, 'ngày liền'),
     b('words500', 'layers', '500 từ', 'Nhớ 500 từ', learned, 500, 'từ'),
     ...levels.map((l, i) =>

@@ -18,7 +18,7 @@ const bestVoice = () =>
     .filter((v) => norm(v.lang).startsWith('en'))
     .sort((a, b) => rank(a) - rank(b))[0]
 
-export function speak(text: string, rate = 0.95) {
+export function speak(text: string, rate = 0.95, onEnd?: () => void) {
   if (!canSpeak) return
   window.speechSynthesis.cancel()
   const u = new SpeechSynthesisUtterance(text)
@@ -26,8 +26,19 @@ export function speak(text: string, rate = 0.95) {
   u.rate = rate
   const v = bestVoice()
   if (v) u.voice = v
+  if (onEnd) u.onend = u.onerror = onEnd
   window.speechSynthesis.speak(u)
 }
+
+/** Đọc và đợi đọc xong. Có hạn giờ vì có máy không báo khi đọc xong, hoặc không có giọng nào. */
+export const say = (text: string, rate = 0.95) =>
+  new Promise<void>((done) => {
+    const limit = window.setTimeout(done, canSpeak ? 2500 + (text.length * 110) / rate : 700)
+    speak(text, rate, () => {
+      window.clearTimeout(limit)
+      done()
+    })
+  })
 
 export const stopSpeaking = () => {
   if (canSpeak) window.speechSynthesis.cancel()

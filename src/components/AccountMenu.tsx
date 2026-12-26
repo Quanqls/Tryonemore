@@ -3,6 +3,7 @@ import { AlertTriangle, Cloud, CloudOff, LogOut, Moon, RefreshCw, Sun, UserRound
 import { BackupLinks } from '@/components/BackupLinks'
 import { Biscuit } from '@/components/Biscuit'
 import { Button } from '@/components/Button'
+import { InstallButton } from '@/components/Install'
 import { useCloud, type SyncStatus } from '@/hooks/useCloud'
 import { useProgress } from '@/hooks/useProgress'
 import { LESSONS, WORDS, lessonStats } from '@/services/lessons'
@@ -106,6 +107,7 @@ const Settings: React.FC<ThemeProps> = ({ theme, onTheme }) => {
       >
         {sound ? <Volume2 size={22} aria-hidden /> : <VolumeX size={22} aria-hidden />} {sound ? 'Tắt tiếng đúng sai' : 'Bật tiếng đúng sai'}
       </button>
+      <InstallButton look="tool" />
     </div>
   )
 }

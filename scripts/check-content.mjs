@@ -72,8 +72,29 @@ for (const id of listed) {
   if (!fs.existsSync(path.join(pub, `${id}.webp`))) errors.push(`word-images.json: thiếu file public/words/${id}.webp`)
 }
 
+// Tình huống giao tiếp
+const talk = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/data/talk.json'), 'utf8'))
+const LEVELS = ['A1', 'A2']
+const talkIds = new Set()
+for (const s of talk.scenes) {
+  const err = (m) => errors.push(`talk.json, ${s.id}: ${m}`)
+  if (!/^talk-[a-z]+$/.test(s.id) || s.id === 'talk-quick') err('id phải có dạng talk-ten')
+  if (talkIds.has(s.id)) err('trùng id')
+  talkIds.add(s.id)
+  if (!LEVELS.includes(s.level)) err(`cấp lạ "${s.level}"`)
+  for (const k of ['icon', 'title', 'titleEn', 'scene', 'them']) if (!s[k]?.trim()) err(`thiếu ${k}`)
+  if (s.phrases.length < 5) err('cần ít nhất 5 câu mẫu')
+  if (s.lines.filter((l) => l.me).length < 4) err('cần ít nhất 4 lượt cho người học')
+  for (const l of [...s.phrases, ...s.lines]) if (!l.en?.trim() || !l.vi?.trim()) err('có câu thiếu en hoặc vi')
+  s.lines.forEach((l, i) => {
+    if (l.me && (!l.goal || !l.key?.length)) err(`"${l.en}" thiếu goal hoặc key`)
+    if (l.me && s.lines[i + 1]?.me) err(`"${l.en}": hai lượt của người học liền nhau`)
+  })
+}
+for (const x of talk.quick) if (!x.q || !x.qvi || !x.en || !x.vi || !x.key?.length) errors.push(`talk.json, quick "${x.q}": thiếu trường`)
+
 if (errors.length) {
   console.error(errors.join('\n'))
   process.exit(1)
 }
-console.log(`Nội dung hợp lệ: ${files.length} bài, ${words} từ (${Object.entries(perLevel).map(([k, n]) => `${k.toUpperCase()}: ${n}`).join(', ')}), ${listed.length} hình`)
+console.log(`Nội dung hợp lệ: ${files.length} bài, ${words} từ (${Object.entries(perLevel).map(([k, n]) => `${k.toUpperCase()}: ${n}`).join(', ')}), ${listed.length} hình, ${talk.scenes.length} tình huống giao tiếp`)

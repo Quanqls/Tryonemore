@@ -10,6 +10,7 @@ import { ReadingStep } from '@/features/ReadingStep'
 import { WordsStep } from '@/features/WordsStep'
 import { useProgress } from '@/hooks/useProgress'
 import { LEVELS, LESSON_PASS, lessonNumber, lessonStats, levelOf } from '@/services/lessons'
+import { canRolePlay } from '@/services/scenes'
 import { canSpeak } from '@/services/speech'
 import type { Lesson, ScoreId, StepId } from '@/types'
 
@@ -83,7 +84,7 @@ export const LessonPage: React.FC<{ lesson: Lesson; step?: string }> = ({ lesson
       {current === 'writing' && <WritingStep lesson={lesson} next={next} />}
       {current === 'reading' && (
         <Repeatable key={current} onFinish={save('reading')} next={next} lesson={last ? lesson : undefined} missing={missing}>
-          {(done) => <ReadingStep reading={lesson.reading} onFinish={done} />}
+          {(done) => <ReadingStep reading={lesson.reading} talkHref={canRolePlay(lesson) ? `#/talk/${lesson.id}` : undefined} onFinish={done} />}
         </Repeatable>
       )}
       {current === 'dictation' && (

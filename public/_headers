@@ -2,7 +2,19 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Phải luôn hỏi lại thì app đã cài mới nhận được bản mới
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+
+/words/*
+  Cache-Control: public, max-age=604800
+/icons/*
+  Cache-Control: public, max-age=604800
+
 /*
+  Permissions-Policy: microphone=(self), camera=(), geolocation=()
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

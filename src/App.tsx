@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react'
-import { BookOpen, Flame, House, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
+import { BookOpen, Flame, House, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
 import { AccountButton } from '@/components/AccountMenu'
 import { Logo } from '@/components/Biscuit'
 import { Credits } from '@/components/Credits'
+import { InstallButton, UpdateToast } from '@/components/Install'
 import { Bar } from '@/components/ui'
 import { AboutPage } from '@/features/AboutPage'
 import { BadgesPage } from '@/features/BadgesPage'
@@ -11,6 +12,8 @@ import { LessonPage } from '@/features/LessonPage'
 import { LessonsPage } from '@/features/LessonsPage'
 import { PracticePage } from '@/features/PracticePage'
 import { ReviewPage } from '@/features/ReviewPage'
+import { ScenePage } from '@/features/ScenePage'
+import { TalkPage } from '@/features/TalkPage'
 import { VocabularyPage } from '@/features/VocabularyPage'
 import { useHashRoute } from '@/hooks/useHashRoute'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
@@ -23,6 +26,7 @@ import type { ThemeMode } from '@/types'
 const TABS = [
   { id: '', label: 'Tổng quan', Icon: House },
   { id: 'lessons', label: 'Giáo trình', Icon: BookOpen },
+  { id: 'talk', label: 'Giao tiếp', Icon: MessagesSquare },
   { id: 'review', label: 'Ôn tập', Icon: RotateCcw },
   { id: 'practice', label: 'Tự luyện', Icon: Puzzle },
   { id: 'words', label: 'Tra từ', Icon: Search },
@@ -36,6 +40,7 @@ const MORE = [
 export const App: React.FC = () => (
   <ProgressProvider>
     <Shell />
+    <UpdateToast />
   </ProgressProvider>
 )
 
@@ -51,7 +56,10 @@ const Shell: React.FC = () => {
   useEffect(() => {
     if (page) setSeen(true)
   }, [page, setSeen])
-  useEffect(() => document.documentElement.setAttribute('data-theme', theme), [theme])
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#12172B' : '#F4F7FE')
+  }, [theme])
   // Rời trang thì ngừng đọc
   useEffect(() => stopSpeaking, [page, lessonId, step])
 
@@ -74,6 +82,7 @@ const Shell: React.FC = () => {
         <a className="logo" href="#/about"><Logo /></a>
         <div className="nav-main">{TABS.map(link)}</div>
         <div className="nav-more">{MORE.map(link)}</div>
+        <InstallButton look="side" />
         <a className="card side-level" href="#/badges">
           <p><b>Cấp {level.level}</b><span className="muted">{level.into}/{level.need} XP</span></p>
           <Bar value={level.into} max={level.need} tone="yellow" label="XP tới cấp sau" />
@@ -82,8 +91,9 @@ const Shell: React.FC = () => {
       <div className="content">
         <header className="topbar">
           <a className="logo" href="#/about" aria-label="TryOneMore, giới thiệu"><Logo size={42} /></a>
-          <a className="stat level" href="#/badges"><Star size={16} aria-hidden /> Cấp {level.level}</a>
+          <a className="stat level" href="#/badges" aria-label={`Cấp ${level.level}`}><Star size={16} aria-hidden /> <span>Cấp </span>{level.level}</a>
           <span className="stat streak" aria-label={`Chuỗi ${streak} ngày`}><Flame size={18} aria-hidden /> {streak}<span> ngày</span></span>
+          <a className="round find" href="#/words" aria-label="Tra từ" aria-current={page === 'words' ? 'page' : undefined}><Search size={20} /></a>
           <button type="button" className="round theme" onClick={themeProps.onTheme} aria-label={theme === 'dark' ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'}>
             {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
           </button>
@@ -96,6 +106,8 @@ const Shell: React.FC = () => {
             <LessonsPage />
           ) : page === 'review' ? (
             <ReviewPage />
+          ) : page === 'talk' ? (
+            lessonId ? <ScenePage key={lessonId} id={lessonId} /> : <TalkPage />
           ) : page === 'practice' ? (
             <PracticePage />
           ) : page === 'words' ? (

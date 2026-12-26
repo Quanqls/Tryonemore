@@ -14,3 +14,12 @@ thứ tự bài theo tên file. Kiểu dữ liệu đầy đủ: `Lesson` trong 
 - **questions.answer**: vị trí đáp án đúng, đếm từ 0.
 - **Hình cho từ** (không bắt buộc): đặt file vào `public/words/<id từ>.webp` (tỉ lệ 4:3) rồi thêm id vào `src/data/word-images.json`.
   `clear`: nhìn hình là đoán ra đúng một từ, được dùng cho câu "Chọn hình đúng". `other`: chỉ để minh hoạ. Từ không có hình thì app tự hiện ô màu ghi chữ.
+
+## Tình huống giao tiếp
+
+Thêm vào `scenes` trong `src/data/talk.json`, câu hỏi phản xạ thì thêm vào `quick`. Chạy `npm run check` và `npm test`.
+
+- **id** dạng `talk-ten`, không đổi sau khi phát hành (tiến độ lưu theo id). **icon**: tên trong `SCENE_ICONS` ở `src/features/TalkPage.tsx`.
+- **[...]** trong câu tiếng Anh là chỗ người học thay bằng thông tin của mình (`My name is [Linh].`). Câu tiếng Việt tương ứng viết `…`. Lời đối phương phải hợp với mọi câu trả lời, nên đừng nhắc lại phần đó.
+- **goal**: việc cần làm ở lượt đó, viết như lời giao nhiệm vụ. Ở chặng Nói như thật người học chỉ thấy dòng này.
+- **accept**: các cách nói khác. **key**: các ý bắt buộc, mỗi ý là vài từ thay nhau cách bởi `|`. Nói đủ các ý thì được tính là người nghe hiểu, dù khác câu mẫu.

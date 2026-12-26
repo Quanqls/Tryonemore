@@ -66,14 +66,16 @@ export type StepId = 'words' | 'grammar' | 'practice' | 'writing' | 'reading' | 
 
 /** Các cách luyện trong bước Luyện tập và phần Ghép câu của bước Viết câu, lưu điểm riêng để biết đã làm chưa */
 export type DrillId = 'flash' | 'pick' | 'listen' | 'type' | 'build'
-export type ScoreId = StepId | DrillId
+/** Các chặng của một tình huống ở phần Giao tiếp: nói theo mẫu, đóng vai nhìn chữ, đóng vai tự nhớ, nói như thật */
+export type TalkId = 'say' | 'read' | 'recall' | 'real'
+export type ScoreId = StepId | DrillId | TalkId
 
 export interface ProgressState {
   words: Record<string, WordProgress>
   /** Các ngày có học, dạng YYYY-MM-DD */
   studyDays: string[]
   daily?: { date: string; count: number }
-  /** Điểm cao nhất từng bước của từng bài (0..1) */
+  /** Điểm cao nhất (0..1) từng bước của từng bài, và từng chặng của từng tình huống giao tiếp (id bắt đầu bằng talk-) */
   scores: Record<string, Partial<Record<ScoreId, number>>>
 }
 

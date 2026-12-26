@@ -34,6 +34,9 @@ xem đầu file `src/services/sync.ts`.
 ## Có gì
 
 - **Bài học**: 61 bài A1 (892 từ) và 20 bài A2 đầu tiên (300 từ), chọn cấp ở trang Giáo trình. Mỗi bài 6 bước: Học từ → Ngữ pháp → Luyện tập → Viết câu → Bài đọc → Nghe chép.
+- **Giao tiếp**: 13 tình huống thật (gọi đồ, hỏi đường, khám bệnh, phỏng vấn…), mỗi tình huống 4 chặng: nói theo mẫu → đóng vai nhìn chữ → đóng vai tự nhớ → nói như thật (chỉ nghe). Có Phản xạ nhanh và đóng vai 40 hội thoại trong bài học.
+  Chấm bằng nhận giọng nói của trình duyệt (Chrome, Edge, Safari), không tốn phí; trình duyệt không có thì thu âm rồi tự so. Cách chấm: đầu file `src/services/talk.ts`.
+- **Cài như app (PWA)**: mở được khi mất mạng, tự cập nhật bản mới (`scripts/sw.js`, `src/services/update.ts`). Service worker chỉ có ở bản build, thử bằng `npm run build && npm run preview`.
 - **Ôn tập ngắt quãng**: trả lời đúng thì hẹn lại sau 1, 3, 7, 14, 30, 60 ngày; sai thì ôn lại trong ngày.
 - **Tự luyện**: chọn nhóm từ (đã học, hay sai, gắn sao, chưa học) rồi luyện kiểu lật thẻ, trắc nghiệm, nghe, gõ từ, ghép cặp hoặc trộn lẫn.
 - **XP, cấp và huy hiệu**: tính từ tiến độ đã lưu (`src/services/stats.ts`), không lưu riêng. Lật thẻ là tự chấm nên không có XP và không đổi lịch ôn.
@@ -54,12 +57,13 @@ xem đầu file `src/services/sync.ts`.
 
 ```
 src/data/courses/      a1/, a2/: nội dung, mỗi bài một file JSON (quy cách: docs/CONTENT.md)
-src/services/          logic thuần: textCheck (chấm câu), srs, progress, quiz, speech, stats (XP, cấp, huy hiệu),
+src/data/talk.json     tình huống giao tiếp và câu hỏi phản xạ
+src/services/          logic thuần: talk (chấm câu nói), textCheck (chấm câu), srs, progress, quiz, speech, stats (XP, cấp, huy hiệu),
                        images, sync (gộp tiến độ), firebase
 src/hooks/             useProgress (tiến độ), useCloud (đăng nhập, đồng bộ), useHashRoute (chuyển trang bằng #/...)
 src/components/        phần dùng chung: QuizSession, FlashSession, MatchSession, SentenceDrill, Biscuit (linh vật)...
 src/features/          các trang
 public/words/          hình minh hoạ từ, tên file là id của từ
-scripts/               check-content.mjs, coverage.mjs, ipa.mjs (tra phiên âm)
+scripts/               check-content.mjs, coverage.mjs, build-sw.mjs + sw.js (chạy khi mất mạng), ipa.mjs (tra phiên âm)
 tests/                 test cho services
 ```

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run check && tsc -b && vite build",
+    "build": "npm run check && tsc -b && vite build && node scripts/build-sw.mjs",
     "check": "node scripts/check-content.mjs",
     "coverage": "node scripts/coverage.mjs",
     "test": "node --test \"tests/*.test.ts\"",

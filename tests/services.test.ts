@@ -5,6 +5,7 @@ import { makeQuestion, pictureQuestion, sentenceTiles } from '../src/services/qu
 import { computeBadges, computeXp, daysUntil, levelFromXp, longestStreak, recentDays } from '../src/services/stats.ts'
 import type { Lesson, Word } from '../src/types/index.ts'
 import { addDays, dayKey } from '../src/services/srs.ts'
+import { asksToRepeat, gradeSpeech, plainEn, type Grade } from '../src/services/talk.ts'
 import { diffWords, isSameEn } from '../src/services/textCheck.ts'
 
 test('chấm câu: bỏ qua hoa thường, dấu câu, dạng rút gọn', () => {
@@ -134,4 +135,54 @@ test('chọn hình: chỉ lấy từ có hình rõ, từ không có hình thì c
     assert.equal(q.kind, clear.has(w.id) ? 'picture' : 'en-vi')
     if (q.kind === 'picture') assert.ok(q.options.every((o) => clear.has(o.id)), w.id)
   }
+})
+
+const words = (g: Grade, ok: boolean) => g.words.filter((w) => w.ok === ok).map((w) => w.text)
+
+test('chấm nói: số, giờ, tiền, từ đồng âm, dạng rút gọn đều nhận', () => {
+  const ok = (heard: string, en: string) => assert.ok(gradeSpeech([heard], [en]).ratio === 1, `${heard} → ${en}`)
+  ok("let's meet at 7:00", "Let's meet at seven o'clock.")
+  ok("it's $4", "It's four dollars.")
+  ok('I am in room 305', "I'm in room three hundred five.")
+  ok('a table for 2 please', 'A table for two, please.')
+  ok('nice to meat you to', 'Nice to meet you, too.')
+  ok("I'd like the fish please", 'I would like the fish, please.')
+  ok('what is the Wi-Fi password', "What's the wifi password?")
+})
+
+test('chấm nói: sai ít vẫn qua và tô đúng từ, sai nhiều hoặc ngược nghĩa thì không', () => {
+  const g = gradeSpeech(['can I have iced coffee please'], ['Can I have an iced coffee, please?'])
+  assert.ok(g.ok)
+  assert.deepEqual(words(g, false), ['an'])
+  assert.ok(!gradeSpeech(['I want beer'], ['Can I have an iced coffee, please?']).ok)
+  assert.ok(!gradeSpeech(['I do understand you'], ["I don't understand you."]).ok)
+  assert.ok(!gradeSpeech([], ['Hello.']).ok)
+})
+
+test('chấm nói: chỗ trống nhận mọi từ nhưng không được bỏ trống', () => {
+  assert.equal(gradeSpeech(['my name is Le Van Son'], ['My name is [Linh].']).ratio, 1)
+  assert.deepEqual(words(gradeSpeech(['my name is'], ['My name is [Linh].']), false), ['Linh.'])
+  assert.equal(gradeSpeech(['I like reading books and badminton'], ['I like [music] and [football].']).ratio, 1)
+})
+
+test('chấm nói: nói theo cách của mình thì đủ ý chính là được', () => {
+  const key = ['coffee', 'iced|ice']
+  const g = gradeSpeech(['um one coffee with ice'], ['Can I have an iced coffee, please?'], key)
+  assert.ok(g.ok && g.ownWay)
+  assert.ok(!gradeSpeech(['one coffee'], ['Can I have an iced coffee, please?'], key).ok)
+  assert.ok(asksToRepeat(['sorry can you say that again']))
+  assert.ok(!asksToRepeat(['I like music']))
+})
+
+test('tình huống giao tiếp: mọi câu mẫu và câu thay thế đều tự qua, và đủ ý chính', async () => {
+  const fs = await import('node:fs')
+  const data = JSON.parse(fs.readFileSync('src/data/talk.json', 'utf8')) as {
+    scenes: { id: string; lines: { me?: boolean; en: string; accept?: string[]; key?: string[] }[] }[]
+    quick: { en: string; accept?: string[]; key: string[] }[]
+  }
+  for (const l of [...data.scenes.flatMap((s) => s.lines.filter((x) => x.me)), ...data.quick])
+    for (const s of [l.en, ...(l.accept ?? [])]) {
+      assert.equal(gradeSpeech([plainEn(s)], [l.en, ...(l.accept ?? [])]).ratio, 1, s)
+      assert.ok(gradeSpeech([plainEn(s)], ['xyz'], l.key).ownWay, `key không khớp: ${s}`)
+    }
 })

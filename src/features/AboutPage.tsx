@@ -1,12 +1,14 @@
 import React from 'react'
-import { ArrowRight, BookOpen, FileText, Flame, GraduationCap, Headphones, PencilLine, Puzzle } from 'lucide-react'
+import { ArrowRight, BookOpen, FileText, Flame, GraduationCap, Headphones, Mic, PencilLine, Puzzle } from 'lucide-react'
 import { AccountButton, type ThemeProps } from '@/components/AccountMenu'
 import { Biscuit, Logo } from '@/components/Biscuit'
 import { LinkButton } from '@/components/Button'
 import { Credits } from '@/components/Credits'
+import { InstallButton } from '@/components/Install'
 import { IconTile, Pill, WordPicture } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
+import { SCENES } from '@/services/scenes'
 import { LESSONS, LEVELS, WORDS, nextLesson, wordById } from '@/services/lessons'
 
 const PARTS = [
@@ -44,7 +46,7 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
           <div>
             <Pill tone="green">Miễn phí, không cần đăng ký</Pill>
             <h1>Thêm một từ nữa, <em>mỗi ngày</em></h1>
-            <p className="muted">Tiếng Anh {LEVELS.map((v) => v.level).join(', ')} cho người Việt. Học bằng hình, nghe giọng Mỹ, viết câu được chấm ngay. Biscuit nhắc bạn ôn đúng lúc sắp quên.</p>
+            <p className="muted">Tiếng Anh {LEVELS.map((v) => v.level).join(', ')} cho người Việt. Học bằng hình, nghe giọng Mỹ, tập nói trong tình huống thật. Biscuit nhắc bạn ôn đúng lúc sắp quên.</p>
             <div className="row">
               <LinkButton big href={cta.href}>{cta.label} <ArrowRight size={18} aria-hidden /></LinkButton>
               <LinkButton big variant="outline" href="#/lessons">Xem lộ trình</LinkButton>
@@ -61,6 +63,19 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
           <h2>Một bài học gồm những gì?</h2>
           <ul>{PARTS.map(({ Icon, tone, title, text }) => <li key={title} className="card"><IconTile tone={tone} size={58}><Icon size={28} /></IconTile><h3>{title}</h3><p className="muted">{text}</p></li>)}</ul>
         </section>
+        <section className="about-talk">
+          <div>
+            <div>
+              <h2>Học để nói được</h2>
+              <p>{SCENES.length} tình huống thật: gọi đồ uống, hỏi đường, khám bệnh, phỏng vấn… Biscuit đóng vai người đối diện, bạn bấm mic trả lời, sai từ nào tô đúng từ đó.</p>
+              <LinkButton variant="yellow" big href="#/talk"><Mic size={20} aria-hidden /> Thử nói ngay</LinkButton>
+            </div>
+            <ul className="chat" aria-hidden="true">
+              <li><span className="face">B</span><span className="bubble"><span lang="en">What can I get for you?</span></span></li>
+              <li className="me"><span className="face"><Mic size={20} /></span><span className="bubble"><span lang="en">Can I have an iced coffee, please?</span></span></li>
+            </ul>
+          </div>
+        </section>
         <section className="about-review">
           <div>
             <Biscuit mood="think" size={210} />
@@ -71,6 +86,7 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
           <Biscuit mood="happy" size={150} />
           <h2>Sẵn sàng chưa?</h2>
           <LinkButton big href={cta.href}>{isNew ? 'Bắt đầu với Biscuit' : cta.label} <ArrowRight size={18} aria-hidden /></LinkButton>
+          <InstallButton />
         </section>
       </main>
       <Credits />

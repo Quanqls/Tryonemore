@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
-import { Eye, EyeOff, Play } from 'lucide-react'
-import { Button } from '@/components/Button'
+import { Eye, EyeOff, Mic, Play } from 'lucide-react'
+import { Button, LinkButton } from '@/components/Button'
 import { shuffle } from '@/services/quiz'
 import { sfx } from '@/services/sound'
 import { canSpeak, speak } from '@/services/speech'
 import type { Reading } from '@/types'
 
-export const ReadingStep: React.FC<{ reading: Reading; onFinish: (score: number) => void }> = ({ reading, onFinish }) => {
+export const ReadingStep: React.FC<{ reading: Reading; talkHref?: string; onFinish: (score: number) => void }> = ({ reading, talkHref, onFinish }) => {
   const [showVi, setShowVi] = useState(false)
   /** Các câu người học đã bấm để xem nghĩa */
   const [opened, setOpened] = useState<number[]>([])
@@ -58,6 +58,7 @@ export const ReadingStep: React.FC<{ reading: Reading; onFinish: (score: number)
             })}
           </ul>
           <p className="muted">Bấm vào từng câu để nghe và xem nghĩa.</p>
+          {talkHref && <LinkButton variant="outline" href={talkHref}><Mic size={18} aria-hidden /> Đóng vai hội thoại này</LinkButton>}
         </div>
 
         <section className="card questions">
