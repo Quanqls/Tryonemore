@@ -21,6 +21,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Chừa chỗ cho thanh đầu trang đã ghim */
+html { scroll-padding-top: 84px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.55 'Be Vietnam Pro', system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 h1, h2, h3, p, ul, ol, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -52,7 +54,6 @@ mark { background: none; color: var(--blue-t); font-weight: 800; }
 .row.end { justify-content: flex-end; }
 .link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--blue-t); font-weight: 700; font-size: 15px; text-decoration: none; }
 .link:hover { text-decoration: underline; }
-.link.danger { color: var(--cor-t); }
 
 /* Nút */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; margin-bottom: 5px; border: 0; border-radius: 16px; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; box-shadow: 0 5px 0 var(--edge); transition: transform 0.08s, box-shadow 0.08s; }
@@ -143,7 +144,7 @@ mark { background: none; color: var(--blue-t); font-weight: 800; }
 .side-level { margin-top: 24px; padding: 14px 16px; border-radius: 20px; color: inherit; text-decoration: none; font-size: 14px; }
 .side-level p { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 700; }
 .content { display: flex; flex-direction: column; min-width: 0; }
-.topbar { display: flex; justify-content: flex-end; align-items: center; gap: 10px; min-height: 68px; padding: 10px 28px; border-bottom: 1px solid var(--line); }
+.topbar { position: sticky; top: 0; z-index: 4; background: var(--page); display: flex; justify-content: flex-end; align-items: center; gap: 10px; min-height: 68px; padding: 10px 28px; border-bottom: 1px solid var(--line); }
 .topbar .logo, .topbar .level { display: none; }
 .stat { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 3px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
 .stat.streak svg { color: var(--cor); }
@@ -481,11 +482,14 @@ mark { background: none; color: var(--blue-t); font-weight: 800; }
 .tools svg { color: var(--blue-t); }
 .error-text { color: var(--cor-t); font-weight: 600; }
 .confirm { padding: 14px 16px; border-radius: 16px; background: var(--cor-s); }
-.confirm .row { gap: 20px; }
+.confirm .row { margin-top: 14px; }
+.confirm .btn { flex: 1; padding-inline: 12px; }
+.sign-out { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; padding: 10px; border: 0; border-radius: 18px; background: var(--cor-s); color: var(--cor-t); font-weight: 700; }
+.sign-out:hover:not(:disabled) { filter: brightness(0.97); }
 
 /* Giới thiệu */
 .about > header .btn { white-space: nowrap; }
-.about > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1176px; margin: 0 auto; padding: 14px 28px; }
+.about > header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px max(28px, calc((100% - 1120px) / 2)); border-bottom: 1px solid var(--line); background: var(--page); }
 .about .logo-text { font-size: 25px; }
 .about-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 48px; max-width: 1176px; margin: 0 auto; padding: 36px 28px 76px; }
 .about-hero h1 { margin: 16px 0 14px; font-size: clamp(44px, 6vw, 74px); line-height: 1.06; }
@@ -573,7 +577,7 @@ mark { background: none; color: var(--blue-t); font-weight: 800; }
   .due-hero { padding: 22px; gap: 16px; }
   .due-hero .biscuit { width: 110px; height: 110px; }
   .due-hero .grow { flex-basis: 150px; }
-  .about > header { padding: 14px 16px; }
+  .about > header { padding: 10px 16px; }
   .about .logo-text { font-size: 21px; }
   .about-hero { padding: 20px 16px 52px; gap: 40px; }
   .about-stats { padding: 30px 16px; }

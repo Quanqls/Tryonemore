@@ -81,9 +81,10 @@ const AccountDialog: React.FC<ThemeProps & { onClose: () => void }> = ({ theme, 
             <X size={20} />
           </button>
         </div>
-        {user ? <SignedIn user={user} onDone={close} /> : configured && <SignIn onDone={close} />}
+        {user ? <SignedIn user={user} /> : configured && <SignIn onDone={close} />}
         <Settings theme={theme} onTheme={onTheme} />
         <BackupLinks />
+        {user && <SignOut onDone={close} />}
       </div>
     </dialog>
   )
@@ -138,10 +139,8 @@ const SignIn: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   )
 }
 
-const SignedIn: React.FC<{ user: CloudUser; onDone: () => void }> = ({ user, onDone }) => {
-  const { status, lastSync, error, signOut, syncNow } = useCloud()
-  const [step, setStep] = useState<'idle' | 'confirm' | 'busy' | 'unsaved'>('idle')
-  const [outError, setOutError] = useState('')
+const SignedIn: React.FC<{ user: CloudUser }> = ({ user }) => {
+  const { status, lastSync, error, syncNow } = useCloud()
   const { label, Icon } = STATUS[status]
   const { get, progress } = useProgress()
   const totals: [number, string][] = [
@@ -149,18 +148,6 @@ const SignedIn: React.FC<{ user: CloudUser; onDone: () => void }> = ({ user, onD
     [LESSONS.filter((l) => lessonStats(l, get).done).length, 'bài xong'],
     [progress.studyDays.length, 'ngày học'],
   ]
-
-  const leave = async (force: boolean) => {
-    setStep('busy')
-    setOutError('')
-    try {
-      if (await signOut(force)) onDone()
-      else setStep('unsaved')
-    } catch {
-      setOutError('Chưa đăng xuất được. Hãy thử lại.')
-      setStep('idle')
-    }
-  }
 
   return (
     <>
@@ -185,26 +172,47 @@ const SignedIn: React.FC<{ user: CloudUser; onDone: () => void }> = ({ user, onD
           <button className="link" onClick={syncNow}>Thử lại</button>
         </>
       )}
-      {step === 'confirm' || step === 'unsaved' ? (
-        <div className="confirm" role="alert">
-          <p>
-            {step === 'confirm'
-              ? 'Tiến độ vẫn còn trên tài khoản và sẽ được xoá khỏi máy này.'
-              : 'Phần vừa học chưa lên được tài khoản. Đăng xuất bây giờ thì phần đó sẽ mất.'}
-          </p>
-          <div className="row">
-            <button className="link danger" onClick={() => void leave(step === 'unsaved')}>
-              {step === 'confirm' ? 'Đăng xuất' : 'Vẫn đăng xuất'}
-            </button>
-            <button className="link" onClick={() => setStep('idle')}>Ở lại</button>
-          </div>
+    </>
+  )
+}
+
+/** Nút đăng xuất ở cuối hộp thoại, hỏi lại trước khi xoá tiến độ khỏi máy này */
+const SignOut: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+  const { signOut } = useCloud()
+  const [step, setStep] = useState<'idle' | 'confirm' | 'busy' | 'unsaved'>('idle')
+  const [outError, setOutError] = useState('')
+
+  const leave = async (force: boolean) => {
+    setStep('busy')
+    setOutError('')
+    try {
+      if (await signOut(force)) onDone()
+      else setStep('unsaved')
+    } catch {
+      setOutError('Chưa đăng xuất được. Hãy thử lại.')
+      setStep('idle')
+    }
+  }
+
+  if (step === 'confirm' || step === 'unsaved')
+    return (
+      <div className="confirm" role="alert">
+        <p>
+          {step === 'confirm'
+            ? 'Tiến độ vẫn còn trên tài khoản và sẽ được xoá khỏi máy này.'
+            : 'Phần vừa học chưa lên được tài khoản. Đăng xuất bây giờ thì phần đó sẽ mất.'}
+        </p>
+        <div className="row">
+          <Button variant="outline" onClick={() => setStep('idle')}>Ở lại</Button>
+          <Button variant="coral" onClick={() => void leave(step === 'unsaved')}>{step === 'confirm' ? 'Đăng xuất' : 'Vẫn đăng xuất'}</Button>
         </div>
-      ) : (
-        <button type="button" className="link danger" onClick={() => setStep('confirm')} disabled={step === 'busy'}>
-          <LogOut size={18} aria-hidden />
-          {step === 'busy' ? 'Đang đăng xuất…' : 'Đăng xuất'}
-        </button>
-      )}
+      </div>
+    )
+  return (
+    <>
+      <button type="button" className="sign-out" onClick={() => setStep('confirm')} disabled={step === 'busy'}>
+        <LogOut size={20} aria-hidden /> {step === 'busy' ? 'Đang đăng xuất…' : 'Đăng xuất'}
+      </button>
       {outError && <p className="error-text" role="alert">{outError}</p>}
     </>
   )
