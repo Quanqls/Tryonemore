@@ -83,6 +83,20 @@ const FIX = {
   survey: 'ˈsɜːrveɪ', excuse: 'ɪkˈskjuːz', review: 'rɪˈvjuː', imagine: 'ɪˈmædʒɪn', correct: 'kəˈrekt', everyday: 'ˈevrideɪ',
   practice: 'ˈpræktɪs', personal: 'ˈpɜːrsənl', until: 'ʌnˈtɪl', artist: 'ˈɑːrtɪst', habit: 'ˈhæbɪt',
   ticket: 'ˈtɪkɪt', jacket: 'ˈdʒækɪt',
+  // A2
+  garage: 'ɡəˈrɑːʒ', generation: 'ˌdʒenəˈreɪʃən', dishonest: 'dɪsˈɑːnɪst', cause: 'kɔːz', upstairs: 'ˌʌpˈsterz',
+  upset: 'ʌpˈset', pronunciation: 'prəˌnʌnsiˈeɪʃən', impatient: 'ɪmˈpeɪʃənt', intelligent: 'ɪnˈtelɪdʒənt', invite: 'ɪnˈvaɪt',
+  improve: 'ɪmˈpruːv', invention: 'ɪnˈvenʃən', illegal: 'ɪˈliːɡəl', endangered: 'ɪnˈdeɪndʒərd', 'tour guide': 'ˈtʊr ɡaɪd',
+  'bus stop': 'ˈbʌs stɑːp', 'main course': 'ˌmeɪn ˈkɔːrs', tourist: 'ˈtʊrɪst', dentist: 'ˈdentɪst', accident: 'ˈæksɪdənt',
+  elephant: 'ˈelɪfənt', village: 'ˈvɪlɪdʒ', forest: 'ˈfɔːrɪst', blanket: 'ˈblæŋkɪt', wallet: 'ˈwɑːlɪt', planet: 'ˈplænɪt',
+  medical: 'ˈmedɪkəl', knowledge: 'ˈnɑːlɪdʒ', manager: 'ˈmænɪdʒər', 'text message': 'ˈtekst ˌmesɪdʒ', crowded: 'ˈkraʊdɪd',
+  uniform: 'ˈjuːnɪfɔːrm', evidence: 'ˈevɪdəns', elevator: 'ˈelɪveɪtər', 'police officer': 'pəˈliːs ˌɔːfɪsər',
+  'digital camera': 'ˌdɪdʒɪtl ˈkæmərə', confident: 'ˈkɑːnfɪdənt', recycle: 'ˌriːˈsaɪkəl', toothache: 'ˈtuːθeɪk',
+  adventure: 'ədˈventʃər', advice: 'ədˈvaɪs', 'good-looking': 'ˌɡʊd ˈlʊkɪŋ', vocabulary: 'vəˈkæbjəleri',
+  semester: 'sɪˈmestər', sightseeing: 'ˈsaɪtsiːɪŋ', sunglasses: 'ˈsʌnɡlæsɪz', 'shop assistant': 'ˈʃɑːp əˌsɪstənt',
+  'department store': 'dɪˈpɑːrtmənt stɔːr', 'video game': 'ˈvɪdioʊ ɡeɪm', bargain: 'ˈbɑːrɡən', receipt: 'rɪˈsiːt',
+  enough: 'ɪˈnʌf', desert: 'ˈdezərt', comfortable: 'ˈkʌmftəbl', temperature: 'ˈtemprətʃər', drawer: 'drɔːr',
+  stomachache: 'ˈstʌməkeɪk', record: 'rɪˈkɔːrd', produce: 'prəˈduːs', graduate: 'ˈɡrædʒueɪt',
 }
 
 export function ipaOf(dict, text) {

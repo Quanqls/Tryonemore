@@ -1,0 +1,44 @@
+{
+  "id": "A2-15", "unit": "Cảm xúc và con người", "title": "Gia đình qua các thế hệ", "titleEn": "Family stories",
+  "words": [
+    {"id":"a2-marry","en":"marry","ipa":"ˈmeri","pos":"động từ","vi":"kết hôn","example":{"en":"She married a doctor.","vi":"Cô ấy kết hôn với một bác sĩ."},"tip":"Không có with: marry someone. Hoặc: get married to someone."},
+    {"id":"a2-wedding","en":"wedding","ipa":"ˈwedɪŋ","pos":"danh từ","vi":"đám cưới","example":{"en":"Their wedding is next month.","vi":"Đám cưới của họ vào tháng sau."}},
+    {"id":"a2-couple","en":"couple","ipa":"ˈkʌpəl","pos":"danh từ","vi":"cặp đôi, vợ chồng","example":{"en":"The young couple live next door.","vi":"Đôi vợ chồng trẻ sống ở nhà bên."}},
+    {"id":"a2-bride","en":"bride","ipa":"braɪd","pos":"danh từ","vi":"cô dâu","example":{"en":"The bride looks beautiful.","vi":"Cô dâu trông thật đẹp."}},
+    {"id":"a2-anniversary","en":"anniversary","ipa":"ˌænəˈvɜːrsəri","pos":"danh từ","vi":"ngày kỷ niệm","example":{"en":"Today is our tenth anniversary.","vi":"Hôm nay là kỷ niệm mười năm của chúng tôi."}},
+    {"id":"a2-grandson","en":"grandson","ipa":"ˈɡrændsʌn","pos":"danh từ","vi":"cháu trai (của ông bà)","example":{"en":"Her grandson is three years old.","vi":"Cháu trai của bà ba tuổi."},"tip":"Cháu của ông bà. Cháu gọi bằng chú, dì là nephew."},
+    {"id":"a2-granddaughter","en":"granddaughter","ipa":"ˈɡrændɔːtər","pos":"danh từ","vi":"cháu gái (của ông bà)","example":{"en":"He reads to his granddaughter every night.","vi":"Tối nào ông cũng đọc sách cho cháu gái."}},
+    {"id":"a2-childhood","en":"childhood","ipa":"ˈtʃaɪldhʊd","pos":"danh từ","vi":"tuổi thơ","example":{"en":"I had a happy childhood.","vi":"Tôi có một tuổi thơ hạnh phúc."}},
+    {"id":"a2-generation","en":"generation","ipa":"ˌdʒenəˈreɪʃən","pos":"danh từ","vi":"thế hệ","example":{"en":"Three generations live in this house.","vi":"Ba thế hệ sống trong ngôi nhà này."}},
+    {"id":"a2-adult","en":"adult","ipa":"əˈdʌlt","pos":"danh từ","vi":"người lớn","example":{"en":"Tickets for adults are ten dollars.","vi":"Vé người lớn giá mười đô la."}},
+    {"id":"a2-teenager","en":"teenager","ipa":"ˈtiːneɪdʒər","pos":"danh từ","vi":"thiếu niên (13–19 tuổi)","example":{"en":"My son is a teenager now.","vi":"Con trai tôi giờ là thiếu niên rồi."}},
+    {"id":"a2-elderly","en":"elderly","ipa":"ˈeldərli","pos":"tính từ","vi":"cao tuổi","example":{"en":"We help elderly people in our village.","vi":"Chúng tôi giúp người cao tuổi trong làng."},"tip":"Lịch sự hơn old."},
+    {"id":"a2-ancestor","en":"ancestor","ipa":"ˈænsestər","pos":"danh từ","vi":"tổ tiên","example":{"en":"My ancestors came from the north.","vi":"Tổ tiên tôi đến từ miền Bắc."}},
+    {"id":"a2-invite","en":"invite","ipa":"ɪnˈvaɪt","pos":"động từ","vi":"mời","example":{"en":"They invited two hundred people.","vi":"Họ mời hai trăm người."},"tip":"Invite someone to: mời ai đến đâu."},
+    {"id":"a2-since","en":"since","ipa":"sɪns","pos":"giới từ","vi":"từ khi, kể từ","example":{"en":"I have lived here since May.","vi":"Tôi sống ở đây từ tháng Năm."}}
+  ],
+  "grammar": [
+    {"pattern":"have / has + phân từ + for / since","meaning":"Đã … được bao lâu / từ khi","explain":"Việc bắt đầu trong quá khứ và vẫn đúng đến bây giờ. for + khoảng thời gian (for ten years). since + mốc bắt đầu (since May).","note":"Hỏi: How long have you …? Không dùng hiện tại đơn: không nói I live here since May.","examples":[{"en":"They have been married for forty years.","vi":"Họ đã kết hôn được bốn mươi năm."},{"en":"I have known her since childhood.","vi":"Tôi quen cô ấy từ thuở nhỏ."},{"en":"How long have you lived here?","vi":"Bạn sống ở đây bao lâu rồi?"}]}
+  ],
+  "writing": [
+    {"vi":"Bạn sống ở đây bao lâu rồi?","en":"How long have you lived here?","accept":["How long have you been living here?","How long have you been here?"]},
+    {"vi":"Tôi sống ở đây từ tháng Năm.","en":"I have lived here since May.","accept":["I have been living here since May.","I've lived here since May.","I've been living here since May."]},
+    {"vi":"Họ đã kết hôn được bốn mươi năm.","en":"They have been married for forty years.","accept":["They've been married for forty years.","They have been married for 40 years."]},
+    {"vi":"Tôi có một tuổi thơ hạnh phúc.","en":"I had a happy childhood."}
+  ],
+  "reading": {
+    "title": "Forty years together", "titleVi": "Bốn mươi năm bên nhau",
+    "lines": [
+      {"en":"My grandparents have been married for forty years.","vi":"Ông bà tôi đã kết hôn được bốn mươi năm."},
+      {"en":"They met at a friend's wedding, but they didn't talk that day.","vi":"Họ gặp nhau ở đám cưới một người bạn, nhưng hôm đó không nói chuyện."},
+      {"en":"My grandfather was too nervous to say hello.","vi":"Ông tôi hồi hộp quá nên không dám chào."},
+      {"en":"He wrote her a letter the next morning, and she has kept it since then.","vi":"Sáng hôm sau ông viết cho bà một lá thư, và bà giữ nó từ đó đến giờ."},
+      {"en":"For their anniversary, he wrote another one.","vi":"Vào ngày kỷ niệm, ông viết thêm một lá nữa."}
+    ],
+    "questions": [
+      {"q":"Where did they meet?","options":["At school","At a wedding","At work"],"answer":1},
+      {"q":"Why didn't he say hello?","options":["He was nervous.","He was busy.","He was angry."],"answer":0},
+      {"q":"What did he write for the anniversary?","options":["A song","A book","A letter"],"answer":2}
+    ]
+  }
+}

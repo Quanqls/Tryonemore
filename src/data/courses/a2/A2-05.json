@@ -1,0 +1,44 @@
+{
+  "id": "A2-05", "unit": "Kể chuyện đã qua", "title": "Đi khám bệnh", "titleEn": "At the doctor's",
+  "words": [
+    {"id":"a2-chest","en":"chest","ipa":"tʃest","pos":"danh từ","vi":"ngực","example":{"en":"I have a pain in my chest.","vi":"Tôi bị đau ở ngực."}},
+    {"id":"a2-chin","en":"chin","ipa":"tʃɪn","pos":"danh từ","vi":"cằm","example":{"en":"He has a small cut on his chin.","vi":"Anh ấy có một vết cắt nhỏ ở cằm."}},
+    {"id":"a2-cheek","en":"cheek","ipa":"tʃiːk","pos":"danh từ","vi":"má","example":{"en":"Her cheeks are red.","vi":"Má cô ấy đỏ."}},
+    {"id":"a2-stomachache","en":"stomachache","ipa":"ˈstʌməkeɪk","pos":"danh từ","vi":"cơn đau bụng","example":{"en":"I ate too much and had a stomachache.","vi":"Tôi ăn nhiều quá nên bị đau bụng."},"tip":"ch đọc là /k/, như headache."},
+    {"id":"a2-toothache","en":"toothache","ipa":"ˈtuːθeɪk","pos":"danh từ","vi":"cơn đau răng","example":{"en":"I have a terrible toothache.","vi":"Tôi bị đau răng khủng khiếp."}},
+    {"id":"a2-dentist","en":"dentist","ipa":"ˈdentɪst","pos":"danh từ","vi":"nha sĩ","example":{"en":"I go to the dentist twice a year.","vi":"Tôi đi nha sĩ hai lần một năm."}},
+    {"id":"a2-patient","en":"patient","ipa":"ˈpeɪʃənt","pos":"danh từ","vi":"bệnh nhân","example":{"en":"The nurse is helping a patient.","vi":"Y tá đang giúp một bệnh nhân."},"tip":"Patient còn là tính từ: kiên nhẫn."},
+    {"id":"a2-pill","en":"pill","ipa":"pɪl","pos":"danh từ","vi":"viên thuốc","example":{"en":"Take one pill after dinner.","vi":"Uống một viên thuốc sau bữa tối."},"tip":"Uống thuốc là take, không nói drink."},
+    {"id":"a2-dizzy","en":"dizzy","ipa":"ˈdɪzi","pos":"tính từ","vi":"chóng mặt","example":{"en":"I feel dizzy when I stand up.","vi":"Tôi thấy chóng mặt khi đứng lên."}},
+    {"id":"a2-ill","en":"ill","ipa":"ɪl","pos":"tính từ","vi":"không khoẻ (đồng nghĩa: sick)","example":{"en":"She was ill last week.","vi":"Tuần trước cô ấy bị ốm."}},
+    {"id":"a2-medical","en":"medical","ipa":"ˈmedɪkəl","pos":"tính từ","vi":"thuộc về y tế","example":{"en":"He needs medical help.","vi":"Anh ấy cần được trợ giúp y tế."}},
+    {"id":"a2-appointment","en":"appointment","ipa":"əˈpɔɪntmənt","pos":"danh từ","vi":"cuộc hẹn (khám, làm việc)","example":{"en":"I have an appointment at ten.","vi":"Tôi có hẹn lúc mười giờ."},"tip":"Hẹn bác sĩ, nha sĩ, thợ cắt tóc. Hẹn hò tình cảm là date."},
+    {"id":"a2-weak","en":"weak","ipa":"wiːk","pos":"tính từ","vi":"yếu","example":{"en":"I still feel weak after the flu.","vi":"Tôi vẫn thấy yếu sau trận cúm."},"tip":"Đọc giống hệt week."},
+    {"id":"a2-toe","en":"toe","ipa":"toʊ","pos":"danh từ","vi":"ngón chân","example":{"en":"I hit my toe on the door.","vi":"Tôi va ngón chân vào cửa."},"tip":"Ngón tay là finger, ngón chân là toe."},
+    {"id":"a2-diet","en":"diet","ipa":"ˈdaɪət","pos":"danh từ","vi":"chế độ ăn","example":{"en":"The doctor asked about my diet.","vi":"Bác sĩ hỏi về chế độ ăn của tôi."}}
+  ],
+  "grammar": [
+    {"pattern":"You'd better + động từ / Why don't you …?","meaning":"Bạn nên … / Sao bạn không …?","explain":"Hai cách khuyên. You'd better (= you had better) khá mạnh: không làm thì có chuyện không hay. Why don't you …? nhẹ nhàng, như gợi ý.","note":"Phủ định: You'd better not go. Không thêm to sau better.","examples":[{"en":"You'd better see a doctor.","vi":"Bạn nên đi khám bác sĩ đi."},{"en":"You'd better not eat that.","vi":"Bạn đừng ăn cái đó thì hơn."},{"en":"Why don't you take a rest?","vi":"Sao bạn không nghỉ một chút?"}]}
+  ],
+  "writing": [
+    {"vi":"Bạn nên đi khám bác sĩ đi.","en":"You'd better see a doctor.","accept":["You had better see a doctor.","You should see a doctor.","You should go to the doctor.","You'd better go to the doctor."]},
+    {"vi":"Sao bạn không nghỉ một chút?","en":"Why don't you take a rest?","accept":["Why don't you have a rest?","Why don't you rest?","Why don't you take a break?"]},
+    {"vi":"Tôi bị đau răng khủng khiếp.","en":"I have a terrible toothache.","accept":["I've got a terrible toothache."]},
+    {"vi":"Tôi có hẹn lúc mười giờ.","en":"I have an appointment at ten.","accept":["I have an appointment at ten o'clock.","I've got an appointment at ten."]}
+  ],
+  "reading": {
+    "title": "Too much ice cream", "titleVi": "Nhiều kem quá",
+    "lines": [
+      {"speaker":"Doctor","en":"Good morning. What's the problem?","vi":"Chào cháu. Cháu bị sao?"},
+      {"speaker":"Nam","en":"I have a stomachache and I feel dizzy.","vi":"Cháu đau bụng và thấy chóng mặt."},
+      {"speaker":"Doctor","en":"What did you eat yesterday?","vi":"Hôm qua cháu ăn gì?"},
+      {"speaker":"Nam","en":"Five ice creams. It was my birthday.","vi":"Năm cây kem ạ. Hôm qua là sinh nhật cháu."},
+      {"speaker":"Doctor","en":"Take this pill, and you'd better not eat ice cream this week.","vi":"Uống viên thuốc này, và tuần này cháu đừng ăn kem thì hơn."}
+    ],
+    "questions": [
+      {"q":"What is wrong with Nam?","options":["He has a toothache.","He has a stomachache.","He hurt his toe."],"answer":1},
+      {"q":"Why did he eat so much ice cream?","options":["He was hot.","It was his birthday."],"answer":1},
+      {"q":"What must Nam take?","options":["A pill","A bus","A photo"],"answer":0}
+    ]
+  }
+}

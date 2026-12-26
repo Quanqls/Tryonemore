@@ -1,5 +1,12 @@
 {
  "variant": {
+  "bookshop": "bookstore",
+  "refrigerator": "fridge",
+  "motorway": "highway",
+  "policeman": "police officer",
+  "policewoman": "police officer",
+  "granddad": "grandfather",
+  "granny": "grandmother",
   "airplane/aeroplane": "plane",
   "begin": "start",
   "bike": "bicycle",

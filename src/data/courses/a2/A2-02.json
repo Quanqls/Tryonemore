@@ -1,0 +1,44 @@
+{
+  "id": "A2-02", "unit": "Đi đây đi đó", "title": "Ở sân bay", "titleEn": "At the airport",
+  "words": [
+    {"id":"a2-flight","en":"flight","ipa":"flaɪt","pos":"danh từ","vi":"chuyến bay","example":{"en":"Our flight leaves at nine.","vi":"Chuyến bay của chúng tôi khởi hành lúc chín giờ."}},
+    {"id":"a2-passenger","en":"passenger","ipa":"ˈpæsəndʒər","pos":"danh từ","vi":"hành khách","example":{"en":"All passengers must sit down.","vi":"Tất cả hành khách phải ngồi xuống."}},
+    {"id":"a2-pilot","en":"pilot","ipa":"ˈpaɪlət","pos":"danh từ","vi":"phi công","example":{"en":"The pilot talked to us before the flight.","vi":"Phi công nói chuyện với chúng tôi trước chuyến bay."}},
+    {"id":"a2-delay","en":"delay","ipa":"dɪˈleɪ","pos":"danh từ","vi":"sự chậm trễ","example":{"en":"There is a two-hour delay.","vi":"Chuyến đi bị chậm hai tiếng."}},
+    {"id":"a2-land","en":"land","ipa":"lænd","pos":"động từ","vi":"hạ cánh","example":{"en":"The plane landed at midnight.","vi":"Máy bay hạ cánh lúc nửa đêm."},"tip":"Trái nghĩa: take off (cất cánh)."},
+    {"id":"a2-gate","en":"gate","ipa":"ɡeɪt","pos":"danh từ","vi":"cổng, cửa ra máy bay","example":{"en":"Please go to gate five.","vi":"Xin mời đến cửa số năm."}},
+    {"id":"a2-aisle","en":"aisle","ipa":"aɪl","pos":"danh từ","vi":"lối đi giữa hai hàng ghế","example":{"en":"I would like an aisle seat.","vi":"Tôi muốn ghế cạnh lối đi."},"tip":"Chữ s câm: đọc giống I'll."},
+    {"id":"a2-id-card","en":"ID card","ipa":"ˌaɪ ˈdiː kɑːrd","pos":"danh từ","vi":"thẻ căn cước","example":{"en":"Show me your ID card, please.","vi":"Vui lòng cho tôi xem thẻ căn cước."}},
+    {"id":"a2-crowded","en":"crowded","ipa":"ˈkraʊdɪd","pos":"tính từ","vi":"đông đúc","example":{"en":"The airport is crowded today.","vi":"Hôm nay sân bay đông đúc."},"tip":"Đi với with: crowded with people."},
+    {"id":"a2-lost","en":"lost","ipa":"lɔːst","pos":"tính từ","vi":"bị lạc, bị mất","example":{"en":"My suitcase is lost.","vi":"Va li của tôi bị thất lạc."},"tip":"Get lost: bị lạc đường."},
+    {"id":"a2-exchange","en":"exchange","ipa":"ɪksˈtʃeɪndʒ","pos":"danh từ","vi":"sự trao đổi, việc đổi tiền","example":{"en":"You can find a money exchange near the gate.","vi":"Bạn có thể tìm chỗ đổi tiền gần cửa ra máy bay."}},
+    {"id":"a2-international","en":"international","ipa":"ˌɪntərˈnæʃənəl","pos":"tính từ","vi":"quốc tế","example":{"en":"This is an international airport.","vi":"Đây là sân bay quốc tế."}},
+    {"id":"a2-captain","en":"captain","ipa":"ˈkæptən","pos":"danh từ","vi":"cơ trưởng, thuyền trưởng, đội trưởng","example":{"en":"The captain said hello to everyone.","vi":"Cơ trưởng chào mọi người."}},
+    {"id":"a2-overseas","en":"overseas","ipa":"ˌoʊvərˈsiːz","pos":"trạng từ","vi":"ở hải ngoại","example":{"en":"Her parents live overseas.","vi":"Bố mẹ cô ấy sống ở hải ngoại."}},
+    {"id":"a2-ahead","en":"ahead","ipa":"əˈhed","pos":"trạng từ","vi":"ở đằng trước, thẳng phía trước","example":{"en":"Gate ten is straight ahead.","vi":"Cửa số mười ở ngay phía trước."}}
+  ],
+  "grammar": [
+    {"pattern":"must / mustn't + động từ","meaning":"Phải / không được","explain":"must là bắt buộc theo quy định hoặc người nói thấy rất cần. mustn't là cấm. Không cần làm thì nói don't have to, đừng nhầm với mustn't.","note":"must giống nhau với mọi chủ ngữ, không thêm to. Chữ t đầu trong mustn't câm.","examples":[{"en":"You must show your passport.","vi":"Bạn phải xuất trình hộ chiếu."},{"en":"You mustn't smoke on the plane.","vi":"Bạn không được hút thuốc trên máy bay."},{"en":"You don't have to pay for water.","vi":"Bạn không cần trả tiền nước."}]}
+  ],
+  "writing": [
+    {"vi":"Bạn phải xuất trình hộ chiếu.","en":"You must show your passport.","accept":["You have to show your passport."]},
+    {"vi":"Bạn không được hút thuốc ở đây.","en":"You mustn't smoke here.","accept":["You can't smoke here.","You must not smoke here."]},
+    {"vi":"Hôm nay sân bay đông đúc.","en":"The airport is crowded today.","accept":["Today the airport is crowded."]},
+    {"vi":"Máy bay hạ cánh lúc nửa đêm.","en":"The plane landed at midnight."}
+  ],
+  "reading": {
+    "title": "A long night", "titleVi": "Một đêm dài",
+    "lines": [
+      {"en":"Good evening, passengers. This is your captain.","vi":"Kính chào quý khách. Tôi là cơ trưởng."},
+      {"en":"I'm sorry, but there is a delay because of the snow.","vi":"Tôi rất tiếc, chuyến bay bị chậm vì tuyết."},
+      {"en":"Our flight to London will leave in three hours.","vi":"Chuyến bay đi London sẽ khởi hành sau ba tiếng nữa."},
+      {"en":"You can leave the plane, but you must take your passport.","vi":"Quý khách có thể rời máy bay, nhưng phải mang theo hộ chiếu."},
+      {"en":"You mustn't go far from gate seven.","vi":"Quý khách không được đi xa cửa số bảy."}
+    ],
+    "questions": [
+      {"q":"Who is speaking?","options":["A passenger","The captain","A tour guide"],"answer":1},
+      {"q":"Why is there a delay?","options":["Because of the snow","Because a passenger is late"],"answer":0},
+      {"q":"What must passengers take with them?","options":["Their food","Their suitcases","Their passport"],"answer":2}
+    ]
+  }
+}

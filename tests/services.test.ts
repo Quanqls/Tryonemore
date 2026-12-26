@@ -64,3 +64,11 @@ test('trắc nghiệm: không có hai lựa chọn trùng nghĩa', () => {
   const ids = makeQuestion(good, 'en-vi', pool).options.map((o) => o.id).sort()
   assert.deepEqual(ids, ['bad', 'good', 'red', 'year'])
 })
+
+test('nội dung: mỗi câu trắc nghiệm của mọi từ đều đủ 4 lựa chọn, đáp án viết câu tự khớp', async () => {
+  const { globSync, readFileSync } = await import('node:fs')
+  const lessons = globSync('src/data/courses/*/*.json').map((f) => JSON.parse(readFileSync(f, 'utf8')))
+  const words = lessons.flatMap((l) => l.words)
+  for (const w of words) assert.equal(makeQuestion(w, 'en-vi', words).options.length, 4, w.id)
+  for (const x of lessons.flatMap((l) => l.writing)) assert.ok(isSameEn(x.en, x.en, x.accept), x.en)
+})

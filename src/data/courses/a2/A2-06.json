@@ -1,0 +1,44 @@
+{
+  "id": "A2-06", "unit": "Kể chuyện đã qua", "title": "Bạn đã từng …?", "titleEn": "Have you ever …?",
+  "words": [
+    {"id":"a2-ever","en":"ever","ipa":"ˈevər","pos":"trạng từ","vi":"đã từng","example":{"en":"Have you ever seen a whale?","vi":"Bạn đã từng thấy cá voi chưa?"},"tip":"Dùng trong câu hỏi. Câu trả lời phủ định dùng never."},
+    {"id":"a2-experience","en":"experience","ipa":"ɪkˈspɪriəns","pos":"danh từ","vi":"kinh nghiệm, trải nghiệm","example":{"en":"It was a wonderful experience.","vi":"Đó là một trải nghiệm tuyệt vời."}},
+    {"id":"a2-desert","en":"desert","ipa":"ˈdezərt","pos":"danh từ","vi":"sa mạc","example":{"en":"It is very hot in the desert.","vi":"Trong sa mạc rất nóng."},"tip":"Desert /ˈdezərt/ là sa mạc; dessert /dɪˈzɜːrt/ là món tráng miệng."},
+    {"id":"a2-elephant","en":"elephant","ipa":"ˈelɪfənt","pos":"danh từ","vi":"con voi","example":{"en":"I have never ridden an elephant.","vi":"Tôi chưa từng cưỡi voi."}},
+    {"id":"a2-castle","en":"castle","ipa":"ˈkæsəl","pos":"danh từ","vi":"lâu đài","example":{"en":"The castle is five hundred years old.","vi":"Lâu đài này năm trăm tuổi."},"tip":"Chữ t câm."},
+    {"id":"a2-statue","en":"statue","ipa":"ˈstætʃuː","pos":"danh từ","vi":"bức tượng","example":{"en":"There is a big statue in the square.","vi":"Có một bức tượng lớn ở quảng trường."}},
+    {"id":"a2-ancient","en":"ancient","ipa":"ˈeɪntʃənt","pos":"tính từ","vi":"cổ xưa","example":{"en":"We visited an ancient temple.","vi":"Chúng tôi đã thăm một ngôi đền cổ xưa."},"tip":"ci đọc là /ʃ/."},
+    {"id":"a2-valley","en":"valley","ipa":"ˈvæli","pos":"danh từ","vi":"thung lũng","example":{"en":"A small river runs through the valley.","vi":"Một con sông nhỏ chảy qua thung lũng."}},
+    {"id":"a2-village","en":"village","ipa":"ˈvɪlɪdʒ","pos":"danh từ","vi":"ngôi làng","example":{"en":"My grandparents live in a small village.","vi":"Ông bà tôi sống ở một ngôi làng nhỏ."}},
+    {"id":"a2-countryside","en":"countryside","ipa":"ˈkʌntrisaɪd","pos":"danh từ","vi":"vùng quê, nông thôn","example":{"en":"The air is fresh in the countryside.","vi":"Không khí ở nông thôn trong lành."}},
+    {"id":"a2-forest","en":"forest","ipa":"ˈfɔːrɪst","pos":"danh từ","vi":"khu rừng","example":{"en":"We got lost in the forest.","vi":"Chúng tôi bị lạc trong rừng."}},
+    {"id":"a2-lake","en":"lake","ipa":"leɪk","pos":"danh từ","vi":"cái hồ","example":{"en":"You can swim in this lake.","vi":"Bạn có thể bơi ở hồ này."}},
+    {"id":"a2-scenery","en":"scenery","ipa":"ˈsiːnəri","pos":"danh từ","vi":"phong cảnh","example":{"en":"The scenery in Sa Pa is beautiful.","vi":"Phong cảnh ở Sa Pa rất đẹp."},"tip":"Không đếm được: không nói a scenery hay sceneries."},
+    {"id":"a2-hiking","en":"hiking","ipa":"ˈhaɪkɪŋ","pos":"danh từ","vi":"việc đi bộ đường dài, leo núi","example":{"en":"We went hiking in the mountains.","vi":"Chúng tôi đi bộ đường dài trên núi."}},
+    {"id":"a2-unforgettable","en":"unforgettable","ipa":"ˌʌnfərˈɡetəbəl","pos":"tính từ","vi":"không thể quên","example":{"en":"It was an unforgettable day.","vi":"Đó là một ngày không thể quên."}}
+  ],
+  "grammar": [
+    {"pattern":"have / has + quá khứ phân từ","meaning":"Đã từng","explain":"Hiện tại hoàn thành: nói về trải nghiệm từ trước đến nay, không nói rõ lúc nào. Hỏi: Have you ever …? Chưa từng: have never + phân từ.","note":"Có thời điểm rõ ràng (yesterday, last year) thì phải dùng quá khứ đơn. Phân từ hay gặp: been, seen, eaten, ridden.","examples":[{"en":"Have you ever been to Hue?","vi":"Bạn đã từng đến Huế chưa?"},{"en":"I have never seen snow.","vi":"Tôi chưa từng thấy tuyết."},{"en":"She has visited ten countries.","vi":"Cô ấy đã đến thăm mười nước."}]}
+  ],
+  "writing": [
+    {"vi":"Bạn đã từng đến Huế chưa?","en":"Have you ever been to Hue?","accept":["Have you been to Hue?","Have you ever visited Hue?"]},
+    {"vi":"Tôi chưa từng thấy tuyết.","en":"I have never seen snow.","accept":["I haven't ever seen snow.","I've never seen snow.","I have not seen snow before."]},
+    {"vi":"Chúng tôi bị lạc trong rừng.","en":"We got lost in the forest.","accept":["We were lost in the forest."]},
+    {"vi":"Đó là một ngày không thể quên.","en":"It was an unforgettable day.","accept":["That was an unforgettable day."]}
+  ],
+  "reading": {
+    "title": "Two friends, one question", "titleVi": "Hai người bạn, một câu hỏi",
+    "lines": [
+      {"speaker":"Anna","en":"Have you ever slept in a forest?","vi":"Bạn đã từng ngủ trong rừng chưa?"},
+      {"speaker":"Minh","en":"Yes, I have. I went hiking with my uncle last year.","vi":"Rồi. Năm ngoái tớ đi leo núi với chú."},
+      {"speaker":"Anna","en":"Were you afraid?","vi":"Bạn có sợ không?"},
+      {"speaker":"Minh","en":"A little. We heard a strange noise, but it was only my uncle!","vi":"Hơi hơi. Bọn tớ nghe một tiếng lạ, nhưng hoá ra chỉ là chú tớ!"},
+      {"speaker":"Anna","en":"I have never been to the countryside. Can I come next time?","vi":"Tớ chưa từng về vùng quê. Lần sau cho tớ đi với nhé?"}
+    ],
+    "questions": [
+      {"q":"When did Minh go hiking?","options":["Last week","Last year","Last month"],"answer":1},
+      {"q":"What made the strange noise?","options":["An elephant","A dog","His uncle"],"answer":2},
+      {"q":"Has Anna ever been to the countryside?","options":["Yes, she has.","No, she hasn't."],"answer":1}
+    ]
+  }
+}

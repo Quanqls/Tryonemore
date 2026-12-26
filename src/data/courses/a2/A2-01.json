@@ -1,0 +1,44 @@
+{
+  "id": "A2-01", "unit": "Đi đây đi đó", "title": "Chuẩn bị chuyến đi", "titleEn": "Getting ready for a trip",
+  "words": [
+    {"id":"a2-journey","en":"journey","ipa":"ˈdʒɜːrni","pos":"danh từ","vi":"hành trình","example":{"en":"The journey took six hours.","vi":"Chuyến đi mất sáu tiếng."},"tip":"Journey nhấn vào việc đi đường; trip là cả chuyến đi chơi hay công tác."},
+    {"id":"a2-tourist","en":"tourist","ipa":"ˈtʊrɪst","pos":"danh từ","vi":"khách du lịch","example":{"en":"Many tourists visit Hoi An in summer.","vi":"Nhiều khách du lịch đến Hội An vào mùa hè."}},
+    {"id":"a2-suitcase","en":"suitcase","ipa":"ˈsuːtkeɪs","pos":"danh từ","vi":"va li","example":{"en":"My suitcase is too heavy.","vi":"Va li của tôi nặng quá."}},
+    {"id":"a2-pack","en":"pack","ipa":"pæk","pos":"động từ","vi":"xếp đồ, đóng gói","example":{"en":"I need to pack my bag tonight.","vi":"Tối nay tôi cần xếp đồ vào túi."},"tip":"Quá khứ packed đọc là /pækt/."},
+    {"id":"a2-guidebook","en":"guidebook","ipa":"ˈɡaɪdbʊk","pos":"danh từ","vi":"sách hướng dẫn du lịch","example":{"en":"This guidebook has good maps.","vi":"Cuốn sách hướng dẫn du lịch này có bản đồ tốt."}},
+    {"id":"a2-sightseeing","en":"sightseeing","ipa":"ˈsaɪtsiːɪŋ","pos":"danh từ","vi":"việc tham quan, ngắm cảnh","example":{"en":"We went sightseeing in Hue.","vi":"Chúng tôi đi tham quan ở Huế."},"tip":"Nói go sightseeing, không thêm to."},
+    {"id":"a2-abroad","en":"abroad","ipa":"əˈbrɔːd","pos":"trạng từ","vi":"ở nước ngoài, ra nước ngoài","example":{"en":"My brother is studying abroad.","vi":"Anh trai tôi đang học ở nước ngoài."},"tip":"Không có giới từ: go abroad, không nói go to abroad."},
+    {"id":"a2-adventure","en":"adventure","ipa":"ədˈventʃər","pos":"danh từ","vi":"cuộc phiêu lưu","example":{"en":"Our trip was a real adventure.","vi":"Chuyến đi của chúng tôi đúng là một cuộc phiêu lưu."}},
+    {"id":"a2-camping","en":"camping","ipa":"ˈkæmpɪŋ","pos":"danh từ","vi":"việc cắm trại","example":{"en":"They go camping every summer.","vi":"Mùa hè nào họ cũng đi cắm trại."}},
+    {"id":"a2-tour-guide","en":"tour guide","ipa":"ˈtʊr ɡaɪd","pos":"danh từ","vi":"hướng dẫn viên du lịch","example":{"en":"The tour guide speaks three languages.","vi":"Hướng dẫn viên du lịch nói được ba thứ tiếng."}},
+    {"id":"a2-coast","en":"coast","ipa":"koʊst","pos":"danh từ","vi":"bờ biển, vùng ven biển","example":{"en":"We drove along the coast.","vi":"Chúng tôi lái xe dọc bờ biển."},"tip":"Beach là bãi cát để tắm; coast là cả dải đất ven biển."},
+    {"id":"a2-view","en":"view","ipa":"vjuː","pos":"danh từ","vi":"tầm nhìn, quang cảnh","example":{"en":"Our room has a view of the sea.","vi":"Phòng chúng tôi nhìn ra biển."}},
+    {"id":"a2-explore","en":"explore","ipa":"ɪkˈsplɔːr","pos":"động từ","vi":"khám phá","example":{"en":"I want to explore the old town.","vi":"Tôi muốn khám phá khu phố cổ."}},
+    {"id":"a2-visitor","en":"visitor","ipa":"ˈvɪzɪtər","pos":"danh từ","vi":"khách tham quan, người đến thăm","example":{"en":"The museum has many visitors on Sundays.","vi":"Bảo tàng có nhiều khách tham quan vào Chủ nhật."}},
+    {"id":"a2-cruise","en":"cruise","ipa":"kruːz","pos":"danh từ","vi":"chuyến du thuyền","example":{"en":"They took a cruise on Ha Long Bay.","vi":"Họ đi một chuyến du thuyền trên vịnh Hạ Long."},"tip":"ui đọc là /uː/, giống fruit."}
+  ],
+  "grammar": [
+    {"pattern":"be + V-ing (kế hoạch đã hẹn)","meaning":"Sẽ (đã sắp xếp xong)","explain":"Dùng thì hiện tại tiếp diễn cho việc tương lai đã hẹn hoặc đặt trước: đã mua vé, đã hẹn người. Mới chỉ có ý định thì dùng be going to.","note":"Thường đi kèm thời gian: tomorrow, next week, on Friday.","examples":[{"en":"We are flying to Da Nang on Friday.","vi":"Thứ Sáu chúng tôi bay đi Đà Nẵng."},{"en":"I'm meeting the tour guide tomorrow.","vi":"Mai tôi gặp hướng dẫn viên."},{"en":"What are you doing this weekend?","vi":"Cuối tuần này bạn làm gì?"}]}
+  ],
+  "writing": [
+    {"vi":"Thứ Sáu chúng tôi bay đi Đà Nẵng.","en":"We are flying to Da Nang on Friday.","accept":["On Friday we are flying to Da Nang.","We are going to fly to Da Nang on Friday."]},
+    {"vi":"Va li của tôi nặng quá.","en":"My suitcase is too heavy."},
+    {"vi":"Anh trai tôi đang học ở nước ngoài.","en":"My brother is studying abroad.","accept":["My older brother is studying abroad.","My elder brother is studying abroad."]},
+    {"vi":"Cuối tuần này bạn làm gì?","en":"What are you doing this weekend?","accept":["What are you going to do this weekend?"]}
+  ],
+  "reading": {
+    "title": "Ready to go", "titleVi": "Sẵn sàng lên đường",
+    "lines": [
+      {"en":"Next Monday my family is going to Da Lat.","vi":"Thứ Hai tới gia đình tôi đi Đà Lạt."},
+      {"en":"We are taking the night bus, and the journey takes seven hours.","vi":"Chúng tôi đi xe buýt đêm, và chuyến đi mất bảy tiếng."},
+      {"en":"My mother packed two big suitcases yesterday.","vi":"Hôm qua mẹ tôi đã xếp hai va li to."},
+      {"en":"My father is reading the guidebook, but I want to explore without it.","vi":"Bố tôi đang đọc sách hướng dẫn, nhưng tôi muốn khám phá mà không cần nó."},
+      {"en":"On Tuesday we are meeting a tour guide at the lake.","vi":"Thứ Ba chúng tôi gặp hướng dẫn viên ở hồ."}
+    ],
+    "questions": [
+      {"q":"How are they travelling?","options":["By plane","By bus","By car"],"answer":1},
+      {"q":"Who packed the suitcases?","options":["The mother","The father","The writer"],"answer":0},
+      {"q":"What are they doing on Tuesday?","options":["Going home","Meeting a tour guide"],"answer":1}
+    ]
+  }
+}

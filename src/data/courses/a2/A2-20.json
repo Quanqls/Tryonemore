@@ -1,0 +1,44 @@
+{
+  "id": "A2-20", "unit": "Thế giới quanh ta", "title": "Bản tin và luật pháp", "titleEn": "In the news",
+  "words": [
+    {"id":"a2-thief","en":"thief","ipa":"θiːf","pos":"danh từ","vi":"tên trộm","example":{"en":"The thief ran out of the shop.","vi":"Tên trộm chạy ra khỏi cửa hàng."},"tip":"Số nhiều: thieves."},
+    {"id":"a2-steal","en":"steal","ipa":"stiːl","pos":"động từ","vi":"lấy trộm","example":{"en":"Someone stole my bike.","vi":"Ai đó đã lấy trộm xe đạp của tôi."},"tip":"Bất quy tắc: steal, stole, stolen. Steal đồ vật, rob người hoặc nơi chốn."},
+    {"id":"a2-rob","en":"rob","ipa":"rɑːb","pos":"động từ","vi":"cướp","example":{"en":"Two men robbed the bank.","vi":"Hai người đàn ông đã cướp ngân hàng."}},
+    {"id":"a2-crime","en":"crime","ipa":"kraɪm","pos":"danh từ","vi":"tội phạm, tội ác","example":{"en":"There is little crime in this town.","vi":"Thị trấn này ít tội phạm."}},
+    {"id":"a2-government","en":"government","ipa":"ˈɡʌvərmənt","pos":"danh từ","vi":"chính phủ","example":{"en":"The government is building new roads.","vi":"Chính phủ đang xây đường mới."}},
+    {"id":"a2-law","en":"law","ipa":"lɔː","pos":"danh từ","vi":"luật pháp","example":{"en":"Everyone must follow the law.","vi":"Mọi người đều phải tuân theo luật pháp."}},
+    {"id":"a2-illegal","en":"illegal","ipa":"ɪˈliːɡəl","pos":"tính từ","vi":"trái luật","example":{"en":"It is illegal to park here.","vi":"Đỗ xe ở đây là trái luật."}},
+    {"id":"a2-secret","en":"secret","ipa":"ˈsiːkrət","pos":"danh từ","vi":"bí mật","example":{"en":"Can you keep a secret?","vi":"Bạn giữ bí mật được không?"}},
+    {"id":"a2-mystery","en":"mystery","ipa":"ˈmɪstəri","pos":"danh từ","vi":"điều bí ẩn","example":{"en":"His name is still a mystery.","vi":"Tên anh ta vẫn là điều bí ẩn."}},
+    {"id":"a2-danger","en":"danger","ipa":"ˈdeɪndʒər","pos":"danh từ","vi":"sự nguy hiểm","example":{"en":"The driver was in danger.","vi":"Người lái xe đang gặp nguy hiểm."},"tip":"Tính từ: dangerous."},
+    {"id":"a2-guard","en":"guard","ipa":"ɡɑːrd","pos":"danh từ","vi":"người bảo vệ","example":{"en":"The guard sleeps during the day.","vi":"Người bảo vệ ngủ vào ban ngày."},"tip":"Chữ u câm."},
+    {"id":"a2-lock","en":"lock","ipa":"lɑːk","pos":"danh từ","vi":"ổ khoá","example":{"en":"We changed the lock on the door.","vi":"Chúng tôi đã thay ổ khoá cửa."}},
+    {"id":"a2-disappear","en":"disappear","ipa":"ˌdɪsəˈpɪr","pos":"động từ","vi":"biến mất","example":{"en":"My keys have disappeared.","vi":"Chìa khoá của tôi biến mất rồi."}},
+    {"id":"a2-evidence","en":"evidence","ipa":"ˈevɪdəns","pos":"danh từ","vi":"bằng chứng","example":{"en":"The police have no evidence.","vi":"Cảnh sát không có bằng chứng."},"tip":"Không đếm được: không nói evidences."},
+    {"id":"a2-discover","en":"discover","ipa":"dɪˈskʌvər","pos":"động từ","vi":"phát hiện, tìm ra","example":{"en":"They discovered a hole in the wall.","vi":"Họ phát hiện một cái lỗ trên tường."}}
+  ],
+  "grammar": [
+    {"pattern":"was / were + quá khứ phân từ","meaning":"Đã được / đã bị","explain":"Câu bị động ở quá khứ. Hay gặp trong tin tức, khi không biết hoặc không cần nói ai làm.","note":"Chỉ thêm by khi người làm là thông tin quan trọng.","examples":[{"en":"My bike was stolen last night.","vi":"Xe đạp của tôi bị lấy trộm tối qua."},{"en":"The bank was robbed by two men.","vi":"Ngân hàng bị hai người đàn ông cướp."},{"en":"Were the thieves caught?","vi":"Bọn trộm có bị bắt không?"}]}
+  ],
+  "writing": [
+    {"vi":"Xe đạp của tôi bị lấy trộm tối qua.","en":"My bike was stolen last night.","accept":["My bicycle was stolen last night.","Last night my bike was stolen."]},
+    {"vi":"Đỗ xe ở đây là trái luật.","en":"It is illegal to park here.","accept":["Parking here is illegal."]},
+    {"vi":"Bạn giữ bí mật được không?","en":"Can you keep a secret?","accept":["Could you keep a secret?"]},
+    {"vi":"Cảnh sát không có bằng chứng.","en":"The police have no evidence.","accept":["The police don't have any evidence.","The police haven't got any evidence."]}
+  ],
+  "reading": {
+    "title": "The museum mystery", "titleVi": "Bí ẩn ở bảo tàng",
+    "lines": [
+      {"en":"A famous painting was stolen from the city museum on Sunday night.","vi":"Một bức tranh nổi tiếng bị lấy trộm khỏi bảo tàng thành phố đêm Chủ nhật."},
+      {"en":"The lock was not broken, and the guard heard nothing.","vi":"Ổ khoá không bị phá, và người bảo vệ không nghe thấy gì."},
+      {"en":"The police looked for evidence for two days.","vi":"Cảnh sát tìm bằng chứng suốt hai ngày."},
+      {"en":"Then the painting was discovered in a small room upstairs.","vi":"Rồi bức tranh được phát hiện trong một căn phòng nhỏ trên tầng."},
+      {"en":"The cleaner said, \"I moved it to clean the wall. Sorry!\"","vi":"Cô lao công nói: \"Tôi chuyển nó đi để lau tường. Xin lỗi nhé!\""}
+    ],
+    "questions": [
+      {"q":"What did the guard hear?","options":["A shout","Nothing","A car"],"answer":1},
+      {"q":"Where was the painting?","options":["In a room in the museum","In the thief's house","In another city"],"answer":0},
+      {"q":"Who moved the painting?","options":["A thief","The guard","The cleaner"],"answer":2}
+    ]
+  }
+}

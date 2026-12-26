@@ -9,7 +9,7 @@ App học tiếng Anh cho người Việt, bắt đầu từ A1. Không cần đ
 npm install
 npm run dev      # http://localhost:5173
 npm test         # chấm câu, lịch ôn, chuỗi ngày, sao lưu, đồng bộ
-npm run coverage # so từ đã dạy với danh sách A1 của CEFR-J (-- --list: in từ còn thiếu)
+npm run coverage # so từ đã dạy với danh sách A1 của CEFR-J (-- a2: cấp A2, thêm --list: in từ còn thiếu)
 npm run check    # kiểm tra nội dung bài học
 npm run build    # check + kiểm kiểu + bản production trong dist/
 npm run lint
@@ -33,7 +33,7 @@ xem đầu file `src/services/sync.ts`.
 
 ## Có gì
 
-- **Bài học**: 61 bài A1 (892 từ), mỗi bài 6 bước: Từ vựng → Ngữ pháp → Luyện tập → Viết câu → Bài đọc → Nghe chép.
+- **Bài học**: 61 bài A1 (892 từ) và 20 bài A2 đầu tiên (300 từ), chọn cấp ở trang Bài học. Mỗi bài 6 bước: Từ vựng → Ngữ pháp → Luyện tập → Viết câu → Bài đọc → Nghe chép.
 - **Ôn tập ngắt quãng**: trả lời đúng thì hẹn lại sau 1, 3, 7, 14, 30, 60 ngày; sai thì ôn lại trong ngày.
 - **Từ vựng**: tìm bằng tiếng Anh hoặc tiếng Việt không dấu, gắn sao.
 - Phát âm bằng giọng đọc của trình duyệt (Web Speech API), ưu tiên giọng Mỹ.
@@ -49,7 +49,7 @@ xem đầu file `src/services/sync.ts`.
 ## Cấu trúc
 
 ```
-src/data/courses/a1/   nội dung, mỗi bài một file JSON (quy cách: docs/CONTENT.md)
+src/data/courses/      a1/, a2/: nội dung, mỗi bài một file JSON (quy cách: docs/CONTENT.md)
 src/services/          logic thuần: textCheck (chấm câu), srs, progress, quiz, speech, sync (gộp tiến độ), firebase
 src/hooks/             useProgress (tiến độ), useCloud (đăng nhập, đồng bộ), useHashRoute (chuyển trang bằng #/...)
 src/components/        phần dùng chung: QuizSession, SentenceDrill, WordRow...

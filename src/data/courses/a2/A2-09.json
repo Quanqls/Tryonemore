@@ -1,0 +1,44 @@
+{
+  "id": "A2-09", "unit": "Nhà của chúng ta", "title": "Căn hộ mới", "titleEn": "The new apartment",
+  "words": [
+    {"id":"a2-apartment","en":"apartment","ipa":"əˈpɑːrtmənt","pos":"danh từ","vi":"căn hộ (tiếng Mỹ)","example":{"en":"Our apartment is on the fifth floor.","vi":"Căn hộ của chúng tôi ở tầng năm."},"tip":"Mỹ: apartment. Anh: flat."},
+    {"id":"a2-upstairs","en":"upstairs","ipa":"ˌʌpˈsterz","pos":"trạng từ","vi":"ở tầng trên, lên lầu","example":{"en":"The bedrooms are upstairs.","vi":"Các phòng ngủ ở tầng trên."},"tip":"Không có to: go upstairs."},
+    {"id":"a2-downstairs","en":"downstairs","ipa":"ˌdaʊnˈsterz","pos":"trạng từ","vi":"ở tầng dưới, xuống lầu","example":{"en":"Someone is waiting downstairs.","vi":"Có người đang đợi ở tầng dưới."}},
+    {"id":"a2-balcony","en":"balcony","ipa":"ˈbælkəni","pos":"danh từ","vi":"ban công","example":{"en":"We grow flowers on the balcony.","vi":"Chúng tôi trồng hoa ở ban công."}},
+    {"id":"a2-roof","en":"roof","ipa":"ruːf","pos":"danh từ","vi":"mái nhà","example":{"en":"There is a cat on the roof.","vi":"Có con mèo trên mái nhà."}},
+    {"id":"a2-garage","en":"garage","ipa":"ɡəˈrɑːʒ","pos":"danh từ","vi":"ga ra, nhà để xe","example":{"en":"The car is in the garage.","vi":"Ô tô ở trong ga ra."}},
+    {"id":"a2-furniture","en":"furniture","ipa":"ˈfɜːrnɪtʃər","pos":"danh từ","vi":"đồ nội thất","example":{"en":"We bought some new furniture.","vi":"Chúng tôi đã mua ít đồ nội thất mới."},"tip":"Không đếm được: không nói furnitures. Một món: a piece of furniture."},
+    {"id":"a2-armchair","en":"armchair","ipa":"ˈɑːrmtʃer","pos":"danh từ","vi":"ghế bành","example":{"en":"Grandpa is sleeping in his armchair.","vi":"Ông đang ngủ trên ghế bành."}},
+    {"id":"a2-cupboard","en":"cupboard","ipa":"ˈkʌbərd","pos":"danh từ","vi":"tủ bếp, tủ đựng đồ","example":{"en":"The cups are in the cupboard.","vi":"Tách ở trong tủ bếp."},"tip":"Chữ p câm."},
+    {"id":"a2-drawer","en":"drawer","ipa":"drɔːr","pos":"danh từ","vi":"ngăn kéo","example":{"en":"My keys are in the top drawer.","vi":"Chìa khoá của tôi ở ngăn kéo trên cùng."}},
+    {"id":"a2-lamp","en":"lamp","ipa":"læmp","pos":"danh từ","vi":"đèn bàn","example":{"en":"Turn on the lamp, please.","vi":"Làm ơn bật đèn bàn lên."}},
+    {"id":"a2-fridge","en":"fridge","ipa":"frɪdʒ","pos":"danh từ","vi":"tủ lạnh","example":{"en":"There is no milk in the fridge.","vi":"Trong tủ lạnh hết sữa rồi."},"tip":"Dạng ngắn của refrigerator."},
+    {"id":"a2-elevator","en":"elevator","ipa":"ˈelɪveɪtər","pos":"danh từ","vi":"thang máy","example":{"en":"The elevator is broken again.","vi":"Thang máy lại hỏng rồi."},"tip":"Mỹ: elevator. Anh: lift."},
+    {"id":"a2-comfortable","en":"comfortable","ipa":"ˈkʌmftəbl","pos":"tính từ","vi":"thoải mái, êm ái","example":{"en":"This sofa is very comfortable.","vi":"Chiếc sofa này rất êm."}},
+    {"id":"a2-rent","en":"rent","ipa":"rent","pos":"danh từ","vi":"tiền thuê nhà","example":{"en":"The rent is five million a month.","vi":"Tiền thuê nhà là năm triệu một tháng."}}
+  ],
+  "grammar": [
+    {"pattern":"used to + động từ","meaning":"Trước đây từng (nay không còn)","explain":"Thói quen hoặc tình trạng trong quá khứ mà bây giờ không còn. Phủ định: didn't use to. Câu hỏi: Did you use to …?","note":"Used to đọc liền thành /ˈjuːstə/. Có did thì bỏ chữ d: use to.","examples":[{"en":"We used to live in a small house.","vi":"Trước đây chúng tôi sống ở một ngôi nhà nhỏ."},{"en":"I didn't use to like vegetables.","vi":"Trước đây tôi không thích rau."},{"en":"Did you use to share a room?","vi":"Trước đây bạn có ở chung phòng không?"}]}
+  ],
+  "writing": [
+    {"vi":"Trước đây chúng tôi sống ở một ngôi nhà nhỏ.","en":"We used to live in a small house."},
+    {"vi":"Căn hộ của chúng tôi ở tầng năm.","en":"Our apartment is on the fifth floor.","accept":["Our flat is on the fifth floor."]},
+    {"vi":"Chúng tôi đã mua ít đồ nội thất mới.","en":"We bought some new furniture.","accept":["We have bought some new furniture."]},
+    {"vi":"Thang máy lại hỏng rồi.","en":"The elevator is broken again.","accept":["The lift is broken again."]}
+  ],
+  "reading": {
+    "title": "From a house to the tenth floor", "titleVi": "Từ nhà đất lên tầng mười",
+    "lines": [
+      {"en":"We used to live in a house with a big garden.","vi":"Trước đây chúng tôi sống ở ngôi nhà có vườn rộng."},
+      {"en":"Now we rent an apartment on the tenth floor.","vi":"Giờ chúng tôi thuê một căn hộ ở tầng mười."},
+      {"en":"There is no garden, but we have a balcony with a great view.","vi":"Không có vườn, nhưng có ban công với quang cảnh tuyệt đẹp."},
+      {"en":"The furniture is new, and my armchair is very comfortable.","vi":"Đồ nội thất mới, và ghế bành của tôi rất êm."},
+      {"en":"There is only one problem: the elevator breaks every week.","vi":"Chỉ có một vấn đề: tuần nào thang máy cũng hỏng."}
+    ],
+    "questions": [
+      {"q":"Where did they use to live?","options":["In a house","In an apartment","In a hotel"],"answer":0},
+      {"q":"What does the apartment have?","options":["A garden","A balcony","A garage"],"answer":1},
+      {"q":"What is the problem?","options":["The rent","The furniture","The elevator"],"answer":2}
+    ]
+  }
+}

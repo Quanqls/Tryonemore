@@ -1,0 +1,44 @@
+{
+  "id": "A2-04", "unit": "Kể chuyện đã qua", "title": "Tai nạn và sự cố", "titleEn": "What happened?",
+  "words": [
+    {"id":"a2-accident","en":"accident","ipa":"ˈæksɪdənt","pos":"danh từ","vi":"tai nạn","example":{"en":"I saw an accident on my way home.","vi":"Tôi thấy một vụ tai nạn trên đường về nhà."}},
+    {"id":"a2-fall","en":"fall","ipa":"fɔːl","pos":"động từ","vi":"ngã, rơi","example":{"en":"Be careful or you will fall.","vi":"Cẩn thận kẻo ngã."},"tip":"Quá khứ: fell."},
+    {"id":"a2-hit","en":"hit","ipa":"hɪt","pos":"động từ","vi":"đánh, va vào","example":{"en":"The ball hit the window.","vi":"Quả bóng va vào cửa sổ."},"tip":"Quá khứ vẫn là hit."},
+    {"id":"a2-injure","en":"injure","ipa":"ˈɪndʒər","pos":"động từ","vi":"làm bị thương","example":{"en":"He injured his leg in the game.","vi":"Cậu ấy bị thương ở chân trong trận đấu."},"tip":"Thường gặp dạng be injured: bị thương."},
+    {"id":"a2-blood","en":"blood","ipa":"blʌd","pos":"danh từ","vi":"máu","example":{"en":"There was blood on his shirt.","vi":"Có máu trên áo cậu ấy."},"tip":"oo đọc là /ʌ/, vần với bud."},
+    {"id":"a2-ankle","en":"ankle","ipa":"ˈæŋkəl","pos":"danh từ","vi":"mắt cá chân","example":{"en":"I hurt my ankle yesterday.","vi":"Hôm qua tôi bị đau mắt cá chân."}},
+    {"id":"a2-shout","en":"shout","ipa":"ʃaʊt","pos":"động từ","vi":"hét lên","example":{"en":"Someone was shouting outside.","vi":"Có ai đó đang hét bên ngoài."},"tip":"Shout at là quát mắng; shout to là gọi to cho ai nghe."},
+    {"id":"a2-emergency","en":"emergency","ipa":"ɪˈmɜːrdʒənsi","pos":"danh từ","vi":"trường hợp khẩn cấp","example":{"en":"Call this number in an emergency.","vi":"Gọi số này trong trường hợp khẩn cấp."}},
+    {"id":"a2-police-officer","en":"police officer","ipa":"pəˈliːs ˌɔːfɪsər","pos":"danh từ","vi":"cảnh sát (một người)","example":{"en":"A police officer helped the old man.","vi":"Một cảnh sát đã giúp ông cụ."}},
+    {"id":"a2-sudden","en":"sudden","ipa":"ˈsʌdən","pos":"tính từ","vi":"đột ngột","example":{"en":"There was a sudden noise.","vi":"Có một tiếng động đột ngột."},"tip":"Trạng từ: suddenly (bỗng nhiên)."},
+    {"id":"a2-trouble","en":"trouble","ipa":"ˈtrʌbəl","pos":"danh từ","vi":"rắc rối","example":{"en":"I had trouble with my motorbike.","vi":"Tôi gặp rắc rối với chiếc xe máy."}},
+    {"id":"a2-luckily","en":"luckily","ipa":"ˈlʌkəli","pos":"trạng từ","vi":"may là","example":{"en":"Luckily, nobody was hurt.","vi":"May là không ai bị thương."}},
+    {"id":"a2-fault","en":"fault","ipa":"fɔːlt","pos":"danh từ","vi":"lỗi (trách nhiệm)","example":{"en":"Sorry, it was my fault.","vi":"Xin lỗi, đó là lỗi của tôi."},"tip":"Mistake là làm sai điều gì; fault là lỗi thuộc về ai."},
+    {"id":"a2-brake","en":"brake","ipa":"breɪk","pos":"danh từ","vi":"cái phanh","example":{"en":"The brakes on this bike are bad.","vi":"Phanh của chiếc xe đạp này kém lắm."}},
+    {"id":"a2-bend","en":"bend","ipa":"bend","pos":"động từ","vi":"uốn cong, cúi xuống","example":{"en":"I can't bend my knee.","vi":"Tôi không gập được đầu gối."},"tip":"Quá khứ: bent."}
+  ],
+  "grammar": [
+    {"pattern":"was / were + V-ing","meaning":"Đang làm gì (lúc đó)","explain":"Quá khứ tiếp diễn: việc đang diễn ra ở một thời điểm trong quá khứ. Việc xen vào dùng quá khứ đơn. Hay đi với when (khi) và while (trong khi).","note":"I / he / she / it + was; you / we / they + were.","examples":[{"en":"I was walking home when it started to rain.","vi":"Tôi đang đi bộ về thì trời bắt đầu mưa."},{"en":"What were you doing at nine last night?","vi":"Chín giờ tối qua bạn đang làm gì?"},{"en":"While she was cooking, the phone rang.","vi":"Trong khi cô ấy đang nấu ăn thì điện thoại reo."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi đang đi bộ về nhà thì trời bắt đầu mưa.","en":"I was walking home when it started to rain.","accept":["I was walking home when it started raining.","When it started to rain, I was walking home.","When it started raining, I was walking home."]},
+    {"vi":"Chín giờ tối qua bạn đang làm gì?","en":"What were you doing at nine last night?","accept":["What were you doing at nine o'clock last night?","What were you doing last night at nine?"]},
+    {"vi":"May là không ai bị thương.","en":"Luckily, nobody was hurt.","accept":["Luckily, no one was hurt.","Luckily, nobody was injured.","Luckily, no one was injured."]},
+    {"vi":"Xin lỗi, đó là lỗi của tôi.","en":"Sorry, it was my fault.","accept":["I'm sorry, it was my fault.","Sorry, it is my fault."]}
+  ],
+  "reading": {
+    "title": "The dog and the bike", "titleVi": "Con chó và chiếc xe đạp",
+    "lines": [
+      {"en":"Yesterday I was riding my bike to school.","vi":"Hôm qua tôi đang đạp xe đến trường."},
+      {"en":"While I was looking at my phone, a dog ran into the road.","vi":"Trong khi tôi đang nhìn điện thoại, một con chó chạy ra đường."},
+      {"en":"I used the brakes, but I fell and hurt my ankle.","vi":"Tôi bóp phanh, nhưng tôi ngã và bị đau mắt cá chân."},
+      {"en":"Luckily, the dog was fine, and a police officer helped me.","vi":"May là con chó không sao, và một cảnh sát đã giúp tôi."},
+      {"en":"It was my fault. I don't use my phone on the road anymore.","vi":"Đó là lỗi của tôi. Tôi không dùng điện thoại khi đi đường nữa."}
+    ],
+    "questions": [
+      {"q":"What was the writer looking at?","options":["A dog","A phone","A police officer"],"answer":1},
+      {"q":"What did the writer hurt?","options":["A knee","An arm","An ankle"],"answer":2},
+      {"q":"Who helped the writer?","options":["A police officer","A teacher"],"answer":0}
+    ]
+  }
+}

@@ -1,18 +1,29 @@
 import React from 'react'
 import { Check, ChevronRight } from 'lucide-react'
+import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
-import { LESSONS, UNITS, lessonStats } from '@/services/lessons'
+import { LEVELS, lessonStats, nextLesson } from '@/services/lessons'
 
 export const LessonsPage: React.FC = () => {
   const { get } = useProgress()
-  const current = LESSONS.find((l) => !lessonStats(l, get).done)
+  const [level, setLevel] = useLevel()
+  const { lessons: all, units } = LEVELS.find((v) => v.level === level)!
+  const current = nextLesson(level, get)
+  const openUnit = units.find((u) => u.unit === current?.unit) ?? units[0]
   return (
     <>
-      <h1>Tiếng Anh A1</h1>
+      <h1>Tiếng Anh {level}</h1>
+      <div className="levels" role="group" aria-label="Chọn cấp">
+        {LEVELS.map((v) => (
+          <button key={v.level} type="button" aria-pressed={v.level === level} onClick={() => setLevel(v.level)}>
+            {v.level} <span>{v.lessons.filter((l) => lessonStats(l, get).done).length}/{v.lessons.length} bài</span>
+          </button>
+        ))}
+      </div>
       <p className="lead">Học lần lượt từ trên xuống. Một bài hoàn thành khi bạn đã học ít nhất 80% số từ.</p>
-      {UNITS.map(({ unit, lessons }) => (
+      {units.map(({ unit, lessons }) => (
         // Chỉ mở sẵn chương đang học để danh sách không quá dài
-        <details key={unit} className="unit" open={unit === (current?.unit ?? UNITS[0].unit)}>
+        <details key={`${level}-${unit}`} className="unit" open={unit === openUnit.unit}>
           <summary>
             <h2>{unit}</h2>
             <span className="muted">
@@ -26,7 +37,7 @@ export const LessonsPage: React.FC = () => {
                 <li key={l.id}>
                   <a href={`#/lessons/${l.id}`}>
                     <span className={`num ${s.done ? 'done' : ''}`}>
-                      {s.done ? <Check size={20} aria-label="Đã hoàn thành" /> : LESSONS.indexOf(l) + 1}
+                      {s.done ? <Check size={20} aria-label="Đã hoàn thành" /> : all.indexOf(l) + 1}
                     </span>
                     <span className="grow">
                       <b>{l.title}</b>

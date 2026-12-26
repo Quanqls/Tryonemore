@@ -1,0 +1,44 @@
+{
+  "id": "A2-10", "unit": "Nhà của chúng ta", "title": "Dọn dẹp và sửa chữa", "titleEn": "Fix it and clean it",
+  "words": [
+    {"id":"a2-washing-machine","en":"washing machine","ipa":"ˈwɑːʃɪŋ məˈʃiːn","pos":"danh từ","vi":"máy giặt","example":{"en":"The washing machine is making a noise.","vi":"Máy giặt đang kêu to."}},
+    {"id":"a2-soap","en":"soap","ipa":"soʊp","pos":"danh từ","vi":"xà phòng","example":{"en":"Wash your hands with soap.","vi":"Rửa tay bằng xà phòng."},"tip":"Đừng nhầm với soup /suːp/ (món súp)."},
+    {"id":"a2-scissors","en":"scissors","ipa":"ˈsɪzərz","pos":"danh từ","vi":"cái kéo","example":{"en":"I need some scissors to cut this paper.","vi":"Tôi cần kéo để cắt tờ giấy này."},"tip":"Luôn ở số nhiều: the scissors are. Một cái: a pair of scissors."},
+    {"id":"a2-blanket","en":"blanket","ipa":"ˈblæŋkɪt","pos":"danh từ","vi":"cái chăn","example":{"en":"It's cold. Take another blanket.","vi":"Trời lạnh. Lấy thêm chăn đi."}},
+    {"id":"a2-tidy","en":"tidy","ipa":"ˈtaɪdi","pos":"tính từ","vi":"gọn gàng","example":{"en":"Her room is always tidy.","vi":"Phòng cô ấy lúc nào cũng gọn gàng."}},
+    {"id":"a2-repair","en":"repair","ipa":"rɪˈper","pos":"động từ","vi":"sửa chữa","example":{"en":"My father can repair anything.","vi":"Bố tôi sửa được mọi thứ."}},
+    {"id":"a2-battery","en":"battery","ipa":"ˈbætəri","pos":"danh từ","vi":"pin, ắc quy","example":{"en":"My phone battery is low.","vi":"Điện thoại tôi sắp hết pin."}},
+    {"id":"a2-bulb","en":"bulb","ipa":"bʌlb","pos":"danh từ","vi":"bóng đèn","example":{"en":"We need a new light bulb.","vi":"Chúng ta cần bóng đèn mới."}},
+    {"id":"a2-dust","en":"dust","ipa":"dʌst","pos":"danh từ","vi":"bụi","example":{"en":"There is dust under the bed.","vi":"Có bụi dưới gầm giường."}},
+    {"id":"a2-rope","en":"rope","ipa":"roʊp","pos":"danh từ","vi":"dây thừng","example":{"en":"Pull the rope hard.","vi":"Kéo dây thừng thật mạnh."}},
+    {"id":"a2-empty","en":"empty","ipa":"ˈempti","pos":"tính từ","vi":"trống rỗng","example":{"en":"The box is empty.","vi":"Cái hộp trống rỗng."}},
+    {"id":"a2-comb","en":"comb","ipa":"koʊm","pos":"danh từ","vi":"cái lược","example":{"en":"Where is my comb?","vi":"Lược của tôi đâu rồi?"},"tip":"Chữ b câm."},
+    {"id":"a2-shampoo","en":"shampoo","ipa":"ʃæmˈpuː","pos":"danh từ","vi":"dầu gội","example":{"en":"This shampoo smells like apples.","vi":"Dầu gội này có mùi táo."}},
+    {"id":"a2-wet","en":"wet","ipa":"wet","pos":"tính từ","vi":"ướt","example":{"en":"Be careful, the floor is wet.","vi":"Cẩn thận, sàn ướt đấy."}},
+    {"id":"a2-tap","en":"tap","ipa":"tæp","pos":"danh từ","vi":"vòi nước","example":{"en":"Turn off the tap, please.","vi":"Làm ơn khoá vòi nước lại."},"tip":"Mỹ: faucet."}
+  ],
+  "grammar": [
+    {"pattern":"need to / don't need to + động từ","meaning":"Cần / không cần","explain":"Nói về việc cần làm. Ngôi thứ ba số ít: needs to. Phủ định don't need to là \"không cần\", không phải cấm.","note":"Đồ vật cần được sửa: The tap needs fixing.","examples":[{"en":"We need to buy a new bulb.","vi":"Chúng ta cần mua bóng đèn mới."},{"en":"You don't need to wash it by hand.","vi":"Bạn không cần giặt tay đâu."},{"en":"Does he need to repair the roof?","vi":"Anh ấy có cần sửa mái nhà không?"}]}
+  ],
+  "writing": [
+    {"vi":"Chúng ta cần mua bóng đèn mới.","en":"We need to buy a new light bulb.","accept":["We need to buy a new bulb."]},
+    {"vi":"Bạn không cần rửa bát tối nay.","en":"You don't need to wash the dishes tonight.","accept":["You don't have to wash the dishes tonight.","You don't need to do the dishes tonight.","You don't have to do the dishes tonight."]},
+    {"vi":"Cẩn thận, sàn ướt đấy.","en":"Be careful, the floor is wet.","accept":["Careful, the floor is wet."]},
+    {"vi":"Bố tôi sửa được mọi thứ.","en":"My father can repair anything.","accept":["My father can fix anything.","My dad can fix anything.","My father can repair everything.","My father can fix everything."]}
+  ],
+  "reading": {
+    "title": "The helpful husband", "titleVi": "Người chồng hay giúp",
+    "lines": [
+      {"en":"My wife said, \"We need to call someone about the tap.\"","vi":"Vợ tôi nói: \"Mình cần gọi người đến sửa vòi nước.\""},
+      {"en":"\"You don't need to call anyone,\" I said. \"I can repair it.\"","vi":"\"Không cần gọi ai đâu,\" tôi nói. \"Anh sửa được.\""},
+      {"en":"Two hours later, the kitchen floor was wet and I was wet too.","vi":"Hai tiếng sau, sàn bếp ướt và tôi cũng ướt."},
+      {"en":"My wife gave me a blanket and phoned her brother.","vi":"Vợ tôi đưa tôi cái chăn rồi gọi cho anh trai."},
+      {"en":"He finished in five minutes.","vi":"Anh ấy làm xong trong năm phút."}
+    ],
+    "questions": [
+      {"q":"What was the problem?","options":["The washing machine","The tap","The light"],"answer":1},
+      {"q":"What did the wife give her husband?","options":["A blanket","Some soap","A rope"],"answer":0},
+      {"q":"Who repaired it in the end?","options":["The husband","The wife's brother"],"answer":1}
+    ]
+  }
+}

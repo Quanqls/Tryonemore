@@ -1,0 +1,44 @@
+{
+  "id": "A2-17", "unit": "Học và làm", "title": "Ở nơi làm việc", "titleEn": "At work",
+  "words": [
+    {"id":"a2-manager","en":"manager","ipa":"ˈmænɪdʒər","pos":"danh từ","vi":"người quản lý","example":{"en":"I need to talk to the manager.","vi":"Tôi cần nói chuyện với quản lý."}},
+    {"id":"a2-secretary","en":"secretary","ipa":"ˈsekrəteri","pos":"danh từ","vi":"thư ký","example":{"en":"The secretary answers the phone.","vi":"Thư ký trả lời điện thoại."}},
+    {"id":"a2-lawyer","en":"lawyer","ipa":"ˈlɔːjər","pos":"danh từ","vi":"luật sư","example":{"en":"My cousin wants to be a lawyer.","vi":"Em họ tôi muốn làm luật sư."}},
+    {"id":"a2-chef","en":"chef","ipa":"ʃef","pos":"danh từ","vi":"đầu bếp","example":{"en":"The chef makes a new menu every month.","vi":"Đầu bếp làm thực đơn mới mỗi tháng."},"tip":"ch đọc là /ʃ/. Chef là bếp trưởng nhà hàng; cook là người nấu ăn nói chung."},
+    {"id":"a2-photographer","en":"photographer","ipa":"fəˈtɑːɡrəfər","pos":"danh từ","vi":"nhiếp ảnh gia","example":{"en":"He works as a wedding photographer.","vi":"Anh ấy làm nhiếp ảnh gia đám cưới."},"tip":"Trọng âm ở âm hai: phoTOgrapher."},
+    {"id":"a2-soldier","en":"soldier","ipa":"ˈsoʊldʒər","pos":"danh từ","vi":"bộ đội, người lính","example":{"en":"His grandfather was a soldier.","vi":"Ông cậu ấy từng là bộ đội."},"tip":"d đọc là /dʒ/."},
+    {"id":"a2-staff","en":"staff","ipa":"stæf","pos":"danh từ","vi":"đội ngũ nhân viên","example":{"en":"The staff here are friendly.","vi":"Nhân viên ở đây thân thiện."},"tip":"Chỉ cả nhóm. Một người: a member of staff."},
+    {"id":"a2-professional","en":"professional","ipa":"prəˈfeʃənəl","pos":"tính từ","vi":"chuyên nghiệp","example":{"en":"She is a professional dancer.","vi":"Cô ấy là vũ công chuyên nghiệp."}},
+    {"id":"a2-retire","en":"retire","ipa":"rɪˈtaɪr","pos":"động từ","vi":"nghỉ hưu","example":{"en":"My father will retire next year.","vi":"Sang năm bố tôi sẽ nghỉ hưu."}},
+    {"id":"a2-apply","en":"apply","ipa":"əˈplaɪ","pos":"động từ","vi":"nộp đơn, ứng tuyển","example":{"en":"I want to apply for this job.","vi":"Tôi muốn ứng tuyển công việc này."},"tip":"Đi với for: apply for a job."},
+    {"id":"a2-task","en":"task","ipa":"tæsk","pos":"danh từ","vi":"nhiệm vụ","example":{"en":"This task will take an hour.","vi":"Nhiệm vụ này sẽ mất một tiếng."}},
+    {"id":"a2-success","en":"success","ipa":"səkˈses","pos":"danh từ","vi":"sự thành công","example":{"en":"The party was a great success.","vi":"Bữa tiệc thành công lớn."}},
+    {"id":"a2-organize","en":"organize","ipa":"ˈɔːrɡənaɪz","pos":"động từ","vi":"tổ chức, sắp xếp","example":{"en":"She organized the whole event.","vi":"Cô ấy tổ chức toàn bộ sự kiện."}},
+    {"id":"a2-advice","en":"advice","ipa":"ədˈvaɪs","pos":"danh từ","vi":"lời khuyên","example":{"en":"Can you give me some advice?","vi":"Bạn cho tôi lời khuyên được không?"},"tip":"Không đếm được: some advice, a piece of advice. Động từ là advise /ədˈvaɪz/."},
+    {"id":"a2-opportunity","en":"opportunity","ipa":"ˌɑːpərˈtuːnəti","pos":"danh từ","vi":"cơ hội","example":{"en":"This job is a great opportunity.","vi":"Công việc này là một cơ hội lớn."}}
+  ],
+  "grammar": [
+    {"pattern":"just / already / yet","meaning":"Vừa mới / đã … rồi / chưa","explain":"Dùng với hiện tại hoàn thành. just và already đứng giữa have và phân từ. yet đứng cuối câu hỏi và câu phủ định.","note":"I have just finished = tôi vừa làm xong.","examples":[{"en":"I have just finished the report.","vi":"Tôi vừa làm xong báo cáo."},{"en":"She has already left.","vi":"Cô ấy về rồi."},{"en":"Have you finished yet?","vi":"Bạn làm xong chưa?"}]}
+  ],
+  "writing": [
+    {"vi":"Tôi vừa làm xong bài tập về nhà.","en":"I have just finished my homework.","accept":["I've just finished my homework.","I just finished my homework.","I have just done my homework.","I've just done my homework."]},
+    {"vi":"Bạn làm xong chưa?","en":"Have you finished yet?","accept":["Have you finished?","Are you finished yet?","Are you done yet?"]},
+    {"vi":"Bạn cho tôi lời khuyên được không?","en":"Can you give me some advice?","accept":["Could you give me some advice?","Can you give me advice?"]},
+    {"vi":"Sang năm bố tôi sẽ nghỉ hưu.","en":"My father will retire next year.","accept":["My father is going to retire next year.","My father is retiring next year.","Next year my father will retire.","My dad will retire next year."]}
+  ],
+  "reading": {
+    "title": "First week at work", "titleVi": "Tuần đầu đi làm",
+    "lines": [
+      {"en":"Hi Mum, I have just finished my first week at the hotel!","vi":"Mẹ ơi, con vừa làm xong tuần đầu tiên ở khách sạn!"},
+      {"en":"The staff are friendly, and the manager gives me good advice.","vi":"Nhân viên thân thiện, và quản lý cho con lời khuyên hay."},
+      {"en":"I have already learned everyone's name.","vi":"Con đã nhớ hết tên mọi người rồi."},
+      {"en":"I haven't met the chef yet, but his food is wonderful.","vi":"Con chưa gặp đầu bếp, nhưng đồ ăn anh ấy nấu tuyệt lắm."},
+      {"en":"Thank you for telling me to apply. It was a great opportunity.","vi":"Cảm ơn mẹ đã bảo con ứng tuyển. Đó là một cơ hội lớn."}
+    ],
+    "questions": [
+      {"q":"Where does the writer work?","options":["In a school","In a hotel","In a shop"],"answer":1},
+      {"q":"Who has the writer not met?","options":["The manager","The chef","The staff"],"answer":1},
+      {"q":"Who told the writer to apply?","options":["Mum","The manager"],"answer":0}
+    ]
+  }
+}

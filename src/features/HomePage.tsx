@@ -1,15 +1,17 @@
 import React from 'react'
 import { Flame } from 'lucide-react'
 import { LinkButton } from '@/components/Button'
+import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
-import { LESSONS, WORDS, lessonStats } from '@/services/lessons'
+import { WORDS, levelOf, nextLesson } from '@/services/lessons'
 import { isLearned } from '@/services/srs'
 
 const DAILY_GOAL = 30
 
 export const HomePage: React.FC = () => {
   const { get, streak, todayCount, dueIds } = useProgress()
-  const current = LESSONS.find((l) => !lessonStats(l, get).done)
+  const [level] = useLevel()
+  const current = nextLesson(level, get)
   const learned = WORDS.filter((w) => isLearned(get(w.id))).length
   const started = learned > 0 || dueIds.length > 0
 
@@ -18,7 +20,7 @@ export const HomePage: React.FC = () => {
       <section className="hero">
         <div>
           <p className="muted">
-            {current ? (started ? 'Học tiếp' : 'Bắt đầu từ đây') : 'Bạn đã học hết các bài hiện có'}
+            {current ? `${started ? 'Học tiếp' : 'Bắt đầu từ đây'} · ${levelOf(current)}` : 'Bạn đã học hết các bài hiện có'}
           </p>
           <h1 lang="en">{current?.titleEn ?? 'Well done!'}</h1>
           <p className="lead">

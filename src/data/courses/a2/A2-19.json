@@ -1,0 +1,44 @@
+{
+  "id": "A2-19", "unit": "Thế giới quanh ta", "title": "Bảo vệ môi trường", "titleEn": "Our planet",
+  "words": [
+    {"id":"a2-pollute","en":"pollute","ipa":"pəˈluːt","pos":"động từ","vi":"làm ô nhiễm","example":{"en":"Factories pollute the river.","vi":"Các nhà máy làm ô nhiễm dòng sông."}},
+    {"id":"a2-recycle","en":"recycle","ipa":"ˌriːˈsaɪkəl","pos":"động từ","vi":"tái chế","example":{"en":"We recycle paper and glass.","vi":"Chúng tôi tái chế giấy và thuỷ tinh."}},
+    {"id":"a2-plastic","en":"plastic","ipa":"ˈplæstɪk","pos":"tính từ","vi":"bằng nhựa","example":{"en":"Don't use plastic bags.","vi":"Đừng dùng túi nhựa."}},
+    {"id":"a2-earthquake","en":"earthquake","ipa":"ˈɜːrθkweɪk","pos":"danh từ","vi":"động đất","example":{"en":"The earthquake lasted ten seconds.","vi":"Trận động đất kéo dài mười giây."}},
+    {"id":"a2-flood","en":"flood","ipa":"flʌd","pos":"danh từ","vi":"lũ lụt","example":{"en":"The flood destroyed many houses.","vi":"Trận lũ phá huỷ nhiều ngôi nhà."},"tip":"oo đọc là /ʌ/, như blood."},
+    {"id":"a2-storm","en":"storm","ipa":"stɔːrm","pos":"danh từ","vi":"cơn bão","example":{"en":"A big storm is coming tonight.","vi":"Tối nay có một cơn bão lớn sắp đến."}},
+    {"id":"a2-temperature","en":"temperature","ipa":"ˈtemprətʃər","pos":"danh từ","vi":"nhiệt độ","example":{"en":"The temperature is thirty degrees.","vi":"Nhiệt độ là ba mươi độ."}},
+    {"id":"a2-planet","en":"planet","ipa":"ˈplænɪt","pos":"danh từ","vi":"hành tinh","example":{"en":"We only have one planet.","vi":"Chúng ta chỉ có một hành tinh."}},
+    {"id":"a2-nature","en":"nature","ipa":"ˈneɪtʃər","pos":"danh từ","vi":"thiên nhiên","example":{"en":"I love being close to nature.","vi":"Tôi thích được ở gần thiên nhiên."},"tip":"Không có the: I love nature."},
+    {"id":"a2-harmful","en":"harmful","ipa":"ˈhɑːrmfəl","pos":"tính từ","vi":"có hại","example":{"en":"Too much sun is harmful to your skin.","vi":"Nắng nhiều quá có hại cho da."}},
+    {"id":"a2-destroy","en":"destroy","ipa":"dɪˈstrɔɪ","pos":"động từ","vi":"phá huỷ","example":{"en":"Fire can destroy a forest in one day.","vi":"Lửa có thể phá huỷ cả khu rừng trong một ngày."}},
+    {"id":"a2-endangered","en":"endangered","ipa":"ɪnˈdeɪndʒərd","pos":"tính từ","vi":"có nguy cơ tuyệt chủng","example":{"en":"Tigers are endangered animals.","vi":"Hổ là loài vật có nguy cơ tuyệt chủng."}},
+    {"id":"a2-cause","en":"cause","ipa":"kɔːz","pos":"động từ","vi":"gây ra","example":{"en":"Heavy rain caused the flood.","vi":"Mưa lớn đã gây ra lũ lụt."}},
+    {"id":"a2-population","en":"population","ipa":"ˌpɑːpjəˈleɪʃən","pos":"danh từ","vi":"dân số","example":{"en":"The population of this city is two million.","vi":"Dân số thành phố này là hai triệu."}},
+    {"id":"a2-insect","en":"insect","ipa":"ˈɪnsekt","pos":"danh từ","vi":"côn trùng","example":{"en":"Insects are food for many birds.","vi":"Côn trùng là thức ăn của nhiều loài chim."}}
+  ],
+  "grammar": [
+    {"pattern":"may / might + động từ","meaning":"Có thể (không chắc)","explain":"Nói về khả năng: có thể xảy ra, có thể không. might nghe kém chắc chắn hơn may một chút. Phủ định: may not, might not.","note":"Đừng nhầm maybe (trạng từ, đứng đầu câu) với may be (động từ).","examples":[{"en":"It might rain this afternoon.","vi":"Chiều nay trời có thể mưa."},{"en":"These animals may disappear.","vi":"Những loài vật này có thể biến mất."},{"en":"We might not see them again.","vi":"Chúng ta có thể sẽ không gặp lại chúng."}]}
+  ],
+  "writing": [
+    {"vi":"Chiều nay trời có thể mưa.","en":"It might rain this afternoon.","accept":["It may rain this afternoon.","This afternoon it might rain.","This afternoon it may rain.","Maybe it will rain this afternoon."]},
+    {"vi":"Đừng dùng túi nhựa.","en":"Don't use plastic bags."},
+    {"vi":"Chúng ta chỉ có một hành tinh.","en":"We only have one planet.","accept":["We have only one planet."]},
+    {"vi":"Mưa lớn đã gây ra lũ lụt.","en":"Heavy rain caused the flood.","accept":["The heavy rain caused the flood.","Heavy rain caused a flood.","Heavy rain caused floods."]}
+  ],
+  "reading": {
+    "title": "The clean river club", "titleVi": "Câu lạc bộ dòng sông sạch",
+    "lines": [
+      {"en":"Five years ago, the river in our town was full of plastic bags.","vi":"Năm năm trước, con sông ở thị trấn chúng tôi đầy túi nhựa."},
+      {"en":"The dirty water was harmful to fish and birds.","vi":"Nước bẩn có hại cho cá và chim."},
+      {"en":"Then some students started to clean it every Saturday.","vi":"Rồi một số học sinh bắt đầu dọn sông mỗi thứ Bảy."},
+      {"en":"They recycle the plastic and use the money to plant trees.","vi":"Họ tái chế nhựa và dùng tiền đó để trồng cây."},
+      {"en":"The fish have come back, and next year we might swim there.","vi":"Cá đã quay lại, và sang năm có thể chúng tôi sẽ bơi ở đó."}
+    ],
+    "questions": [
+      {"q":"What was in the river five years ago?","options":["Plastic bags","Old cars","Trees"],"answer":0},
+      {"q":"When do the students clean the river?","options":["Every day","On Saturdays","Once a year"],"answer":1},
+      {"q":"Will people swim there next year?","options":["Yes, for sure.","Maybe."],"answer":1}
+    ]
+  }
+}

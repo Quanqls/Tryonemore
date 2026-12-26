@@ -1,0 +1,44 @@
+{
+  "id": "A2-07", "unit": "Ăn ngon ở nhà", "title": "Vào bếp", "titleEn": "In the kitchen",
+  "words": [
+    {"id":"a2-boil","en":"boil","ipa":"bɔɪl","pos":"động từ","vi":"luộc, đun sôi","example":{"en":"Boil the eggs for eight minutes.","vi":"Luộc trứng trong tám phút."}},
+    {"id":"a2-fry","en":"fry","ipa":"fraɪ","pos":"động từ","vi":"chiên, rán","example":{"en":"Fry the fish until it is brown.","vi":"Rán cá đến khi vàng nâu."},"tip":"Quá khứ: fried."},
+    {"id":"a2-bake","en":"bake","ipa":"beɪk","pos":"động từ","vi":"nướng (bánh, trong lò)","example":{"en":"My sister bakes bread on Sundays.","vi":"Chị tôi nướng bánh mì vào Chủ nhật."}},
+    {"id":"a2-mix","en":"mix","ipa":"mɪks","pos":"động từ","vi":"trộn","example":{"en":"Mix the eggs with the milk.","vi":"Trộn trứng với sữa."}},
+    {"id":"a2-pour","en":"pour","ipa":"pɔːr","pos":"động từ","vi":"rót, đổ","example":{"en":"Pour the tea into the cup.","vi":"Rót trà vào tách."}},
+    {"id":"a2-slice","en":"slice","ipa":"slaɪs","pos":"danh từ","vi":"lát (mỏng)","example":{"en":"Would you like a slice of cake?","vi":"Bạn có muốn một lát bánh không?"}},
+    {"id":"a2-onion","en":"onion","ipa":"ˈʌnjən","pos":"danh từ","vi":"củ hành","example":{"en":"Onions make me cry.","vi":"Hành làm tôi chảy nước mắt."}},
+    {"id":"a2-garlic","en":"garlic","ipa":"ˈɡɑːrlɪk","pos":"danh từ","vi":"tỏi","example":{"en":"This soup needs more garlic.","vi":"Món súp này cần thêm tỏi."}},
+    {"id":"a2-pepper","en":"pepper","ipa":"ˈpepər","pos":"danh từ","vi":"hạt tiêu, ớt chuông","example":{"en":"Add some salt and pepper.","vi":"Thêm chút muối và tiêu."}},
+    {"id":"a2-salt","en":"salt","ipa":"sɔːlt","pos":"danh từ","vi":"muối","example":{"en":"There is too much salt in the soup.","vi":"Trong súp có nhiều muối quá."}},
+    {"id":"a2-flour","en":"flour","ipa":"ˈflaʊər","pos":"danh từ","vi":"bột mì","example":{"en":"We need flour to make a cake.","vi":"Chúng ta cần bột mì để làm bánh."},"tip":"Đọc giống hệt flower."},
+    {"id":"a2-oven","en":"oven","ipa":"ˈʌvən","pos":"danh từ","vi":"lò nướng","example":{"en":"Put the cake in the oven.","vi":"Cho bánh vào lò nướng."}},
+    {"id":"a2-pan","en":"pan","ipa":"pæn","pos":"danh từ","vi":"cái chảo","example":{"en":"The pan is very hot.","vi":"Cái chảo rất nóng."}},
+    {"id":"a2-sauce","en":"sauce","ipa":"sɔːs","pos":"danh từ","vi":"nước xốt, nước chấm","example":{"en":"Fish sauce is popular in Vietnam.","vi":"Nước mắm rất phổ biến ở Việt Nam."}},
+    {"id":"a2-olive-oil","en":"olive oil","ipa":"ˈɑːləv ɔɪl","pos":"danh từ","vi":"dầu ô liu","example":{"en":"I cook with olive oil.","vi":"Tôi nấu ăn bằng dầu ô liu."}}
+  ],
+  "grammar": [
+    {"pattern":"a few / a little","meaning":"Một vài / một chút","explain":"a few + danh từ đếm được số nhiều. a little + danh từ không đếm được. Cả hai nghĩa là \"không nhiều nhưng có\".","note":"Bỏ a đi (few, little) thì nghĩa thành \"hầu như không có\".","examples":[{"en":"Add a little salt.","vi":"Thêm một chút muối."},{"en":"We need a few onions.","vi":"Chúng ta cần vài củ hành."},{"en":"There is a little milk in the fridge.","vi":"Có một chút sữa trong tủ lạnh."}]}
+  ],
+  "writing": [
+    {"vi":"Thêm một chút muối.","en":"Add a little salt.","accept":["Put in a little salt."]},
+    {"vi":"Chúng ta cần vài củ hành.","en":"We need a few onions.","accept":["We need some onions."]},
+    {"vi":"Trộn trứng với sữa.","en":"Mix the eggs with the milk.","accept":["Mix the eggs and the milk.","Mix the eggs with milk.","Mix eggs with milk.","Mix the eggs and milk."]},
+    {"vi":"Trong súp có nhiều muối quá.","en":"There is too much salt in the soup.","accept":["The soup has too much salt."]}
+  ],
+  "reading": {
+    "title": "My first pancake", "titleVi": "Chiếc bánh kếp đầu tiên của tôi",
+    "lines": [
+      {"en":"First, mix two eggs, a little milk and some flour.","vi":"Đầu tiên, trộn hai quả trứng, một chút sữa và ít bột mì."},
+      {"en":"Pour a little oil into a hot pan.","vi":"Đổ một chút dầu vào chảo nóng."},
+      {"en":"Fry the pancake for a few minutes, then turn it.","vi":"Rán bánh vài phút rồi lật lại."},
+      {"en":"My first pancake fell on the floor.","vi":"Chiếc bánh đầu tiên của tôi rơi xuống sàn."},
+      {"en":"My cat ate it, and she was very happy.","vi":"Con mèo của tôi đã ăn nó, và nó rất vui."}
+    ],
+    "questions": [
+      {"q":"How many eggs do you need?","options":["One","Two","Three"],"answer":1},
+      {"q":"Where did the first pancake go?","options":["On the floor","In the oven","On a plate"],"answer":0},
+      {"q":"Who ate it?","options":["The writer","The cat"],"answer":1}
+    ]
+  }
+}

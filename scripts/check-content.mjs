@@ -2,13 +2,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const dir = path.resolve(import.meta.dirname, '../src/data/courses/a1')
+const dir = path.resolve(import.meta.dirname, '../src/data/courses')
 const POS = ['danh từ', 'động từ', 'tính từ', 'trạng từ', 'giới từ', 'số từ', 'cụm từ']
 const errors = []
-const seen = { id: new Map(), en: new Map(), vi: new Map() }
+const seen = { lesson: new Map(), id: new Map(), en: new Map(), vi: new Map() }
 let words = 0
 
-const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+// Kiểm tra trùng lặp trên mọi cấp: ôn tập trộn từ của tất cả các cấp
+const files = fs.globSync('*/*.json', { cwd: dir }).map((f) => f.replaceAll('\\', '/')).sort()
+const perLevel = {}
 for (const f of files) {
   const err = (m) => errors.push(`${f}: ${m}`)
   const need = (v, name) => (typeof v === 'string' && v.trim() ? true : (err(`thiếu ${name}`), false))
@@ -24,8 +26,13 @@ for (const f of files) {
     err(`JSON hỏng: ${e.message}`)
     continue
   }
-  if (`${l.id}.json` !== f) err(`id "${l.id}" không khớp tên file`)
+  if (`${l.id}.json` !== path.basename(f)) err(`id "${l.id}" không khớp tên file`)
   for (const k of ['unit', 'title', 'titleEn']) need(l[k], k)
+
+  const level = path.dirname(f)
+  perLevel[level] = (perLevel[level] ?? 0) + (l.words?.length ?? 0)
+  if (seen.lesson.has(l.id)) err(`trùng id bài "${l.id}"`)
+  seen.lesson.set(l.id, f)
 
   for (const w of list(l.words, 'words', 4)) {
     words++
@@ -60,4 +67,4 @@ if (errors.length) {
   console.error(errors.join('\n'))
   process.exit(1)
 }
-console.log(`Nội dung hợp lệ: ${files.length} bài, ${words} từ`)
+console.log(`Nội dung hợp lệ: ${files.length} bài, ${words} từ (${Object.entries(perLevel).map(([k, n]) => `${k.toUpperCase()}: ${n}`).join(', ')})`)

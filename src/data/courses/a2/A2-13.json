@@ -1,0 +1,44 @@
+{
+  "id": "A2-13", "unit": "Cảm xúc và con người", "title": "Bạn thấy thế nào?", "titleEn": "Mixed feelings",
+  "words": [
+    {"id":"a2-surprised","en":"surprised","ipa":"sərˈpraɪzd","pos":"tính từ","vi":"ngạc nhiên","example":{"en":"I was surprised to see him there.","vi":"Tôi ngạc nhiên khi thấy anh ấy ở đó."}},
+    {"id":"a2-disappointed","en":"disappointed","ipa":"ˌdɪsəˈpɔɪntɪd","pos":"tính từ","vi":"thất vọng","example":{"en":"She was disappointed with her score.","vi":"Cô ấy thất vọng với điểm số của mình."}},
+    {"id":"a2-confused","en":"confused","ipa":"kənˈfjuːzd","pos":"tính từ","vi":"bối rối","example":{"en":"I'm confused. Can you say that again?","vi":"Tôi thấy bối rối quá. Bạn nói lại được không?"}},
+    {"id":"a2-frightened","en":"frightened","ipa":"ˈfraɪtənd","pos":"tính từ","vi":"hoảng sợ","example":{"en":"The frightened cat ran away.","vi":"Con mèo hoảng sợ bỏ chạy."},"tip":"gh câm."},
+    {"id":"a2-embarrassing","en":"embarrassing","ipa":"ɪmˈberəsɪŋ","pos":"tính từ","vi":"gây xấu hổ","example":{"en":"I forgot her name. It was so embarrassing.","vi":"Tôi quên mất tên cô ấy. Thật là xấu hổ."}},
+    {"id":"a2-annoying","en":"annoying","ipa":"əˈnɔɪɪŋ","pos":"tính từ","vi":"gây bực mình","example":{"en":"That noise is really annoying.","vi":"Tiếng ồn đó thật bực mình."}},
+    {"id":"a2-worried","en":"worried","ipa":"ˈwɜːrid","pos":"tính từ","vi":"lo lắng (tính từ)","example":{"en":"My mother is worried about me.","vi":"Mẹ tôi lo lắng cho tôi."},"tip":"Đi với about."},
+    {"id":"a2-nervous","en":"nervous","ipa":"ˈnɜːrvəs","pos":"tính từ","vi":"hồi hộp, căng thẳng","example":{"en":"I always feel nervous before a test.","vi":"Tôi luôn thấy hồi hộp trước bài kiểm tra."}},
+    {"id":"a2-confident","en":"confident","ipa":"ˈkɑːnfɪdənt","pos":"tính từ","vi":"tự tin","example":{"en":"He is confident when he speaks English.","vi":"Cậu ấy tự tin khi nói tiếng Anh."}},
+    {"id":"a2-relaxed","en":"relaxed","ipa":"rɪˈlækst","pos":"tính từ","vi":"thư thái","example":{"en":"I feel relaxed after yoga.","vi":"Tôi thấy thư thái sau khi tập yoga."}},
+    {"id":"a2-pleased","en":"pleased","ipa":"pliːzd","pos":"tính từ","vi":"hài lòng","example":{"en":"The teacher was pleased with our work.","vi":"Cô giáo hài lòng với bài làm của chúng tôi."}},
+    {"id":"a2-grateful","en":"grateful","ipa":"ˈɡreɪtfəl","pos":"tính từ","vi":"biết ơn","example":{"en":"I'm grateful for your help.","vi":"Tôi biết ơn sự giúp đỡ của bạn."}},
+    {"id":"a2-mood","en":"mood","ipa":"muːd","pos":"danh từ","vi":"tâm trạng","example":{"en":"She is in a good mood today.","vi":"Hôm nay cô ấy có tâm trạng tốt."},"tip":"Nói in a good / bad mood."},
+    {"id":"a2-upset","en":"upset","ipa":"ʌpˈset","pos":"tính từ","vi":"buồn bực","example":{"en":"Why is he so upset?","vi":"Sao anh ấy buồn bực thế?"}},
+    {"id":"a2-joke","en":"joke","ipa":"dʒoʊk","pos":"danh từ","vi":"câu đùa","example":{"en":"Nobody laughed at my joke.","vi":"Không ai cười câu đùa của tôi."}}
+  ],
+  "grammar": [
+    {"pattern":"Tính từ đuôi -ed và -ing","meaning":"Cảm thấy / gây ra cảm giác","explain":"-ed tả người cảm thấy thế nào. -ing tả vật, việc gây ra cảm giác đó.","note":"I am boring nghĩa là \"tôi là người nhạt nhẽo\". Muốn nói đang chán: I am bored.","examples":[{"en":"I'm bored because this film is boring.","vi":"Tôi chán vì phim này chán."},{"en":"The news was surprising.","vi":"Tin đó thật đáng ngạc nhiên."},{"en":"We were surprised by the news.","vi":"Chúng tôi ngạc nhiên vì tin đó."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi chán vì bộ phim này chán.","en":"I'm bored because this movie is boring.","accept":["I'm bored because this film is boring."]},
+    {"vi":"Mẹ tôi lo lắng cho tôi.","en":"My mother is worried about me.","accept":["My mom is worried about me.","My mother worries about me."]},
+    {"vi":"Hôm nay cô ấy có tâm trạng tốt.","en":"She is in a good mood today.","accept":["Today she is in a good mood."]},
+    {"vi":"Tôi ngạc nhiên khi thấy anh ấy ở đó.","en":"I was surprised to see him there.","accept":["I was surprised when I saw him there."]}
+  ],
+  "reading": {
+    "title": "The wrong classroom", "titleVi": "Nhầm lớp",
+    "lines": [
+      {"en":"On my first day at school, I was very nervous.","vi":"Ngày đầu đi học, tôi rất hồi hộp."},
+      {"en":"I found a seat and smiled at everyone, and they looked surprised.","vi":"Tôi tìm được chỗ ngồi và cười với mọi người, họ trông rất ngạc nhiên."},
+      {"en":"The teacher asked my name, and he was confused too.","vi":"Thầy giáo hỏi tên tôi, và thầy cũng bối rối."},
+      {"en":"I was in the wrong class! It was so embarrassing.","vi":"Tôi vào nhầm lớp! Thật là xấu hổ."},
+      {"en":"But a boy made a joke, and now he is my best friend.","vi":"Nhưng một cậu bạn nói đùa, và giờ cậu ấy là bạn thân nhất của tôi."}
+    ],
+    "questions": [
+      {"q":"How did the writer feel at first?","options":["Bored","Nervous","Angry"],"answer":1},
+      {"q":"What was the problem?","options":["It was the wrong class.","The teacher was late.","There were no seats."],"answer":0},
+      {"q":"Who is the writer's best friend now?","options":["The teacher","The boy who made a joke"],"answer":1}
+    ]
+  }
+}

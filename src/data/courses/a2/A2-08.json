@@ -1,0 +1,44 @@
+{
+  "id": "A2-08", "unit": "Ăn ngon ở nhà", "title": "Ở nhà hàng", "titleEn": "Eating out",
+  "words": [
+    {"id":"a2-menu","en":"menu","ipa":"ˈmenjuː","pos":"danh từ","vi":"thực đơn","example":{"en":"Can we see the menu, please?","vi":"Cho chúng tôi xem thực đơn được không?"}},
+    {"id":"a2-main-course","en":"main course","ipa":"ˌmeɪn ˈkɔːrs","pos":"danh từ","vi":"món chính","example":{"en":"I had chicken for my main course.","vi":"Món chính tôi ăn thịt gà."}},
+    {"id":"a2-dessert","en":"dessert","ipa":"dɪˈzɜːrt","pos":"danh từ","vi":"món tráng miệng","example":{"en":"We had ice cream for dessert.","vi":"Chúng tôi ăn kem tráng miệng."},"tip":"Hai chữ s: món ngọt nên muốn thêm."},
+    {"id":"a2-seafood","en":"seafood","ipa":"ˈsiːfuːd","pos":"danh từ","vi":"hải sản","example":{"en":"Nha Trang is famous for seafood.","vi":"Nha Trang nổi tiếng về hải sản."},"tip":"Không đếm được."},
+    {"id":"a2-steak","en":"steak","ipa":"steɪk","pos":"danh từ","vi":"bít tết","example":{"en":"He ordered a steak and chips.","vi":"Anh ấy gọi bít tết và khoai tây chiên."},"tip":"ea đọc là /eɪ/, vần với cake."},
+    {"id":"a2-mushroom","en":"mushroom","ipa":"ˈmʌʃruːm","pos":"danh từ","vi":"nấm","example":{"en":"I don't like mushrooms on pizza.","vi":"Tôi không thích nấm trên pizza."}},
+    {"id":"a2-napkin","en":"napkin","ipa":"ˈnæpkɪn","pos":"danh từ","vi":"khăn ăn","example":{"en":"Could I have a napkin, please?","vi":"Cho tôi xin một chiếc khăn ăn được không?"}},
+    {"id":"a2-bill","en":"bill","ipa":"bɪl","pos":"danh từ","vi":"hoá đơn (thanh toán)","example":{"en":"Can we have the bill, please?","vi":"Cho chúng tôi thanh toán."},"tip":"Người Mỹ ở nhà hàng thường nói check."},
+    {"id":"a2-tip","en":"tip","ipa":"tɪp","pos":"danh từ","vi":"tiền boa, mẹo","example":{"en":"We left a small tip for the waiter.","vi":"Chúng tôi để lại ít tiền boa cho người phục vụ."}},
+    {"id":"a2-fresh","en":"fresh","ipa":"freʃ","pos":"tính từ","vi":"tươi","example":{"en":"The fish here is always fresh.","vi":"Cá ở đây lúc nào cũng tươi."}},
+    {"id":"a2-plate","en":"plate","ipa":"pleɪt","pos":"danh từ","vi":"đĩa ăn","example":{"en":"Put the plates on the table.","vi":"Đặt đĩa lên bàn."}},
+    {"id":"a2-fork","en":"fork","ipa":"fɔːrk","pos":"danh từ","vi":"cái nĩa","example":{"en":"I dropped my fork.","vi":"Tôi làm rơi nĩa."}},
+    {"id":"a2-spoon","en":"spoon","ipa":"spuːn","pos":"danh từ","vi":"cái thìa","example":{"en":"You need a spoon for the soup.","vi":"Bạn cần thìa để ăn súp."}},
+    {"id":"a2-lemonade","en":"lemonade","ipa":"ˌleməˈneɪd","pos":"danh từ","vi":"nước chanh","example":{"en":"A glass of lemonade, please.","vi":"Cho tôi một cốc nước chanh."}},
+    {"id":"a2-thirsty","en":"thirsty","ipa":"ˈθɜːrsti","pos":"tính từ","vi":"khát","example":{"en":"I'm thirsty. Let's get a drink.","vi":"Tôi khát. Mình đi mua gì uống đi."},"tip":"Khát dùng be: I am thirsty, không nói I thirsty."}
+  ],
+  "grammar": [
+    {"pattern":"prefer A to B","meaning":"Thích A hơn B","explain":"So sánh hai thứ mình thích: prefer + danh từ + to + danh từ, hoặc prefer + V-ing + to + V-ing. Hỏi: Which do you prefer?","note":"Sau prefer dùng to, không dùng than. Nói lịch sự: I'd prefer …","examples":[{"en":"I prefer tea to coffee.","vi":"Tôi thích trà hơn cà phê."},{"en":"She prefers cooking to eating out.","vi":"Cô ấy thích nấu ăn hơn đi ăn ngoài."},{"en":"Which do you prefer, fish or steak?","vi":"Bạn thích cá hay bít tết hơn?"}]}
+  ],
+  "writing": [
+    {"vi":"Tôi thích trà hơn cà phê.","en":"I prefer tea to coffee.","accept":["I like tea more than coffee.","I like tea better than coffee."]},
+    {"vi":"Cho chúng tôi xem thực đơn được không?","en":"Can we see the menu, please?","accept":["Could we see the menu, please?","Can we have the menu, please?","Could we have the menu, please?","Can we see the menu?"]},
+    {"vi":"Cá ở đây lúc nào cũng tươi.","en":"The fish here is always fresh.","accept":["The fish is always fresh here."]},
+    {"vi":"Chúng tôi ăn kem tráng miệng.","en":"We had ice cream for dessert.","accept":["We ate ice cream for dessert."]}
+  ],
+  "reading": {
+    "title": "Table for two", "titleVi": "Bàn cho hai người",
+    "lines": [
+      {"speaker":"Waiter","en":"Are you ready to order?","vi":"Anh chị gọi món chưa ạ?"},
+      {"speaker":"Lan","en":"Yes. I'd like the seafood soup, please.","vi":"Rồi. Cho tôi súp hải sản."},
+      {"speaker":"Tom","en":"I prefer meat to fish, so a steak with mushrooms for me.","vi":"Tôi thích thịt hơn cá, nên cho tôi bít tết với nấm."},
+      {"speaker":"Waiter","en":"Would you like dessert?","vi":"Anh chị có dùng tráng miệng không ạ?"},
+      {"speaker":"Lan","en":"Just one ice cream and two spoons, please.","vi":"Chỉ một phần kem và hai cái thìa thôi."}
+    ],
+    "questions": [
+      {"q":"What does Lan order first?","options":["A steak","Seafood soup","Mushrooms"],"answer":1},
+      {"q":"Why does Tom order a steak?","options":["He prefers meat to fish.","It is cheap."],"answer":0},
+      {"q":"How many ice creams do they order?","options":["One","Two","Three"],"answer":0}
+    ]
+  }
+}

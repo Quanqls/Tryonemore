@@ -1,0 +1,44 @@
+{
+  "id": "A2-11", "unit": "Mặc đẹp và mua sắm", "title": "Mặc gì hôm nay?", "titleEn": "What to wear",
+  "words": [
+    {"id":"a2-sweater","en":"sweater","ipa":"ˈswetər","pos":"danh từ","vi":"áo len","example":{"en":"Take a sweater. It's cold outside.","vi":"Mang áo len theo. Ngoài trời lạnh đấy."},"tip":"Đọc là /ˈswetər/, không phải \"sờ-uy-tơ\"."},
+    {"id":"a2-scarf","en":"scarf","ipa":"skɑːrf","pos":"danh từ","vi":"khăn quàng","example":{"en":"She is wearing a red scarf.","vi":"Cô ấy đang quàng khăn đỏ."}},
+    {"id":"a2-glove","en":"glove","ipa":"ɡlʌv","pos":"danh từ","vi":"găng tay (một chiếc)","example":{"en":"I lost one glove on the bus.","vi":"Tôi làm mất một chiếc găng tay trên xe buýt."},"tip":"o đọc là /ʌ/, như love. Một đôi: a pair of gloves."},
+    {"id":"a2-belt","en":"belt","ipa":"belt","pos":"danh từ","vi":"thắt lưng, dây an toàn","example":{"en":"This belt is too long.","vi":"Cái thắt lưng này dài quá."}},
+    {"id":"a2-tie","en":"tie","ipa":"taɪ","pos":"danh từ","vi":"cà vạt","example":{"en":"My father wears a tie to work.","vi":"Bố tôi đeo cà vạt đi làm."}},
+    {"id":"a2-earring","en":"earring","ipa":"ˈɪrɪŋ","pos":"danh từ","vi":"bông tai","example":{"en":"Those earrings look nice on you.","vi":"Đôi bông tai đó hợp với bạn lắm."}},
+    {"id":"a2-uniform","en":"uniform","ipa":"ˈjuːnɪfɔːrm","pos":"danh từ","vi":"đồng phục","example":{"en":"We wear a uniform at school.","vi":"Chúng tôi mặc đồng phục ở trường."}},
+    {"id":"a2-suit","en":"suit","ipa":"suːt","pos":"danh từ","vi":"bộ com lê","example":{"en":"He bought a suit for the wedding.","vi":"Anh ấy mua một bộ com lê để đi đám cưới."},"tip":"Đọc là /suːt/, khác với sweet."},
+    {"id":"a2-handbag","en":"handbag","ipa":"ˈhændbæɡ","pos":"danh từ","vi":"túi xách tay","example":{"en":"Her handbag is full of books.","vi":"Túi xách của cô ấy đầy sách."}},
+    {"id":"a2-sunglasses","en":"sunglasses","ipa":"ˈsʌnɡlæsɪz","pos":"danh từ","vi":"kính râm","example":{"en":"I always wear sunglasses at the beach.","vi":"Tôi luôn đeo kính râm ở bãi biển."},"tip":"Luôn ở số nhiều: these sunglasses."},
+    {"id":"a2-leather","en":"leather","ipa":"ˈleðər","pos":"danh từ","vi":"da thuộc","example":{"en":"These shoes are made of leather.","vi":"Đôi giày này làm bằng da."}},
+    {"id":"a2-loose","en":"loose","ipa":"luːs","pos":"tính từ","vi":"lỏng, rộng thùng thình","example":{"en":"I like loose clothes in summer.","vi":"Mùa hè tôi thích quần áo rộng."},"tip":"Loose /luːs/ là lỏng; lose /luːz/ là làm mất."},
+    {"id":"a2-good-looking","en":"good-looking","ipa":"ˌɡʊd ˈlʊkɪŋ","pos":"tính từ","vi":"ưa nhìn","example":{"en":"Your brother is very good-looking.","vi":"Anh trai bạn rất ưa nhìn."}},
+    {"id":"a2-fashion","en":"fashion","ipa":"ˈfæʃən","pos":"danh từ","vi":"thời trang","example":{"en":"She reads about fashion every day.","vi":"Ngày nào cô ấy cũng đọc về thời trang."}},
+    {"id":"a2-enough","en":"enough","ipa":"ɪˈnʌf","pos":"trạng từ","vi":"đủ","example":{"en":"This coat isn't warm enough.","vi":"Cái áo khoác này không đủ ấm."},"tip":"gh đọc là /f/: /ɪˈnʌf/."}
+  ],
+  "grammar": [
+    {"pattern":"tính từ + enough / enough + danh từ","meaning":"Đủ …","explain":"enough đứng sau tính từ nhưng đứng trước danh từ. Thêm to + động từ để nói đủ để làm gì.","note":"Không nói enough big, phải là big enough.","examples":[{"en":"These shoes aren't big enough.","vi":"Đôi giày này không đủ to."},{"en":"I don't have enough money.","vi":"Tôi không có đủ tiền."},{"en":"He is old enough to wear a suit.","vi":"Cậu ấy đủ lớn để mặc com lê rồi."}]}
+  ],
+  "writing": [
+    {"vi":"Đôi giày này không đủ to.","en":"These shoes aren't big enough.","accept":["These shoes are not large enough."]},
+    {"vi":"Tôi không có đủ tiền.","en":"I don't have enough money.","accept":["I haven't got enough money."]},
+    {"vi":"Chúng tôi mặc đồng phục ở trường.","en":"We wear a uniform at school.","accept":["We wear uniforms at school.","At school we wear a uniform.","At school we wear uniforms."]},
+    {"vi":"Cô ấy đang quàng khăn đỏ.","en":"She is wearing a red scarf."}
+  ],
+  "reading": {
+    "title": "Dad's new look", "titleVi": "Bố đổi phong cách",
+    "lines": [
+      {"en":"My father wears the same brown suit every day.","vi":"Ngày nào bố tôi cũng mặc đúng một bộ com lê nâu."},
+      {"en":"Last week we took him shopping for something new.","vi":"Tuần trước chúng tôi đưa bố đi mua đồ mới."},
+      {"en":"The first sweater wasn't big enough, and the second was too loose.","vi":"Áo len đầu tiên không đủ to, còn cái thứ hai rộng quá."},
+      {"en":"Then he found a leather belt and some cool sunglasses.","vi":"Rồi bố tìm được một cái thắt lưng da và cặp kính râm rất ngầu."},
+      {"en":"Now he wears sunglasses with his old brown suit.","vi":"Giờ bố đeo kính râm với bộ com lê nâu cũ."}
+    ],
+    "questions": [
+      {"q":"What colour is his suit?","options":["Black","Brown","Blue"],"answer":1},
+      {"q":"What was wrong with the first sweater?","options":["It was too small.","It was too expensive.","It was too loose."],"answer":0},
+      {"q":"What did he buy?","options":["A sweater and a tie","A belt and sunglasses"],"answer":1}
+    ]
+  }
+}

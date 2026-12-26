@@ -1,0 +1,44 @@
+{
+  "id": "A2-18", "unit": "Học và làm", "title": "Công nghệ quanh ta", "titleEn": "Technology every day",
+  "words": [
+    {"id":"a2-screen","en":"screen","ipa":"skriːn","pos":"danh từ","vi":"màn hình","example":{"en":"Don't look at the screen all day.","vi":"Đừng nhìn màn hình cả ngày."}},
+    {"id":"a2-download","en":"download","ipa":"ˈdaʊnloʊd","pos":"động từ","vi":"tải xuống","example":{"en":"You can download the song here.","vi":"Bạn có thể tải bài hát xuống ở đây."}},
+    {"id":"a2-website","en":"website","ipa":"ˈwebsaɪt","pos":"danh từ","vi":"trang web","example":{"en":"Our website is in two languages.","vi":"Trang web của chúng tôi có hai ngôn ngữ."}},
+    {"id":"a2-online","en":"online","ipa":"ˈɔːnlaɪn","pos":"trạng từ","vi":"trên mạng, trực tuyến","example":{"en":"I bought these shoes online.","vi":"Tôi mua đôi giày này trên mạng."},"tip":"Không có giới từ: buy online, không nói on online."},
+    {"id":"a2-text-message","en":"text message","ipa":"ˈtekst ˌmesɪdʒ","pos":"danh từ","vi":"tin nhắn văn bản","example":{"en":"She sent me a text message.","vi":"Cô ấy gửi tin nhắn cho tôi."}},
+    {"id":"a2-software","en":"software","ipa":"ˈsɔːftwer","pos":"danh từ","vi":"phần mềm","example":{"en":"This software is free.","vi":"Phần mềm này miễn phí."},"tip":"Không đếm được: không nói softwares."},
+    {"id":"a2-digital-camera","en":"digital camera","ipa":"ˌdɪdʒɪtl ˈkæmərə","pos":"danh từ","vi":"máy ảnh kỹ thuật số","example":{"en":"My digital camera takes great photos.","vi":"Máy ảnh kỹ thuật số của tôi chụp ảnh rất đẹp."}},
+    {"id":"a2-printer","en":"printer","ipa":"ˈprɪntər","pos":"danh từ","vi":"máy in","example":{"en":"The printer has no paper.","vi":"Máy in hết giấy rồi."}},
+    {"id":"a2-click","en":"click","ipa":"klɪk","pos":"động từ","vi":"nhấp chuột","example":{"en":"Click on the green button.","vi":"Nhấp vào nút màu xanh lá."}},
+    {"id":"a2-record","en":"record","ipa":"rɪˈkɔːrd","pos":"động từ","vi":"thu âm, ghi hình","example":{"en":"Can I record your voice?","vi":"Tôi thu âm giọng bạn được không?"},"tip":"Động từ nhấn âm hai /rɪˈkɔːrd/; danh từ nhấn âm đầu /ˈrekərd/."},
+    {"id":"a2-folder","en":"folder","ipa":"ˈfoʊldər","pos":"danh từ","vi":"thư mục, bìa kẹp hồ sơ","example":{"en":"Put the photos in this folder.","vi":"Cho ảnh vào thư mục này."}},
+    {"id":"a2-error","en":"error","ipa":"ˈerər","pos":"danh từ","vi":"lỗi hệ thống, sai sót","example":{"en":"There is an error on this page.","vi":"Trang này bị lỗi."}},
+    {"id":"a2-video-game","en":"video game","ipa":"ˈvɪdioʊ ɡeɪm","pos":"danh từ","vi":"trò chơi điện tử","example":{"en":"He plays video games after school.","vi":"Cậu ấy chơi trò chơi điện tử sau giờ học."}},
+    {"id":"a2-invention","en":"invention","ipa":"ɪnˈvenʃən","pos":"danh từ","vi":"phát minh","example":{"en":"The phone was a great invention.","vi":"Điện thoại là một phát minh vĩ đại."}},
+    {"id":"a2-produce","en":"produce","ipa":"prəˈduːs","pos":"động từ","vi":"sản xuất","example":{"en":"This factory produces phones.","vi":"Nhà máy này sản xuất điện thoại."}}
+  ],
+  "grammar": [
+    {"pattern":"am / is / are + quá khứ phân từ","meaning":"Được / bị (hiện tại)","explain":"Câu bị động: khi việc xảy ra quan trọng hơn người làm, hoặc không cần nói ai làm. Muốn nói rõ ai làm thì thêm by.","note":"Tiếng Việt có \"được\" và \"bị\", tiếng Anh dùng chung một cấu trúc.","examples":[{"en":"English is spoken in many countries.","vi":"Tiếng Anh được nói ở nhiều nước."},{"en":"These phones are made in Vietnam.","vi":"Những chiếc điện thoại này được làm ở Việt Nam."},{"en":"This website is used by millions of people.","vi":"Trang web này được hàng triệu người dùng."}]}
+  ],
+  "writing": [
+    {"vi":"Tiếng Anh được nói ở nhiều nước.","en":"English is spoken in many countries."},
+    {"vi":"Những chiếc điện thoại này được làm ở Việt Nam.","en":"These phones are made in Vietnam.","accept":["These phones are produced in Vietnam."]},
+    {"vi":"Tôi mua đôi giày này trên mạng.","en":"I bought these shoes online."},
+    {"vi":"Máy in hết giấy rồi.","en":"The printer has no paper.","accept":["The printer is out of paper.","There is no paper in the printer.","The printer has run out of paper."]}
+  ],
+  "reading": {
+    "title": "Grandma goes online", "titleVi": "Bà lên mạng",
+    "lines": [
+      {"en":"My grandmother is seventy, and she has just bought a smartphone.","vi":"Bà tôi bảy mươi tuổi, và bà vừa mua một chiếc điện thoại thông minh."},
+      {"en":"On the first day she clicked on everything on the screen.","vi":"Ngày đầu tiên bà nhấp vào mọi thứ trên màn hình."},
+      {"en":"She sent me forty text messages in one hour.","vi":"Bà gửi cho tôi bốn mươi tin nhắn trong một tiếng."},
+      {"en":"Now she records cooking videos, and they are watched by thousands of people.","vi":"Giờ bà quay video nấu ăn, và hàng nghìn người xem chúng."},
+      {"en":"Yesterday she asked me, \"Do you know how to use a website?\"","vi":"Hôm qua bà hỏi tôi: \"Cháu có biết dùng trang web không?\""}
+    ],
+    "questions": [
+      {"q":"What did Grandma buy?","options":["A camera","A phone","A printer"],"answer":1},
+      {"q":"How many messages did she send in one hour?","options":["Seventeen","Forty","Seventy"],"answer":1},
+      {"q":"What are her videos about?","options":["Cooking","Games","Travel"],"answer":0}
+    ]
+  }
+}

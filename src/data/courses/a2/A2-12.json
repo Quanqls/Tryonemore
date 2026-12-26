@@ -1,0 +1,44 @@
+{
+  "id": "A2-12", "unit": "Mặc đẹp và mua sắm", "title": "Tiền và giá cả", "titleEn": "Money and shopping",
+  "words": [
+    {"id":"a2-customer","en":"customer","ipa":"ˈkʌstəmər","pos":"danh từ","vi":"khách hàng","example":{"en":"The shop is full of customers.","vi":"Cửa hàng đông khách."}},
+    {"id":"a2-cash","en":"cash","ipa":"kæʃ","pos":"danh từ","vi":"tiền mặt","example":{"en":"Can I pay in cash?","vi":"Tôi trả bằng tiền mặt được không?"},"tip":"Trả tiền mặt: in cash. Trả bằng thẻ: by card."},
+    {"id":"a2-wallet","en":"wallet","ipa":"ˈwɑːlɪt","pos":"danh từ","vi":"ví tiền","example":{"en":"I left my wallet at home.","vi":"Tôi để quên ví ở nhà."}},
+    {"id":"a2-brand","en":"brand","ipa":"brænd","pos":"danh từ","vi":"nhãn hiệu, thương hiệu","example":{"en":"Which brand do you like best?","vi":"Bạn thích nhãn hiệu nào nhất?"}},
+    {"id":"a2-quality","en":"quality","ipa":"ˈkwɑːləti","pos":"danh từ","vi":"chất lượng","example":{"en":"The quality is good for the price.","vi":"Chất lượng tốt so với giá tiền."}},
+    {"id":"a2-bargain","en":"bargain","ipa":"ˈbɑːrɡən","pos":"danh từ","vi":"món hời","example":{"en":"This bag was a real bargain.","vi":"Cái túi này đúng là món hời."},"tip":"ai đọc là /ə/: /ˈbɑːrɡən/."},
+    {"id":"a2-product","en":"product","ipa":"ˈprɑːdəkt","pos":"danh từ","vi":"sản phẩm","example":{"en":"They sell many new products.","vi":"Họ bán nhiều sản phẩm mới."}},
+    {"id":"a2-value","en":"value","ipa":"ˈvæljuː","pos":"danh từ","vi":"giá trị","example":{"en":"This old watch has great value to me.","vi":"Chiếc đồng hồ cũ này có giá trị lớn với tôi."}},
+    {"id":"a2-department-store","en":"department store","ipa":"dɪˈpɑːrtmənt stɔːr","pos":"danh từ","vi":"cửa hàng bách hoá","example":{"en":"We met in front of the department store.","vi":"Chúng tôi gặp nhau trước cửa hàng bách hoá."}},
+    {"id":"a2-shop-assistant","en":"shop assistant","ipa":"ˈʃɑːp əˌsɪstənt","pos":"danh từ","vi":"nhân viên bán hàng","example":{"en":"The shop assistant was very kind.","vi":"Nhân viên bán hàng rất tử tế."}},
+    {"id":"a2-lend","en":"lend","ipa":"lend","pos":"động từ","vi":"cho mượn, cho vay","example":{"en":"Can you lend me some money?","vi":"Bạn cho tôi vay ít tiền được không?"},"tip":"Lend là cho mượn, borrow là đi mượn. Quá khứ: lent."},
+    {"id":"a2-earn","en":"earn","ipa":"ɜːrn","pos":"động từ","vi":"kiếm (tiền)","example":{"en":"She earns enough to help her parents.","vi":"Cô ấy kiếm đủ tiền để giúp bố mẹ."}},
+    {"id":"a2-budget","en":"budget","ipa":"ˈbʌdʒɪt","pos":"danh từ","vi":"ngân sách","example":{"en":"We have a small budget for the trip.","vi":"Chúng tôi có ngân sách nhỏ cho chuyến đi."}},
+    {"id":"a2-receipt","en":"receipt","ipa":"rɪˈsiːt","pos":"danh từ","vi":"biên lai","example":{"en":"Keep the receipt, please.","vi":"Vui lòng giữ lại biên lai."},"tip":"Chữ p câm: /rɪˈsiːt/."},
+    {"id":"a2-return","en":"return","ipa":"rɪˈtɜːrn","pos":"động từ","vi":"trả lại, quay về","example":{"en":"You can return it within a week.","vi":"Bạn có thể trả lại trong vòng một tuần."}}
+  ],
+  "grammar": [
+    {"pattern":"If + hiện tại, will + động từ","meaning":"Nếu … thì sẽ …","explain":"Điều kiện loại 1: việc có thể xảy ra trong tương lai. Mệnh đề if dùng hiện tại đơn, không dùng will.","note":"Đảo hai vế được. Vế if đứng trước thì có dấu phẩy.","examples":[{"en":"If it is cheap, I will buy it.","vi":"Nếu rẻ thì tôi sẽ mua."},{"en":"If you keep the receipt, you can return the shirt.","vi":"Nếu giữ biên lai thì bạn có thể trả lại áo."},{"en":"What will you do if you lose your wallet?","vi":"Nếu mất ví thì bạn sẽ làm gì?"}]}
+  ],
+  "writing": [
+    {"vi":"Nếu rẻ thì tôi sẽ mua.","en":"If it is cheap, I will buy it.","accept":["I will buy it if it is cheap."]},
+    {"vi":"Tôi trả bằng tiền mặt được không?","en":"Can I pay in cash?","accept":["Could I pay in cash?","Can I pay cash?"]},
+    {"vi":"Bạn cho tôi vay ít tiền được không?","en":"Can you lend me some money?","accept":["Could you lend me some money?"]},
+    {"vi":"Tôi để quên ví ở nhà.","en":"I left my wallet at home."}
+  ],
+  "reading": {
+    "title": "The perfect bag", "titleVi": "Chiếc túi hoàn hảo",
+    "lines": [
+      {"speaker":"Mai","en":"Look at this bag! It's half the usual price.","vi":"Nhìn cái túi này đi! Giá chỉ bằng một nửa bình thường."},
+      {"speaker":"Hoa","en":"The quality looks good. What brand is it?","vi":"Chất lượng có vẻ tốt. Nhãn hiệu gì vậy?"},
+      {"speaker":"Mai","en":"I don't know, but if I don't buy it now, I will be sad.","vi":"Tớ không biết, nhưng nếu không mua bây giờ thì tớ sẽ buồn lắm."},
+      {"speaker":"Hoa","en":"Do you have enough cash?","vi":"Cậu có đủ tiền mặt không?"},
+      {"speaker":"Mai","en":"No. Can you lend me some?","vi":"Không. Cậu cho tớ vay một ít nhé?"}
+    ],
+    "questions": [
+      {"q":"Why is the bag a bargain?","options":["It is half the usual price.","It is a famous brand."],"answer":0},
+      {"q":"What does Mai not know?","options":["The price","The brand","The colour"],"answer":1},
+      {"q":"What does Mai ask Hoa to do?","options":["Buy the bag","Keep the receipt","Lend her some money"],"answer":2}
+    ]
+  }
+}

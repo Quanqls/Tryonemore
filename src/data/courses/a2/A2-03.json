@@ -1,0 +1,44 @@
+{
+  "id": "A2-03", "unit": "Đi đây đi đó", "title": "Trên đường phố", "titleEn": "On the road",
+  "words": [
+    {"id":"a2-traffic","en":"traffic","ipa":"ˈtræfɪk","pos":"danh từ","vi":"xe cộ, giao thông","example":{"en":"There is a lot of traffic this morning.","vi":"Sáng nay xe cộ rất đông."},"tip":"Không đếm được: a lot of traffic, không nói many traffics."},
+    {"id":"a2-traffic-light","en":"traffic light","ipa":"ˈtræfɪk laɪt","pos":"danh từ","vi":"đèn giao thông","example":{"en":"Stop at the traffic light.","vi":"Dừng lại ở đèn giao thông."}},
+    {"id":"a2-road","en":"road","ipa":"roʊd","pos":"danh từ","vi":"con đường (cho xe chạy)","example":{"en":"This road goes to the beach.","vi":"Con đường này đi ra bãi biển."},"tip":"Street thường ở trong phố, hai bên có nhà; road nối các nơi với nhau."},
+    {"id":"a2-path","en":"path","ipa":"pæθ","pos":"danh từ","vi":"lối mòn, đường nhỏ","example":{"en":"Follow the path to the river.","vi":"Đi theo lối mòn ra sông."}},
+    {"id":"a2-highway","en":"highway","ipa":"ˈhaɪweɪ","pos":"danh từ","vi":"đường cao tốc, quốc lộ","example":{"en":"Motorbikes can't use this highway.","vi":"Xe máy không được đi vào đường cao tốc này."}},
+    {"id":"a2-roundabout","en":"roundabout","ipa":"ˈraʊndəbaʊt","pos":"danh từ","vi":"vòng xuyến, bùng binh","example":{"en":"Turn left at the roundabout.","vi":"Rẽ trái ở vòng xuyến."}},
+    {"id":"a2-petrol","en":"petrol","ipa":"ˈpetroʊl","pos":"danh từ","vi":"xăng","example":{"en":"We need petrol for the car.","vi":"Chúng ta cần xăng cho xe."},"tip":"Người Anh nói petrol, người Mỹ nói gas."},
+    {"id":"a2-tram","en":"tram","ipa":"træm","pos":"danh từ","vi":"xe điện","example":{"en":"Take the tram to the old market.","vi":"Đi xe điện đến chợ cũ."}},
+    {"id":"a2-bus-stop","en":"bus stop","ipa":"ˈbʌs stɑːp","pos":"danh từ","vi":"trạm xe buýt","example":{"en":"I'm waiting at the bus stop.","vi":"Tôi đang đợi ở trạm xe buýt."}},
+    {"id":"a2-cross","en":"cross","ipa":"krɔːs","pos":"động từ","vi":"băng qua","example":{"en":"Be careful when you cross the street.","vi":"Hãy cẩn thận khi băng qua đường."}},
+    {"id":"a2-downtown","en":"downtown","ipa":"ˌdaʊnˈtaʊn","pos":"trạng từ","vi":"ở trung tâm, vào trung tâm thành phố","example":{"en":"Let's go downtown tonight.","vi":"Tối nay mình vào trung tâm thành phố đi."},"tip":"Không có to: go downtown."},
+    {"id":"a2-speed","en":"speed","ipa":"spiːd","pos":"danh từ","vi":"tốc độ","example":{"en":"The speed limit here is fifty.","vi":"Giới hạn tốc độ ở đây là năm mươi."}},
+    {"id":"a2-safe","en":"safe","ipa":"seɪf","pos":"tính từ","vi":"an toàn","example":{"en":"Is it safe to walk here at night?","vi":"Đi bộ ở đây ban đêm có an toàn không?"}},
+    {"id":"a2-follow","en":"follow","ipa":"ˈfɑːloʊ","pos":"động từ","vi":"đi theo, làm theo","example":{"en":"Follow that red car.","vi":"Đi theo chiếc xe đỏ kia."}},
+    {"id":"a2-toward","en":"toward","ipa":"təˈwɔːrd","pos":"giới từ","vi":"về phía","example":{"en":"She walked towards the station.","vi":"Cô ấy đi bộ về phía nhà ga."},"tip":"Mỹ: toward. Anh: towards."}
+  ],
+  "grammar": [
+    {"pattern":"go along / past / through","meaning":"Đi dọc / đi ngang qua / đi xuyên qua","explain":"Khi chỉ đường, dùng động từ ở dạng ra lệnh kèm giới từ: along (dọc theo), past (đi ngang qua), through (xuyên qua), across (sang bên kia).","note":"Past đọc giống passed.","examples":[{"en":"Go along this road for ten minutes.","vi":"Đi dọc con đường này mười phút."},{"en":"Go past the bank and turn right.","vi":"Đi qua ngân hàng rồi rẽ phải."},{"en":"Walk through the park.","vi":"Đi bộ xuyên qua công viên."}]}
+  ],
+  "writing": [
+    {"vi":"Rẽ trái ở đèn giao thông.","en":"Turn left at the traffic light.","accept":["Turn left at the traffic lights."]},
+    {"vi":"Đi qua ngân hàng rồi rẽ phải.","en":"Go past the bank and turn right.","accept":["Go past the bank, then turn right.","Walk past the bank and turn right."]},
+    {"vi":"Tôi đang đợi ở trạm xe buýt.","en":"I am waiting at the bus stop."},
+    {"vi":"Sáng nay xe cộ rất đông.","en":"There is a lot of traffic this morning.","accept":["The traffic is very heavy this morning.","The traffic is heavy this morning."]}
+  ],
+  "reading": {
+    "title": "How to find my house", "titleVi": "Đường đến nhà tôi",
+    "lines": [
+      {"en":"Get off the tram at the bus stop near the market.","vi":"Xuống xe điện ở trạm xe buýt gần chợ."},
+      {"en":"Go along the main road and cross at the traffic light.","vi":"Đi dọc đường chính và băng qua ở đèn giao thông."},
+      {"en":"Walk past the school, then go through the small park.","vi":"Đi ngang qua trường học, rồi đi xuyên qua công viên nhỏ."},
+      {"en":"Follow the path towards the river.","vi":"Đi theo lối mòn về phía con sông."},
+      {"en":"My house has a blue door. Don't worry, the dog is friendly!","vi":"Nhà tôi có cửa màu xanh. Đừng lo, con chó hiền lắm!"}
+    ],
+    "questions": [
+      {"q":"Where should you cross the road?","options":["At the traffic light","At the school","At the river"],"answer":0},
+      {"q":"What do you walk through?","options":["A school","A park","A market"],"answer":1},
+      {"q":"What colour is the door?","options":["Red","Blue"],"answer":1}
+    ]
+  }
+}

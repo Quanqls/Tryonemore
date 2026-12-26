@@ -1,0 +1,44 @@
+{
+  "id": "A2-16", "unit": "Học và làm", "title": "Mùa thi", "titleEn": "Exam season",
+  "words": [
+    {"id":"a2-exam","en":"exam","ipa":"ɪɡˈzæm","pos":"danh từ","vi":"kỳ thi","example":{"en":"I have three exams next week.","vi":"Tuần sau tôi có ba bài thi."},"tip":"Đi thi: take an exam. Thi đỗ: pass an exam."},
+    {"id":"a2-mistake","en":"mistake","ipa":"mɪˈsteɪk","pos":"danh từ","vi":"lỗi sai","example":{"en":"Everyone makes mistakes.","vi":"Ai cũng mắc lỗi."},"tip":"Mắc lỗi là make a mistake, không nói do a mistake."},
+    {"id":"a2-meaning","en":"meaning","ipa":"ˈmiːnɪŋ","pos":"danh từ","vi":"ý nghĩa","example":{"en":"What is the meaning of this word?","vi":"Từ này có nghĩa là gì?"}},
+    {"id":"a2-pronunciation","en":"pronunciation","ipa":"prəˌnʌnsiˈeɪʃən","pos":"danh từ","vi":"cách phát âm","example":{"en":"Your pronunciation is very clear.","vi":"Phát âm của bạn rất rõ."},"tip":"Động từ là pronounce, danh từ là pronunciation (không có chữ o ở giữa)."},
+    {"id":"a2-vocabulary","en":"vocabulary","ipa":"vəˈkæbjəleri","pos":"danh từ","vi":"vốn từ, từ vựng","example":{"en":"Reading improves your vocabulary.","vi":"Đọc sách giúp tăng vốn từ."}},
+    {"id":"a2-knowledge","en":"knowledge","ipa":"ˈnɑːlɪdʒ","pos":"danh từ","vi":"kiến thức","example":{"en":"Her knowledge of history is amazing.","vi":"Kiến thức lịch sử của cô ấy thật đáng nể."},"tip":"Chữ k câm. Không đếm được."},
+    {"id":"a2-explain","en":"explain","ipa":"ɪkˈspleɪn","pos":"động từ","vi":"giải thích","example":{"en":"Can you explain this to me?","vi":"Bạn giải thích cái này cho tôi được không?"},"tip":"Explain something to someone, không nói explain me."},
+    {"id":"a2-textbook","en":"textbook","ipa":"ˈtekstbʊk","pos":"danh từ","vi":"sách giáo khoa","example":{"en":"Open your textbook to page ten.","vi":"Mở sách giáo khoa trang mười."}},
+    {"id":"a2-timetable","en":"timetable","ipa":"ˈtaɪmteɪbəl","pos":"danh từ","vi":"thời khoá biểu, lịch trình","example":{"en":"Check the timetable for your exams.","vi":"Xem thời khoá biểu thi của bạn nhé."}},
+    {"id":"a2-semester","en":"semester","ipa":"sɪˈmestər","pos":"danh từ","vi":"học kỳ","example":{"en":"The new semester starts in January.","vi":"Học kỳ mới bắt đầu vào tháng Một."}},
+    {"id":"a2-university","en":"university","ipa":"ˌjuːnəˈvɜːrsəti","pos":"danh từ","vi":"trường đại học","example":{"en":"She studies at a university in Hanoi.","vi":"Cô ấy học ở một trường đại học ở Hà Nội."},"tip":"Nói a university, không nói an, vì đọc là /juː/."},
+    {"id":"a2-improve","en":"improve","ipa":"ɪmˈpruːv","pos":"động từ","vi":"cải thiện, tiến bộ","example":{"en":"I want to improve my English.","vi":"Tôi muốn cải thiện tiếng Anh."},"tip":"Đuôi -ve đọc là /uːv/: /ɪmˈpruːv/."},
+    {"id":"a2-concentrate","en":"concentrate","ipa":"ˈkɑːnsəntreɪt","pos":"động từ","vi":"tập trung (đồng nghĩa: focus)","example":{"en":"I can't concentrate with this music on.","vi":"Tôi không thể tập trung khi mở nhạc này."},"tip":"Đi với on: concentrate on your work."},
+    {"id":"a2-fail","en":"fail","ipa":"feɪl","pos":"động từ","vi":"trượt, thất bại","example":{"en":"He failed the driving test twice.","vi":"Anh ấy trượt bài thi lái xe hai lần."}},
+    {"id":"a2-graduate","en":"graduate","ipa":"ˈɡrædʒueɪt","pos":"động từ","vi":"tốt nghiệp","example":{"en":"She will graduate next year.","vi":"Sang năm cô ấy sẽ tốt nghiệp."},"tip":"Đi với from: graduate from university."}
+  ],
+  "grammar": [
+    {"pattern":"to + động từ (mục đích)","meaning":"Để làm gì","explain":"Nói lý do làm một việc: dùng to + động từ nguyên thể. Trả lời được cho câu hỏi Why …?","note":"Không dùng for to hay for + động từ: không nói I study for pass the exam.","examples":[{"en":"I'm studying hard to pass the exam.","vi":"Tôi đang học chăm để thi đỗ."},{"en":"She went to the library to concentrate.","vi":"Cô ấy đến thư viện để tập trung."},{"en":"I use this app to improve my vocabulary.","vi":"Tôi dùng app này để tăng vốn từ."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi đang học chăm để thi đỗ.","en":"I am studying hard to pass the exam.","accept":["I'm studying hard to pass my exam.","I am studying hard to pass my exams.","I'm studying hard in order to pass the exam."]},
+    {"vi":"Từ này có nghĩa là gì?","en":"What is the meaning of this word?","accept":["What does this word mean?"]},
+    {"vi":"Bạn giải thích cái này cho tôi được không?","en":"Can you explain this to me?","accept":["Could you explain this to me?","Can you explain it to me?","Could you explain it to me?"]},
+    {"vi":"Ai cũng mắc lỗi.","en":"Everyone makes mistakes.","accept":["Everybody makes mistakes."]}
+  ],
+  "reading": {
+    "title": "One night before the exam", "titleVi": "Đêm trước kỳ thi",
+    "lines": [
+      {"en":"It was ten at night, and I had an English exam the next morning.","vi":"Lúc đó mười giờ đêm, và sáng hôm sau tôi có bài thi tiếng Anh."},
+      {"en":"I opened my textbook to learn fifty new words.","vi":"Tôi mở sách giáo khoa để học năm mươi từ mới."},
+      {"en":"At midnight I couldn't concentrate, so I went to bed.","vi":"Đến nửa đêm tôi không tập trung được nữa nên đi ngủ."},
+      {"en":"In the exam, I remembered only six words.","vi":"Trong lúc thi, tôi chỉ nhớ được sáu từ."},
+      {"en":"Now I learn ten words a day, and I make fewer mistakes.","vi":"Giờ mỗi ngày tôi học mười từ, và tôi mắc ít lỗi hơn."}
+    ],
+    "questions": [
+      {"q":"Why did the writer open the textbook?","options":["To sleep","To learn new words","To find a photo"],"answer":1},
+      {"q":"How many words did the writer remember?","options":["Six","Ten","Fifty"],"answer":0},
+      {"q":"What does the writer do now?","options":["Studies all night","Learns a few words every day"],"answer":1}
+    ]
+  }
+}

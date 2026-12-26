@@ -1,8 +1,8 @@
 import { isLearned } from '@/services/srs'
 import type { Lesson, Word, WordProgress } from '@/types'
 
-// Mỗi bài một file. Thêm bài mới = thêm file JSON vào thư mục này (quy cách: docs/CONTENT.md).
-const files = import.meta.glob<Lesson>('../data/courses/a1/*.json', { eager: true, import: 'default' })
+// Mỗi bài một file. Mỗi cấp một thư mục (a1, a2). Thêm bài mới = thêm file JSON (quy cách: docs/CONTENT.md).
+const files = import.meta.glob<Lesson>('../data/courses/*/*.json', { eager: true, import: 'default' })
 
 export const LESSONS: Lesson[] = Object.keys(files)
   .sort()
@@ -13,11 +13,22 @@ export const WORDS: Word[] = LESSONS.flatMap((l) => l.words)
 const BY_ID = new Map(WORDS.map((w) => [w.id, w]))
 export const wordById = (id: string) => BY_ID.get(id)
 
-/** Các chương theo đúng thứ tự xuất hiện */
-export const UNITS = [...new Set(LESSONS.map((l) => l.unit))].map((unit) => ({
-  unit,
-  lessons: LESSONS.filter((l) => l.unit === unit),
-}))
+const levelOfKey = (k: string) => k.split('/').at(-2)!.toUpperCase()
+
+/** Các cấp A1, A2…, mỗi cấp gồm các chương theo đúng thứ tự xuất hiện */
+export const LEVELS = [...new Set(Object.keys(files).sort().map(levelOfKey))].map((level) => {
+  const lessons = Object.keys(files).filter((k) => levelOfKey(k) === level).sort().map((k) => files[k])
+  const units = [...new Set(lessons.map((l) => l.unit))].map((unit) => ({ unit, lessons: lessons.filter((l) => l.unit === unit) }))
+  return { level, lessons, units }
+})
+
+export const levelOf = (lesson: Lesson) => LEVELS.find((v) => v.lessons.includes(lesson))!.level
+
+/** Bài nên học tiếp: bài chưa xong đầu tiên của cấp đang chọn, hết cấp đó thì tới các cấp còn lại */
+export function nextLesson(level: string, get: (id: string) => WordProgress): Lesson | undefined {
+  const undone = (l: Lesson) => !lessonStats(l, get).done
+  return LEVELS.find((v) => v.level === level)?.lessons.find(undone) ?? LESSONS.find(undone)
+}
 
 /** Hoàn thành bài khi đã học ≥ 80% số từ */
 export const LESSON_PASS = 0.8

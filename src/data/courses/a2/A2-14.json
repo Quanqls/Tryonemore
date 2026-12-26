@@ -1,0 +1,44 @@
+{
+  "id": "A2-14", "unit": "Cảm xúc và con người", "title": "Tính cách và tình bạn", "titleEn": "What makes a good friend?",
+  "words": [
+    {"id":"a2-personality","en":"personality","ipa":"ˌpɜːrsəˈnælɪti","pos":"danh từ","vi":"tính cách","example":{"en":"He has a warm personality.","vi":"Anh ấy có tính cách ấm áp."}},
+    {"id":"a2-polite","en":"polite","ipa":"pəˈlaɪt","pos":"tính từ","vi":"lịch sự","example":{"en":"It is polite to say thank you.","vi":"Nói cảm ơn là lịch sự."}},
+    {"id":"a2-brave","en":"brave","ipa":"breɪv","pos":"tính từ","vi":"dũng cảm","example":{"en":"The brave girl saved her brother.","vi":"Cô bé dũng cảm đã cứu em trai."}},
+    {"id":"a2-greedy","en":"greedy","ipa":"ˈɡriːdi","pos":"tính từ","vi":"tham lam","example":{"en":"Don't be greedy. Leave some for me.","vi":"Đừng tham thế. Để phần tôi với."}},
+    {"id":"a2-impatient","en":"impatient","ipa":"ɪmˈpeɪʃənt","pos":"tính từ","vi":"thiếu kiên nhẫn","example":{"en":"I get impatient when I wait.","vi":"Tôi hay mất kiên nhẫn khi phải chờ."}},
+    {"id":"a2-dishonest","en":"dishonest","ipa":"dɪsˈɑːnɪst","pos":"tính từ","vi":"không trung thực","example":{"en":"It is dishonest to copy the answers.","vi":"Chép đáp án là không trung thực."},"tip":"Chữ h câm."},
+    {"id":"a2-helpful","en":"helpful","ipa":"ˈhelpfəl","pos":"tính từ","vi":"hay giúp đỡ, có ích","example":{"en":"Our neighbors are very helpful.","vi":"Hàng xóm của chúng tôi rất hay giúp đỡ."}},
+    {"id":"a2-intelligent","en":"intelligent","ipa":"ɪnˈtelɪdʒənt","pos":"tính từ","vi":"thông minh (đồng nghĩa: clever)","example":{"en":"Dolphins are intelligent animals.","vi":"Cá heo là loài vật thông minh."}},
+    {"id":"a2-silly","en":"silly","ipa":"ˈsɪli","pos":"tính từ","vi":"ngớ ngẩn","example":{"en":"I made a silly mistake.","vi":"Tôi mắc một lỗi ngớ ngẩn."}},
+    {"id":"a2-gentle","en":"gentle","ipa":"ˈdʒentəl","pos":"tính từ","vi":"dịu dàng, nhẹ nhàng","example":{"en":"Be gentle with the baby.","vi":"Hãy nhẹ nhàng với em bé."}},
+    {"id":"a2-friendship","en":"friendship","ipa":"ˈfrendʃɪp","pos":"danh từ","vi":"tình bạn","example":{"en":"Our friendship is very important to me.","vi":"Tình bạn của chúng ta rất quan trọng với tôi."}},
+    {"id":"a2-trust","en":"trust","ipa":"trʌst","pos":"động từ","vi":"tin tưởng","example":{"en":"You can trust her.","vi":"Bạn có thể tin tưởng cô ấy."}},
+    {"id":"a2-stranger","en":"stranger","ipa":"ˈstreɪndʒər","pos":"danh từ","vi":"người lạ","example":{"en":"Don't open the door to strangers.","vi":"Đừng mở cửa cho người lạ."}},
+    {"id":"a2-argue","en":"argue","ipa":"ˈɑːrɡjuː","pos":"động từ","vi":"cãi nhau, tranh cãi","example":{"en":"My brothers argue about everything.","vi":"Các anh em tôi cãi nhau về mọi thứ."}},
+    {"id":"a2-apologize","en":"apologize","ipa":"əˈpɑːlədʒaɪz","pos":"động từ","vi":"xin lỗi (động từ)","example":{"en":"You should apologize to your sister.","vi":"Bạn nên xin lỗi em gái."},"tip":"Apologize to ai, for việc gì. Mỹ viết -ize, Anh viết cả -ise."}
+  ],
+  "grammar": [
+    {"pattern":"who / that / which","meaning":"Người mà / thứ mà","explain":"Mệnh đề quan hệ nói rõ là người nào, vật nào. Người dùng who (hoặc that); vật dùng which (hoặc that).","note":"Không lặp lại chủ ngữ: a friend who helps me, không nói a friend who he helps me.","examples":[{"en":"I like people who are polite.","vi":"Tôi thích những người lịch sự."},{"en":"A good friend is someone that you can trust.","vi":"Bạn tốt là người mà ta có thể tin tưởng."},{"en":"This is the book which made me cry.","vi":"Đây là cuốn sách đã làm tôi khóc."}]}
+  ],
+  "writing": [
+    {"vi":"Tôi thích những người lịch sự.","en":"I like people who are polite.","accept":["I like people that are polite.","I like polite people."]},
+    {"vi":"Bạn nên xin lỗi em gái.","en":"You should apologize to your sister.","accept":["You should apologise to your sister.","You should say sorry to your sister.","You should apologize to your younger sister."]},
+    {"vi":"Đừng mở cửa cho người lạ.","en":"Don't open the door to strangers.","accept":["Don't open the door for strangers."]},
+    {"vi":"Tôi hay mất kiên nhẫn khi phải chờ.","en":"I get impatient when I wait.","accept":["I get impatient when I have to wait.","I often get impatient when I have to wait.","I often get impatient when I wait."]}
+  ],
+  "reading": {
+    "title": "My friend Bao", "titleVi": "Bảo, bạn tôi",
+    "lines": [
+      {"en":"Bao is a friend who always tells me the truth.","vi":"Bảo là người bạn luôn nói thật với tôi."},
+      {"en":"He is brave and helpful, but he is also very impatient.","vi":"Cậu ấy dũng cảm và hay giúp đỡ, nhưng cũng rất thiếu kiên nhẫn."},
+      {"en":"Last month we argued about a silly game.","vi":"Tháng trước chúng tôi cãi nhau vì một trò chơi ngớ ngẩn."},
+      {"en":"We didn't speak for three days.","vi":"Chúng tôi không nói chuyện với nhau suốt ba ngày."},
+      {"en":"Then he came to my house with two ice creams and apologized.","vi":"Rồi cậu ấy đến nhà tôi với hai cây kem và xin lỗi."}
+    ],
+    "questions": [
+      {"q":"What is one bad thing about Bao?","options":["He is dishonest.","He is impatient.","He is greedy."],"answer":1},
+      {"q":"How long did they not speak?","options":["Three days","Two weeks","One month"],"answer":0},
+      {"q":"What did Bao bring?","options":["A game","Two ice creams"],"answer":1}
+    ]
+  }
+}
