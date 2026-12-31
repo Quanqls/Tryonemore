@@ -1,0 +1,42 @@
+{
+  "id": "C2-05", "unit": "Nghệ thuật & học thuật", "title": "Nghệ thuật và thẩm mỹ", "titleEn": "Art and aesthetics",
+  "words": [
+    {"id":"c2-baroque","en":"baroque","ipa":"bərˈoʊk","pos":"tính từ","vi":"phong cách baroque (cầu kỳ, lộng lẫy)","example":{"en":"The church is famous for its baroque ceiling and golden statues.","vi":"Nhà thờ này nổi tiếng với trần theo phong cách baroque và những bức tượng vàng."},"tip":"Trọng âm ở âm tiết thứ hai: ba-ROQUE; âm cuối đọc /oʊk/."},
+    {"id":"c2-surrealism","en":"surrealism","ipa":"sərˈiːlɪzəm","pos":"danh từ","vi":"chủ nghĩa siêu thực","example":{"en":"Surrealism often places ordinary objects in strange, dream-like scenes.","vi":"Chủ nghĩa siêu thực thường đặt những đồ vật bình thường vào những khung cảnh kỳ lạ như trong mơ."},"tip":"sur- + realism; trọng âm ở âm tiết thứ hai: sur-RE-al-ism; tính từ surreal."},
+    {"id":"c2-portraiture","en":"portraiture","ipa":"ˈpɔːrtrətʃər","pos":"danh từ","vi":"nghệ thuật vẽ chân dung","example":{"en":"The gallery has a large collection of eighteenth-century portraiture.","vi":"Phòng trưng bày có một bộ sưu tập lớn tranh chân dung thế kỷ mười tám."},"tip":"portraiture không đếm được, chỉ nghệ thuật vẽ chân dung; một bức là a portrait."},
+    {"id":"c2-choreography","en":"choreography","ipa":"ˌkɔːriˈɑːɡrəfi","pos":"danh từ","vi":"biên đạo múa","example":{"en":"The choreography of the final scene won praise from every critic.","vi":"Phần biên đạo múa của cảnh cuối nhận được lời khen từ mọi nhà phê bình."},"tip":"Trọng âm ở âm tiết thứ ba: cho-re-OG-ra-phy; người biên đạo là choreographer."},
+    {"id":"c2-lyrical","en":"lyrical","ipa":"ˈlɪrɪkəl","pos":"tính từ","vi":"trữ tình, giàu chất thơ","example":{"en":"The film is lyrical rather than action-packed.","vi":"Bộ phim mang chất trữ tình hơn là đầy cảnh hành động."},"tip":"lyrical là trữ tình; lyric là lời bài hát; cả hai cùng gốc."},
+    {"id":"c2-lyricist","en":"lyricist","ipa":"ˈlɪrɪsɪst","pos":"danh từ","vi":"người viết lời bài hát","example":{"en":"She works as a lyricist for pop singers in Ho Chi Minh City.","vi":"Cô ấy làm người viết lời bài hát cho các ca sĩ nhạc pop ở Thành phố Hồ Chí Minh."},"tip":"lyricist viết lời; composer viết nhạc; trọng âm ở âm tiết đầu."},
+    {"id":"c2-melancholy","en":"melancholy","ipa":"ˈmelənkɑːli","pos":"danh từ","vi":"nỗi buồn man mác, u sầu","example":{"en":"A quiet melancholy runs through all of her early poems.","vi":"Một nỗi buồn man mác lặng lẽ chảy suốt trong tất cả những bài thơ đầu tay của cô."},"tip":"Trọng âm ở âm tiết đầu; tính từ là melancholy hoặc melancholic; không đếm được."},
+    {"id":"c2-melodious","en":"melodious","ipa":"məˈloʊdiəs","pos":"tính từ","vi":"có âm điệu du dương","example":{"en":"Her melodious voice made the old song sound new again.","vi":"Giọng hát du dương của cô khiến bài hát cũ nghe mới mẻ trở lại."},"tip":"Trọng âm ở âm tiết thứ hai: me-LO-di-ous; danh từ melody."},
+    {"id":"c2-virtuoso","en":"virtuoso","ipa":"vərtʃuːˈoʊsoʊ","pos":"danh từ","vi":"bậc thầy biểu diễn (âm nhạc)","example":{"en":"The young pianist is already a virtuoso at the age of fifteen.","vi":"Cậu nghệ sĩ dương cầm trẻ tuổi đã là một bậc thầy biểu diễn ở tuổi mười lăm."},"tip":"Số nhiều virtuosos hoặc virtuosi; trọng âm ở âm tiết thứ ba."},
+    {"id":"c2-ornate","en":"ornate","ipa":"ɔːrˈneɪt","pos":"tính từ","vi":"trang trí cầu kỳ, hoa mỹ","example":{"en":"The palace is famous for its ornate doors and painted ceilings.","vi":"Cung điện nổi tiếng với những cánh cửa chạm trổ cầu kỳ và trần nhà sơn màu."},"tip":"Trọng âm ở âm tiết thứ hai: or-NATE; danh từ ornament (đồ trang trí)."},
+    {"id":"c2-opulent","en":"opulent","ipa":"ˈɑːpjələnt","pos":"tính từ","vi":"xa hoa, lộng lẫy","example":{"en":"The opera house has an opulent hall with mirrors and gold lights.","vi":"Nhà hát opera có một đại sảnh xa hoa với gương và đèn vàng."},"tip":"Trọng âm ở âm tiết đầu: OP-u-lent; danh từ opulence."},
+    {"id":"c2-tactile","en":"tactile","ipa":"ˈtæktɪl","pos":"tính từ","vi":"thuộc về xúc giác, sờ mó được","example":{"en":"Sculpture is a tactile art: you want to touch it.","vi":"Điêu khắc là một nghệ thuật của xúc giác: người ta muốn chạm tay vào nó."},"tip":"tactile art/quality; trọng âm ở âm tiết đầu: TAC-tile."}
+  ],
+  "grammar": [
+    {"pattern":"Đảo ngữ: Not until / Only after / Only when + mệnh đề/cụm từ, trợ động từ + S + V","meaning":"Mãi cho đến khi… thì mới… / Chỉ sau khi… thì…","explain":"Khi câu bắt đầu bằng Not until, Only after, Only when, Only then, mệnh đề chính phải đảo trợ động từ lên trước chủ ngữ. Mệnh đề theo sau các cụm này không đảo.","note":"Not until + mệnh đề/cụm từ đứng đầu câu; nếu đứng giữa thì không đảo: I did not know until then.","examples":[{"en":"Not until the curtain rose did we see the ornate stage.","vi":"Mãi đến khi tấm màn kéo lên, chúng tôi mới nhìn thấy sân khấu hoa mỹ."},{"en":"Only after the virtuoso finished did the audience begin to clap.","vi":"Chỉ sau khi bậc thầy biểu diễn chơi xong, khán giả mới bắt đầu vỗ tay."},{"en":"Only when the lights went down could we feel the melancholy of the music.","vi":"Chỉ khi đèn tắt, chúng tôi mới cảm nhận được nỗi buồn man mác của bản nhạc."}]}
+  ],
+  "writing": [
+    {"vi":"Nhà thờ này nổi tiếng với trần theo phong cách baroque và những bức tượng vàng.","en":"The church is famous for its baroque ceiling and golden statues."},
+    {"vi":"Phòng trưng bày có một bộ sưu tập lớn tranh chân dung thế kỷ mười tám.","en":"The gallery has a large collection of eighteenth-century portraiture."},
+    {"vi":"Giọng hát du dương của cô khiến bài hát cũ nghe mới mẻ trở lại.","en":"Her melodious voice made the old song sound new again."},
+    {"vi":"Cung điện nổi tiếng với những cánh cửa chạm trổ cầu kỳ và trần nhà sơn màu.","en":"The palace is famous for its ornate doors and painted ceilings."},
+    {"vi":"Chỉ sau khi bậc thầy biểu diễn chơi xong, khán giả mới bắt đầu vỗ tay.","en":"Only after the virtuoso finished did the audience begin to clap."}
+  ],
+  "reading": {
+    "title": "The evening at the opera", "titleVi": "Buổi tối ở nhà hát",
+    "lines": [
+      {"speaker":"Narrator","en":"The old theatre is an opulent building with an ornate entrance and gilded balconies.","vi":"Nhà hát cũ là một công trình lộng lẫy với cửa vào chạm trổ cầu kỳ và những ban công mạ vàng."},
+      {"speaker":"Narrator","en":"Tonight's programme begins with a lyrical piece by a young composer, with words by a famous lyricist.","vi":"Chương trình tối nay mở đầu bằng một bản nhạc trữ tình của một nhà soạn nhạc trẻ, lời của một người viết lời bài hát nổi tiếng."},
+      {"speaker":"Narrator","en":"The soloist is a true virtuoso, and her melodious playing fills the hall.","vi":"Nghệ sĩ độc tấu là một bậc thầy thực sự, và tiếng đàn du dương của cô tràn ngập khán phòng."},
+      {"speaker":"Narrator","en":"The second act, inspired by surrealism, has choreography that mixes classical dance with street movement.","vi":"Hồi thứ hai, lấy cảm hứng từ chủ nghĩa siêu thực, có phần biên đạo múa pha trộn khiêu vũ cổ điển với động tác đường phố."},
+      {"speaker":"Narrator","en":"Only after the final scene did the audience understand the melancholy that runs through the whole story.","vi":"Chỉ sau cảnh cuối cùng, khán giả mới hiểu được nỗi buồn man mác chảy suốt câu chuyện."},
+      {"speaker":"Narrator","en":"The evening ends in a baroque celebration of colour, light and tactile beauty.","vi":"Buổi tối khép lại bằng một lễ hội theo phong cách baroque của màu sắc, ánh sáng và vẻ đẹp của xúc giác."}
+    ],
+    "questions": [
+      {"q":"Who wrote the words of the opening piece?","options":["A famous lyricist","The young composer","The soloist"],"answer":0},
+      {"q":"What is the second act inspired by?","options":["Surrealism","Baroque architecture","Street theatre"],"answer":0}
+    ]
+  }
+}

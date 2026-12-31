@@ -1,0 +1,42 @@
+{
+  "id": "C2-03", "unit": "Triết học & khoa học", "title": "Triết học và nhận thức", "titleEn": "Philosophy and knowledge",
+  "words": [
+    {"id":"c2-solipsism","en":"solipsism","ipa":"ˈsɑːlɪpsɪzəm","pos":"danh từ","vi":"thuyết duy ngã","example":{"en":"Solipsism claims that only one's own mind truly exists.","vi":"Thuyết duy ngã cho rằng chỉ có tâm trí của chính mình là thực sự tồn tại."},"tip":"Trọng âm ở âm tiết đầu: SO-lip-sism; tính từ solipsistic."},
+    {"id":"c2-tacit","en":"tacit","ipa":"ˈtæsɪt","pos":"tính từ","vi":"ngầm hiểu, không nói ra","example":{"en":"There was a tacit agreement between them never to mention the incident again.","vi":"Giữa họ có một thỏa thuận ngầm là không bao giờ nhắc lại vụ việc đó nữa."},"tip":"tacit agreement/knowledge; trọng âm ở âm tiết đầu: TA-cit."},
+    {"id":"c2-cogent","en":"cogent","ipa":"ˈkoʊdʒənt","pos":"tính từ","vi":"thuyết phục, chặt chẽ (lập luận)","example":{"en":"She presented a cogent argument for changing the research method.","vi":"Cô ấy đưa ra một lập luận chặt chẽ để thay đổi phương pháp nghiên cứu."},"tip":"cogent argument/reason; trọng âm ở âm tiết đầu: CO-gent."},
+    {"id":"c2-inscrutable","en":"inscrutable","ipa":"ˌɪnˈskruːtəbəl","pos":"tính từ","vi":"khó hiểu, không thể dò đoán","example":{"en":"The professor's face was inscrutable as he read the results.","vi":"Gương mặt vị giáo sư khó dò đoán khi ông đọc kết quả."},"tip":"Trọng âm ở âm tiết thứ hai: in-SCRU-ta-ble."},
+    {"id":"c2-intrinsic","en":"intrinsic","ipa":"ˌɪnˈtrɪnsɪk","pos":"tính từ","vi":"nội tại, vốn thuộc bản chất","example":{"en":"The intrinsic value of a good question is often greater than its answer.","vi":"Giá trị nội tại của một câu hỏi hay thường lớn hơn câu trả lời của nó."},"tip":"intrinsic value/interest; trọng âm ở âm tiết thứ hai: in-TRIN-sic."},
+    {"id":"c2-malleable","en":"malleable","ipa":"ˈmæliəbəl","pos":"tính từ","vi":"dễ nắn, dễ bị định hình","example":{"en":"Young minds are malleable, which is why good teachers matter so much.","vi":"Tâm trí trẻ dễ được định hình, đó là lý do những người thầy giỏi quan trọng đến vậy."},"tip":"malleable metals/beliefs; trọng âm ở âm tiết đầu: MAL-le-a-ble."},
+    {"id":"c2-amorphous","en":"amorphous","ipa":"əˈmɔːrfəs","pos":"tính từ","vi":"vô định hình, không có hình dạng rõ ràng","example":{"en":"The plan remained an amorphous idea with no clear goals.","vi":"Kế hoạch vẫn chỉ là một ý tưởng vô định hình, không có mục tiêu rõ ràng."},"tip":"a- (không) + morph (hình dạng); trọng âm ở âm tiết thứ hai."},
+    {"id":"c2-archetype","en":"archetype","ipa":"ˈɑːrkɪtaɪp","pos":"danh từ","vi":"nguyên mẫu, kiểu mẫu tiêu biểu","example":{"en":"The wise old teacher is an archetype that appears in stories around the world.","vi":"Ông thầy già thông thái là một nguyên mẫu xuất hiện trong các câu chuyện khắp thế giới."},"tip":"Trọng âm ở âm tiết đầu: AR-che-type; tính từ archetypal."},
+    {"id":"c2-axiom","en":"axiom","ipa":"ˈæksiəm","pos":"danh từ","vi":"tiên đề (không cần chứng minh)","example":{"en":"It is an axiom of logic that a thing cannot both be and not be.","vi":"Một tiên đề của logic là một vật không thể vừa tồn tại vừa không tồn tại."},"tip":"Trọng âm ở âm tiết đầu: AX-iom; tính từ axiomatic."},
+    {"id":"c2-hypothetical","en":"hypothetical","ipa":"ˌhaɪpəˈθetəkəl","pos":"tính từ","vi":"giả định, giả thuyết","example":{"en":"The question was purely hypothetical and had no basis in fact.","vi":"Câu hỏi hoàn toàn mang tính giả định và không có cơ sở thực tế."},"tip":"Trọng âm ở âm tiết thứ ba: hy-po-THET-i-cal; khác hypothetical (giả định) và theoretical (lý thuyết)."},
+    {"id":"c2-posit","en":"posit","ipa":"ˈpɑːzət","pos":"động từ","vi":"đưa ra giả thuyết, khẳng định như tiền đề","example":{"en":"The philosopher posited that all knowledge comes from experience.","vi":"Nhà triết học đưa ra giả thuyết rằng mọi tri thức đều đến từ kinh nghiệm."},"tip":"posit that + mệnh đề; trọng âm ở âm tiết đầu."},
+    {"id":"c2-pervasive","en":"pervasive","ipa":"pərˈveɪsɪv","pos":"tính từ","vi":"lan tỏa khắp nơi, bao trùm","example":{"en":"A pervasive sense of distrust affected the whole investigation.","vi":"Một cảm giác ngờ vực lan tỏa khắp nơi đã ảnh hưởng đến toàn bộ cuộc điều tra."},"tip":"Trọng âm ở âm tiết thứ hai: per-VA-sive; động từ pervade."}
+  ],
+  "grammar": [
+    {"pattern":"So sánh kép: The + so sánh hơn + S + V, the + so sánh hơn + S + V","meaning":"Càng… thì càng…","explain":"Hai mệnh đề cùng dùng the + so sánh hơn để diễn tả mối liên hệ tỉ lệ thuận: càng nhiều điều kiện này thì càng nhiều kết quả kia. Có thể bỏ S + V khi rõ nghĩa: the more, the better.","note":"Có thể dùng the less…, the more… để diễn tả tỉ lệ nghịch.","examples":[{"en":"The more rigorously a theory is tested, the more cogent it becomes.","vi":"Một lý thuyết càng được kiểm chứng nghiêm ngặt, nó càng trở nên chặt chẽ."},{"en":"The less we question our assumptions, the more pervasive they become.","vi":"Chúng ta càng ít chất vấn những giả định của mình, chúng càng lan tỏa khắp nơi."},{"en":"The more abstract the axiom, the harder it is to prove.","vi":"Tiên đề càng trừu tượng, càng khó chứng minh."}]}
+  ],
+  "writing": [
+    {"vi":"Giữa họ có một thỏa thuận ngầm là không bao giờ nhắc lại vụ việc đó nữa.","en":"There was a tacit agreement between them never to mention the incident again."},
+    {"vi":"Cô ấy đưa ra một lập luận chặt chẽ để thay đổi phương pháp nghiên cứu.","en":"She presented a cogent argument for changing the research method."},
+    {"vi":"Ông thầy già thông thái là một nguyên mẫu xuất hiện trong các câu chuyện khắp thế giới.","en":"The wise old teacher is an archetype that appears in stories around the world."},
+    {"vi":"Nhà triết học đưa ra giả thuyết rằng mọi tri thức đều đến từ kinh nghiệm.","en":"The philosopher posited that all knowledge comes from experience."},
+    {"vi":"Một lý thuyết càng được kiểm chứng nghiêm ngặt, nó càng trở nên chặt chẽ.","en":"The more rigorously a theory is tested, the more cogent it becomes."}
+  ],
+  "reading": {
+    "title": "The lecture on first principles", "titleVi": "Bài giảng về những nguyên lý đầu tiên",
+    "lines": [
+      {"speaker":"Narrator","en":"The professor began with a warning: the lecture would be hypothetic, not practical.","vi":"Vị giáo sư mở đầu bằng một lời cảnh báo: bài giảng sẽ mang tính giả định, không thực dụng."},
+      {"speaker":"Narrator","en":"He argued that the belief in one's own certainty, pushed to its limit, leads to solipsism.","vi":"Ông cho rằng niềm tin vào sự chắc chắn của chính mình, nếu đẩy đến tận cùng, sẽ dẫn đến thuyết duy ngã."},
+      {"speaker":"Narrator","en":"This claim rested on a famous axiom: whatever can be doubted should not be treated as knowledge.","vi":"Khẳng định này dựa trên một tiên đề nổi tiếng: điều gì có thể bị nghi ngờ thì không nên được coi là tri thức."},
+      {"speaker":"Narrator","en":"Young minds are malleable, he said, and they often absorb the tacit beliefs of their culture.","vi":"Tâm trí trẻ dễ được định hình, ông nói, và chúng thường hấp thụ những niềm tin ngầm của nền văn hóa mình."},
+      {"speaker":"Narrator","en":"He then posited that the search for intrinsic truth is a pervasive human need, visible in every civilization.","vi":"Sau đó ông đưa ra giả thuyết rằng việc tìm kiếm chân lý nội tại là một nhu cầu lan tỏa khắp nơi của con người, thấy được ở mọi nền văn minh."},
+      {"speaker":"Narrator","en":"His expression remained inscrutable as a student asked whether any of this could ever be proved.","vi":"Gương mặt ông vẫn khó dò khi một sinh viên hỏi liệu có điều gì trong số này có thể được chứng minh hay không."}
+    ],
+    "questions": [
+      {"q":"According to the lecture, what does pushing certainty to its limit lead to?","options":["Solipsism","Skepticism","Arrogance"],"answer":0},
+      {"q":"What did the professor say young minds often absorb?","options":["The tacit beliefs of their culture","Only proven axioms","The doubts of their teachers"],"answer":0}
+    ]
+  }
+}

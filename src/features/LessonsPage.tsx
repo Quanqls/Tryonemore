@@ -8,7 +8,7 @@ import { hasClearImage, wordImage } from '@/services/images'
 import { LEVELS, lessonNumber, lessonStats, nextLesson } from '@/services/lessons'
 import type { Lesson } from '@/types'
 
-const NAMES: Record<string, string> = { A1: 'Bắt đầu', A2: 'Sơ cấp' }
+const NAMES: Record<string, string> = { A1: 'Bắt đầu', A2: 'Sơ cấp', B1: 'Trung cấp', B2: 'Trung cao cấp', C1: 'Cao cấp', C2: 'Thành thạo' }
 
 /** Hình đại diện của bài: ưu tiên hình rõ nghĩa */
 const cover = (l: Lesson) => l.words.find((w) => hasClearImage(w.id)) ?? l.words.find((w) => wordImage(w.id)) ?? l.words[0]

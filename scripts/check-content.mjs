@@ -93,8 +93,33 @@ for (const s of talk.scenes) {
 }
 for (const x of talk.quick) if (!x.q || !x.qvi || !x.en || !x.vi || !x.key?.length) errors.push(`talk.json, quick "${x.q}": thiếu trường`)
 
+
+// Bài nghe chép chính tả
+const dictation = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/data/dictation.json'), 'utf8'))
+const DICT_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+const dictIds = new Set()
+for (const p of dictation.passages) {
+  const err = (m) => errors.push(`dictation.json, ${p.id}: ${m}`)
+  if (!/^dict-[a-z0-9-]+$/.test(p.id ?? '')) err('id phải có dạng dict-ten')
+  if (dictIds.has(p.id)) err('trùng id')
+  dictIds.add(p.id)
+  if (!DICT_LEVELS.includes(p.level)) err(`cấp lạ "${p.level}"`)
+  if (!p.title?.trim() || !p.titleVi?.trim()) err('thiếu title hoặc titleVi')
+  const lines = Array.isArray(p.lines) ? p.lines : (err('thiếu lines'), [])
+  if (lines.length < 4) err('cần ít nhất 4 câu')
+  for (const l of lines) if (!l.en?.trim() || !l.vi?.trim()) err('có câu thiếu en hoặc vi')
+  const qs = Array.isArray(p.questions) ? p.questions : (err('thiếu questions'), [])
+  if (qs.length < 1) err('cần ít nhất 1 câu hỏi')
+  for (const q of qs) {
+    if (!q.q?.trim()) err('câu hỏi thiếu q')
+    const n = Array.isArray(q.options) ? q.options.length : 0
+    if (n < 2) err(`câu hỏi "${q.q}" cần ít nhất 2 lựa chọn`)
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= n) err(`câu hỏi "${q.q}": answer ngoài phạm vi`)
+  }
+}
+
 if (errors.length) {
   console.error(errors.join('\n'))
   process.exit(1)
 }
-console.log(`Nội dung hợp lệ: ${files.length} bài, ${words} từ (${Object.entries(perLevel).map(([k, n]) => `${k.toUpperCase()}: ${n}`).join(', ')}), ${listed.length} hình, ${talk.scenes.length} tình huống giao tiếp`)
+console.log(`Nội dung hợp lệ: ${files.length} bài, ${words} từ (${Object.entries(perLevel).map(([k, n]) => `${k.toUpperCase()}: ${n}`).join(', ')}), ${listed.length} hình, ${talk.scenes.length} tình huống giao tiếp, ${dictation.passages.length} bài nghe chép`)

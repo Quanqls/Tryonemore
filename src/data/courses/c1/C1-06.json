@@ -1,0 +1,42 @@
+{
+  "id": "C1-06", "unit": "Văn chương & môi trường", "title": "Môi trường và phát triển bền vững", "titleEn": "Environment and sustainability",
+  "words": [
+    {"id":"c1-degradation","en":"degradation","ipa":"ˌdeɡrəˈdeɪʃən","pos":"danh từ","vi":"sự xuống cấp, sự thoái hóa","example":{"en":"Intensive farming has caused serious soil degradation across the region.","vi":"Canh tác quá mức đã gây thoái hóa đất nghiêm trọng trên khắp vùng."},"tip":"degradation of something; trọng âm ở âm tiết cuối; động từ degrade."},
+    {"id":"c1-degrade","en":"degrade","ipa":"dɪˈɡreɪd","pos":"động từ","vi":"làm suy giảm, làm thoái hóa","example":{"en":"Plastic bags take centuries to degrade in the ocean.","vi":"Túi ni-lông mất hàng thế kỷ mới phân hủy trong đại dương."},"tip":"Trọng âm ở âm tiết thứ hai: de-GRADE; nghĩa bóng: làm mất phẩm giá."},
+    {"id":"c1-detrimental","en":"detrimental","ipa":"ˌdetrəˈmentəl","pos":"tính từ","vi":"có hại, gây tổn hại","example":{"en":"Too much noise is detrimental to your hearing.","vi":"Tiếng ồn quá mức có hại cho thính giác của bạn."},"tip":"detrimental to something; trọng âm ở âm tiết thứ ba: de-tri-MEN-tal."},
+    {"id":"c1-sustainable","en":"sustainable","ipa":"səˈsteɪnəbəl","pos":"tính từ","vi":"bền vững","example":{"en":"The city needs a sustainable transport system that works for everyone.","vi":"Thành phố cần một hệ thống giao thông bền vững phù hợp với mọi người."},"tip":"sustainable development/growth; danh từ sustainability."},
+    {"id":"c1-conserve","en":"conserve","ipa":"kənˈsɜːrv","pos":"động từ","vi":"tiết kiệm, bảo tồn","example":{"en":"Simple habits can help you conserve water at home.","vi":"Những thói quen đơn giản có thể giúp bạn tiết kiệm nước ở nhà."},"tip":"conserve năng lượng/nước; khác preserve (bảo quản, giữ nguyên trạng)."},
+    {"id":"c1-vegetation","en":"vegetation","ipa":"ˌvedʒəˈteɪʃən","pos":"danh từ","vi":"thảm thực vật, cây cối","example":{"en":"After the fire, the vegetation on the hill took years to return.","vi":"Sau đám cháy, thảm thực vật trên đồi mất nhiều năm mới phục hồi."},"tip":"vegetation không đếm được; trọng âm ở âm tiết thứ ba: ve-ge-TA-tion."},
+    {"id":"c1-terrain","en":"terrain","ipa":"tərˈeɪn","pos":"danh từ","vi":"địa hình","example":{"en":"The jeep is built to handle rough mountain terrain.","vi":"Chiếc xe này được chế tạo để xử lý địa hình núi hiểm trở."},"tip":"terrain không đếm được; trọng âm ở âm tiết thứ hai: te-RAIN."},
+    {"id":"c1-fossil","en":"fossil","ipa":"ˈfɑːsəl","pos":"danh từ","vi":"hóa thạch","example":{"en":"Burning fossil fuels is the main cause of global warming.","vi":"Đốt nhiên liệu hóa thạch là nguyên nhân chính gây nóng lên toàn cầu."},"tip":"fossil fuels (nhiên liệu hóa thạch); trọng âm ở âm tiết đầu."},
+    {"id":"c1-resilient","en":"resilient","ipa":"rɪˈzɪljənt","pos":"tính từ","vi":"có khả năng phục hồi, đàn hồi tốt","example":{"en":"Mangrove forests are surprisingly resilient to storms.","vi":"Rừng ngập mặn phục hồi sau bão tốt một cách đáng ngạc nhiên."},"tip":"Trọng âm ở âm tiết thứ hai: re-ZIL-ient; danh từ resilience (khả năng phục hồi)."},
+    {"id":"c1-resilience","en":"resilience","ipa":"rɪˈzɪliəns","pos":"danh từ","vi":"khả năng chống chịu và phục hồi","example":{"en":"The floods tested the resilience of the whole community.","vi":"Trận lũ đã thử thách khả năng chống chịu và phục hồi của cả cộng đồng."},"tip":"resilience không đếm được; cùng gốc với tính từ resilient."},
+    {"id":"c1-deprivation","en":"deprivation","ipa":"ˌdeprəˈveɪʃən","pos":"danh từ","vi":"sự thiếu thốn","example":{"en":"Sleep deprivation can affect your memory and your mood.","vi":"Thiếu ngủ có thể ảnh hưởng đến trí nhớ và tâm trạng của bạn."},"tip":"sleep deprivation là cụm rất thường gặp; động từ deprive somebody of something."},
+    {"id":"c1-exhaust","en":"exhaust","ipa":"ɪɡˈzɔːst","pos":"động từ","vi":"làm cạn kiệt, rút hết","example":{"en":"We must not exhaust the world's resources faster than they can recover.","vi":"Chúng ta không được khai thác cạn kiệt tài nguyên thế giới nhanh hơn khả năng phục hồi của chúng."},"tip":"exhaust resources/energy; tính từ exhausted (kiệt sức) khác exhaustive (toàn diện)."}
+  ],
+  "grammar": [
+    {"pattern":"Câu bị động khách quan: It is said / believed / reported that + mệnh đề · S + is said + to V","meaning":"Người ta nói rằng… / Được cho là…","explain":"Dùng câu bị động không có tác nhân khi đưa tin, báo cáo, hoặc diễn đạt ý kiến chung. Có hai cách viết tương đương: bắt đầu bằng It is ... that, hoặc đưa chủ ngữ của mệnh đề lên trước.","note":"Nếu hành động đã xảy ra trước, dùng to have + V3: is said to have caused...","examples":[{"en":"It is believed that the new method will slow down soil degradation.","vi":"Người ta tin rằng phương pháp mới sẽ làm chậm sự thoái hóa đất."},{"en":"The factory is reported to have polluted the river for years.","vi":"Có báo cáo rằng nhà máy đã làm ô nhiễm dòng sông trong nhiều năm."},{"en":"Fossil fuels are known to be detrimental to the atmosphere.","vi":"Nhiên liệu hóa thạch được biết là có hại cho bầu khí quyển."}]}
+  ],
+  "writing": [
+    {"vi":"Canh tác quá mức đã gây thoái hóa đất nghiêm trọng trên khắp vùng.","en":"Intensive farming has caused serious soil degradation across the region."},
+    {"vi":"Tiếng ồn quá mức có hại cho thính giác của bạn.","en":"Too much noise is detrimental to your hearing."},
+    {"vi":"Những thói quen đơn giản có thể giúp bạn tiết kiệm nước ở nhà.","en":"Simple habits can help you conserve water at home."},
+    {"vi":"Rừng ngập mặn phục hồi sau bão tốt một cách đáng ngạc nhiên.","en":"Mangrove forests are surprisingly resilient to storms."},
+    {"vi":"Người ta tin rằng phương pháp mới sẽ làm chậm sự thoái hóa đất.","en":"It is believed that the new method will slow down soil degradation."}
+  ],
+  "reading": {
+    "title": "The island after the storm", "titleVi": "Hòn đảo sau cơn bão",
+    "lines": [
+      {"speaker":"Narrator","en":"After the typhoon, most vegetation on the small island had been stripped from the hills.","vi":"Sau cơn bão, phần lớn thảm thực vật trên hòn đảo nhỏ đã bị bão cuốn khỏi các sườn đồi."},
+      {"speaker":"Narrator","en":"Without plants, the steep terrain began to erode and the soil degradation grew worse every month.","vi":"Không có cây, địa hình dốc bắt đầu bị xói mòn và tình trạng thoái hóa đất mỗi tháng một nặng hơn."},
+      {"speaker":"Narrator","en":"Scientists warned that the loss of the island's resilience would be detrimental to fishing for years.","vi":"Các nhà khoa học cảnh báo rằng việc hòn đảo mất đi khả năng phục hồi sẽ gây hại cho nghề cá trong nhiều năm."},
+      {"speaker":"Narrator","en":"Instead of leaving, the residents decided to conserve what was left and planted young trees by hand.","vi":"Thay vì bỏ đi, người dân quyết định gìn giữ những gì còn lại và tự tay trồng những cây non."},
+      {"speaker":"Narrator","en":"They also moved away from fossil fuels: most homes on the island now use solar energy.","vi":"Họ cũng từ bỏ nhiên liệu hóa thạch: hầu hết nhà ở trên đảo giờ dùng năng lượng mặt trời."},
+      {"speaker":"Narrator","en":"Today the island is seen as a model of sustainable development, although its people still know real deprivation.","vi":"Ngày nay hòn đảo được coi là một hình mẫu phát triển bền vững, dù người dân vẫn biết thế nào là thiếu thốn thật sự."}
+    ],
+    "questions": [
+      {"q":"Why did soil degradation get worse after the typhoon?","options":["Plants were gone and the steep hills eroded","The fishing boats left the island","The island had too much rain"],"answer":0},
+      {"q":"What did the residents do instead of leaving?","options":["They conserved what was left, planted trees and moved to solar energy","They sold their houses to fishermen","They built a new factory"],"answer":0}
+    ]
+  }
+}

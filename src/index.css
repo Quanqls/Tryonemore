@@ -1,22 +1,22 @@
 :root {
-  --page: #f4f7fe; --surface: #fff; --soft: #edf2ff; --sunken: #e4eaf7; --line: #dde5f5; --strong: #c9d4ec;
-  --ink: #1e2340; --muted: #586080;
-  --blue: #2f5bea; --blue-d: #1c3ba8; --blue-t: #244bcb; --sky: #dfe8ff;
-  --yel: #ffc531; --yel-d: #c98f00; --yel-s: #fff3d0; --yel-l: #f5dc94; --yel-t: #7a5200; --yel-i: #3d2e00;
-  --cor: #f2603c; --cor-s: #ffe7df; --cor-t: #b23714;
-  --grn: #1f9461; --grn-d: #146b45; --grn-s: #ddf4e8; --grn-t: #17704a;
-  --pur-s: #ece6ff; --pur-t: #4b2fa8; --band: #1e2340; --chip: #1e2340;
-  --display: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+  --page: #eef2f6; --surface: #ffffff; --soft: #e7eef5; --sunken: #dbe4ee; --line: #cdd9e5; --strong: #a7bbcd;
+  --ink: #10202c; --muted: #4d6273;
+  --blue: #4b69ff; --blue-d: #2c46c9; --blue-t: #2740c4; --sky: #e1e8ff;
+  --yel: #f0a232; --yel-d: #b56f10; --yel-s: #fff2dc; --yel-l: #f3c98b; --yel-t: #7a4a00; --yel-i: #2a1800;
+  --cor: #e2603c; --cor-s: #ffe6dd; --cor-t: #a83a17;
+  --grn: #1c8c5a; --grn-d: #11633f; --grn-s: #dcf3e7; --grn-t: #12653f;
+  --pur-s: #e9e4ff; --pur-t: #4630a0; --band: #0f1923; --chip: #16222e;
+  --display: 'Oswald', 'Be Vietnam Pro', sans-serif;
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --page: #12172b; --surface: #1c2340; --soft: #252e52; --sunken: #2b3459; --line: #2d3658; --strong: #434e78;
-  --ink: #eef2ff; --muted: #aab4d4;
-  --blue: #3b66f0; --blue-t: #a9beff; --sky: #28376f;
-  --yel-s: #3a331f; --yel-l: #5c4e22; --yel-t: #ffd56b;
-  --cor-s: #47271f; --cor-t: #ffa68f;
-  --grn-s: #1a3d34; --grn-t: #7bddb0;
-  --pur-s: #332b5c; --pur-t: #d5c9ff; --band: #0b0f1f; --chip: #3b66f0;
+  --page: #0b131b; --surface: #131e2a; --soft: #1a2836; --sunken: #203143; --line: #263a4e; --strong: #3d5670;
+  --ink: #e9f0f7; --muted: #9fb2c6;
+  --blue: #4b69ff; --blue-t: #9db3ff; --sky: #22315f;
+  --yel-s: #33290f; --yel-l: #5c4a1e; --yel-t: #ffc56b;
+  --cor-s: #45251b; --cor-t: #ffa182;
+  --grn-s: #143a2c; --grn-t: #6fddab;
+  --pur-s: #2e2858; --pur-t: #cdc0ff; --band: #070d13; --chip: #4b69ff;
   color-scheme: dark;
 }
 
@@ -664,4 +664,146 @@ mark { background: none; color: var(--blue-t); font-weight: 800; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== Chủ đề CS2: chiến dịch tiếng Anh ===== */
+body {
+  background-image: linear-gradient(180deg, rgb(75 105 255 / 0.06), transparent 340px), repeating-linear-gradient(90deg, rgb(16 32 44 / 0.03) 0 1px, transparent 1px 48px), repeating-linear-gradient(0deg, rgb(16 32 44 / 0.03) 0 1px, transparent 1px 48px);
+  background-attachment: fixed;
+}
+[data-theme='dark'] body {
+  background-image: linear-gradient(180deg, rgb(75 105 255 / 0.1), transparent 340px), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 48px), repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 48px);
+}
+h1, h2, h3 { letter-spacing: 0.005em; }
+.kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12.5px; font-weight: 700; color: var(--blue-t); }
+.band .kicker { color: var(--yel); }
+.card { border-radius: 16px; box-shadow: 0 2px 0 var(--line); }
+.btn { border-radius: 10px; letter-spacing: 0.02em; }
+.round { border-radius: 12px; }
+.stat, .chip { border-radius: 10px; }
+.pill { border-radius: 7px; }
+.unit, .unit summary { border-radius: 14px; }
+.lesson-list a, .dict-list a { border-radius: 14px; }
+.hero-text h2, .hero .ring b, .band h2, .about-hero h1, .word-vi, .huge-number { letter-spacing: 0.01em; }
+
+/* Logo + avatar CS2 */
+.logo-mark { flex: none; border-radius: 10px; box-shadow: 0 2px 0 rgb(0 0 0 / 0.2); }
+.logo-text { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 19px; }
+.logo-text > span { color: var(--blue-t); }
+.side .logo-text > span { color: var(--yel); }
+.round.account-default { padding: 0; overflow: hidden; border: 0; }
+.round.account-default .avatar { width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
+
+/* Linh vật Cam */
+.biscuit { border-radius: 14px; object-fit: contain; }
+
+/* Thanh điều hướng: luôn tối kiểu bảng điều khiển chiến thuật */
+.side { background: #0f1923; border-right: 0; }
+.side .logo { color: #fff; }
+.side .nav-main a, .side .nav-more a { color: #b9c8d6; border-radius: 10px; }
+.side .nav-main a:hover, .side .nav-more a:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
+.side .nav-main a[aria-current], .side .nav-more a[aria-current] { background: linear-gradient(90deg, #f0a232, #f7b54e); color: #201300; }
+.side .nav-main .count { background: #e2603c; color: #fff; }
+.side .side-level { background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.12); color: #fff; border-radius: 12px; }
+.side .side-level .muted { color: #c7d4e0; }
+.side .side-level .bar { background: rgb(255 255 255 / 0.16); }
+.side .side-install { background: rgb(240 162 50 / 0.18); color: #ffd08a; border-radius: 10px; }
+.side .side-install:hover { background: rgb(240 162 50 / 0.28); }
+
+/* Thẻ bài học (hero): nền cam khớp với phông của linh vật */
+.hero {
+  background: linear-gradient(135deg, #eb8d1c 0%, #e1800b 45%, #c96a0a 100%);
+  color: #fff;
+  border-radius: 22px;
+  box-shadow: 0 6px 0 #a8560a;
+}
+.hero-aa { color: #fff; opacity: 0.13; }
+.hero .ring.on-blue circle { stroke: rgb(255 255 255 / 0.32); }
+.hero .ring.on-blue .on { stroke: #fff; }
+.hero .btn-yellow { background: #16222e; color: #ffd08a; --edge: #060c12; }
+.hero .btn-ghost { border-color: rgb(255 255 255 / 0.8); color: #fff; }
+.hero-dog .biscuit, .hero .biscuit {
+  border-radius: 0;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 58%, transparent 100%);
+}
+
+/* Cấp độ học: phông ảnh bảng xếp hạng CS2 */
+.levels button {
+  position: relative;
+  overflow: hidden;
+  min-height: 122px;
+  color: #fff;
+  border: 1.5px solid rgb(255 255 255 / 0.16);
+  border-radius: 16px;
+  background: #16222e url('/img/ranks.jpg') center / cover no-repeat;
+  box-shadow: 0 3px 0 #0a1219;
+}
+.levels button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(9 17 26 / 0.92) 0%, rgb(9 17 26 / 0.74) 55%, rgb(9 17 26 / 0.38) 100%);
+}
+.levels button > * { position: relative; }
+.levels .level-name { color: var(--yel); font-size: 46px; text-shadow: 0 2px 0 rgb(0 0 0 / 0.35); }
+.levels .grow > span { color: #d3dde8; }
+.levels .bar { background: rgb(255 255 255 / 0.22); }
+.levels button[aria-pressed='true'] {
+  background: #16222e url('/img/ranks.jpg') center / cover no-repeat;
+  border-color: var(--yel);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--yel), 0 4px 0 #a8560a;
+}
+.levels button[aria-pressed='true']::before { background: linear-gradient(90deg, rgb(16 32 44 / 0.86), rgb(16 32 44 / 0.5)); }
+.levels button[aria-pressed='true'] .grow > span { color: #f2f6fa; }
+.levels button[aria-pressed='true'] .bar { background: rgb(255 255 255 / 0.28); }
+
+/* Dải màu đậm kiểu CS2 thay cho xanh dương cũ */
+.band { background: linear-gradient(135deg, #16222e 0%, #0f1923 60%, #223a52 100%); border-radius: 18px; border-left: 6px solid var(--yel); }
+.talk-hero { background: linear-gradient(135deg, #16222e 0%, #1d3347 55%, #2a4f74 100%); border-radius: 22px; }
+.about-talk { background: linear-gradient(135deg, #16222e 0%, #1d3347 55%, #2a4f74 100%); }
+.about-dog {
+  border-radius: 28px;
+  background: linear-gradient(135deg, #eb8d1c 0%, #e1800b 45%, #c96a0a 100%);
+  box-shadow: 0 6px 0 #a8560a;
+}
+.about-dog > .biscuit {
+  left: 6%;
+  top: 5%;
+  width: 88% !important;
+  height: auto !important;
+  border-radius: 0;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 46%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 46%, #000 60%, transparent 100%);
+}
+.about-hero em { color: #c96a0a; }
+
+/* Nghe chép chính tả */
+.dict-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.dict-list a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 0 2px 0 var(--line); }
+.dict-list a:hover { border-color: var(--strong); }
+.dict-list a.done { border-color: var(--grn); }
+.dict-list .grow > b { display: block; font: 700 20px/1.25 var(--display); letter-spacing: 0.01em; }
+.dict-list .muted { display: block; font-size: 14.5px; }
+.dict-list a.done .lesson-go { background: var(--grn); color: #fff; }
+.dict-level { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 12px; background: #16222e; color: var(--yel); font: 700 20px/1 var(--display); letter-spacing: 0.05em; }
+.dict-level.lv-a1 { background: linear-gradient(135deg, #1f9461, #146b45); color: #fff; }
+.dict-level.lv-a2 { background: linear-gradient(135deg, #0f8a9a, #0a6471); color: #fff; }
+.dict-level.lv-b1 { background: linear-gradient(135deg, #2f5bea, #1c3ba8); color: #fff; }
+.dict-level.lv-b2 { background: linear-gradient(135deg, #6c4bd8, #47309f); color: #fff; }
+.dict-level.lv-c1 { background: linear-gradient(135deg, #d9622b, #a83a17); color: #fff; }
+.dict-level.lv-c2 { background: linear-gradient(135deg, #16222e, #33475c); color: #f0a232; }
+.dict-best { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 6px; background: var(--grn-s); color: var(--grn-t); font-weight: 700; font-size: 13px; }
+.dict-player { padding: 18px; background: var(--soft); }
+.dict-player .row { gap: 12px; }
+.lines-done-card { width: 100%; max-width: 784px; margin: 0 auto; }
+.lines-done-card h2 { margin-bottom: 6px; }
+
+@media (max-width: 860px) {
+  .side { background: #0f1923; border-top: 0; }
+  .side .nav-main a, .side .nav-main a:hover, .side .nav-main a[aria-current] { color: #b9c8d6; background: none; }
+  .side .nav-main a[aria-current] { color: #ffd08a; }
+  .side [aria-current] > .nav-icon { background: rgb(240 162 50 / 0.22); }
+  .side .nav-main a[aria-current] .nav-icon svg { color: #ffd08a; }
 }

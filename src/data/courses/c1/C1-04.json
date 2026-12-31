@@ -1,0 +1,42 @@
+{
+  "id": "C1-04", "unit": "Khoa học & đạo đức", "title": "Đạo đức và xã hội", "titleEn": "Ethics and society",
+  "words": [
+    {"id":"c1-altruism","en":"altruism","ipa":"ˈæltruːɪzəm","pos":"danh từ","vi":"lòng vị tha","example":{"en":"Her work in the clinic is pure altruism: she is not paid for it.","vi":"Công việc của cô ở phòng khám hoàn toàn vì lòng vị tha: cô không được trả tiền."},"tip":"altruism không đếm được; trái nghĩa là selfishness; tính từ altruistic."},
+    {"id":"c1-ethical","en":"ethical","ipa":"ˈeθɪkəl","pos":"tính từ","vi":"có đạo đức, hợp đạo lý","example":{"en":"Testing new drugs on children raises difficult ethical questions.","vi":"Thử thuốc mới trên trẻ em đặt ra những câu hỏi đạo đức khó xử."},"tip":"ethical đúng chuẩn đạo đức; moral thiên về quy tắc đúng sai; danh từ ethics."},
+    {"id":"c1-hypocrisy","en":"hypocrisy","ipa":"hɪˈpɑːkrəsi","pos":"danh từ","vi":"sự đạo đức giả","example":{"en":"Critics accused the company of hypocrisy for praising green policies it did not follow.","vi":"Các nhà phê bình cáo buộc công ty đạo đức giả khi ca ngợi những chính sách xanh mà chính mình không thực hiện."},"tip":"hypocrisy không đếm được; người đạo đức giả là hypocrite; tính từ hypocritical."},
+    {"id":"c1-injustice","en":"injustice","ipa":"ˌɪnˈdʒʌstɪs","pos":"danh từ","vi":"sự bất công","example":{"en":"The film tells the true story of a man who fought against social injustice.","vi":"Bộ phim kể câu chuyện có thật về một người đấu tranh chống bất công xã hội."},"tip":"injustice có thể đếm được (an injustice) khi nói một sự việc cụ thể."},
+    {"id":"c1-persecute","en":"persecute","ipa":"ˈpɜːrsəkjuːt","pos":"động từ","vi":"ngược đãi, truy bức (vì lý tưởng, tôn giáo)","example":{"en":"The group was persecuted for its political beliefs.","vi":"Nhóm này bị truy bức vì niềm tin chính trị của họ."},"tip":"persecute (truy bức) khác prosecute (truy tố trước tòa); trọng âm ở âm tiết đầu."},
+    {"id":"c1-persecution","en":"persecution","ipa":"ˌpɜːrsəˈkjuːʃən","pos":"danh từ","vi":"sự truy bức, sự ngược đãi","example":{"en":"Many families fled the country after years of persecution.","vi":"Nhiều gia đình đã trốn khỏi đất nước sau những năm tháng bị truy bức."},"tip":"Trọng âm chuyển sang âm tiết thứ ba: per-se-CU-tion."},
+    {"id":"c1-convict","en":"convict","ipa":"ˈkɑːnvɪkt","pos":"danh từ","vi":"người bị kết án","example":{"en":"The convict spent twelve years in prison before new evidence appeared.","vi":"Người đàn ông bị kết án đã ở tù mười hai năm trước khi xuất hiện bằng chứng mới."},"tip":"Danh từ trọng âm ở đầu; động từ convict /kənˈvɪkt/ nghĩa là kết tội."},
+    {"id":"c1-conviction","en":"conviction","ipa":"kənˈvɪkʃən","pos":"danh từ","vi":"sự kết án; niềm tin vững chắc","example":{"en":"The appeal led to the reversal of his conviction.","vi":"Kháng cáo đã dẫn đến việc bản án kết tội của ông bị lật lại."},"tip":"conviction có hai nghĩa: sự kết án và niềm tin mạnh mẽ (speak with conviction)."},
+    {"id":"c1-insubordinate","en":"insubordinate","ipa":"ˌɪnsəˈbɔːrdəneɪt","pos":"tính từ","vi":"không phục tùng, bất phục tùng","example":{"en":"He was suspended for one week for being insubordinate to his supervisor.","vi":"Anh ấy bị đình chỉ một tuần vì bất phục tùng cấp trên."},"tip":"insubordinate to somebody; trọng âm ở âm tiết thứ ba: in-sub-OR-di-nate."},
+    {"id":"c1-graft","en":"graft","ipa":"ɡræft","pos":"danh từ","vi":"tệ tham nhũng, ăn hối lộ","example":{"en":"Building permits were approved only after years of graft and bribery.","vi":"Giấy phép xây dựng chỉ được duyệt sau nhiều năm tham nhũng và hối lộ."},"tip":"graft (tham nhũng) khác craft (nghề thủ công) và draft (bản nháp)."},
+    {"id":"c1-extortion","en":"extortion","ipa":"ekˈstɔːrʃən","pos":"danh từ","vi":"tội cưỡng đoạt, tống tiền","example":{"en":"The gang was charged with extortion after demanding money from local shopkeepers.","vi":"Băng nhóm bị buộc tội cưỡng đoạt sau khi đòi tiền các chủ cửa hàng địa phương."},"tip":"extortion không đếm được; động từ extort (money from somebody)."},
+    {"id":"c1-corrupt","en":"corrupt","ipa":"kərˈʌpt","pos":"tính từ","vi":"tham nhũng, đồi bại","example":{"en":"The voters wanted to remove corrupt officials from office.","vi":"Cử tri muốn loại bỏ các quan chức tham nhũng khỏi chức vụ."},"tip":"Trọng âm ở âm tiết thứ hai: co-RRUPT; danh từ corruption (tham nhũng, sự hư hỏng dữ liệu)."}
+  ],
+  "grammar": [
+    {"pattern":"must have + V3 · can't/couldn't have + V3 · might have + V3 (suy đoán trong quá khứ)","meaning":"Chắc hẳn đã… · Không thể nào đã… · Có lẽ đã…","explain":"Dùng để suy đoán về việc đã xảy ra trong quá khứ. Must have + V3 diễn tả điều gần như chắc chắn; can't have + V3 diễn tả điều không thể; might/may have + V3 là điều có thể nhưng chưa chắc.","note":"Should have + V3 đã gặp ở B1: lẽ ra nên, nhưng đã không làm.","examples":[{"en":"The convict must have known the victim, because he called her by name.","vi":"Người bị kết án chắc hẳn đã biết nạn nhân, vì anh ta gọi cô ấy bằng tên."},{"en":"She can't have taken the money without any help.","vi":"Cô ấy không thể nào lấy số tiền đó mà không có ai giúp."},{"en":"Some officials might have ignored the extortion for years.","vi":"Có lẽ một số quan chức đã làm ngơ trước nạn cưỡng đoạt suốt nhiều năm."}]}
+  ],
+  "writing": [
+    {"vi":"Các nhà phê bình cáo buộc công ty đạo đức giả khi ca ngợi những chính sách xanh mà chính mình không thực hiện.","en":"Critics accused the company of hypocrisy for praising green policies it did not follow."},
+    {"vi":"Nhóm này bị truy bức vì niềm tin chính trị của họ.","en":"The group was persecuted for its political beliefs."},
+    {"vi":"Kháng cáo đã dẫn đến việc bản án kết tội của ông bị lật lại.","en":"The appeal led to the reversal of his conviction."},
+    {"vi":"Người bị kết án chắc hẳn đã biết nạn nhân, vì anh ta gọi cô ấy bằng tên.","en":"The convict must have known the victim, because he called her by name."},
+    {"vi":"Cử tri muốn loại bỏ các quan chức tham nhũng khỏi chức vụ.","en":"The voters wanted to remove corrupt officials from office."}
+  ],
+  "reading": {
+    "title": "A journalist who would not stay silent", "titleVi": "Một nhà báo không chịu im lặng",
+    "lines": [
+      {"speaker":"Narrator","en":"For ten years, Mai wrote about graft in the local government, even though colleagues warned her to stop.","vi":"Trong mười năm, Mai viết về nạn tham nhũng trong chính quyền địa phương, dù đồng nghiệp cảnh báo cô hãy dừng lại."},
+      {"speaker":"Narrator","en":"According to her reports, officials had demanded money from builders in a form of extortion.","vi":"Theo các bài viết của cô, các quan chức đã đòi tiền từ các nhà thầu theo kiểu cưỡng đoạt."},
+      {"speaker":"Narrator","en":"Her critics called her work naive, but many readers saw it as an act of altruism and great ethical courage.","vi":"Những người chỉ trích gọi công việc của cô là ngây thơ, nhưng nhiều độc giả xem đó là một hành động vị tha và dũng cảm về mặt đạo đức."},
+      {"speaker":"Narrator","en":"Two officials were finally convicted, and the case exposed the hypocrisy of those who had praised the system.","vi":"Hai quan chức cuối cùng đã bị kết án, và vụ việc phơi bày sự đạo đức giả của những kẻ từng ca ngợi bộ máy đó."},
+      {"speaker":"Narrator","en":"Mai still receives threats, but she says speaking against injustice is not insubordinate: it is a duty.","vi":"Mai vẫn bị đe dọa, nhưng cô nói rằng lên tiếng chống bất công không phải là bất phục tùng: đó là bổn phận."},
+      {"speaker":"Narrator","en":"Her story reminds us that corruption survives only while good people stay quiet.","vi":"Câu chuyện của cô nhắc chúng ta rằng tham nhũng chỉ tồn tại khi những người tốt im lặng."}
+    ],
+    "questions": [
+      {"q":"What did the officials demand from builders?","options":["Money, in a form of extortion","Free building materials","Jobs for their relatives"],"answer":0},
+      {"q":"How does Mai describe speaking against injustice?","options":["A duty","An insubordinate act","A mistake"],"answer":0}
+    ]
+  }
+}

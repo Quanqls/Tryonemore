@@ -1,0 +1,42 @@
+{
+  "id": "B2-05", "unit": "Văn hóa & giao tiếp", "title": "Văn hóa và nghệ thuật", "titleEn": "Culture and the arts",
+  "words": [
+    {"id":"b2-heritage","en":"heritage","ipa":"ˈherətədʒ","pos":"danh từ","vi":"di sản","example":{"en":"Hoi An is an important part of Vietnam's cultural heritage.","vi":"Hội An là một phần quan trọng trong di sản văn hóa của Việt Nam."},"tip":"heritage không đếm được; trọng âm ở âm tiết đầu."},
+    {"id":"b2-masterpiece","en":"masterpiece","ipa":"ˈmæstərpiːs","pos":"danh từ","vi":"kiệt tác","example":{"en":"Many people consider this painting his greatest masterpiece.","vi":"Nhiều người coi bức tranh này là kiệt tác lớn nhất của ông."},"tip":"master + piece; trọng âm ở master."},
+    {"id":"b2-literature","en":"literature","ipa":"ˈlɪtərətʃər","pos":"danh từ","vi":"văn học","example":{"en":"She studied English literature at university.","vi":"Cô ấy học văn học Anh ở trường đại học."},"tip":"literature không đếm được; trọng âm ở âm tiết đầu."},
+    {"id":"b2-critic","en":"critic","ipa":"ˈkrɪtɪk","pos":"danh từ","vi":"nhà phê bình","example":{"en":"The film critic wrote a very positive review.","vi":"Nhà phê bình phim đã viết một bài đánh giá rất tích cực."},"tip":"critic là người phê bình; critical là tính từ (quan trọng, hay chỉ trích)."},
+    {"id":"b2-inspire","en":"inspire","ipa":"ɪnˈspaɪr","pos":"động từ","vi":"truyền cảm hứng","example":{"en":"Her story inspired many young girls to become engineers.","vi":"Câu chuyện của cô ấy đã truyền cảm hứng cho nhiều cô gái trẻ trở thành kỹ sư."},"tip":"inspire somebody to do something; danh từ là inspiration."},
+    {"id":"b2-sculpture","en":"sculpture","ipa":"ˈskʌlptʃər","pos":"danh từ","vi":"tác phẩm điêu khắc","example":{"en":"The museum has a famous sculpture made of white stone.","vi":"Bảo tàng có một tác phẩm điêu khắc nổi tiếng làm bằng đá trắng."},"tip":"chữ p trong sculpture không đọc: /ˈskʌlptʃər/."},
+    {"id":"b2-portrait","en":"portrait","ipa":"ˈpɔːrtrət","pos":"danh từ","vi":"bức chân dung","example":{"en":"A portrait of the writer hangs above the door.","vi":"Một bức chân dung của nhà văn treo phía trên cửa."},"tip":"portrait là tranh chân dung; portrait cũng là định dạng khung ảnh đứng."},
+    {"id":"b2-composer","en":"composer","ipa":"kəmˈpoʊzər","pos":"danh từ","vi":"nhà soạn nhạc","example":{"en":"Mozart is one of the most famous composers in history.","vi":"Mô-da là một trong những nhà soạn nhạc nổi tiếng nhất trong lịch sử."},"tip":"Trọng âm ở âm tiết thứ hai: com-PO-ser."},
+    {"id":"b2-orchestra","en":"orchestra","ipa":"ˈɔːrkəstrə","pos":"danh từ","vi":"dàn nhạc giao hưởng","example":{"en":"The orchestra played for two hours without a break.","vi":"Dàn nhạc đã chơi liền hai tiếng không nghỉ."},"tip":"chữ ch trong orchestra đọc /k/: /ˈɔːrkəstrə/."},
+    {"id":"b2-artistic","en":"artistic","ipa":"ɑːrˈtɪstɪk","pos":"tính từ","vi":"mang tính nghệ thuật","example":{"en":"The family moved to Paris to give their son an artistic education.","vi":"Gia đình chuyển đến Pa-ri để cho con trai một nền giáo dục nghệ thuật."},"tip":"Trọng âm ở âm tiết thứ hai: ar-TIS-tic."},
+    {"id":"b2-exhibition","en":"exhibition","ipa":"ˌeksəˈbɪʃən","pos":"danh từ","vi":"cuộc triển lãm","example":{"en":"The art exhibition opens at the museum this Saturday.","vi":"Cuộc triển lãm nghệ thuật sẽ khai mạc tại bảo tàng vào thứ Bảy này."},"tip":"trọng âm ở âm tiết thứ ba: ex-hi-BI-tion; động từ exhibit."},
+    {"id":"b2-gallery","en":"gallery","ipa":"ˈɡæləri","pos":"danh từ","vi":"phòng trưng bày tranh, phòng tranh","example":{"en":"We spent the afternoon looking at paintings in a small gallery.","vi":"Chúng tôi dành cả buổi chiều ngắm tranh trong một phòng tranh nhỏ."},"tip":"gallery có hai chữ l; số nhiều galleries."}
+  ],
+  "grammar": [
+    {"pattern":"It + is/was + thành phần nhấn mạnh + that/who + mệnh đề (câu chẻ)","meaning":"Chính là… (nhấn mạnh một phần của câu)","explain":"Câu chẻ tách một phần của câu ra sau it is/was để nhấn mạnh thông tin đó. Dùng who khi phần nhấn mạnh là người, that với mọi trường hợp.","note":"Không dùng what trong mẫu this one; it was the composer who..., không thể 'it was the composer what...'.","examples":[{"en":"It was the composer who inspired me to learn the piano.","vi":"Chính nhà soạn nhạc đó là người truyền cảm hứng cho tôi học đàn pi-a-nô."},{"en":"It is this portrait that tourists come to see.","vi":"Chính bức chân dung này là thứ du khách đến để xem."},{"en":"It was in 1995 that the gallery first opened its doors.","vi":"Chính vào năm một nghìn chín trăm chín mươi lăm, phòng tranh lần đầu mở cửa."}]}
+  ],
+  "writing": [
+    {"vi":"Hội An là một phần quan trọng trong di sản văn hóa của Việt Nam.","en":"Hoi An is an important part of Vietnam's cultural heritage."},
+    {"vi":"Nhiều người coi bức tranh này là kiệt tác lớn nhất của ông.","en":"Many people consider this painting his greatest masterpiece."},
+    {"vi":"Nhà phê bình phim đã viết một bài đánh giá rất tích cực.","en":"The film critic wrote a very positive review."},
+    {"vi":"Câu chuyện của cô ấy đã truyền cảm hứng cho nhiều cô gái trẻ trở thành kỹ sư.","en":"Her story inspired many young girls to become engineers."},
+    {"vi":"Cuộc triển lãm nghệ thuật sẽ khai mạc tại bảo tàng vào thứ Bảy này.","en":"The art exhibition opens at the museum this Saturday."}
+  ],
+  "reading": {
+    "title": "A night at the opera house", "titleVi": "Một đêm ở nhà hát",
+    "lines": [
+      {"speaker":"Visitor","en":"What brings you to Hanoi this week?","vi":"Điều gì đưa ông đến Hà Nội tuần này?"},
+      {"speaker":"Mr Brown","en":"I came for the exhibition of modern Vietnamese art at the national gallery.","vi":"Tôi đến để xem cuộc triển lãm nghệ thuật Việt Nam hiện đại ở phòng trưng bày quốc gia."},
+      {"speaker":"Visitor","en":"Is there anything you would recommend in particular?","vi":"Ông có đặc biệt giới thiệu tác phẩm nào không?"},
+      {"speaker":"Mr Brown","en":"Yes, a sculpture that looks like a wave. It is the work that inspired my own research on culture and heritage.","vi":"Có, một tác phẩm điêu khắc trông như con sóng. Chính tác phẩm đó đã truyền cảm hứng cho nghiên cứu của tôi về văn hóa và di sản."},
+      {"speaker":"Visitor","en":"What did the critic say about it?","vi":"Nhà phê bình nói gì về tác phẩm ấy?"},
+      {"speaker":"Mr Brown","en":"He called it a masterpiece, but said the portrait next to it was the more artistic piece. Whatever he thinks, the orchestra that played at the opening was wonderful, too.","vi":"Ông ấy gọi đó là kiệt tác, nhưng nói bức chân dung bên cạnh mới mang tính nghệ thuật hơn. Dù ông ấy nghĩ sao, dàn nhạc chơi trong buổi khai mạc cũng rất tuyệt."}
+    ],
+    "questions": [
+      {"q":"What is the sculpture compared to?","options":["A wave","A mountain","A face"],"answer":0},
+      {"q":"What did the critic say about the portrait?","options":["It was the more artistic piece","It was a copy of another painting","It should be sold"],"answer":0}
+    ]
+  }
+}

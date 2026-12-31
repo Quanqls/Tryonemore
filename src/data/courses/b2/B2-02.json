@@ -1,0 +1,42 @@
+{
+  "id": "B2-02", "unit": "Môi trường & xã hội", "title": "Khí hậu và môi trường", "titleEn": "Climate and environment",
+  "words": [
+    {"id":"b2-carbon","en":"carbon","ipa":"ˈkɑːrbən","pos":"danh từ","vi":"các-bon","example":{"en":"Cars and factories release a lot of carbon into the air.","vi":"Xe hơi và nhà máy thải ra rất nhiều các-bon vào không khí."},"tip":"Trọng âm ở âm tiết đầu; âm cuối yếu, đọc gần như /bən/."},
+    {"id":"b2-drought","en":"drought","ipa":"draʊt","pos":"danh từ","vi":"đợt hạn hán","example":{"en":"The long drought destroyed most of the rice crop.","vi":"Đợt hạn hán kéo dài đã phá hủy phần lớn vụ lúa."},"tip":"Đọc /draʊt/ như chữ out; gh không đọc."},
+    {"id":"b2-conservation","en":"conservation","ipa":"ˌkɑːnsərˈveɪʃən","pos":"danh từ","vi":"sự bảo tồn","example":{"en":"The group works on the conservation of rare sea turtles.","vi":"Nhóm này làm công tác bảo tồn rùa biển quý hiếm."},"tip":"conservation là bảo tồn thiên nhiên; conservation of something."},
+    {"id":"b2-ecosystem","en":"ecosystem","ipa":"ˈiːkoʊsɪstəm","pos":"danh từ","vi":"hệ sinh thái","example":{"en":"Coral reefs are a fragile ecosystem.","vi":"Rạn san hô là một hệ sinh thái mong manh."},"tip":"Trọng âm ở âm tiết đầu: E-co-sys-tem."},
+    {"id":"b2-crisis","en":"crisis","ipa":"ˈkraɪsəs","pos":"danh từ","vi":"cuộc khủng hoảng","example":{"en":"The city is facing a water crisis after months without rain.","vi":"Thành phố đang đối mặt với cuộc khủng hoảng nước sau nhiều tháng không mưa."},"tip":"Số nhiều là crises /ˈkraɪsiːz/, không phải crisises."},
+    {"id":"b2-disaster","en":"disaster","ipa":"dɪˈzæstər","pos":"danh từ","vi":"thảm họa, tai họa","example":{"en":"The flood was the worst natural disaster in the region for fifty years.","vi":"Trận lũ là thảm họa thiên nhiên tồi tệ nhất trong năm mươi năm qua ở vùng này."},"tip":"natural disaster; trọng âm ở âm tiết thứ hai: di-SAS-ter."},
+    {"id":"b2-deforestation","en":"deforestation","ipa":"dɪˌfɔːrɪˈsteɪʃən","pos":"danh từ","vi":"nạn phá rừng","example":{"en":"Deforestation is one of the main causes of climate change.","vi":"Nạn phá rừng là một trong những nguyên nhân chính gây biến đổi khí hậu."},"tip":"de- + forest + -ation; trọng âm ở âm tiết cuối."},
+    {"id":"b2-soil","en":"soil","ipa":"sɔɪl","pos":"danh từ","vi":"đất trồng","example":{"en":"Too much chemical fertilizer can damage the soil.","vi":"Quá nhiều phân bón hóa học có thể làm hỏng đất trồng."},"tip":"soil là đất trồng, đất màu; earth là đất nói chung."},
+    {"id":"b2-crop","en":"crop","ipa":"krɑːp","pos":"danh từ","vi":"vụ mùa, cây trồng","example":{"en":"Rice is the main crop in the Mekong Delta.","vi":"Lúa là cây trồng chính ở đồng bằng sông Cửu Long."},"tip":"a crop; số nhiều crops. o đọc /ɑː/."},
+    {"id":"b2-ozone","en":"ozone","ipa":"ˈoʊzoʊn","pos":"danh từ","vi":"ô-dôn (tầng ô-dôn)","example":{"en":"The ozone layer protects the earth from harmful rays.","vi":"Tầng ô-dôn bảo vệ trái đất khỏi các tia có hại."},"tip":"Đọc /ˈoʊzoʊn/, cả hai chữ o đều đọc /oʊ/."},
+    {"id":"b2-resource","en":"resource","ipa":"ˈriːsɔːrs","pos":"danh từ","vi":"tài nguyên","example":{"en":"Clean water is a resource that we must not waste.","vi":"Nước sạch là tài nguyên mà chúng ta không được lãng phí."},"tip":"natural resources (tài nguyên thiên nhiên); trọng âm ở âm tiết đầu."},
+    {"id":"b2-greenhouse","en":"greenhouse","ipa":"ˈɡriːnhaʊs","pos":"danh từ","vi":"nhà kính","example":{"en":"Burning oil produces greenhouse gases that warm the planet.","vi":"Đốt dầu tạo ra khí nhà kính làm trái đất nóng lên."},"tip":"greenhouse gases / the greenhouse effect: cụm từ hay gặp."}
+  ],
+  "grammar": [
+    {"pattern":"although / even though + mệnh đề · despite / in spite of + danh từ hoặc V-ing","meaning":"Mặc dù…","explain":"Although và even though đi với một mệnh đề đầy đủ (có chủ ngữ và động từ). Despite và in spite of đi với danh từ hoặc động từ thêm -ing. Không trộn despite với mệnh đề.","note":"Even though mạnh hơn although; few people say 'despite of' — không có of sau despite.","examples":[{"en":"Although the drought was long, the farmers saved most of the crop.","vi":"Mặc dù hạn hán kéo dài, nông dân vẫn cứu được phần lớn vụ mùa."},{"en":"Despite the high cost, the city continued its conservation programme.","vi":"Mặc dù chi phí cao, thành phố vẫn tiếp tục chương trình bảo tồn."},{"en":"In spite of living near the forest, they have never seen a wild tiger.","vi":"Dù sống gần rừng, họ chưa bao giờ thấy hổ hoang."}]}
+  ],
+  "writing": [
+    {"vi":"Đợt hạn hán kéo dài đã phá hủy phần lớn vụ lúa.","en":"The long drought destroyed most of the rice crop."},
+    {"vi":"Nạn phá rừng là một trong những nguyên nhân chính gây biến đổi khí hậu.","en":"Deforestation is one of the main causes of climate change."},
+    {"vi":"Tầng ô-dôn bảo vệ trái đất khỏi các tia có hại.","en":"The ozone layer protects the earth from harmful rays."},
+    {"vi":"Mặc dù hạn hán kéo dài, nông dân vẫn cứu được phần lớn vụ mùa.","en":"Although the drought was long, the farmers saved most of the crop."},
+    {"vi":"Thành phố đang đối mặt với cuộc khủng hoảng nước sau nhiều tháng không mưa.","en":"The city is facing a water crisis after months without rain."}
+  ],
+  "reading": {
+    "title": "The river that came back", "titleVi": "Dòng sông trở lại",
+    "lines": [
+      {"speaker":"Narrator","en":"Twenty years ago, the river near our town was almost dead.","vi":"Hai mươi năm trước, dòng sông gần thị trấn của chúng tôi gần như đã chết."},
+      {"speaker":"Narrator","en":"Deforestation on the hills had washed the soil into the water, and a long drought made things worse.","vi":"Nạn phá rừng trên đồi đã cuốn đất trồng xuống nước, và một đợt hạn hán kéo dài khiến mọi thứ tồi tệ hơn."},
+      {"speaker":"Narrator","en":"Although the town had very little money, a group of farmers started a conservation project.","vi":"Mặc dù thị trấn có rất ít tiền, một nhóm nông dân vẫn bắt đầu dự án bảo tồn."},
+      {"speaker":"Narrator","en":"They planted trees on the hills, reduced the chemicals used on their crops and taught children about the ecosystem.","vi":"Họ trồng cây trên đồi, giảm hóa chất dùng cho cây trồng và dạy trẻ em về hệ sinh thái."},
+      {"speaker":"Narrator","en":"Ten years later, the river is clean again and fish have returned.","vi":"Mười năm sau, dòng sông lại sạch và cá đã quay về."},
+      {"speaker":"Narrator","en":"The project showed that even a small community can help the planet.","vi":"Dự án đã cho thấy ngay cả một cộng đồng nhỏ cũng có thể giúp ích cho hành tinh."}
+    ],
+    "questions": [
+      {"q":"What made the river worse at first?","options":["Too much rain and a new road","Deforestation and a long drought","Fish from another river"],"answer":1},
+      {"q":"What did the farmers do?","options":["They moved to another town","They planted trees, reduced chemicals and taught children","They built a factory next to the river"],"answer":1}
+    ]
+  }
+}

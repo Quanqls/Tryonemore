@@ -1,0 +1,42 @@
+{
+  "id": "C2-01", "unit": "Ngôn từ & quyền lực", "title": "Sắc thái và biểu đạt tinh tế", "titleEn": "Nuance and fine expression",
+  "words": [
+    {"id":"c2-euphemism","en":"euphemism","ipa":"ˈjuːfəmɪzəm","pos":"danh từ","vi":"cách nói giảm nói tránh","example":{"en":"He was 'let go' is a euphemism for being fired.","vi":"'Được cho nghỉ' là cách nói giảm nói tránh của việc bị sa thải."},"tip":"a euphemism for something; trọng âm ở âm tiết đầu."},
+    {"id":"c2-innuendo","en":"innuendo","ipa":"ˌɪnjuːˈendoʊ","pos":"danh từ","vi":"lời ám chỉ, lời nói bóng gió (có ý xấu)","example":{"en":"She ignored the innuendo about her qualifications and answered the question calmly.","vi":"Cô phớt lờ lời ám chỉ về bằng cấp của mình và trả lời câu hỏi một cách bình thản."},"tip":"innuendo là lời ám chỉ có hàm ý chê bai; trọng âm ở âm tiết thứ ba."},
+    {"id":"c2-idiosyncrasy","en":"idiosyncrasy","ipa":"ˌɪdioʊˈsɪŋkrəsi","pos":"danh từ","vi":"nét riêng lạ thường, tính khí đặc biệt","example":{"en":"Wearing two different socks is one of his harmless idiosyncrasies.","vi":"Đi hai chiếc tất khác nhau là một trong những nét riêng lạ thường nhưng vô hại của anh ấy."},"tip":"an idiosyncrasy of somebody; tính từ idiosyncratic."},
+    {"id":"c2-magnanimous","en":"magnanimous","ipa":"mæɡˈnænəməs","pos":"tính từ","vi":"quảng đại, cao thượng (tha thứ, rộng lượng)","example":{"en":"The champion was magnanimous in victory and praised his opponent.","vi":"Nhà vô địch đã rất cao thượng khi chiến thắng và khen ngợi đối thủ."},"tip":"magnanimous in victory/defeat; trọng âm ở âm tiết thứ hai: mag-NA-ni-mous."},
+    {"id":"c2-magnanimity","en":"magnanimity","ipa":"ˌmæɡnəˈnɪməti","pos":"danh từ","vi":"lòng quảng đại, sự cao thượng","example":{"en":"Her magnanimity towards the man who had betrayed her surprised everyone.","vi":"Lòng quảng đại của cô đối với người đàn ông đã phản bội mình khiến mọi người kinh ngạc."},"tip":"Danh từ của magnanimous; không đếm được; trọng âm ở âm tiết thứ tư."},
+    {"id":"c2-inexorable","en":"inexorable","ipa":"ɪnˈeksərəbəl","pos":"tính từ","vi":"không thể ngăn cản, không thể lay chuyển","example":{"en":"The inexorable rise of the sea is forcing villages to move inland.","vi":"Mực nước biển dâng không thể ngăn cản đang buộc các ngôi làng phải dời vào đất liền."},"tip":"Trọng âm ở âm tiết thứ hai: in-EX-o-ra-ble; danh từ inexorability."},
+    {"id":"c2-ephemeral","en":"ephemeral","ipa":"ɪˈfemərəl","pos":"tính từ","vi":"phù du, chóng tàn","example":{"en":"Fame on social media is often ephemeral, lasting a few days at most.","vi":"Danh tiếng trên mạng xã hội thường là phù du, nổi lên nhiều lắm vài ngày."},"tip":"Trọng âm ở âm tiết thứ hai: e-PHEM-er-al; gần nghĩa với fleeting, transient."},
+    {"id":"c2-nascent","en":"nascent","ipa":"ˈneɪsənt","pos":"tính từ","vi":"mới chớm nở, đang phôi thai","example":{"en":"The country's nascent film industry is attracting young directors.","vi":"Ngành điện ảnh mới chớm nở của đất nước đang thu hút các đạo diễn trẻ."},"tip":"Trọng âm ở âm tiết đầu: NA-scent; hay dùng với industry, movement, idea."},
+    {"id":"c2-proliferation","en":"proliferation","ipa":"prəˌlɪfərˈeɪʃən","pos":"danh từ","vi":"sự nhân lên nhanh chóng, sự bùng nổ (số lượng)","example":{"en":"The proliferation of cheap smartphones has changed how children learn.","vi":"Sự bùng nổ của điện thoại thông minh giá rẻ đã thay đổi cách trẻ em học."},"tip":"proliferation of something; động từ proliferate; trọng âm ở âm tiết thứ tư."},
+    {"id":"c2-autonomous","en":"autonomous","ipa":"ɔːˈtɑːnəməs","pos":"tính từ","vi":"tự trị, tự chủ","example":{"en":"The region became autonomous after a long political struggle.","vi":"Vùng này trở thành khu tự trị sau một cuộc đấu tranh chính trị lâu dài."},"tip":"Trọng âm ở âm tiết thứ hai: au-TON-o-mous; danh từ autonomy."},
+    {"id":"c2-commensurate","en":"commensurate","ipa":"kəˈmensərət","pos":"tính từ","vi":"tương xứng, tương ứng","example":{"en":"The pay should be commensurate with the level of responsibility.","vi":"Mức lương phải tương xứng với mức độ trách nhiệm."},"tip":"commensurate with something; trọng âm ở âm tiết thứ hai: com-MEN-su-rate."},
+    {"id":"c2-ostensible","en":"ostensible","ipa":"ɑːˈstensəbəl","pos":"tính từ","vi":"bề ngoài, được cho là (nhưng không thật)","example":{"en":"The ostensible reason for the meeting was to discuss the budget.","vi":"Lý do bề ngoài của cuộc họp là để thảo luận về ngân sách."},"tip":"ostensible reason/purpose; trạng từ ostensibly = bề ngoài thì."}
+  ],
+  "grammar": [
+    {"pattern":"Đảo ngữ câu điều kiện: Were it not for + N · Had it not been for + N · Should + S + V","meaning":"Nếu không có… / Nếu không vì… / Nếu… thì","explain":"Câu điều kiện có thể bỏ if bằng cách đảo trợ động từ lên đầu câu. Were it not for + danh từ diễn tả điều kiện không có thật ở hiện tại; Had it not been for + danh từ nói về quá khứ; Should + chủ ngữ + động từ dùng cho điều kiện có thể xảy ra.","note":"Với were: Were I you… (Nếu tôi là bạn). Không dùng 'If it were not for' và 'Were it not for' lẫn nhau.","examples":[{"en":"Were it not for her magnanimity, the quarrel would never have ended.","vi":"Nếu không có lòng quảng đại của cô ấy, cuộc cãi vã sẽ không bao giờ kết thúc."},{"en":"Had it not been for the ostensible calm of the market, investors would have panicked.","vi":"Nếu không nhờ vẻ bình lặng bề ngoài của thị trường, các nhà đầu tư đã hoảng loạn."},{"en":"Should the nascent company survive its first year, it will attract major sponsors.","vi":"Nếu công ty mới chớm nở này trụ được năm đầu tiên, nó sẽ thu hút các nhà tài trợ lớn."}]}
+  ],
+  "writing": [
+    {"vi":"'Được cho nghỉ' là cách nói giảm nói tránh của việc bị sa thải.","en":"'Let go' is a euphemism for being fired."},
+    {"vi":"Nhà vô địch đã rất cao thượng khi chiến thắng và khen ngợi đối thủ.","en":"The champion was magnanimous in victory and praised his opponent."},
+    {"vi":"Mực nước biển dâng không thể ngăn cản đang buộc các ngôi làng phải dời vào đất liền.","en":"The inexorable rise of the sea is forcing villages to move inland."},
+    {"vi":"Danh tiếng trên mạng xã hội thường là phù du, nổi lên nhiều lắm vài ngày.","en":"Fame on social media is often ephemeral, lasting a few days at most."},
+    {"vi":"Mức lương phải tương xứng với mức độ trách nhiệm.","en":"The pay should be commensurate with the level of responsibility."}
+  ],
+  "reading": {
+    "title": "The rise and fall of a slogan", "titleVi": "Sự thăng trầm của một khẩu hiệu",
+    "lines": [
+      {"speaker":"Narrator","en":"The minister's ostensible purpose was to announce a new subsidy for small farms.","vi":"Mục đích bề ngoài của vị bộ trưởng là công bố một khoản trợ cấp mới cho các nông trại nhỏ."},
+      {"speaker":"Narrator","en":"But the speech was full of innuendo about his rival, and the press noticed at once.","vi":"Nhưng bài phát biểu đầy những lời ám chỉ về đối thủ của ông, và báo chí nhận ra ngay lập tức."},
+      {"speaker":"Narrator","en":"The proliferation of comments on social media was inexorable: within a day, everyone had an opinion.","vi":"Sự bùng nổ bình luận trên mạng xã hội là không thể ngăn cản: trong vòng một ngày, ai cũng có ý kiến."},
+      {"speaker":"Narrator","en":"One idiosyncrasy of the minister's style is to call every crisis a 'challenge', a euphemism that no longer fools anyone.","vi":"Một nét riêng lạ thường trong phong cách của bộ trưởng là gọi mọi khủng hoảng là 'thử thách', một cách nói giảm nói tránh không còn lừa được ai."},
+      {"speaker":"Narrator","en":"The scandal was ephemeral, but the rise of his young opponent was not.","vi":"Vụ bê bối chỉ là phù du, nhưng sự trỗi dậy của đối thủ trẻ tuổi thì không."},
+      {"speaker":"Narrator","en":"Some saw the minister's silence afterwards as magnanimity; others saw it as fear.","vi":"Có người xem sự im lặng của bộ trưởng sau đó là lòng quảng đại; kẻ khác lại thấy đó là sự sợ hãi."}
+    ],
+    "questions": [
+      {"q":"What does the narrator say the minister's euphemism no longer does?","options":["Fools anyone","Impress the press","Win him votes"],"answer":0},
+      {"q":"How did people interpret the minister's silence differently?","options":["Some as magnanimity and others as fear","Some as an apology and others as anger","Some as a strategy and others as a joke"],"answer":0}
+    ]
+  }
+}

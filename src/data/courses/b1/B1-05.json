@@ -1,0 +1,42 @@
+{
+  "id": "B1-05", "unit": "Con người & trải nghiệm", "title": "Du lịch và trải nghiệm", "titleEn": "Travel and experiences",
+  "words": [
+    {"id":"b1-destination","en":"destination","ipa":"ˌdestəˈneɪʃən","pos":"danh từ","vi":"điểm đến","example":{"en":"Da Lat is a popular destination for young travellers.","vi":"Đà Lạt là điểm đến được nhiều bạn trẻ ưa thích."},"tip":"Trọng âm ở âm tiết cuối: des-ti-NA-tion."},
+    {"id":"b1-transport","en":"transport","ipa":"trænˈspɔːrt","pos":"danh từ","vi":"giao thông, phương tiện vận chuyển","example":{"en":"Public transport in this city is cheap and fast.","vi":"Giao thông công cộng ở thành phố này rẻ và nhanh."},"tip":"transport không đếm được trong tiếng Anh: public transport is..."},
+    {"id":"b1-souvenir","en":"souvenir","ipa":"ˌsuːvəˈnɪr","pos":"danh từ","vi":"đồ lưu niệm","example":{"en":"I bought a small wooden boat as a souvenir for my father.","vi":"Tôi mua một chiếc thuyền gỗ nhỏ làm quà lưu niệm cho bố."},"tip":"souvenir from a place; trọng âm ở âm tiết cuối."},
+    {"id":"b1-accommodation","en":"accommodation","ipa":"əˌkɑːməˈdeɪʃən","pos":"danh từ","vi":"chỗ ở","example":{"en":"The hotel was clean, but accommodation in the old town is expensive.","vi":"Khách sạn sạch sẽ, nhưng chỗ ở trong khu phố cổ thì đắt."},"tip":"accommodation không đếm được; hai chữ c, hai chữ m."},
+    {"id":"b1-airline","en":"airline","ipa":"ˈerlaɪn","pos":"danh từ","vi":"hãng hàng không","example":{"en":"Which airline did you fly with to Hanoi?","vi":"Bạn đã đi chuyến bay của hãng hàng không nào đến Hà Nội?"},"tip":"airline là hãng bay; airport là sân bay."},
+    {"id":"b1-baggage","en":"baggage","ipa":"ˈbæɡədʒ","pos":"danh từ","vi":"hành lý","example":{"en":"Our baggage was lost at the airport for two days.","vi":"Hành lý của chúng tôi bị thất lạc ở sân bay hai ngày."},"tip":"baggage không đếm được: some baggage, không nói a baggage."},
+    {"id":"b1-arrival","en":"arrival","ipa":"ərˈaɪvəl","pos":"danh từ","vi":"sự đến nơi","example":{"en":"Please wait for me at the arrivals hall.","vi":"Hãy đợi tôi ở sảnh đến."},"tip":"Trọng âm ở âm tiết thứ hai: ar-RI-val; động từ là arrive."},
+    {"id":"b1-resort","en":"resort","ipa":"rɪˈzɔːrt","pos":"danh từ","vi":"khu nghỉ dưỡng","example":{"en":"They spent a week at a seaside resort in Nha Trang.","vi":"Họ đã ở một tuần tại khu nghỉ dưỡng ven biển ở Nha Trang."},"tip":"resort còn là động từ: resort to something (phải viện đến cách gì đó)."},
+    {"id":"b1-itinerary","en":"itinerary","ipa":"aɪˈtɪnəreri","pos":"danh từ","vi":"lịch trình chuyến đi","example":{"en":"Our itinerary includes three days in Hue and two days in Hoi An.","vi":"Lịch trình của chúng tôi gồm ba ngày ở Huế và hai ngày ở Hội An."},"tip":"Nhiều âm tiết, đọc chậm: /aɪˈtɪnəreri/."},
+    {"id":"b1-visa","en":"visa","ipa":"ˈviːzə","pos":"danh từ","vi":"thị thực, visa","example":{"en":"Do Vietnamese citizens need a visa to visit Japan?","vi":"Người Việt Nam có cần thị thực để thăm Nhật Bản không?"},"tip":"Nhấn âm đầu, chữ s đọc /z/: /ˈviːzə/."},
+    {"id":"b1-passport","en":"passport","ipa":"ˈpæspɔːrt","pos":"danh từ","vi":"hộ chiếu","example":{"en":"You must show your passport before you get on the plane.","vi":"Bạn phải xuất trình hộ chiếu trước khi lên máy bay."},"tip":"Trọng âm ở pass: /ˈpæspɔːrt/."},
+    {"id":"b1-luggage","en":"luggage","ipa":"ˈlʌɡədʒ","pos":"danh từ","vi":"hành lý (hành trang)","example":{"en":"How much luggage are you taking with you?","vi":"Bạn mang theo bao nhiêu hành lý?"},"tip":"Đồng nghĩa baggage, cũng không đếm được; chữ u đọc /ʌ/."}
+  ],
+  "grammar": [
+    {"pattern":"used to + động từ nguyên mẫu","meaning":"Trước đây từng… (giờ không còn nữa)","explain":"Dùng used to để nói một thói quen hoặc tình trạng trong quá khứ mà giờ không còn. Phủ định là did not use to, câu hỏi là Did you use to...? — không có d trong use.","note":"Phân biệt be used to + V-ing (quen với) và used to + V (trước đây từng).","examples":[{"en":"I used to travel with my parents every summer.","vi":"Trước đây mùa hè nào tôi cũng đi du lịch cùng bố mẹ."},{"en":"Did you use to stay at a resort when you were a child?","vi":"Hồi nhỏ bạn có hay ở khu nghỉ dưỡng không?"},{"en":"She did not use to bring much luggage on trips.","vi":"Trước đây cô ấy không hay mang nhiều hành lý khi đi chơi."}]}
+  ],
+  "writing": [
+    {"vi":"Đà Lạt là điểm đến được nhiều bạn trẻ ưa thích.","en":"Da Lat is a popular destination for young travellers.","accept":["Da Lat is a popular destination for many young travellers."]},
+    {"vi":"Tôi mua một chiếc thuyền gỗ nhỏ làm quà lưu niệm cho bố.","en":"I bought a small wooden boat as a souvenir for my father."},
+    {"vi":"Hành lý của chúng tôi bị thất lạc ở sân bay hai ngày.","en":"Our baggage was lost at the airport for two days."},
+    {"vi":"Trước đây mùa hè nào tôi cũng đi du lịch cùng bố mẹ.","en":"I used to travel with my parents every summer."},
+    {"vi":"Lịch trình của chúng tôi gồm ba ngày ở Huế và hai ngày ở Hội An.","en":"Our itinerary includes three days in Hue and two days in Hoi An."}
+  ],
+  "reading": {
+    "title": "A trip to remember", "titleVi": "Một chuyến đi đáng nhớ",
+    "lines": [
+      {"speaker":"Huy","en":"Last month I took a trip to Da Nang with two colleagues from work.","vi":"Tháng trước tôi có một chuyến đi Đà Nẵng cùng hai đồng nghiệp ở chỗ làm."},
+      {"speaker":"Huy","en":"We flew with a small airline and the tickets were very cheap.","vi":"Chúng tôi bay bằng một hãng hàng không nhỏ và vé rất rẻ."},
+      {"speaker":"Huy","en":"The resort was right next to the beach, so we did not need any transport during the day.","vi":"Khu nghỉ dưỡng nằm ngay cạnh bãi biển, nên ban ngày chúng tôi không cần phương tiện giao thông nào."},
+      {"speaker":"Huy","en":"Our itinerary included one day in Hoi An, a destination my friends had never seen before.","vi":"Lịch trình của chúng tôi có một ngày ở Hội An, một điểm đến mà bạn tôi chưa từng thấy bao giờ."},
+      {"speaker":"Huy","en":"I bought some souvenirs, but my luggage was too heavy to carry, so I sent one box home by post.","vi":"Tôi mua vài món đồ lưu niệm, nhưng hành lý nặng quá không mang nổi, nên tôi gửi một hộp về nhà bằng đường bưu điện."},
+      {"speaker":"Huy","en":"Next time I will plan a longer holiday and visit more places.","vi":"Lần sau tôi sẽ lên kế hoạch cho một kỳ nghỉ dài hơn và thăm nhiều nơi hơn."}
+    ],
+    "questions": [
+      {"q":"Who did Huy go to Da Nang with?","options":["His parents","Two colleagues from work","His two brothers"],"answer":1},
+      {"q":"Why did Huy send one box home by post?","options":["Because his luggage was too heavy to carry","Because he forgot it at the resort","Because the airline did not allow it on the plane"],"answer":0}
+    ]
+  }
+}

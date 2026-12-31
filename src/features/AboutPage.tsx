@@ -46,14 +46,14 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
           <div>
             <Pill tone="green">Miễn phí, không cần đăng ký</Pill>
             <h1>Thêm một từ nữa, <em>mỗi ngày</em></h1>
-            <p className="muted">Tiếng Anh {LEVELS.map((v) => v.level).join(', ')} cho người Việt. Học bằng hình, nghe giọng Mỹ, tập nói trong tình huống thật. Biscuit nhắc bạn ôn đúng lúc sắp quên.</p>
+            <p className="muted">Tiếng Anh {LEVELS.map((v) => v.level).join(', ')} cho người Việt. Học bằng hình, nghe giọng Mỹ, tập nói trong tình huống thật. Cam nhắc bạn ôn đúng lúc sắp quên.</p>
             <div className="row">
               <LinkButton big href={cta.href}>{cta.label} <ArrowRight size={18} aria-hidden /></LinkButton>
               <LinkButton big variant="outline" href="#/lessons">Xem lộ trình</LinkButton>
             </div>
           </div>
           <div className="about-dog">
-            <Biscuit size={320} label="Biscuit, chú corgi quàng khăn xanh, đang vẫy chào" />
+            <Biscuit size={320} label="Cam, chiến binh nhí áo cam, đang vẫy chào" />
             <div className="about-card"><WordPicture word={SAMPLE} eager /><b lang="en">{SAMPLE.en}</b><span className="ipa">/{SAMPLE.ipa}/ · {SAMPLE.vi}</span></div>
             <span className="about-streak"><Flame size={20} aria-hidden /> Học đều mỗi ngày</span>
           </div>
@@ -67,7 +67,7 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
           <div>
             <div>
               <h2>Học để nói được</h2>
-              <p>{SCENES.length} tình huống thật: gọi đồ uống, hỏi đường, khám bệnh, phỏng vấn… Biscuit đóng vai người đối diện, bạn bấm mic trả lời, sai từ nào tô đúng từ đó.</p>
+              <p>{SCENES.length} tình huống thật: gọi đồ uống, hỏi đường, khám bệnh, phỏng vấn… Cam đóng vai người đối diện, bạn bấm mic trả lời, sai từ nào tô đúng từ đó.</p>
               <LinkButton variant="yellow" big href="#/talk"><Mic size={20} aria-hidden /> Thử nói ngay</LinkButton>
             </div>
             <ul className="chat" aria-hidden="true">
@@ -85,7 +85,7 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
         <section className="about-end">
           <Biscuit mood="happy" size={150} />
           <h2>Sẵn sàng chưa?</h2>
-          <LinkButton big href={cta.href}>{isNew ? 'Bắt đầu với Biscuit' : cta.label} <ArrowRight size={18} aria-hidden /></LinkButton>
+          <LinkButton big href={cta.href}>{isNew ? 'Bắt đầu với Cam' : cta.label} <ArrowRight size={18} aria-hidden /></LinkButton>
           <InstallButton />
         </section>
       </main>

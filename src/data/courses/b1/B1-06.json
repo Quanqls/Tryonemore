@@ -1,0 +1,42 @@
+{
+  "id": "B1-06", "unit": "Con người & trải nghiệm", "title": "Tính cách và cảm xúc", "titleEn": "Personality and feelings",
+  "words": [
+    {"id":"b1-generous","en":"generous","ipa":"ˈdʒenərəs","pos":"tính từ","vi":"hào phóng, rộng lượng","example":{"en":"My grandfather is generous with his time and money.","vi":"Ông tôi rất hào phóng về thời gian và tiền bạc."},"tip":"generous with something, to somebody; trọng âm ở âm tiết đầu."},
+    {"id":"b1-jealous","en":"jealous","ipa":"ˈdʒeləs","pos":"tính từ","vi":"ghen tị, đố kỵ","example":{"en":"He was jealous of his friend's new car.","vi":"Anh ấy ghen tị với chiếc xe mới của bạn."},"tip":"jealous of somebody/something; đừng nhầm với envious (nhẹ hơn)."},
+    {"id":"b1-proud","en":"proud","ipa":"praʊd","pos":"tính từ","vi":"tự hào","example":{"en":"My parents were proud of my results at school.","vi":"Bố mẹ rất tự hào về kết quả học tập của tôi."},"tip":"proud of somebody/something; danh từ là pride."},
+    {"id":"b1-embarrassed","en":"embarrassed","ipa":"ɪmˈberəst","pos":"tính từ","vi":"xấu hổ, ngượng ngùng","example":{"en":"I felt embarrassed when I forgot my colleague's name.","vi":"Tôi thấy ngượng khi quên mất tên đồng nghiệp."},"tip":"embarrassed about/by something; đừng nhầm với embarrassed (bối rối) và ashamed (có lỗi)."},
+    {"id":"b1-curious","en":"curious","ipa":"ˈkjʊriəs","pos":"tính từ","vi":"tò mò, hiếu kỳ","example":{"en":"Children are curious about how the world works.","vi":"Trẻ em tò mò về cách thế giới vận hành."},"tip":"curious about something; trọng âm ở âm tiết đầu."},
+    {"id":"b1-reliable","en":"reliable","ipa":"rɪˈlaɪəbəl","pos":"tính từ","vi":"đáng tin cậy","example":{"en":"Her friends say she is honest and reliable.","vi":"Bạn bè nói cô ấy trung thực và đáng tin cậy."},"tip":"reliable là tin được vào người/vật; reliable information."},
+    {"id":"b1-aggressive","en":"aggressive","ipa":"əˈɡresɪv","pos":"tính từ","vi":"hung hăng, hay gây hấn","example":{"en":"The dog became aggressive when strangers came near the house.","vi":"Con chó trở nên hung hăng khi người lạ đến gần nhà."},"tip":"Trọng âm ở âm tiết thứ hai: a-GGRESS-ive."},
+    {"id":"b1-awkward","en":"awkward","ipa":"ˈɑːkwərd","pos":"tính từ","vi":"ngượng ngùng, khó xử","example":{"en":"There was an awkward silence after his question.","vi":"Có một sự im lặng khó xử sau câu hỏi của anh ấy."},"tip":"w câm: /ˈɑːkwərd/; awkward situation/person."},
+    {"id":"b1-ashamed","en":"ashamed","ipa":"əˈʃeɪmd","pos":"tính từ","vi":"xấu hổ vì lỗi của mình","example":{"en":"He was ashamed of lying to his mother.","vi":"Anh ấy xấu hổ vì đã nói dối mẹ."},"tip":"ashamed of something/doing something; khác embarrassed (chỉ ngượng)."},
+    {"id":"b1-bold","en":"bold","ipa":"boʊld","pos":"tính từ","vi":"táo bạo, dám nghĩ dám làm","example":{"en":"It was a bold decision to change her career at thirty.","vi":"Đó là một quyết định táo bạo khi cô ấy đổi nghề ở tuổi ba mươi."},"tip":"bold dùng cho quyết định, ý tưởng; cũng nghĩa là chữ in đậm."},
+    {"id":"b1-aware","en":"aware","ipa":"əˈwer","pos":"tính từ","vi":"nhận thức được, biết","example":{"en":"Are you aware of the new rules for visitors?","vi":"Bạn có biết về quy định mới dành cho khách tham quan không?"},"tip":"be aware of something / that + mệnh đề."},
+    {"id":"b1-affection","en":"affection","ipa":"əˈfekʃən","pos":"danh từ","vi":"tình cảm yêu mến","example":{"en":"The young teacher quickly won the affection of her students.","vi":"Cô giáo trẻ nhanh chóng chiếm được tình cảm của học sinh."},"tip":"affection for somebody; tính từ là affectionate (trìu mến)."}
+  ],
+  "grammar": [
+    {"pattern":"So sánh nhất và cấu trúc It is + tính từ + of somebody + to do","meaning":"… nhất; thật là (tính cách) của ai khi làm gì","explain":"So sánh nhất dùng the + tính từ ngắn thêm -est hoặc most + tính từ dài. Cấu trúc It is + tính từ chỉ tính cách + of + người + to do dùng để nhận xét ai đó.","note":"Tính từ tận cùng bằng -y đổi thành -iest: reliable → the most reliable (từ dài), awkward → the most awkward.","examples":[{"en":"It was very generous of her to share her notes with the class.","vi":"Cô ấy thật hào phóng khi chia sẻ vở ghi với cả lớp."},{"en":"He is the most reliable colleague in our team.","vi":"Anh ấy là đồng nghiệp đáng tin cậy nhất trong nhóm của chúng tôi."},{"en":"It was bold of them to ask the manager for a meeting.","vi":"Thật táo bạo khi họ đề nghị quản lý một buổi họp."}]}
+  ],
+  "writing": [
+    {"vi":"Ông tôi rất hào phóng về thời gian và tiền bạc.","en":"My grandfather is generous with his time and money."},
+    {"vi":"Bố mẹ rất tự hào về kết quả học tập của tôi.","en":"My parents were proud of my results at school."},
+    {"vi":"Tôi thấy ngượng khi quên mất tên đồng nghiệp.","en":"I felt embarrassed when I forgot my colleague's name."},
+    {"vi":"Anh ấy xấu hổ vì đã nói dối mẹ.","en":"He was ashamed of lying to his mother."},
+    {"vi":"Cô giáo trẻ nhanh chóng chiếm được tình cảm của học sinh.","en":"The young teacher quickly won the affection of her students."}
+  ],
+  "reading": {
+    "title": "My new teammate", "titleVi": "Người đồng đội mới của tôi",
+    "lines": [
+      {"speaker":"Trang","en":"How is your new colleague doing on the team?","vi":"Đồng nghiệp mới của bạn làm việc trong nhóm thế nào rồi?"},
+      {"speaker":"Anh","en":"Very well. He is reliable and never late for a meeting.","vi":"Rất tốt. Anh ấy đáng tin cậy và không bao giờ đến họp muộn."},
+      {"speaker":"Trang","en":"Anyone can be late once. Is he going to be part of the new project?","vi":"Ai cũng có thể muộn một lần. Anh ấy có tham gia dự án mới không?"},
+      {"speaker":"Anh","en":"Yes. He asked a lot of questions about it. I think he is curious about every detail.","vi":"Có. Anh ấy hỏi rất nhiều về dự án. Tôi nghĩ anh ấy tò mò về mọi chi tiết."},
+      {"speaker":"Anh","en":"At first there was an awkward moment when he forgot our names, and he felt embarrassed.","vi":"Lúc đầu có một khoảnh khắc khó xử khi anh ấy quên tên chúng tôi, và anh ấy thấy ngượng."},
+      {"speaker":"Trang","en":"Give him a week. I am sure the whole team will feel affection for him.","vi":"Cho anh ấy một tuần đi. Tôi chắc cả nhóm sẽ quý mến anh ấy thôi."}
+    ],
+    "questions": [
+      {"q":"What did the new colleague do at first that was awkward?","options":["He was late for a meeting","He forgot the team's names","He asked to leave the project"],"answer":1},
+      {"q":"How does Anh describe his new colleague?","options":["Reliable and curious","Jealous and aggressive","Embarrassed and shy"],"answer":0}
+    ]
+  }
+}

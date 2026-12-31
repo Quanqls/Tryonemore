@@ -69,7 +69,7 @@ export const ReviewPage: React.FC = () => {
         <Biscuit mood={due.length ? 'think' : 'sleep'} size={150} />
         <div className="grow">
           <h2>{due.length ? `${due.length} từ` : 'Chưa cần ôn'}</h2>
-          <p>{due.length ? `đến hạn hôm nay${due.length > BATCH ? `, mỗi lượt ${BATCH} từ` : `, khoảng ${Math.ceil(due.length / 4)} phút`}` : waits.length ? 'Biscuit đang ngủ. Từ bạn đã học sẽ quay lại đây khi sắp quên.' : 'Học bài đầu tiên, hôm sau từ sẽ quay lại đây.'}</p>
+          <p>{due.length ? `đến hạn hôm nay${due.length > BATCH ? `, mỗi lượt ${BATCH} từ` : `, khoảng ${Math.ceil(due.length / 4)} phút`}` : waits.length ? 'Cam đang nghỉ. Từ bạn đã học sẽ quay lại đây khi sắp quên.' : 'Học bài đầu tiên, hôm sau từ sẽ quay lại đây.'}</p>
         </div>
         {due.length ? <Button big onClick={start}><Play size={18} aria-hidden /> Bắt đầu ôn</Button> : <LinkButton big href="#/lessons">Học bài mới</LinkButton>}
       </section>

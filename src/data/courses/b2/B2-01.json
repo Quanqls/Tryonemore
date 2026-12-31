@@ -1,0 +1,42 @@
+{
+  "id": "B2-01", "unit": "Kinh tế & khoa học", "title": "Kinh doanh và tài chính", "titleEn": "Business and finance",
+  "words": [
+    {"id":"b2-profit","en":"profit","ipa":"ˈprɑːfət","pos":"danh từ","vi":"lợi nhuận","example":{"en":"The company made a profit of two million dollars last year.","vi":"Công ty đã kiếm được hai triệu đô la lợi nhuận năm ngoái."},"tip":"make a profit (kiếm lãi); trái nghĩa là a loss."},
+    {"id":"b2-investment","en":"investment","ipa":"ˌɪnˈvestmənt","pos":"danh từ","vi":"sự đầu tư, khoản đầu tư","example":{"en":"Buying new machines was a big investment for the family shop.","vi":"Mua máy móc mới là một khoản đầu tư lớn đối với cửa hàng gia đình."},"tip":"make an investment in something; động từ là invest (in)."},
+    {"id":"b2-revenue","en":"revenue","ipa":"ˈrevənuː","pos":"danh từ","vi":"doanh thu","example":{"en":"The company's revenue grew by ten percent this quarter.","vi":"Doanh thu của công ty tăng mười phần trăm trong quý này."},"tip":"revenue là tiền thu vào trước khi trừ chi phí; profit là lãi còn lại."},
+    {"id":"b2-supply","en":"supply","ipa":"səˈplaɪ","pos":"danh từ","vi":"nguồn cung, sự cung cấp","example":{"en":"The supply of fresh fish falls in the winter.","vi":"Nguồn cung cá tươi giảm vào mùa đông."},"tip":"supply of something; cụm supply and demand (cung và cầu)."},
+    {"id":"b2-employee","en":"employee","ipa":"emˈplɔɪi","pos":"danh từ","vi":"nhân viên","example":{"en":"The company has more than three thousand employees.","vi":"Công ty có hơn ba nghìn nhân viên."},"tip":"employee là người được thuê; employer là người thuê (chủ)."},
+    {"id":"b2-employer","en":"employer","ipa":"emˈplɔɪər","pos":"danh từ","vi":"người sử dụng lao động, chủ","example":{"en":"My employer pays for my train ticket to work.","vi":"Chủ của tôi trả tiền vé tàu đi làm."},"tip":"Trọng âm ở âm tiết thứ hai: em-PLOY-er."},
+    {"id":"b2-commute","en":"commute","ipa":"kəˈmjuːt","pos":"động từ","vi":"đi lại hằng ngày (giữa nhà và chỗ làm)","example":{"en":"She commutes to Hanoi by train every morning.","vi":"Sáng nào cô ấy cũng đi tàu đến Hà Nội làm việc."},"tip":"commute to a place, không cần on/by nếu không muốn: commute by bus."},
+    {"id":"b2-recruit","en":"recruit","ipa":"rəˈkruːt","pos":"động từ","vi":"tuyển dụng","example":{"en":"The hospital is recruiting five new nurses.","vi":"Bệnh viện đang tuyển năm y tá mới."},"tip":"recruit somebody for/as something; danh từ là recruitment."},
+    {"id":"b2-resign","en":"resign","ipa":"rɪˈzaɪn","pos":"động từ","vi":"từ chức","example":{"en":"He resigned from his job to start his own business.","vi":"Anh ấy từ chức để bắt đầu công việc kinh doanh riêng."},"tip":"resign from a job; chữ g không đọc: /rɪˈzaɪn/."},
+    {"id":"b2-redundant","en":"redundant","ipa":"rɪˈdʌndənt","pos":"tính từ","vi":"bị sa thải vì dư thừa nhân sự","example":{"en":"Hundreds of workers were made redundant when the factory closed.","vi":"Hàng trăm công nhân bị sa thải vì dư thừa khi nhà máy đóng cửa."},"tip":"be made redundant là cụm cố định: bị cho thôi việc vì công ty cắt giảm."},
+    {"id":"b2-qualification","en":"qualification","ipa":"ˌkwɑːləfəˈkeɪʃən","pos":"danh từ","vi":"bằng cấp, chứng chỉ chuyên môn","example":{"en":"You need a teaching qualification to work at this school.","vi":"Bạn cần có chứng chỉ sư phạm để làm việc ở trường này."},"tip":"Trọng âm ở âm tiết cuối; động từ là qualify."},
+    {"id":"b2-inflation","en":"inflation","ipa":"ˌɪnˈfleɪʃən","pos":"danh từ","vi":"lạm phát","example":{"en":"High inflation makes everything more expensive.","vi":"Lạm phát cao khiến mọi thứ đắt đỏ hơn."},"tip":"inflation không đếm được; trọng âm ở âm tiết thứ hai."}
+  ],
+  "grammar": [
+    {"pattern":"have / has been + V3 · will be + V3 (câu bị động)","meaning":"Đã / sẽ được…","explain":"Câu bị động dùng khi muốn nhấn vào việc được làm hơn là người làm. Hiện tại hoàn thành bị động có dạng has/have been + quá khứ phân từ; tương lai đơn bị động là will be + quá khứ phân từ.","note":"Tác nhân đứng sau by chỉ thêm khi thật cần thiết.","examples":[{"en":"Three new employees have been recruited for the sales team.","vi":"Ba nhân viên mới đã được tuyển vào nhóm bán hàng."},{"en":"The new rules will be announced next week.","vi":"Các quy định mới sẽ được thông báo vào tuần tới."},{"en":"The factory was closed because of high costs.","vi":"Nhà máy đã bị đóng cửa vì chi phí cao."}]}
+  ],
+  "writing": [
+    {"vi":"Công ty đã kiếm được hai triệu đô la lợi nhuận năm ngoái.","en":"The company made a profit of two million dollars last year."},
+    {"vi":"Anh ấy từ chức để bắt đầu công việc kinh doanh riêng.","en":"He resigned from his job to start his own business."},
+    {"vi":"Hàng trăm công nhân bị sa thải vì dư thừa khi nhà máy đóng cửa.","en":"Hundreds of workers were made redundant when the factory closed."},
+    {"vi":"Ba nhân viên mới đã được tuyển vào nhóm bán hàng.","en":"Three new employees have been recruited for the sales team."},
+    {"vi":"Lạm phát cao khiến mọi thứ đắt đỏ hơn.","en":"High inflation makes everything more expensive."}
+  ],
+  "reading": {
+    "title": "A new job at the bank", "titleVi": "Công việc mới ở ngân hàng",
+    "lines": [
+      {"speaker":"Hai","en":"Did you hear that Linh has resigned from the bank?","vi":"Bạn có nghe tin Linh đã từ chức ở ngân hàng không?"},
+      {"speaker":"Mai","en":"Really? I thought she was happy. She had a good salary and only a short commute.","vi":"Thật sao? Tôi cứ tưởng cô ấy hài lòng. Lương tốt mà đi lại ngắn."},
+      {"speaker":"Hai","en":"She was, but she said the bank has been making less profit and some staff were made redundant.","vi":"Đúng thế, nhưng cô ấy nói ngân hàng kiếm lãi ít hơn và một số nhân viên bị cho thôi việc vì dư thừa."},
+      {"speaker":"Mai","en":"So she left before that could happen to her.","vi":"Vậy là cô ấy ra đi trước khi điều đó xảy ra với mình."},
+      {"speaker":"Hai","en":"Yes. A new company is recruiting staff for its sales team, and she has the right qualification.","vi":"Ừ. Một công ty mới đang tuyển nhân viên cho nhóm bán hàng, và cô ấy có đúng chứng chỉ cần thiết."},
+      {"speaker":"Mai","en":"Good for her. With high inflation, a new job with more revenue for the company may also mean a better salary.","vi":"Tốt cho cô ấy. Với lạm phát cao như hiện nay, một công việc mới tạo thêm doanh thu cho công ty có thể cũng đồng nghĩa với mức lương tốt hơn."}
+    ],
+    "questions": [
+      {"q":"Why did Linh leave the bank?","options":["She lost her qualification","The bank was making less profit and cutting staff","She did not like her colleagues"],"answer":1},
+      {"q":"What is Linh applying to do?","options":["Work in a new company's sales team","Open her own bank","Teach at a school"],"answer":0}
+    ]
+  }
+}

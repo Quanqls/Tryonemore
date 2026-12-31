@@ -1,0 +1,42 @@
+{
+  "id": "C1-01", "unit": "Lập luận & kinh tế", "title": "Tư duy và lập luận", "titleEn": "Thinking and argument",
+  "words": [
+    {"id":"c1-plausible","en":"plausible","ipa":"ˈplɔːzəbəl","pos":"tính từ","vi":"có vẻ hợp lý, đáng tin","example":{"en":"Her explanation for the delay sounded plausible.","vi":"Lời giải thích của cô ấy về sự chậm trễ nghe có vẻ hợp lý."},"tip":"plausible là có vẻ hợp lý; possible chỉ nói có thể xảy ra."},
+    {"id":"c1-speculate","en":"speculate","ipa":"ˈspekjəleɪt","pos":"động từ","vi":"suy đoán, đồn đoán","example":{"en":"Journalists speculated about the reasons behind the sudden resignation.","vi":"Các nhà báo suy đoán về những lý do đằng sau sự từ chức đột ngột."},"tip":"speculate about/on something hoặc speculate that + mệnh đề."},
+    {"id":"c1-premise","en":"premise","ipa":"ˈpremɪs","pos":"danh từ","vi":"tiền đề","example":{"en":"The whole argument rests on the premise that people act rationally.","vi":"Toàn bộ lập luận dựa trên tiền đề rằng con người hành động một cách lý trí."},"tip":"Đọc /ˈpremɪs/, âm cuối /s/; số nhiều premises còn nghĩa là khu nhà."},
+    {"id":"c1-irony","en":"irony","ipa":"ˈaɪrəni","pos":"danh từ","vi":"sự trớ trêu, sự mỉa mai","example":{"en":"The irony is that the fire station itself burned down.","vi":"Điều trớ trêu là chính trạm cứu hỏa lại bị cháy."},"tip":"irony tinh tế hơn sarcasm; tính từ là ironic /aɪˈrɑːnɪk/."},
+    {"id":"c1-assertion","en":"assertion","ipa":"əˈsɜːrʃən","pos":"danh từ","vi":"lời khẳng định (mạnh mẽ)","example":{"en":"The report makes the bold assertion that the problem no longer exists.","vi":"Báo cáo đưa ra một lời khẳng định táo bạo rằng vấn đề không còn tồn tại nữa."},"tip":"assertion không cần bằng chứng; claim cũng vậy nhưng thường sắc thái tranh cãi hơn."},
+    {"id":"c1-allegation","en":"allegation","ipa":"ˌæləˈɡeɪʃən","pos":"danh từ","vi":"cáo buộc (chưa được chứng minh)","example":{"en":"The company denied every allegation of bribery.","vi":"Công ty phủ nhận mọi cáo buộc về hối lộ."},"tip":"allegation là cáo buộc chưa có chứng cứ; động từ allege, tính từ alleged /əˈledʒd/."},
+    {"id":"c1-candid","en":"candid","ipa":"ˈkændəd","pos":"tính từ","vi":"thẳng thắn, không kiêng nể","example":{"en":"To be candid, I think the plan needs a complete rewrite.","vi":"Nói thẳng thắn thì tôi nghĩ kế hoạch cần được viết lại hoàn toàn."},"tip":"candid about something; to be candid là cụm mở đầu thân mật."},
+    {"id":"c1-credibility","en":"credibility","ipa":"ˌkredəˈbɪlɪti","pos":"danh từ","vi":"độ tin cậy, uy tín","example":{"en":"He lost credibility after his statistics were shown to be wrong.","vi":"Ông ấy mất uy tín sau khi các số liệu thống kê của mình bị chứng minh là sai."},"tip":"credibility không đếm được; tính từ credible (đáng tin), khác credulous (cả tin)."},
+    {"id":"c1-conceivable","en":"conceivable","ipa":"kənˈsiːvəbəl","pos":"tính từ","vi":"có thể tưởng tượng được, có thể hình dung được","example":{"en":"It is conceivable that the new method will replace the old one within a decade.","vi":"Có thể hình dung được rằng phương pháp mới sẽ thay thế phương pháp cũ trong vòng một thập kỷ."},"tip":"it is conceivable that + mệnh đề; động từ conceive (tưởng tượng)."},
+    {"id":"c1-scrutiny","en":"scrutiny","ipa":"ˈskruːtəni","pos":"danh từ","vi":"sự soi xét kỹ lưỡng","example":{"en":"The new law came under close scrutiny from experts.","vi":"Đạo luật mới bị các chuyên gia soi xét kỹ lưỡng."},"tip":"come under scrutiny / be subject to scrutiny; trọng âm ở âm tiết đầu."},
+    {"id":"c1-inherent","en":"inherent","ipa":"ɪnˈhɪrənt","pos":"tính từ","vi":"vốn có, cố hữu","example":{"en":"There are risks inherent in any large investment.","vi":"Có những rủi ro vốn có trong bất kỳ khoản đầu tư lớn nào."},"tip":"inherent in something; trọng âm ở âm tiết thứ hai: in-HER-ent."},
+    {"id":"c1-formulate","en":"formulate","ipa":"ˈfɔːrmjəleɪt","pos":"động từ","vi":"hình thành (ý tưởng, kế hoạch), diễn đạt rõ ràng","example":{"en":"The team spent weeks formulating a clear answer to the criticism.","vi":"Nhóm mất nhiều tuần để hình thành một câu trả lời rõ ràng trước những lời chỉ trích."},"tip":"formulate a policy/plan/response; trọng âm ở âm tiết đầu."}
+  ],
+  "grammar": [
+    {"pattern":"Đảo ngữ: Not only + trợ động từ + S … but … also · Never / Rarely / No sooner … + trợ động từ + S","meaning":"Không những… mà còn…; Chưa bao giờ…; Vừa mới… thì…","explain":"Khi câu mở đầu bằng trạng từ phủ định như not only, never, rarely, seldom, no sooner, trợ động từ được đưa lên trước chủ ngữ như trong câu hỏi.","note":"No sooner + had + S + V3 + than + S + V2. Đừng nói 'no sooner ... when'.","examples":[{"en":"Not only did she question the premise, but she also exposed the weak evidence behind it.","vi":"Cô ấy không những chất vấn tiền đề mà còn vạch ra bằng chứng yếu ớt đằng sau nó."},{"en":"Never have I heard such a plausible excuse.","vi":"Chưa bao giờ tôi nghe một lời bào chữa nào có vẻ hợp lý đến thế."},{"en":"No sooner had the report appeared than critics began to question its credibility.","vi":"Báo cáo vừa mới xuất hiện thì các nhà phê bình đã bắt đầu chất vấn độ tin cậy của nó."}]}
+  ],
+  "writing": [
+    {"vi":"Toàn bộ lập luận dựa trên tiền đề rằng con người hành động một cách lý trí.","en":"The whole argument rests on the premise that people act rationally."},
+    {"vi":"Điều trớ trêu là chính trạm cứu hỏa lại bị cháy.","en":"The irony is that the fire station itself burned down."},
+    {"vi":"Đạo luật mới bị các chuyên gia soi xét kỹ lưỡng.","en":"The new law came under close scrutiny from experts."},
+    {"vi":"Có những rủi ro vốn có trong bất kỳ khoản đầu tư lớn nào.","en":"There are risks inherent in any large investment."},
+    {"vi":"Cô ấy không những chất vấn tiền đề mà còn vạch ra bằng chứng yếu ớt đằng sau nó.","en":"Not only did she question the premise, but she also exposed the weak evidence behind it."}
+  ],
+  "reading": {
+    "title": "The opinion piece", "titleVi": "Bài bình luận",
+    "lines": [
+      {"speaker":"Narrator","en":"The article opens with an assertion: the city's new traffic policy has failed.","vi":"Bài báo mở đầu bằng một khẳng định: chính sách giao thông mới của thành phố đã thất bại."},
+      {"speaker":"Narrator","en":"The author is candid about his own bias, which gives his argument a certain credibility.","vi":"Tác giả thẳng thắn về thành kiến của chính mình, điều đó mang lại cho lập luận của ông một độ tin cậy nhất định."},
+      {"speaker":"Narrator","en":"Yet the central premise on which the piece depends is never examined.","vi":"Thế nhưng tiền đề trung tâm mà bài viết dựa vào lại chưa bao giờ được xem xét."},
+      {"speaker":"Narrator","en":"He worries about corruption, but his allegations are based on speculation rather than documents.","vi":"Ông lo ngại về tham nhũng, nhưng những cáo buộc của ông dựa trên suy đoán chứ không phải tài liệu."},
+      {"speaker":"Narrator","en":"It is conceivable that some risks inherent in the plan were underestimated.","vi":"Có thể hình dung được rằng một số rủi ro vốn có trong kế hoạch đã bị đánh giá thấp."},
+      {"speaker":"Narrator","en":"Even so, a serious argument needs more than irony: it needs numbers that can stand up to scrutiny.","vi":"Dẫu vậy, một lập luận nghiêm túc cần nhiều hơn sự mỉa mai: nó cần những con số có thể trụ được trước sự soi xét."}
+    ],
+    "questions": [
+      {"q":"What does the author of the article do about his own bias?","options":["He is candid about it","He hides it completely","He denies having any bias"],"answer":0},
+      {"q":"Why does the narrator criticise the article's allegations?","options":["They are based on speculation rather than documents","They are too long","They come from the wrong city"],"answer":0}
+    ]
+  }
+}

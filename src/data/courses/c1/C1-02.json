@@ -1,0 +1,42 @@
+{
+  "id": "C1-02", "unit": "Lập luận & kinh tế", "title": "Kinh tế và thương mại", "titleEn": "Economy and commerce",
+  "words": [
+    {"id":"c1-comprise","en":"comprise","ipa":"kəmˈpraɪz","pos":"động từ","vi":"bao gồm, gồm có","example":{"en":"The group comprises twelve companies in six countries.","vi":"Tập đoàn bao gồm mười hai công ty ở sáu quốc gia."},"tip":"comprise đi thẳng với tân ngữ, không cần of: comprises three parts."},
+    {"id":"c1-constraint","en":"constraint","ipa":"kənˈstreɪnt","pos":"danh từ","vi":"sự hạn chế, giới hạn","example":{"en":"The project had to be finished within very tight time constraints.","vi":"Dự án phải hoàn thành trong những giới hạn thời gian rất chặt chẽ."},"tip":"a constraint on something; trọng âm ở âm tiết thứ hai."},
+    {"id":"c1-consultancy","en":"consultancy","ipa":"kənˈsʌltənsi","pos":"danh từ","vi":"công ty tư vấn","example":{"en":"She runs a small consultancy that advises local businesses.","vi":"Cô ấy điều hành một công ty tư vấn nhỏ chuyên cố vấn cho doanh nghiệp địa phương."},"tip":"consultancy là công ty hoặc dịch vụ tư vấn; consultant là người tư vấn."},
+    {"id":"c1-contractor","en":"contractor","ipa":"ˈkɑːntræktər","pos":"danh từ","vi":"nhà thầu","example":{"en":"The contractor agreed to repair the bridge before the end of the year.","vi":"Nhà thầu đồng ý sửa cây cầu trước cuối năm."},"tip":"Trọng âm ở âm tiết đầu; âm æ trong træk."},
+    {"id":"c1-demographic","en":"demographic","ipa":"ˌdeməˈɡræfɪk","pos":"tính từ","vi":"thuộc về nhân khẩu học","example":{"en":"Demographic changes are affecting the way companies sell their products.","vi":"Những thay đổi về nhân khẩu học đang ảnh hưởng đến cách các công ty bán sản phẩm."},"tip":"Trọng âm ở âm tiết thứ ba: de-mo-GRAPH-ic; danh từ demographics."},
+    {"id":"c1-endorsement","en":"endorsement","ipa":"enˈdɔːrsmənt","pos":"danh từ","vi":"sự chứng thực, sự ủng hộ công khai","example":{"en":"The famous player's endorsement helped the small brand grow quickly.","vi":"Sự ủng hộ công khai của cầu thủ nổi tiếng giúp thương hiệu nhỏ phát triển nhanh chóng."},"tip":"động từ là endorse (tán thành, ủng hộ công khai)."},
+    {"id":"c1-exploit","en":"exploit","ipa":"ˈeksplɔɪt","pos":"động từ","vi":"khai thác, lợi dụng","example":{"en":"Some companies exploit cheap labour in poorer countries.","vi":"Một số công ty lợi dụng lao động rẻ ở các nước nghèo hơn."},"tip":"Trọng âm ở âm tiết đầu khi là động từ; exploitation là sự bóc lột, khai thác."},
+    {"id":"c1-tycoon","en":"tycoon","ipa":"taɪˈkuːn","pos":"danh từ","vi":"ông trùm kinh doanh","example":{"en":"The newspaper tycoon owned more than fifty titles.","vi":"Ông trùm báo chí sở hữu hơn năm mươi tờ báo."},"tip":"Trọng âm ở âm tiết thứ hai: ty-COON; thường nói media/property tycoon."},
+    {"id":"c1-sponsorship","en":"sponsorship","ipa":"ˈspɑːnsərʃɪp","pos":"danh từ","vi":"sự tài trợ","example":{"en":"The event now depends heavily on sponsorship from large banks.","vi":"Sự kiện này giờ phụ thuộc rất nhiều vào tài trợ từ các ngân hàng lớn."},"tip":"sponsorship không đếm được; động từ là sponsor (tài trợ)."},
+    {"id":"c1-invoice","en":"invoice","ipa":"ˈɪnvɔɪs","pos":"danh từ","vi":"hóa đơn (bán hàng)","example":{"en":"Please pay the invoice within thirty days of the delivery date.","vi":"Vui lòng thanh toán hóa đơn trong vòng ba mươi ngày kể từ ngày giao hàng."},"tip":"invoice gửi từ người bán cho khách; receipt là biên nhận sau khi trả tiền."},
+    {"id":"c1-jurisdiction","en":"jurisdiction","ipa":"ˌdʒʊrəsˈdɪkʃən","pos":"danh từ","vi":"thẩm quyền (pháp lý)","example":{"en":"The case falls outside the jurisdiction of the local court.","vi":"Vụ việc nằm ngoài thẩm quyền của tòa án địa phương."},"tip":"Trọng âm ở âm tiết thứ ba: ju-ris-DIC-tion."},
+    {"id":"c1-bribery","en":"bribery","ipa":"ˈbraɪbəri","pos":"danh từ","vi":"tội hối lộ","example":{"en":"Two officials were arrested for bribery and fraud.","vi":"Hai quan chức đã bị bắt vì tội hối lộ và lừa đảo."},"tip":"bribery không đếm được; động từ là bribe (đưa hối lộ), danh từ a bribe (khoản hối lộ)."}
+  ],
+  "grammar": [
+    {"pattern":"Câu điều kiện loại 3: If + had + V3, would have + V3 · Hỗn hợp: If + had + V3, would + V","meaning":"Nếu… thì đã… (không có thật trong quá khứ)","explain":"Điều kiện loại 3 nói về quá khứ không có thật: điều kiện đã không xảy ra và kết quả cũng đã không xảy ra. Câu điều kiện hỗn hợp dùng khi điều kiện ở quá khứ nhưng kết quả còn kéo đến hiện tại.","note":"Có thể đảo ngữ: Had she known… (bỏ if). Không dùng would trong mệnh đề if.","examples":[{"en":"If the company had audited its accounts, it would have noticed the bribery earlier.","vi":"Nếu công ty đã kiểm toán sổ sách, nó đã phát hiện ra vụ hối lộ sớm hơn."},{"en":"If the tycoon had not delayed the investment, the group would be in a stronger position today.","vi":"Nếu ông trùm không trì hoãn khoản đầu tư, hôm nay tập đoàn sẽ ở vị thế vững mạnh hơn."},{"en":"Had they read the invoice carefully, they would not have paid twice.","vi":"Nếu họ đã đọc hóa đơn kỹ càng, họ đã không trả tiền hai lần."}]}
+  ],
+  "writing": [
+    {"vi":"Tập đoàn bao gồm mười hai công ty ở sáu quốc gia.","en":"The group comprises twelve companies in six countries."},
+    {"vi":"Dự án phải hoàn thành trong những giới hạn thời gian rất chặt chẽ.","en":"The project had to be finished within very tight time constraints."},
+    {"vi":"Một số công ty lợi dụng lao động rẻ ở các nước nghèo hơn.","en":"Some companies exploit cheap labour in poorer countries."},
+    {"vi":"Vụ việc nằm ngoài thẩm quyền của tòa án địa phương.","en":"The case falls outside the jurisdiction of the local court."},
+    {"vi":"Nếu công ty đã kiểm toán sổ sách, nó đã phát hiện ra vụ hối lộ sớm hơn.","en":"If the company had audited its accounts, it would have noticed the bribery earlier."}
+  ],
+  "reading": {
+    "title": "The rise of a small consultancy", "titleVi": "Sự phát triển của một công ty tư vấn nhỏ",
+    "lines": [
+      {"speaker":"Narrator","en":"When Lan started her consultancy, it comprised only three people and one client.","vi":"Khi Lan thành lập công ty tư vấn của mình, công ty chỉ gồm ba người và một khách hàng."},
+      {"speaker":"Narrator","en":"A large contractor offered her a partnership, but the contract had a clause that gave it control over her brand.","vi":"Một nhà thầu lớn đề nghị hợp tác, nhưng bản hợp đồng có điều khoản cho phép họ kiểm soát thương hiệu của cô."},
+      {"speaker":"Narrator","en":"She refused, explaining that autonomy was not a constraint she was willing to give up.","vi":"Cô từ chối, giải thích rằng quyền tự chủ không phải là giới hạn mà cô sẵn sàng từ bỏ."},
+      {"speaker":"Narrator","en":"A few years later, a media tycoon paid for a national sponsorship campaign after seeing her work.","vi":"Vài năm sau, một ông trùm truyền thông đã chi tiền cho một chiến dịch tài trợ toàn quốc sau khi xem công việc của cô."},
+      {"speaker":"Narrator","en":"The company still demands that every invoice be checked, and it refuses any form of bribery.","vi":"Công ty vẫn yêu cầu kiểm tra từng hóa đơn, và từ chối mọi hình thức hối lộ."},
+      {"speaker":"Narrator","en":"Even so, demographic change is now reshaping its market faster than any strategy could predict.","vi":"Dẫu vậy, sự thay đổi nhân khẩu học giờ đang định hình lại thị trường của công ty nhanh hơn bất kỳ chiến lược nào có thể dự đoán."}
+    ],
+    "questions": [
+      {"q":"Why did Lan refuse the partnership with the large contractor?","options":["The contract gave the contractor control over her brand","The contractor offered too little money","She did not like the contractor's office"],"answer":0},
+      {"q":"What does the company require about invoices?","options":["They be checked every time","They be written in English","They be paid in cash"],"answer":0}
+    ]
+  }
+}

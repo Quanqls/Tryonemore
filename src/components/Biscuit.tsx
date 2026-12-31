@@ -1,19 +1,15 @@
 import React from 'react'
-import hello from '@/assets/biscuit/hello.svg'
-import happy from '@/assets/biscuit/happy.svg'
-import oops from '@/assets/biscuit/oops.svg'
-import think from '@/assets/biscuit/think.svg'
-import sleep from '@/assets/biscuit/sleep.svg'
+import mascot from '@/assets/mascot.jpg'
+import cs2Icon from '@/assets/cs2-icon.jpg'
 
 export type Mood = 'hello' | 'happy' | 'oops' | 'think' | 'sleep'
-const SRC: Record<Mood, string> = { hello, happy, oops, think, sleep }
 
-/** Biscuit, chú corgi linh vật. Chỉ để trang trí nên trình đọc màn hình bỏ qua, trừ khi có `label`. */
+/** Cam, chiến binh nhí áo cam - linh vật của TryOneMore. Chỉ để trang trí nên trình đọc màn hình bỏ qua, trừ khi có `label`. */
 export const Biscuit: React.FC<{ mood?: Mood; size?: number; label?: string; className?: string }> = ({ mood = 'hello', size = 120, label = '', className = '' }) => (
-  <img className={`biscuit ${className}`} src={SRC[mood]} width={size} height={size} alt={label} />
+  <img className={`biscuit mood-${mood} ${className}`} src={mascot} width={size} height={Math.round(size * 1.5)} style={{ width: size, height: 'auto' }} alt={label} />
 )
 
-export const Tip: React.FC<{ mood?: Mood; title?: string; children: React.ReactNode }> = ({ mood = 'think', title = 'Biscuit mách', children }) => (
+export const Tip: React.FC<{ mood?: Mood; title?: string; children: React.ReactNode }> = ({ mood = 'think', title = 'Cam mách', children }) => (
   <aside className="tip-card">
     <Biscuit mood={mood} size={72} />
     <div>
@@ -23,9 +19,10 @@ export const Tip: React.FC<{ mood?: Mood; title?: string; children: React.ReactN
   </aside>
 )
 
+/** Biểu tượng CS2 là avatar/huy hiệu của app */
 export const Logo: React.FC<{ size?: number }> = ({ size = 44 }) => (
   <>
-    <img src="/favicon.svg" width={size} height={size} alt="" />
+    <img className="logo-mark" src={cs2Icon} width={size} height={size} alt="" />
     <span className="logo-text">
       Try<span>One</span>More
     </span>

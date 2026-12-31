@@ -1,0 +1,42 @@
+{
+  "id": "C2-04", "unit": "Triết học & khoa học", "title": "Khoa học và công nghệ đỉnh cao", "titleEn": "Cutting-edge science and technology",
+  "words": [
+    {"id":"c2-seismic","en":"seismic","ipa":"ˈsaɪzmɪk","pos":"tính từ","vi":"thuộc về động đất; có tính chấn động","example":{"en":"The region has installed new seismic sensors along the coast.","vi":"Vùng này đã lắp đặt các cảm biến địa chấn mới dọc theo bờ biển."},"tip":"Trọng âm ở âm tiết đầu: SEIS-mic; nghĩa bóng: a seismic shift = thay đổi chấn động."},
+    {"id":"c2-spatial","en":"spatial","ipa":"ˈspeɪʃəl","pos":"tính từ","vi":"thuộc về không gian","example":{"en":"The game requires good spatial awareness to move through the maze.","vi":"Trò chơi đòi hỏi khả năng nhận biết không gian tốt để di chuyển qua mê cung."},"tip":"Trọng âm ở âm tiết đầu; danh từ space."},
+    {"id":"c2-kinetic","en":"kinetic","ipa":"kəˈnetɪk","pos":"tính từ","vi":"thuộc về chuyển động, động năng","example":{"en":"A moving bicycle has kinetic energy; a parked one has none.","vi":"Một chiếc xe đạp đang chạy có động năng; chiếc đang đỗ thì không."},"tip":"Trọng âm ở âm tiết thứ hai: ki-NET-ic; kinetic energy (động năng)."},
+    {"id":"c2-synthesis","en":"synthesis","ipa":"ˈsɪnθəsəs","pos":"danh từ","vi":"sự tổng hợp","example":{"en":"The paper offers a synthesis of the last twenty years of research.","vi":"Bài báo đưa ra một sự tổng hợp các nghiên cứu trong hai mươi năm qua."},"tip":"Số nhiều syntheses; động từ synthesize; trái nghĩa analysis."},
+    {"id":"c2-combustion","en":"combustion","ipa":"kəmˈbʌstʃən","pos":"danh từ","vi":"sự cháy, sự đốt cháy","example":{"en":"The engine works by the controlled combustion of fuel and air.","vi":"Động cơ hoạt động nhờ sự đốt cháy có kiểm soát của nhiên liệu và không khí."},"tip":"internal combustion engine (động cơ đốt trong); trọng âm ở âm tiết thứ hai."},
+    {"id":"c2-conduit","en":"conduit","ipa":"ˈkɑːnduːɪt","pos":"danh từ","vi":"ống dẫn, đường dẫn","example":{"en":"The river is a conduit for pollution from the factories upstream.","vi":"Dòng sông là đường dẫn ô nhiễm từ các nhà máy ở thượng nguồn."},"tip":"Trọng âm ở âm tiết đầu: CON-du-it; nghĩa bóng: a conduit for information."},
+    {"id":"c2-correlate","en":"correlate","ipa":"ˈkɔːrəleɪt","pos":"động từ","vi":"tương quan (với)","example":{"en":"The data show that income correlates strongly with years of education.","vi":"Dữ liệu cho thấy thu nhập tương quan chặt với số năm được giáo dục."},"tip":"correlate with something; danh từ correlation; trọng âm ở âm tiết đầu."},
+    {"id":"c2-parameter","en":"parameter","ipa":"pərˈæmətər","pos":"danh từ","vi":"tham số, giới hạn quy định","example":{"en":"The experiment must be repeated with different parameters.","vi":"Thí nghiệm phải được lặp lại với các tham số khác nhau."},"tip":"Trọng âm ở âm tiết thứ hai: pa-RA-me-ter; đừng nhầm với perimeter (chu vi)."},
+    {"id":"c2-methodology","en":"methodology","ipa":"ˌmeθəˈdɑːlədʒi","pos":"danh từ","vi":"phương pháp luận","example":{"en":"The study was criticised for its weak methodology.","vi":"Nghiên cứu bị chỉ trích vì phương pháp luận yếu kém."},"tip":"Trọng âm ở âm tiết thứ ba: meth-o-DOL-o-gy; tính từ methodological."},
+    {"id":"c2-meticulous","en":"meticulous","ipa":"məˈtɪkjələs","pos":"tính từ","vi":"tỉ mỉ, cực kỳ cẩn thận","example":{"en":"Her meticulous notes made it easy to repeat the experiment.","vi":"Những ghi chép tỉ mỉ của cô khiến việc lặp lại thí nghiệm trở nên dễ dàng."},"tip":"Trọng âm ở âm tiết thứ hai: me-TIC-u-lous; trạng từ meticulously."},
+    {"id":"c2-genomic","en":"genomic","ipa":"dʒəˈnoʊmɪk","pos":"tính từ","vi":"thuộc về hệ gen","example":{"en":"Genomic data are helping doctors choose better treatments.","vi":"Dữ liệu hệ gen đang giúp các bác sĩ chọn được phương pháp điều trị tốt hơn."},"tip":"Trọng âm ở âm tiết thứ hai: ge-NO-mic; gốc genome /ˈdʒiːnoʊm/."},
+    {"id":"c2-cascade","en":"cascade","ipa":"kæˈskeɪd","pos":"danh từ","vi":"dòng thác; chuỗi phản ứng dây chuyền","example":{"en":"A single error can set off a cascade of failures in the system.","vi":"Một lỗi duy nhất có thể khởi động một chuỗi thất bại dây chuyền trong hệ thống."},"tip":"a cascade of events; trọng âm ở âm tiết thứ hai; âm cuối không đọc e."}
+  ],
+  "grammar": [
+    {"pattern":"Rút gọn mệnh đề trạng ngữ: Having + V3, S + V · V-ing, S + V · V3, S + V","meaning":"Sau khi đã…, … / Khi…, …","explain":"Khi hai mệnh đề có cùng chủ ngữ, mệnh đề trạng ngữ chỉ thời gian hoặc nguyên nhân có thể được rút gọn. Having + V3 nhấn mạnh việc xảy ra trước; V-ing diễn tả việc xảy ra đồng thời hoặc ngay sau; V3 dùng cho thể bị động.","note":"Chủ ngữ của hai vế phải giống nhau; nếu khác chủ ngữ thì không được rút gọn.","examples":[{"en":"Having checked the data meticulously, the team repeated the experiment with new parameters.","vi":"Sau khi đã kiểm tra dữ liệu một cách tỉ mỉ, nhóm đã lặp lại thí nghiệm với các tham số mới."},{"en":"Using a new genomic methodology, the researchers found a strong correlation.","vi":"Sử dụng phương pháp luận hệ gen mới, các nhà nghiên cứu đã tìm thấy một mối tương quan chặt chẽ."},{"en":"Built to measure seismic activity, the sensor sends data to the station every second.","vi":"Được chế tạo để đo hoạt động địa chấn, cảm biến gửi dữ liệu về trạm mỗi giây."}]}
+  ],
+  "writing": [
+    {"vi":"Bài báo đưa ra một sự tổng hợp các nghiên cứu trong hai mươi năm qua.","en":"The paper offers a synthesis of the last twenty years of research."},
+    {"vi":"Dữ liệu cho thấy thu nhập tương quan chặt với số năm được giáo dục.","en":"The data show that income correlates strongly with years of education."},
+    {"vi":"Nghiên cứu bị chỉ trích vì phương pháp luận yếu kém.","en":"The study was criticised for its weak methodology."},
+    {"vi":"Những ghi chép tỉ mỉ của cô khiến việc lặp lại thí nghiệm trở nên dễ dàng.","en":"Her meticulous notes made it easy to repeat the experiment."},
+    {"vi":"Sau khi đã kiểm tra dữ liệu một cách tỉ mỉ, nhóm đã lặp lại thí nghiệm với các tham số mới.","en":"Having checked the data meticulously, the team repeated the experiment with new parameters."}
+  ],
+  "reading": {
+    "title": "Predicting the next earthquake", "titleVi": "Dự đoán trận động đất tiếp theo",
+    "lines": [
+      {"speaker":"Narrator","en":"The new observatory was built to monitor seismic activity along the fault line.","vi":"Đài quan sát mới được xây để theo dõi hoạt động địa chấn dọc theo đường đứt gãy."},
+      {"speaker":"Narrator","en":"Its sensors measure spatial movement with meticulous precision, every fraction of a second.","vi":"Các cảm biến của nó đo chuyển động không gian với độ chính xác tỉ mỉ, từng phần nhỏ của giây."},
+      {"speaker":"Narrator","en":"Using a new methodology, the team managed to correlate small kinetic changes with stress in the rock.","vi":"Bằng một phương pháp luận mới, nhóm đã tương quan được những thay đổi động năng nhỏ với ứng suất trong đá."},
+      {"speaker":"Narrator","en":"The ocean floor, a conduit for pressure from deep underground, showed the same pattern.","vi":"Đáy đại dương, một đường dẫn áp lực từ sâu dưới lòng đất, cũng cho thấy cùng một kiểu biến đổi như vậy."},
+      {"speaker":"Narrator","en":"The model combines a synthesis of genomic data from soil bacteria with measurements of combustion in nearby factories.","vi":"Mô hình kết hợp một sự tổng hợp dữ liệu hệ gen từ vi khuẩn trong đất với các phép đo sự đốt cháy ở các nhà máy gần đó."},
+      {"speaker":"Narrator","en":"A single small change in one parameter, the scientists admit, could set off a cascade of errors.","vi":"Các nhà khoa học thừa nhận chỉ một thay đổi nhỏ ở một tham số cũng có thể gây ra một chuỗi lỗi dây chuyền."}
+    ],
+    "questions": [
+      {"q":"What did the team correlate with stress in the rock?","options":["Small kinetic changes","Ocean temperature","Factory combustion"],"answer":0},
+      {"q":"What could a single change in one parameter cause?","options":["A cascade of errors","A new earthquake","A rise in factory output"],"answer":0}
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "C1-05", "unit": "Văn chương & môi trường", "title": "Ngôn ngữ và văn chương", "titleEn": "Language and literature",
+  "words": [
+    {"id":"c1-aesthetic","en":"aesthetic","ipa":"esˈθetɪk","pos":"tính từ","vi":"thuộc về thẩm mỹ","example":{"en":"The old bridge has great aesthetic value even though it is no longer used.","vi":"Cây cầu cũ có giá trị thẩm mỹ lớn dù không còn được sử dụng."},"tip":"Trọng âm ở âm tiết thứ hai: aes-THE-tic; danh từ aesthetics (thẩm mỹ học)."},
+    {"id":"c1-climax","en":"climax","ipa":"ˈklaɪmæks","pos":"danh từ","vi":"điểm cao trào","example":{"en":"The climax of the novel is the scene where the heroine returns home.","vi":"Cao trào của cuốn tiểu thuyết là cảnh người nữ chính trở về nhà."},"tip":"Trọng âm ở âm tiết đầu: CLI-max; số nhiều climaxes."},
+    {"id":"c1-connoisseur","en":"connoisseur","ipa":"ˌkɑːnəˈsɜːr","pos":"danh từ","vi":"người sành sỏi (nghệ thuật, ẩm thực)","example":{"en":"Only a true connoisseur could tell that the painting was a copy.","vi":"Chỉ một người thật sự sành mới nhận ra bức tranh đó là bản sao."},"tip":"a connoisseur of something; trọng âm ở âm tiết cuối: con-nois-SEUR."},
+    {"id":"c1-dramatist","en":"dramatist","ipa":"ˈdrɑːmətɪst","pos":"danh từ","vi":"nhà viết kịch","example":{"en":"The playwright is regarded as the greatest dramatist of his age.","vi":"Nhà biên kịch này được xem là nhà viết kịch vĩ đại nhất thời đại của ông."},"tip":"dramatist viết kịch cho sân khấu; screenwriter viết kịch bản phim."},
+    {"id":"c1-farce","en":"farce","ipa":"fɑːrs","pos":"danh từ","vi":"vở kịch rối, hài kịch khôi hài","example":{"en":"The new play is a farce about a wedding that goes completely wrong.","vi":"Vở kịch mới là một vở hài kịch khôi hài về một đám cưới hỏng bét."},"tip":"Đọc /fɑːrs/; nghĩa bóng: chuyện nực cười, màn kịch."},
+    {"id":"c1-heroine","en":"heroine","ipa":"ˈheroʊən","pos":"danh từ","vi":"người nữ anh hùng; nữ chính","example":{"en":"The heroine of the story gives up everything for her family.","vi":"Nữ chính của câu chuyện hy sinh tất cả vì gia đình."},"tip":"heroine /ˈheroʊən/ nghĩa là nữ anh hùng; heroin /ˈheroʊɪn/ là chất ma túy."},
+    {"id":"c1-pathos","en":"pathos","ipa":"ˈpeɪθɑːs","pos":"danh từ","vi":"sự bi thương, nét xúc động","example":{"en":"There is a quiet pathos in the final letter of the heroine.","vi":"Có một nét bi thương lặng lẽ trong lá thư cuối cùng của nữ chính."},"tip":"Trọng âm ở âm tiết đầu, th đọc /θ/: /ˈpeɪθɑːs/; gần nghĩa với pity cảm động."},
+    {"id":"c1-portrayal","en":"portrayal","ipa":"pɔːrˈtreɪəl","pos":"danh từ","vi":"sự miêu tả, sự thể hiện (nhân vật)","example":{"en":"The actor's portrayal of the old farmer won the highest award.","vi":"Sự thể hiện vai ông nông dân già của nam diễn viên đã giành được giải thưởng cao nhất."},"tip":"portrayal of somebody/something; động từ portray."},
+    {"id":"c1-protagonist","en":"protagonist","ipa":"proʊˈtæɡənəst","pos":"danh từ","vi":"nhân vật chính","example":{"en":"The protagonist is a young teacher who moves to a village.","vi":"Nhân vật chính là một giáo viên trẻ chuyển đến một ngôi làng."},"tip":"Trọng âm ở âm tiết thứ hai: pro-TAG-o-nist; trái nghĩa là antagonist (phản diện)."},
+    {"id":"c1-screenplay","en":"screenplay","ipa":"ˈskriːnpleɪ","pos":"danh từ","vi":"kịch bản phim","example":{"en":"She wrote her first screenplay when she was only twenty.","vi":"Cô ấy viết kịch bản phim đầu tiên khi mới hai mươi tuổi."},"tip":"screenplay = kịch bản phim; script dùng cho cả phim lẫn vở kịch."},
+    {"id":"c1-synopsis","en":"synopsis","ipa":"sɪˈnɑːpsɪs","pos":"danh từ","vi":"bản tóm tắt (nội dung)","example":{"en":"The book's synopsis on the back cover made me want to read it.","vi":"Bản tóm tắt trên bìa sau khiến tôi muốn đọc cuốn sách này."},"tip":"Số nhiều là synopses /sɪˈnɑːpsiːz/; trọng âm ở âm tiết thứ hai."},
+    {"id":"c1-recite","en":"recite","ipa":"rəˈsaɪt","pos":"động từ","vi":"đọc thuộc lòng, ngâm","example":{"en":"The children recited the poem by heart in front of the class.","vi":"Bọn trẻ đọc thuộc lòng bài thơ trước cả lớp."},"tip":"Trọng âm ở âm tiết thứ hai: re-CITE; danh từ recitation."}
+  ],
+  "grammar": [
+    {"pattern":"Mệnh đề danh ngữ: What + S + V + … · The fact that + S + V","meaning":"Điều mà… / Việc mà… là…","explain":"Mệnh đề bắt đầu bằng what có thể làm chủ ngữ, tân ngữ hoặc bổ ngữ. The fact that + mệnh đề dùng để nhấn mạnh một sự thật đã biết. Những mệnh đề này giúp diễn đạt ý phức tạp trong một câu.","note":"What làm chủ ngữ số ít khi đứng một mình: What she said was true.","examples":[{"en":"What impressed the critics was the heroine's quiet strength.","vi":"Điều khiến các nhà phê bình ấn tượng là sức mạnh lặng lẽ của nữ chính."},{"en":"The fact that the play is a farce does not make it any less serious.","vi":"Việc vở kịch là một vở hài khôi hài không làm cho nó bớt nghiêm túc hơn."},{"en":"She read the synopsis twice to understand what the playwright was trying to say.","vi":"Cô ấy đọc bản tóm tắt hai lần để hiểu nhà viết kịch muốn nói điều gì."}]}
+  ],
+  "writing": [
+    {"vi":"Cao trào của cuốn tiểu thuyết là cảnh người nữ chính trở về nhà.","en":"The climax of the novel is the scene where the heroine returns home."},
+    {"vi":"Chỉ một người thật sự sành mới nhận ra bức tranh đó là bản sao.","en":"Only a true connoisseur could tell that the painting was a copy."},
+    {"vi":"Nhân vật chính là một giáo viên trẻ chuyển đến một ngôi làng.","en":"The protagonist is a young teacher who moves to a village."},
+    {"vi":"Cô ấy viết kịch bản phim đầu tiên khi mới hai mươi tuổi.","en":"She wrote her first screenplay when she was only twenty."},
+    {"vi":"Điều khiến các nhà phê bình ấn tượng là sức mạnh lặng lẽ của nữ chính.","en":"What impressed the critics was the heroine's quiet strength."}
+  ],
+  "reading": {
+    "title": "A review of the new play", "titleVi": "Bài đánh giá vở kịch mới",
+    "lines": [
+      {"speaker":"Critic","en":"The new play by a young dramatist opens with a farce about a village election.","vi":"Vở kịch mới của một nhà viết kịch trẻ mở đầu bằng một màn hài khôi hài về cuộc bầu cử ở một ngôi làng."},
+      {"speaker":"Critic","en":"It makes us laugh, but there is real pathos in the portrayal of the heroine.","vi":"Vở kịch khiến ta cười, nhưng có một nét bi thương thật sự trong cách thể hiện nhân vật nữ chính."},
+      {"speaker":"Critic","en":"The protagonist, a shopkeeper, learns that what people believe matters less than what they do.","vi":"Nhân vật chính, một chủ cửa hàng, học được rằng điều người ta tin không quan trọng bằng điều người ta làm."},
+      {"speaker":"Critic","en":"The climax, when the whole village sings together, is beautifully staged.","vi":"Cảnh cao trào, khi cả ngôi làng cùng hát, được dàn dựng rất đẹp."},
+      {"speaker":"Critic","en":"A film version is already planned, and a screenplay based on this synopsis is being written.","vi":"Một phiên bản phim đã được dự định, và một kịch bản dựa trên bản tóm tắt này đang được viết."},
+      {"speaker":"Critic","en":"Even a connoisseur of modern theatre will find something to admire in its aesthetic power.","vi":"Ngay cả một người sành sỏi về kịch hiện đại cũng sẽ tìm thấy điều đáng khâm phục trong sức mạnh thẩm mỹ của vở diễn."}
+    ],
+    "questions": [
+      {"q":"What is the play's opening scene about?","options":["A village election","A wedding","A school trip"],"answer":0},
+      {"q":"What is being written right now?","options":["A film screenplay","A sequel to the play","A new election law"],"answer":0}
+    ]
+  }
+}

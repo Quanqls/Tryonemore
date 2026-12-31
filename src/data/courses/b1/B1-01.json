@@ -1,0 +1,42 @@
+{
+  "id": "B1-01", "unit": "Công việc & sức khỏe", "title": "Công việc và sự nghiệp", "titleEn": "Work and career",
+  "words": [
+    {"id":"b1-career","en":"career","ipa":"kərˈɪr","pos":"danh từ","vi":"sự nghiệp, nghề nghiệp","example":{"en":"She has had a successful career in banking.","vi":"Cô ấy đã có một sự nghiệp thành công trong ngành ngân hàng."},"tip":"Career là cả con đường sự nghiệp; job chỉ một việc làm cụ thể."},
+    {"id":"b1-promotion","en":"promotion","ipa":"prəˈmoʊʃən","pos":"danh từ","vi":"sự thăng chức","example":{"en":"He got a promotion after two years of hard work.","vi":"Anh ấy được thăng chức sau hai năm làm việc chăm chỉ."},"tip":"Nói get a promotion, không nói get promote."},
+    {"id":"b1-responsible","en":"responsible","ipa":"riˈspɑːnsəbəl","pos":"tính từ","vi":"có trách nhiệm","example":{"en":"Who is responsible for this project?","vi":"Ai chịu trách nhiệm cho dự án này?"},"tip":"responsible for việc gì, responsible to cấp trên."},
+    {"id":"b1-arrange","en":"arrange","ipa":"ərˈeɪndʒ","pos":"động từ","vi":"sắp xếp, thu xếp","example":{"en":"I have arranged a meeting with the manager.","vi":"Tôi đã thu xếp một buổi họp với quản lý."},"tip":"arrange a meeting, arrange to meet: không nói arrange meeting to..."},
+    {"id":"b1-agenda","en":"agenda","ipa":"əˈdʒendə","pos":"danh từ","vi":"chương trình nghị sự","example":{"en":"The agenda for tomorrow's meeting has five items.","vi":"Chương trình nghị sự cho cuộc họp ngày mai có năm mục."},"tip":"Đây là danh từ số ít; số nhiều là agendas."},
+    {"id":"b1-assignment","en":"assignment","ipa":"əˈsaɪnmənt","pos":"danh từ","vi":"bài tập được giao, nhiệm vụ","example":{"en":"Our teacher gave us a difficult assignment.","vi":"Giáo viên giao cho chúng tôi một bài tập khó."},"tip":"assignment là việc được giao; homework là bài về nhà nói chung."},
+    {"id":"b1-accountant","en":"accountant","ipa":"əˈkaʊntənt","pos":"danh từ","vi":"kế toán viên","example":{"en":"My sister works as an accountant at a small company.","vi":"Chị gái tôi làm kế toán ở một công ty nhỏ."},"tip":"Đọc /əˈkaʊntənt/, âm o là /aʊ/ và âm cuối là /tənt/."},
+    {"id":"b1-ambitious","en":"ambitious","ipa":"æmˈbɪʃəs","pos":"tính từ","vi":"đầy khát vọng, nhiều tham vọng","example":{"en":"She is ambitious and wants to run her own company.","vi":"Cô ấy rất có khát vọng và muốn tự điều hành công ty riêng."},"tip":"Trọng âm ở âm tiết thứ hai: am-BI-tious."},
+    {"id":"b1-acknowledge","en":"acknowledge","ipa":"ækˈnɑːlɪdʒ","pos":"động từ","vi":"thừa nhận, công nhận","example":{"en":"The manager acknowledged that the plan had a problem.","vi":"Quản lý đã thừa nhận rằng kế hoạch có một vấn đề."},"tip":"k câm, dg đọc như /dʒ/: /ækˈnɑːlɪdʒ/."},
+    {"id":"b1-accomplish","en":"accomplish","ipa":"əˈkɑːmplɪʃ","pos":"động từ","vi":"hoàn thành, đạt được","example":{"en":"We accomplished all our goals this year.","vi":"Chúng tôi đã hoàn thành mọi mục tiêu năm nay."},"tip":"accomplish đi với mục tiêu, nhiệm vụ; finish dùng cho việc đơn giản hơn."},
+    {"id":"b1-colleague","en":"colleague","ipa":"ˈkɑːliɡ","pos":"danh từ","vi":"đồng nghiệp","example":{"en":"I get along well with my colleagues.","vi":"Tôi hòa hợp tốt với các đồng nghiệp."},"tip":"o đọc /ɑː/, cụm ue không đọc: /ˈkɑːliɡ/."},
+    {"id":"b1-salary","en":"salary","ipa":"ˈsæləri","pos":"danh từ","vi":"tiền lương cố định","example":{"en":"The job offers a good salary and four weeks of holiday.","vi":"Công việc này trả lương tốt và bốn tuần nghỉ phép."},"tip":"salary trả cố định theo tháng hoặc năm; wage trả theo giờ."}
+  ],
+  "grammar": [
+    {"pattern":"who / which / that + mệnh đề (mệnh đề quan hệ)","meaning":"Người / vật mà…","explain":"Dùng who cho người, which cho vật, that cho cả hai khi mệnh đề bổ nghĩa đứng ngay sau danh từ và không có dấu phẩy. Nhờ đó hai câu ngắn được nối thành một câu mà không lặp lại danh từ.","note":"Không dùng that sau dấu phẩy. Danh từ số ít đi với who/which/that + động từ số ít.","examples":[{"en":"The woman who interviewed me is my new manager.","vi":"Người phụ nữ đã phỏng vấn tôi chính là quản lý mới của tôi."},{"en":"I got a promotion which came with a higher salary.","vi":"Tôi được thăng chức, kèm theo một mức lương cao hơn."},{"en":"The accountant that we hired speaks three languages.","vi":"Kế toán viên mà chúng tôi tuyển nói được ba thứ tiếng."}]}
+  ],
+  "writing": [
+    {"vi":"Ai chịu trách nhiệm cho dự án này?","en":"Who is responsible for this project?"},
+    {"vi":"Tôi đã thu xếp một buổi họp với quản lý.","en":"I have arranged a meeting with the manager.","accept":["I arranged a meeting with the manager."]},
+    {"vi":"Cô ấy rất có khát vọng và muốn tự điều hành công ty riêng.","en":"She is ambitious and wants to run her own company."},
+    {"vi":"Tôi hòa hợp tốt với các đồng nghiệp.","en":"I get along well with my colleagues.","accept":["I get on well with my colleagues."]},
+    {"vi":"Công việc này trả lương tốt và bốn tuần nghỉ phép.","en":"The job offers a good salary and four weeks of holiday."}
+  ],
+  "reading": {
+    "title": "The job interview", "titleVi": "Buổi phỏng vấn xin việc",
+    "lines": [
+      {"speaker":"Mai","en":"How did your interview for the new job go yesterday?","vi":"Hôm qua buổi phỏng vấn cho công việc mới của bạn thế nào?"},
+      {"speaker":"Nam","en":"It went really well. The manager asked about my experience and my plans for the future.","vi":"Suôn sẻ lắm. Quản lý đã hỏi về kinh nghiệm và kế hoạch tương lai của tôi."},
+      {"speaker":"Mai","en":"Did she tell you who the other people on the team are?","vi":"Cô ấy có kể cho bạn biết những người khác trong nhóm là ai không?"},
+      {"speaker":"Nam","en":"She said I would work with five colleagues who all started as accountants.","vi":"Cô ấy nói tôi sẽ làm việc với năm đồng nghiệp, tất cả đều khởi đầu là kế toán viên."},
+      {"speaker":"Mai","en":"That sounds good. When will you hear about the job?","vi":"Nghe có vẻ ổn đấy. Khi nào bạn sẽ có kết quả?"},
+      {"speaker":"Nam","en":"They are going to call me on Friday. I really hope I get the promotion I want.","vi":"Họ sẽ gọi cho tôi vào thứ Sáu. Tôi thật sự hy vọng sẽ có được vị trí thăng tiến mà tôi mong muốn."}
+    ],
+    "questions": [
+      {"q":"What did the manager ask Nam about?","options":["His family and his hobbies","His experience and his plans","His salary at his old job"],"answer":1},
+      {"q":"When will Nam hear about the job?","options":["On Friday","Tomorrow morning","At the end of the month"],"answer":0}
+    ]
+  }
+}

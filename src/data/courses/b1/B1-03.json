@@ -1,0 +1,42 @@
+{
+  "id": "B1-03", "unit": "Thế giới quanh ta", "title": "Môi trường và thiên nhiên", "titleEn": "Environment and nature",
+  "words": [
+    {"id":"b1-climate","en":"climate","ipa":"ˈklaɪmət","pos":"danh từ","vi":"khí hậu","example":{"en":"The climate in the north is cooler than in the south.","vi":"Khí hậu ở miền Bắc mát hơn miền Nam."},"tip":"climate là khí hậu lâu dài; weather là thời tiết hôm nay."},
+    {"id":"b1-waste","en":"waste","ipa":"weɪst","pos":"động từ","vi":"lãng phí","example":{"en":"Turn off the lights so we do not waste electricity.","vi":"Hãy tắt đèn để chúng ta không lãng phí điện."},"tip":"waste time/money/electricity on something. Chữ a đọc /eɪ/."},
+    {"id":"b1-reduce","en":"reduce","ipa":"rəˈduːs","pos":"động từ","vi":"giảm, cắt giảm","example":{"en":"We should reduce the amount of plastic we use.","vi":"Chúng ta nên giảm lượng nhựa mình sử dụng."},"tip":"reduce + danh từ; nếu có số lượng thì thêm by: reduce by ten percent."},
+    {"id":"b1-protect","en":"protect","ipa":"prəˈtekt","pos":"động từ","vi":"bảo vệ","example":{"en":"National parks protect thousands of rare animals.","vi":"Các vườn quốc gia bảo vệ hàng nghìn loài động vật quý hiếm."},"tip":"protect something from something; danh từ là protection."},
+    {"id":"b1-habitat","en":"habitat","ipa":"ˈhæbətæt","pos":"danh từ","vi":"môi trường sống tự nhiên","example":{"en":"Cutting down trees destroys the habitat of many birds.","vi":"Chặt cây phá hủy môi trường sống của nhiều loài chim."},"tip":"Trọng âm ở âm tiết đầu; âm cuối là /tæt/."},
+    {"id":"b1-agriculture","en":"agriculture","ipa":"ˈæɡrɪkʌltʃər","pos":"danh từ","vi":"nông nghiệp","example":{"en":"Agriculture provides work for half the people in this area.","vi":"Nông nghiệp tạo việc làm cho một nửa số người ở vùng này."},"tip":"Trọng âm ở âm tiết đầu: AG-ri-cul-ture."},
+    {"id":"b1-species","en":"species","ipa":"ˈspiːʃiz","pos":"danh từ","vi":"loài (sinh vật)","example":{"en":"This forest is home to more than two hundred species of birds.","vi":"Khu rừng này là nơi sinh sống của hơn hai trăm loài chim."},"tip":"species số ít và số nhiều đều viết như nhau: one species, many species."},
+    {"id":"b1-threaten","en":"threaten","ipa":"ˈθretən","pos":"động từ","vi":"đe dọa","example":{"en":"Pollution threatens the health of people who live near the river.","vi":"Ô nhiễm đe dọa sức khỏe của những người sống gần sông."},"tip":"threaten + tân ngữ, không cần giới từ; danh từ là threat."},
+    {"id":"b1-atmosphere","en":"atmosphere","ipa":"ˈætməsfɪr","pos":"danh từ","vi":"bầu khí quyển; không khí (cảm giác)","example":{"en":"Burning coal adds harmful gases to the atmosphere.","vi":"Đốt than thải thêm khí độc hại vào bầu khí quyển."},"tip":"Nghĩa bóng: the atmosphere in the room (không khí trong phòng)."},
+    {"id":"b1-tropical","en":"tropical","ipa":"ˈtrɑːpɪkəl","pos":"tính từ","vi":"nhiệt đới","example":{"en":"Vietnam has a tropical climate with a lot of rain.","vi":"Việt Nam có khí hậu nhiệt đới với nhiều mưa."},"tip":"Trọng âm ở âm tiết đầu: TRO-pi-cal."},
+    {"id":"b1-wildlife","en":"wildlife","ipa":"ˈwaɪldlaɪf","pos":"danh từ","vi":"động vật hoang dã","example":{"en":"The national park is famous for its rich wildlife.","vi":"Vườn quốc gia này nổi tiếng với động vật hoang dã phong phú."},"tip":"wildlife không đếm được, luôn ở dạng số ít: wildlife is..."},
+    {"id":"b1-rainforest","en":"rainforest","ipa":"ˈraɪnfɔːrəst","pos":"danh từ","vi":"rừng mưa nhiệt đới","example":{"en":"The Amazon rainforest produces a lot of the world's oxygen.","vi":"Rừng mưa Amazon tạo ra một lượng lớn oxy của thế giới."},"tip":"Viết liền một từ; trọng âm ở rain."}
+  ],
+  "grammar": [
+    {"pattern":"If + hiện tại đơn, will + động từ nguyên mẫu (điều kiện loại 1)","meaning":"Nếu… thì sẽ…","explain":"Dùng khi điều kiện có thể xảy ra thật trong tương lai. Mệnh đề if dùng hiện tại đơn, mệnh đề chính dùng will. Không dùng will trong mệnh đề if.","note":"Chủ ngữ số ít trong mệnh đề if vẫn thêm -s: If it rains...","examples":[{"en":"If we cut down the rainforest, many species will disappear.","vi":"Nếu chúng ta chặt phá rừng mưa, nhiều loài sẽ biến mất."},{"en":"If you turn off the lights, you will reduce your electricity bill.","vi":"Nếu bạn tắt đèn, bạn sẽ giảm được hóa đơn tiền điện."},{"en":"We will protect the wildlife if we protect their habitat.","vi":"Chúng ta sẽ bảo vệ động vật hoang dã nếu chúng ta bảo vệ môi trường sống của chúng."}]}
+  ],
+  "writing": [
+    {"vi":"Chúng ta nên giảm lượng nhựa mình sử dụng.","en":"We should reduce the amount of plastic we use."},
+    {"vi":"Chặt cây phá hủy môi trường sống của nhiều loài chim.","en":"Cutting down trees destroys the habitat of many birds."},
+    {"vi":"Ô nhiễm đe dọa sức khỏe của những người sống gần sông.","en":"Pollution threatens the health of people who live near the river."},
+    {"vi":"Nếu chúng ta chặt phá rừng mưa, nhiều loài sẽ biến mất.","en":"If we cut down the rainforest, many species will disappear."},
+    {"vi":"Việt Nam có khí hậu nhiệt đới với nhiều mưa.","en":"Vietnam has a tropical climate with a lot of rain."}
+  ],
+  "reading": {
+    "title": "A letter about the forest", "titleVi": "Lá thư về khu rừng",
+    "lines": [
+      {"speaker":"Hoa","en":"Dear Alex, I am writing to tell you about the forest near my village.","vi":"Alex thân mến, mình viết thư này để kể cho bạn nghe về khu rừng gần làng mình."},
+      {"speaker":"Hoa","en":"Last year a company wanted to cut down half of the trees to build a new road.","vi":"Năm ngoái một công ty muốn chặt một nửa số cây để làm đường mới."},
+      {"speaker":"Hoa","en":"Many species of birds and insects live there, and the rainforest is their only habitat.","vi":"Nhiều loài chim và côn trùng sống ở đó, và khu rừng mưa là môi trường sống duy nhất của chúng."},
+      {"speaker":"Hoa","en":"The village held a meeting about the climate and the future of the tropical forest.","vi":"Ngôi làng đã tổ chức một cuộc họp về khí hậu và tương lai của khu rừng nhiệt đới."},
+      {"speaker":"Hoa","en":"We wrote letters to the government and asked more people to protect the wildlife.","vi":"Chúng mình đã viết thư cho chính phủ và kêu gọi thêm nhiều người bảo vệ động vật hoang dã."},
+      {"speaker":"Hoa","en":"In the end, the company agreed not to cut the trees. Write back soon!","vi":"Cuối cùng, công ty đồng ý không chặt cây nữa. Hồi âm sớm nhé!"}
+    ],
+    "questions": [
+      {"q":"Why did the company want to cut down the trees?","options":["To build a new road","To sell the wood","To make room for a farm"],"answer":0},
+      {"q":"What did Hoa and the village do?","options":["They moved to another village","They wrote letters to the government","They planted new trees themselves"],"answer":1}
+    ]
+  }
+}

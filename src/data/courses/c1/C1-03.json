@@ -1,0 +1,42 @@
+{
+  "id": "C1-03", "unit": "Khoa học & đạo đức", "title": "Khoa học và đổi mới", "titleEn": "Science and innovation",
+  "words": [
+    {"id":"c1-benign","en":"benign","ipa":"bɪˈnaɪn","pos":"tính từ","vi":"lành tính, vô hại","example":{"en":"The doctor said the lump was benign and needed no treatment.","vi":"Bác sĩ nói khối u là lành tính và không cần điều trị."},"tip":"Trái nghĩa là malignant (ác tính); trọng âm ở âm tiết thứ hai."},
+    {"id":"c1-clinical","en":"clinical","ipa":"ˈklɪnəkəl","pos":"tính từ","vi":"thuộc về lâm sàng","example":{"en":"The drug passed all its clinical tests last year.","vi":"Loại thuốc đã vượt qua tất cả các thử nghiệm lâm sàng năm ngoái."},"tip":"clinical trial/test là thử nghiệm trên người; trọng âm ở âm tiết đầu."},
+    {"id":"c1-durable","en":"durable","ipa":"ˈdʊrəbəl","pos":"tính từ","vi":"bền, chịu được lâu dài","example":{"en":"The new material is light, strong and durable.","vi":"Vật liệu mới nhẹ, chắc và bền."},"tip":"durable goods (hàng lâu bền); danh từ là durability."},
+    {"id":"c1-fusion","en":"fusion","ipa":"ˈfjuːʒən","pos":"danh từ","vi":"sự phản ứng tổng hợp hạt nhân; sự kết hợp","example":{"en":"Fusion could give the world almost unlimited clean energy.","vi":"Phản ứng tổng hợp hạt nhân có thể mang lại cho thế giới nguồn năng lượng sạch gần như vô hạn."},"tip":"Đọc /ˈfjuːʒən/; fusion của hai thứ là sự kết hợp, khác fission (phân hạch)."},
+    {"id":"c1-genome","en":"genome","ipa":"ˈdʒiːnoʊm","pos":"danh từ","vi":"bộ gen","example":{"en":"Scientists have now mapped the genome of thousands of species.","vi":"Các nhà khoa học giờ đã lập bản đồ bộ gen của hàng nghìn loài."},"tip":"Trọng âm ở âm tiết đầu: GEE-nome; âm cuối /oʊm/."},
+    {"id":"c1-ingenious","en":"ingenious","ipa":"ˌɪnˈdʒiːnjəs","pos":"tính từ","vi":"khéo léo, tài tình (sáng kiến)","example":{"en":"She found an ingenious way to store rainwater in a small tank.","vi":"Cô ấy tìm ra một cách tài tình để trữ nước mưa trong một cái bồn nhỏ."},"tip":"Đừng nhầm với ingenuous (ngây thơ). Trọng âm ở âm tiết thứ hai: in-GE-nious."},
+    {"id":"c1-innovation","en":"innovation","ipa":"ˌɪnəˈveɪʃən","pos":"danh từ","vi":"sự đổi mới sáng tạo","example":{"en":"The prize rewards innovation in clean technology.","vi":"Giải thưởng tôn vinh sự đổi mới sáng tạo trong công nghệ sạch."},"tip":"innovation không đếm được khi nói chung; an innovation là một phát kiến cụ thể."},
+    {"id":"c1-mechanism","en":"mechanism","ipa":"ˈmekənɪzəm","pos":"danh từ","vi":"cơ chế, bộ phận cơ cấu","example":{"en":"The study explains the mechanism by which the virus enters cells.","vi":"Nghiên cứu giải thích cơ chế mà vi-rút xâm nhập vào tế bào."},"tip":"Trọng âm ở âm tiết đầu: ME-cha-nism."},
+    {"id":"c1-synthetic","en":"synthetic","ipa":"sɪnˈθetɪk","pos":"tính từ","vi":"tổng hợp nhân tạo","example":{"en":"Most sports shirts are made from synthetic fibres.","vi":"Hầu hết áo thể thao được làm từ sợi tổng hợp."},"tip":"Trọng âm ở âm tiết thứ hai: syn-THE-tic; viết tắt là syn."},
+    {"id":"c1-specimen","en":"specimen","ipa":"ˈspesəmən","pos":"danh từ","vi":"mẫu vật (để nghiên cứu)","example":{"en":"He examined the soil specimen under the most powerful microscope.","vi":"Ông quan sát mẫu đất dưới kính hiển vi mạnh nhất."},"tip":"Trọng âm ở âm tiết đầu; số nhiều specimens; mẫu xét nghiệm y tế cũng dùng sample."},
+    {"id":"c1-precision","en":"precision","ipa":"priˈsɪʒən","pos":"danh từ","vi":"độ chính xác cao","example":{"en":"The robots cut the metal parts with remarkable precision.","vi":"Các rô-bốt cắt chi tiết kim loại với độ chính xác đáng kinh ngạc."},"tip":"precision là sự chính xác được đo đạc kỹ; tính từ precise."},
+    {"id":"c1-versatile","en":"versatile","ipa":"ˈvɜːrsətəl","pos":"tính từ","vi":"đa năng, đa dụng","example":{"en":"This versatile tool can cut, drill and polish.","vi":"Dụng cụ đa năng này có thể cắt, khoan và đánh bóng."},"tip":"Trọng âm ở âm tiết đầu: VER-sa-tile; danh từ versatility."}
+  ],
+  "grammar": [
+    {"pattern":"Mệnh đề quan hệ rút gọn: V-ing (chủ động) · V3 (bị động)","meaning":"… đang (làm) … / … được (làm) …","explain":"Khi mệnh đề quan hệ ở thể chủ động, bỏ đại từ quan hệ và trợ động từ, đổi động từ thành V-ing. Khi ở thể bị động, bỏ đại từ quan hệ và be, giữ quá khứ phân từ.","note":"Không rút gọn khi V-ing không có chủ ngữ chung với chủ ngữ của câu chính, tránh câu vô nghĩa.","examples":[{"en":"The researchers testing the new material come from three universities.","vi":"Các nhà nghiên cứu đang thử nghiệm vật liệu mới đến từ ba trường đại học."},{"en":"The specimen collected last night has already lost its colour.","vi":"Mẫu vật được thu thập tối qua đã mất màu."},{"en":"The mechanism developed by the young engineer won a prize.","vi":"Cơ chế do kỹ sư trẻ phát triển đã giành được một giải thưởng."}]}
+  ],
+  "writing": [
+    {"vi":"Loại thuốc đã vượt qua tất cả các thử nghiệm lâm sàng năm ngoái.","en":"The drug passed all its clinical tests last year."},
+    {"vi":"Vật liệu mới nhẹ, chắc và bền.","en":"The new material is light, strong and durable."},
+    {"vi":"Các nhà khoa học giờ đã lập bản đồ bộ gen của hàng nghìn loài.","en":"Scientists have now mapped the genome of thousands of species."},
+    {"vi":"Nghiên cứu giải thích cơ chế mà vi-rút xâm nhập vào tế bào.","en":"The study explains the mechanism by which the virus enters cells."},
+    {"vi":"Các rô-bốt cắt chi tiết kim loại với độ chính xác đáng kinh ngạc.","en":"The robots cut the metal parts with remarkable precision."}
+  ],
+  "reading": {
+    "title": "A lab in a backpack", "titleVi": "Phòng thí nghiệm trong ba lô",
+    "lines": [
+      {"speaker":"Narrator","en":"A team of students has designed a portable device for analysing soil samples in the field.","vi":"Một nhóm sinh viên đã thiết kế một thiết bị cầm tay để phân tích mẫu đất ngay tại hiện trường."},
+      {"speaker":"Narrator","en":"The ingenious mechanism inside the box was inspired by a simple bicycle pump.","vi":"Cơ chế tài tình bên trong chiếc hộp được lấy cảm hứng từ một chiếc bơm xe đạp đơn giản."},
+      {"speaker":"Narrator","en":"Farmers can use synthetic filter paper and a specimen tube to test their crops in minutes.","vi":"Nông dân có thể dùng giấy lọc tổng hợp và một ống nghiệm để kiểm tra cây trồng trong vài phút."},
+      {"speaker":"Narrator","en":"The device is versatile enough to work with water, soil and even blood tests in the future.","vi":"Thiết bị đủ đa năng để làm việc với nước, đất và thậm chí xét nghiệm máu trong tương lai."},
+      {"speaker":"Narrator","en":"The first clinical tests are planned for next year, if funding is available.","vi":"Các thử nghiệm lâm sàng đầu tiên dự kiến được tiến hành vào năm sau, nếu có đủ kinh phí."},
+      {"speaker":"Narrator","en":"The judges called the project a remarkable innovation that could help millions of small farmers.","vi":"Ban giám khảo gọi dự án này là một sự đổi mới sáng tạo đáng chú ý, có thể giúp hàng triệu nông dân nhỏ."}
+    ],
+    "questions": [
+      {"q":"What inspired the mechanism inside the box?","options":["A bicycle pump","A microscope","A robot"],"answer":0},
+      {"q":"What is planned for next year?","options":["The first clinical tests","The launch of a new phone","The sale of the device abroad"],"answer":0}
+    ]
+  }
+}

@@ -34,7 +34,7 @@ export const TalkPage: React.FC = () => {
       return (
         <RoleSession
           lines={run.lines}
-          them="Biscuit"
+          them="Cam"
           mode="real"
           onExit={exit}
           onFinish={(score) => {
@@ -60,7 +60,7 @@ export const TalkPage: React.FC = () => {
         <Biscuit size={150} />
         <div className="grow">
           <h2>Phản xạ nhanh</h2>
-          <p>Biscuit hỏi {QUICK_COUNT} câu, bạn nghe và trả lời theo ý mình. Khoảng 3 phút.</p>
+          <p>Cam hỏi {QUICK_COUNT} câu, bạn nghe và trả lời theo ý mình. Khoảng 3 phút.</p>
         </div>
         <Button variant="yellow" big onClick={start}><Mic size={20} aria-hidden /> Bắt đầu nói</Button>
       </section>

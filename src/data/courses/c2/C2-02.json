@@ -1,0 +1,42 @@
+{
+  "id": "C2-02", "unit": "Ngôn từ & quyền lực", "title": "Chính trị, pháp luật và quyền lực", "titleEn": "Politics, law and power",
+  "words": [
+    {"id":"c2-plutocrat","en":"plutocrat","ipa":"ˈpluːtəkræt","pos":"danh từ","vi":"kẻ thống trị bằng tiền bạc, đầu sỏ giàu có","example":{"en":"Critics argued that the country was being run by a small group of plutocrats.","vi":"Những người chỉ trích cho rằng đất nước đang bị điều hành bởi một nhóm nhỏ đầu sỏ giàu có."},"tip":"Trọng âm ở âm tiết đầu: PLU-to-crat; danh từ plutocracy."},
+    {"id":"c2-egalitarian","en":"egalitarian","ipa":"ɪˌɡæləˈteriən","pos":"tính từ","vi":"theo chủ nghĩa quân bình, bình đẳng","example":{"en":"The country has a strong egalitarian tradition, where everyone is expected to help.","vi":"Đất nước này có truyền thống quân bình mạnh mẽ, mọi người đều được kỳ vọng giúp đỡ lẫn nhau."},"tip":"Trọng âm ở âm tiết thứ tư: e-ga-li-TAR-i-an."},
+    {"id":"c2-anarchic","en":"anarchic","ipa":"æˈnɑːrkɪk","pos":"tính từ","vi":"hỗn loạn, vô chính phủ","example":{"en":"The streets after the game were loud and almost anarchic.","vi":"Đường phố sau trận đấu ồn ào và gần như hỗn loạn."},"tip":"Trọng âm ở âm tiết thứ hai: a-NAR-chic; danh từ anarchy."},
+    {"id":"c2-belligerent","en":"belligerent","ipa":"bəˈlɪdʒərənt","pos":"tính từ","vi":"hiếu chiến, gây gổ","example":{"en":"He became belligerent whenever anyone questioned his authority.","vi":"Ông ta trở nên hiếu chiến mỗi khi có ai chất vấn quyền lực của mình."},"tip":"Trọng âm ở âm tiết thứ hai: bel-LIG-er-ent; danh từ belligerence."},
+    {"id":"c2-mutinous","en":"mutinous","ipa":"ˈmjuːtənəs","pos":"tính từ","vi":"nổi loạn, chống đối (tập thể)","example":{"en":"The captain's speech did not calm the mutinous soldiers.","vi":"Bài nói của thuyền trưởng không làm dịu đi những người lính nổi loạn."},"tip":"Trọng âm ở âm tiết đầu: MU-ti-nous; danh từ mutiny (cuộc nổi loạn)."},
+    {"id":"c2-incumbent","en":"incumbent","ipa":"ˌɪnˈkʌmbənt","pos":"tính từ","vi":"đang tại chức; (n) người đương nhiệm","example":{"en":"The incumbent mayor lost the election by a narrow margin.","vi":"Thị trưởng đương nhiệm đã thua cuộc bầu cử với cách biệt sát nút."},"tip":"Trọng âm ở âm tiết thứ hai: in-CUM-bent; incumbent on somebody = bổn phận của ai."},
+    {"id":"c2-secular","en":"secular","ipa":"ˈsekjələr","pos":"tính từ","vi":"thế tục, không thuộc tôn giáo","example":{"en":"The law requires a clear separation between religious and secular institutions.","vi":"Đạo luật yêu cầu sự tách biệt rõ ràng giữa các thiết chế tôn giáo và thế tục."},"tip":"secular đối lập với religious; trọng âm ở âm tiết đầu."},
+    {"id":"c2-punitive","en":"punitive","ipa":"ˈpjuːnətɪv","pos":"tính từ","vi":"mang tính trừng phạt","example":{"en":"The court ordered the company to pay punitive damages.","vi":"Tòa án buộc công ty phải bồi thường thiệt hại mang tính trừng phạt."},"tip":"punitive measures/damages; trọng âm ở âm tiết đầu: PU-ni-tive."},
+    {"id":"c2-subsidy","en":"subsidy","ipa":"ˈsʌbsɪdi","pos":"danh từ","vi":"khoản trợ cấp (của nhà nước)","example":{"en":"Farmers receive a subsidy for growing organic vegetables.","vi":"Nông dân nhận một khoản trợ cấp khi trồng rau hữu cơ."},"tip":"Số nhiều subsidies; trọng âm ở âm tiết đầu; động từ subsidise/subsidize."},
+    {"id":"c2-stringent","en":"stringent","ipa":"ˈstrɪndʒənt","pos":"tính từ","vi":"nghiêm ngặt, chặt chẽ","example":{"en":"The government introduced stringent new rules on food safety.","vi":"Chính phủ đã ban hành những quy định mới nghiêm ngặt về an toàn thực phẩm."},"tip":"stringent controls/rules; trọng âm ở âm tiết đầu: STRIN-gent."},
+    {"id":"c2-stipulate","en":"stipulate","ipa":"ˈstɪpjəleɪt","pos":"động từ","vi":"quy định rõ (trong hợp đồng, luật)","example":{"en":"The contract stipulates that payment must be made within thirty days.","vi":"Hợp đồng quy định rõ rằng tiền phải được thanh toán trong vòng ba mươi ngày."},"tip":"stipulate that + mệnh đề; danh từ stipulation."},
+    {"id":"c2-proscribe","en":"proscribe","ipa":"proʊˈskraɪb","pos":"động từ","vi":"cấm, nghiêm cấm (bằng luật)","example":{"en":"The new law proscribes all political meetings in public parks.","vi":"Luật mới nghiêm cấm mọi cuộc họp chính trị trong công viên công cộng."},"tip":"proscribe = cấm; khác prescribe = kê đơn thuốc, quy định phải làm. Trọng âm ở âm tiết thứ hai."}
+  ],
+  "grammar": [
+    {"pattern":"Nhượng bộ nâng cao: Much as / Adj + as + S + V … · No matter how / whatever …","meaning":"Dù… cho lắm… / Mặc dù rất…","explain":"Much as + mệnh đề và Adj + as + S + V diễn tả sự nhượng bộ mạnh hơn although. No matter how/whatever/who cũng làm mệnh đề nhượng bộ.","note":"Adj + as + S + V đảo tính từ lên đầu: Strict as the rules were… Không dùng although trong cấu trúc này.","examples":[{"en":"Much as I admire her, I cannot agree with her stance on the subsidy.","vi":"Dù tôi rất ngưỡng mộ bà ấy, tôi không thể đồng tình với lập trường của bà về khoản trợ cấp."},{"en":"Stringent as the new rules were, they did not stop the protests.","vi":"Dù các quy định mới có nghiêm ngặt đến đâu, chúng vẫn không ngăn được các cuộc biểu tình."},{"en":"No matter how belligerent he sounds, he rarely breaks the law.","vi":"Dù anh ta có hiếu chiến đến mấy, anh ta hiếm khi vi phạm pháp luật."}]}
+  ],
+  "writing": [
+    {"vi":"Những người chỉ trích cho rằng đất nước đang bị điều hành bởi một nhóm nhỏ đầu sỏ giàu có.","en":"Critics argued that the country was being run by a small group of plutocrats."},
+    {"vi":"Thị trưởng đương nhiệm đã thua cuộc bầu cử với cách biệt sát nút.","en":"The incumbent mayor lost the election by a narrow margin."},
+    {"vi":"Chính phủ đã ban hành những quy định mới nghiêm ngặt về an toàn thực phẩm.","en":"The government introduced stringent new rules on food safety."},
+    {"vi":"Hợp đồng quy định rõ rằng tiền phải được thanh toán trong vòng ba mươi ngày.","en":"The contract stipulates that payment must be made within thirty days."},
+    {"vi":"Dù tôi rất ngưỡng mộ bà ấy, tôi không thể đồng tình với lập trường của bà về khoản trợ cấp.","en":"Much as I admire her, I cannot agree with her stance on the subsidy."}
+  ],
+  "reading": {
+    "title": "The council divided", "titleVi": "Hội đồng chia rẽ",
+    "lines": [
+      {"speaker":"Narrator","en":"The incumbent governor faced a surprising challenge from a young, egalitarian lawyer.","vi":"Thống đốc đương nhiệm đối mặt với một thách thức bất ngờ từ một nữ luật sư trẻ theo chủ nghĩa quân bình."},
+      {"speaker":"Narrator","en":"She promised to end punitive fines on small businesses and to publish every subsidy they received.","vi":"Cô hứa sẽ chấm dứt các khoản phạt mang tính trừng phạt đối với doanh nghiệp nhỏ và công khai mọi khoản trợ cấp mà họ nhận được."},
+      {"speaker":"Narrator","en":"Her rival accused her of being anarchic and claimed her plan would make the city ungovernable.","vi":"Đối thủ cáo buộc cô là kẻ vô chính phủ và tuyên bố kế hoạch của cô sẽ khiến thành phố không thể cai trị nổi."},
+      {"speaker":"Narrator","en":"But the meeting, which became belligerent as the night went on, showed how angry voters were.","vi":"Nhưng cuộc họp, vốn trở nên hiếu chiến khi đêm về, đã cho thấy cử tri giận dữ đến mức nào."},
+      {"speaker":"Narrator","en":"Some officials even whispered about a mutinous mood in their own offices.","vi":"Một số quan chức thậm chí còn xì xào về một tâm trạng nổi loạn ngay trong cơ quan của họ."},
+      {"speaker":"Narrator","en":"In the end, the council voted to stipulate stricter spending rules and to proscribe private donations to the governor's office.","vi":"Cuối cùng, hội đồng đã bỏ phiếu quy định rõ các quy tắc chi tiêu chặt chẽ hơn và cấm các khoản quyên góp tư nhân vào văn phòng thống đốc."}
+    ],
+    "questions": [
+      {"q":"What did the young lawyer promise?","options":["To end punitive fines on small businesses and publish subsidies","To raise taxes on rich plutocrats","To make the city a secular state"],"answer":0},
+      {"q":"What did the council vote to do in the end?","options":["Stipulate stricter spending rules and proscribe private donations","Cancel the election and appoint the incumbent","Remove all subsidies for farmers"],"answer":0}
+    ]
+  }
+}

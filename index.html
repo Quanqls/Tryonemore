@@ -2,14 +2,14 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/jpeg" href="/cs2-icon.jpg" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#F4F7FE" />
+    <meta name="theme-color" content="#0f1923" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="TryOneMore" />
-    <meta name="description" content="Học tiếng Anh A1, A2 cho người Việt: từ vựng có phiên âm, ngữ pháp, luyện nói giao tiếp, viết câu, nghe chép và ôn tập ngắt quãng." />
+    <meta name="description" content="Học tiếng Anh A1, A2, B1, B2, C1, C2 cho người Việt: từ vựng có phiên âm, ngữ pháp, luyện nói giao tiếp, viết câu, nghe chép chính tả và ôn tập ngắt quãng." />
     <title>TryOneMore – Học tiếng Anh mỗi ngày</title>
     <!-- Đặt chủ đề đã lưu trước khi app tải để không nháy sáng -->
     <script>
@@ -17,13 +17,13 @@
         var t = JSON.parse(localStorage.getItem('tom_theme') || 'null')
         if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         document.documentElement.setAttribute('data-theme', t)
-        if (t === 'dark') document.querySelector('meta[name=theme-color]').content = '#12172B'
+        if (t === 'dark') document.querySelector('meta[name=theme-color]').content = '#0b131b'
       } catch (e) {}
     </script>
-    <!-- Noto Sans: phiên âm IPA -->
+    <!-- Be Vietnam Pro: chữ chính · Oswald: tiêu đề kiểu chiến thuật · Noto Sans: phiên âm IPA -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans:wght@400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans:wght@400&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

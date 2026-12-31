@@ -1,0 +1,42 @@
+{
+  "id": "C2-06", "unit": "Nghệ thuật & học thuật", "title": "Ngôn ngữ học thuật nâng cao", "titleEn": "Advanced academic language",
+  "words": [
+    {"id":"c2-substantiate","en":"substantiate","ipa":"səbˈstæntʃieɪt","pos":"động từ","vi":"củng cố, chứng minh bằng bằng chứng","example":{"en":"The report failed to substantiate its claims with data.","vi":"Báo cáo đã không chứng minh được các khẳng định của mình bằng dữ liệu."},"tip":"substantiate a claim with evidence; trọng âm ở âm tiết thứ hai: sub-STAN-ti-ate."},
+    {"id":"c2-vindicate","en":"vindicate","ipa":"ˈvɪndəkeɪt","pos":"động từ","vi":"minh oan, chứng minh là đúng","example":{"en":"The new evidence vindicated the scientist after years of criticism.","vi":"Bằng chứng mới đã minh oan cho nhà khoa học sau nhiều năm bị chỉ trích."},"tip":"Trọng âm ở âm tiết đầu: VIN-di-cate; danh từ vindication."},
+    {"id":"c2-denounce","en":"denounce","ipa":"dɪˈnaʊns","pos":"động từ","vi":"tố cáo, lên án công khai","example":{"en":"Several countries denounced the decision as a violation of the treaty.","vi":"Một số quốc gia lên án quyết định này là vi phạm hiệp ước."},"tip":"denounce somebody/something as something; chữ ou đọc /aʊ/."},
+    {"id":"c2-denunciation","en":"denunciation","ipa":"dɪˌnʌnsiˈeɪʃən","pos":"danh từ","vi":"sự lên án, lời tố cáo","example":{"en":"His public denunciation of the plan surprised his own party.","vi":"Lời lên án công khai của ông đối với kế hoạch đã làm chính đảng của ông bất ngờ."},"tip":"Danh từ của denounce; trọng âm ở âm tiết thứ tư: de-nun-ci-A-tion."},
+    {"id":"c2-disparage","en":"disparage","ipa":"dɪˈsperɪdʒ","pos":"động từ","vi":"chê bai, hạ thấp","example":{"en":"It is unwise to disparage your colleagues in a public meeting.","vi":"Thật khôn ngoan khi chê bai đồng nghiệp trong một cuộc họp công khai."},"tip":"Trọng âm ở âm tiết thứ hai: dis-PAR-age; tính từ disparaging."},
+    {"id":"c2-condone","en":"condone","ipa":"kənˈdoʊn","pos":"động từ","vi":"bỏ qua, dung thứ (hành vi sai trái)","example":{"en":"The school will not condone any form of cheating.","vi":"Nhà trường sẽ không dung thứ bất kỳ hình thức gian lận nào."},"tip":"condone violence/cheating; trọng âm ở âm tiết thứ hai: con-DONE."},
+    {"id":"c2-emulate","en":"emulate","ipa":"ˈemjəleɪt","pos":"động từ","vi":"noi gương, cố gắng bắt chước (để bằng hoặc hơn)","example":{"en":"Young players try to emulate their favourite athletes.","vi":"Các cầu thủ trẻ cố noi gương những vận động viên mà họ yêu thích."},"tip":"emulate somebody/something; danh từ emulation; trọng âm ở âm tiết đầu."},
+    {"id":"c2-engender","en":"engender","ipa":"enˈdʒendər","pos":"động từ","vi":"gây ra, sinh ra (cảm xúc, tình trạng)","example":{"en":"The new rules engendered a sense of trust among the workers.","vi":"Những quy định mới đã gây ra một cảm giác tin tưởng trong công nhân."},"tip":"engender trust/confidence/fear; trọng âm ở âm tiết thứ hai."},
+    {"id":"c2-encompass","en":"encompass","ipa":"enˈkʌmpəs","pos":"động từ","vi":"bao gồm, bao trùm","example":{"en":"The course encompasses both theory and practical work.","vi":"Khóa học bao gồm cả lý thuyết lẫn thực hành."},"tip":"encompass everything from… to…; trọng âm ở âm tiết thứ hai."},
+    {"id":"c2-equable","en":"equable","ipa":"ˈekwəbəl","pos":"tính từ","vi":"điềm đạm, ôn hòa (tính khí); đều đặn (khí hậu)","example":{"en":"She stayed equable even when the discussion became heated.","vi":"Cô ấy vẫn điềm đạm ngay cả khi cuộc thảo luận trở nên nảy lửa."},"tip":"equable temper/climate; trọng âm ở âm tiết đầu: EQ-ua-ble."},
+    {"id":"c2-stoicism","en":"stoicism","ipa":"ˈstoʊəsɪzəm","pos":"danh từ","vi":"chủ nghĩa khắc kỷ; sự chịu đựng bình thản","example":{"en":"He accepted the loss with the stoicism of an old soldier.","vi":"Ông chấp nhận mất mát với sự bình thản của một người lính già."},"tip":"Trọng âm ở âm tiết đầu: STO-i-cism; tính từ stoic (bình thản, khắc kỷ)."},
+    {"id":"c2-reconcile","en":"reconcile","ipa":"ˈrekənsaɪl","pos":"động từ","vi":"hòa giải; làm cho tương thích (hai điều mâu thuẫn)","example":{"en":"It is hard to reconcile his strict views with his generous actions.","vi":"Thật khó để dung hòa quan điểm nghiêm khắc của ông với những hành động hào phóng của mình."},"tip":"reconcile A with B; reconcile yourself to something = cam chịu điều gì."}
+  ],
+  "grammar": [
+    {"pattern":"Giới từ + which / whom (in which, by which, to whom, the extent to which)","meaning":"… mà trong đó / bằng cách đó / với người mà…","explain":"Trong văn phong trang trọng, giới từ có thể đứng trước which (cho vật) hoặc whom (cho người) thay vì để ở cuối mệnh đề quan hệ. Cụm the extent to which, the degree to which rất hay gặp trong văn học thuật.","note":"Không dùng that sau giới từ: the method by which…, không phải by that.","examples":[{"en":"The rigorous method by which the data were gathered impressed the reviewers.","vi":"Phương pháp nghiêm ngặt mà dữ liệu được thu thập theo đó đã gây ấn tượng cho các phản biện."},{"en":"The extent to which the findings encompass other countries remains unclear.","vi":"Mức độ mà các phát hiện bao trùm các quốc gia khác vẫn chưa rõ ràng."},{"en":"The scholars to whom the report was sent were asked to substantiate their comments.","vi":"Các học giả mà báo cáo được gửi tới được yêu cầu chứng minh bằng chứng cứ cho những nhận xét của họ."}]}
+  ],
+  "writing": [
+    {"vi":"Báo cáo đã không chứng minh được các khẳng định của mình bằng dữ liệu.","en":"The report failed to substantiate its claims with data."},
+    {"vi":"Nhà trường sẽ không dung thứ bất kỳ hình thức gian lận nào.","en":"The school will not condone any form of cheating."},
+    {"vi":"Các cầu thủ trẻ cố noi gương những vận động viên mà họ yêu thích.","en":"Young players try to emulate their favourite athletes."},
+    {"vi":"Khóa học bao gồm cả lý thuyết lẫn thực hành.","en":"The course encompasses both theory and practical work."},
+    {"vi":"Thật khó để dung hòa quan điểm nghiêm khắc của ông với những hành động hào phóng của mình.","en":"It is hard to reconcile his strict views with his generous actions."}
+  ],
+  "reading": {
+    "title": "The seminar on academic writing", "titleVi": "Buổi hội thảo về viết học thuật",
+    "lines": [
+      {"speaker":"Narrator","en":"The tutor asked us to substantiate every claim with evidence, not opinion.","vi":"Giảng viên yêu cầu chúng tôi chứng minh mọi khẳng định bằng bằng chứng, không phải bằng ý kiến."},
+      {"speaker":"Narrator","en":"She warned that we should never disparage other researchers or condone weak methods.","vi":"Cô cảnh báo chúng tôi không bao giờ được chê bai các nhà nghiên cứu khác hay dung thứ cho những phương pháp yếu kém."},
+      {"speaker":"Narrator","en":"Instead, we should emulate the best papers we read and learn how they reconcile opposing views.","vi":"Thay vào đó, chúng tôi nên noi gương những bài báo hay nhất mình đọc và học cách họ dung hòa các quan điểm đối lập."},
+      {"speaker":"Narrator","en":"Our job also includes the extent to which we denounce poor writing, politely but clearly.","vi":"Công việc của chúng tôi cũng bao gồm việc lên án văn phong yếu kém đến mức nào, một cách lịch sự nhưng rõ ràng."},
+      {"speaker":"Narrator","en":"The seminar engendered a curious mix of humility and confidence; even the harshest comments were taken with stoicism and an equable smile.","vi":"Buổi hội thảo khơi lên một sự pha trộn kỳ lạ giữa khiêm tốn và tự tin; ngay cả những nhận xét gay gắt nhất cũng được đón nhận với sự bình thản và nụ cười ôn hòa."},
+      {"speaker":"Narrator","en":"By the end, the subject that had once seemed cold began to encompass every skill of careful thinking.","vi":"Đến cuối buổi, môn học từng có vẻ khô khan đã bắt đầu bao trùm mọi kỹ năng của tư duy cẩn trọng."}
+    ],
+    "questions": [
+      {"q":"What should students do instead of disparaging others?","options":["Emulate the best papers and learn how they reconcile opposing views","Ignore other researchers completely","Write longer papers"],"answer":0},
+      {"q":"How were the harshest comments received?","options":["With stoicism and an equable smile","With anger and denial","With indifference"],"answer":0}
+    ]
+  }
+}

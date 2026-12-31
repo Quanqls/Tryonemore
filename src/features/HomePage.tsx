@@ -67,7 +67,7 @@ const Hero: React.FC = () => {
         </div>
       </div>
       <div className="hero-dog">
-        <p>{left[0] ? <>Gâu! Từ tiếp theo là <b lang="en">{left[0].en}</b> đấy.</> : 'Gâu! Mình tự hào về bạn.'}</p>
+        <p>{left[0] ? <>Mục tiêu tiếp theo: <b lang="en">{left[0].en}</b>. Chiến đấu thôi!</> : 'Xuất sắc! Mình tự hào về bạn.'}</p>
         <Biscuit mood={current ? 'hello' : 'happy'} size={156} />
       </div>
     </section>
@@ -131,7 +131,7 @@ const DueCard: React.FC = () => {
         <Biscuit mood={n ? 'think' : 'sleep'} size={84} />
         <div>
           <b className="huge-number">{n} từ</b>
-          <p>{n ? `sắp quên, ôn khoảng ${Math.ceil(n / 4)} phút` : 'Biscuit đang ngủ, hôm nay chưa cần ôn'}</p>
+          <p>{n ? `sắp quên, ôn khoảng ${Math.ceil(n / 4)} phút` : 'Cam đang nghỉ, hôm nay chưa cần ôn'}</p>
         </div>
       </div>
       {n > 0 && (

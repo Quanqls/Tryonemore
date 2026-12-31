@@ -1,0 +1,42 @@
+{
+  "id": "B2-03", "unit": "Kinh tế & khoa học", "title": "Khoa học và nghiên cứu", "titleEn": "Science and research",
+  "words": [
+    {"id":"b2-experiment","en":"experiment","ipa":"ɪkˈsperəmənt","pos":"danh từ","vi":"thí nghiệm","example":{"en":"The students did a simple experiment to test the new material.","vi":"Học sinh đã làm một thí nghiệm đơn giản để kiểm tra vật liệu mới."},"tip":"do/run/carry out an experiment; động từ là experiment (on/with)."},
+    {"id":"b2-data","en":"data","ipa":"ˈdeɪtə","pos":"danh từ","vi":"dữ liệu","example":{"en":"The team collected data from more than five hundred patients.","vi":"Nhóm nghiên cứu đã thu thập dữ liệu từ hơn năm trăm bệnh nhân."},"tip":"data thường đi với động từ số nhiều hoặc số ít đều được: data show / data shows."},
+    {"id":"b2-laboratory","en":"laboratory","ipa":"ˈlæbrətɔːri","pos":"danh từ","vi":"phòng thí nghiệm","example":{"en":"All the samples are kept in a laboratory at four degrees.","vi":"Tất cả mẫu được giữ trong phòng thí nghiệm ở bốn độ."},"tip":"Viết tắt là lab /læb/; trọng âm ở âm tiết đầu."},
+    {"id":"b2-research","en":"research","ipa":"rɪˈsɜːrtʃ","pos":"danh từ","vi":"nghiên cứu","example":{"en":"Her research on sleep has helped many young doctors.","vi":"Nghiên cứu của cô ấy về giấc ngủ đã giúp nhiều bác sĩ trẻ."},"tip":"research không đếm được: do research, không nói researches."},
+    {"id":"b2-hypothesis","en":"hypothesis","ipa":"haɪˈpɑːθəsəs","pos":"danh từ","vi":"giả thuyết","example":{"en":"The experiment did not support our first hypothesis.","vi":"Thí nghiệm không ủng hộ giả thuyết đầu tiên của chúng tôi."},"tip":"Số nhiều là hypotheses /haɪˈpɑːθəsiːz/."},
+    {"id":"b2-theory","en":"theory","ipa":"ˈθɪri","pos":"danh từ","vi":"lý thuyết","example":{"en":"The theory was tested by three independent teams.","vi":"Lý thuyết đã được ba nhóm nghiên cứu độc lập kiểm chứng."},"tip":"in theory nghĩa là về lý thuyết; trọng âm ở âm tiết đầu."},
+    {"id":"b2-accurate","en":"accurate","ipa":"ˈækjərət","pos":"tính từ","vi":"chuẩn xác (số liệu, thông tin)","example":{"en":"The new test gives accurate results in less than an hour.","vi":"Xét nghiệm mới cho kết quả chính xác trong chưa đầy một giờ."},"tip":"accurate để chỉ thông tin, số liệu đúng; exact là đúng tuyệt đối."},
+    {"id":"b2-analysis","en":"analysis","ipa":"əˈnæləsəs","pos":"danh từ","vi":"sự phân tích","example":{"en":"Further analysis of the data showed a clear pattern.","vi":"Phân tích thêm dữ liệu cho thấy một quy luật rõ ràng."},"tip":"Số nhiều là analyses; động từ là analyse/analyze."},
+    {"id":"b2-phenomenon","en":"phenomenon","ipa":"fəˈnɑːmənɑːn","pos":"danh từ","vi":"hiện tượng","example":{"en":"Scientists still cannot fully explain this natural phenomenon.","vi":"Các nhà khoa học vẫn chưa thể giải thích đầy đủ hiện tượng tự nhiên này."},"tip":"Số nhiều là phenomena, không phải phenomenons."},
+    {"id":"b2-molecule","en":"molecule","ipa":"ˈmɑːləkjuːl","pos":"danh từ","vi":"phân tử","example":{"en":"A water molecule contains two hydrogen atoms and one oxygen atom.","vi":"Một phân tử nước chứa hai nguyên tử hi-đrô và một nguyên tử ô-xy."},"tip":"Trọng âm ở âm tiết đầu: MOL-e-cule."},
+    {"id":"b2-genetic","en":"genetic","ipa":"dʒəˈnetɪk","pos":"tính từ","vi":"thuộc về gen, di truyền","example":{"en":"Some diseases are caused by genetic factors.","vi":"Một số bệnh do yếu tố di truyền gây ra."},"tip":"Trọng âm ở âm tiết thứ hai: ge-NE-tic; danh từ là gene /dʒiːn/."},
+    {"id":"b2-vaccine","en":"vaccine","ipa":"vækˈsiːn","pos":"danh từ","vi":"vắc-xin","example":{"en":"The new vaccine was tested on thousands of volunteers.","vi":"Vắc-xin mới đã được thử nghiệm trên hàng nghìn tình nguyện viên."},"tip":"a vaccine against/for a disease; động từ là vaccinate."}
+  ],
+  "grammar": [
+    {"pattern":"so + tính từ/trạng từ + that … · such + (a/an) + (tính từ) + danh từ + that …","meaning":"… đến mức mà…","explain":"So đi với tính từ hoặc trạng từ đứng một mình; such đi với cụm danh từ. Mệnh đề sau that nói kết quả. Với danh từ đếm được số ít phải có a/an.","note":"so many + danh từ số nhiều, so much + danh từ không đếm được, cũng theo mẫu này.","examples":[{"en":"The results were so accurate that the team repeated the test twice.","vi":"Kết quả chính xác đến mức nhóm phải làm lại thí nghiệm hai lần."},{"en":"It was such an important phenomenon that every newspaper wrote about it.","vi":"Đó là một hiện tượng quan trọng đến mức mọi tờ báo đều viết về nó."},{"en":"They collected so much data that the analysis took six months.","vi":"Họ thu thập nhiều dữ liệu đến mức việc phân tích mất sáu tháng."}]}
+  ],
+  "writing": [
+    {"vi":"Nhóm nghiên cứu đã thu thập dữ liệu từ hơn năm trăm bệnh nhân.","en":"The team collected data from more than five hundred patients."},
+    {"vi":"Thí nghiệm không ủng hộ giả thuyết đầu tiên của chúng tôi.","en":"The experiment did not support our first hypothesis."},
+    {"vi":"Xét nghiệm mới cho kết quả chính xác trong chưa đầy một giờ.","en":"The new test gives accurate results in less than an hour."},
+    {"vi":"Các nhà khoa học vẫn chưa thể giải thích đầy đủ hiện tượng tự nhiên này.","en":"Scientists still cannot fully explain this natural phenomenon."},
+    {"vi":"Đó là một hiện tượng quan trọng đến mức mọi tờ báo đều viết về nó.","en":"It was such an important phenomenon that every newspaper wrote about it."}
+  ],
+  "reading": {
+    "title": "Testing a new medicine", "titleVi": "Thử nghiệm một loại thuốc mới",
+    "lines": [
+      {"speaker":"Dr Lam","en":"Our laboratory started this research three years ago with one simple hypothesis.","vi":"Phòng thí nghiệm của chúng tôi bắt đầu nghiên cứu này ba năm trước với một giả thuyết đơn giản."},
+      {"speaker":"Dr Lam","en":"We thought the new vaccine could help people who had a certain genetic condition.","vi":"Chúng tôi cho rằng vắc-xin mới có thể giúp những người mắc một tình trạng di truyền nhất định."},
+      {"speaker":"Journalist","en":"What did your first experiment show?","vi":"Thí nghiệm đầu tiên của các ông cho thấy điều gì?"},
+      {"speaker":"Dr Lam","en":"At first the theory did not seem to work. The data were not accurate enough, so we changed the method.","vi":"Lúc đầu lý thuyết có vẻ không hiệu quả. Dữ liệu chưa đủ chính xác, nên chúng tôi đổi phương pháp."},
+      {"speaker":"Journalist","en":"And after the analysis?","vi":"Còn sau khi phân tích thì sao?"},
+      {"speaker":"Dr Lam","en":"We found a clear phenomenon at the level of the molecule, and the second experiment gave us the same result. It was such a strong result that two other teams are now repeating it.","vi":"Chúng tôi tìm ra một hiện tượng rõ ràng ở cấp độ phân tử, và thí nghiệm thứ hai cho kết quả y hệt. Kết quả mạnh đến mức hai nhóm khác đang lặp lại thí nghiệm này."}
+    ],
+    "questions": [
+      {"q":"Why did Dr Lam's team change their method?","options":["Because the data were not accurate enough","Because the laboratory was closed","Because the vaccine cost too much"],"answer":0},
+      {"q":"What happened after the analysis?","options":["They found a phenomenon at the level of the molecule","They gave up the research","They discovered a new genetic condition"],"answer":0}
+    ]
+  }
+}

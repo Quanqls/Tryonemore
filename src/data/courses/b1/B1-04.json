@@ -1,0 +1,41 @@
+{
+  "id": "B1-04", "unit": "Thế giới quanh ta", "title": "Công nghệ và đời sống số", "titleEn": "Technology and digital life",
+  "words": [
+    {"id":"b1-device","en":"device","ipa":"dɪˈvaɪs","pos":"danh từ","vi":"thiết bị","example":{"en":"You can read the lesson on any device, even a phone.","vi":"Bạn có thể đọc bài học trên bất kỳ thiết bị nào, kể cả điện thoại."},"tip":"device là máy móc nhỏ; gadget là đồ chơi công nghệ mới lạ."},
+    {"id":"b1-digital","en":"digital","ipa":"ˈdɪdʒətəl","pos":"tính từ","vi":"kỹ thuật số","example":{"en":"Most students today use digital books instead of paper ones.","vi":"Phần lớn học sinh ngày nay dùng sách số thay cho sách giấy."},"tip":"Trọng âm ở âm tiết đầu; âm cuối đọc là /təl/."},
+    {"id":"b1-privacy","en":"privacy","ipa":"ˈpraɪvəsi","pos":"danh từ","vi":"sự riêng tư","example":{"en":"Some apps ask for too much information, which is bad for your privacy.","vi":"Một số ứng dụng hỏi quá nhiều thông tin, điều đó không tốt cho sự riêng tư của bạn."},"tip":"privacy không đếm được; tính từ là private."},
+    {"id":"b1-password","en":"password","ipa":"ˈpæswɜːrd","pos":"danh từ","vi":"mật khẩu","example":{"en":"Never share your password with anyone.","vi":"Đừng bao giờ chia sẻ mật khẩu với bất kỳ ai."},"tip":"Trọng âm ở pass; số nhiều passwords."},
+    {"id":"b1-upload","en":"upload","ipa":"ˈʌploʊd","pos":"động từ","vi":"tải lên","example":{"en":"Please upload your homework to the class website.","vi":"Hãy tải bài tập về nhà của bạn lên trang web của lớp."},"tip":"Trọng âm ở up; trái nghĩa là download (tải xuống)."},
+    {"id":"b1-virtual","en":"virtual","ipa":"ˈvɜːrtʃuːəl","pos":"tính từ","vi":"ảo, trên mạng","example":{"en":"Our class had a virtual meeting with a school in Japan.","vi":"Lớp chúng tôi đã có một buổi gặp gỡ trực tuyến với một trường ở Nhật Bản."},"tip":"virtual có hai âm tiết thực chất: /ˈvɜːr-tʃuː-əl/."},
+    {"id":"b1-advertise","en":"advertise","ipa":"ˈædvərtaɪz","pos":"động từ","vi":"quảng cáo","example":{"en":"They advertise the new phone on television every evening.","vi":"Họ quảng cáo chiếc điện thoại mới trên truyền hình mỗi tối."},"tip":"Trọng âm ở âm tiết đầu; danh từ là advertisement hay ad."},
+    {"id":"b1-available","en":"available","ipa":"əˈveɪləbəl","pos":"tính từ","vi":"có sẵn, có thể dùng","example":{"en":"The app is available for both Android and iPhone.","vi":"Ứng dụng có sẵn cho cả Android lẫn iPhone."},"tip":"available for người, available in nơi/cửa hàng: available in English."},
+    {"id":"b1-accessible","en":"accessible","ipa":"ækˈsesəbəl","pos":"tính từ","vi":"có thể truy cập, dễ tiếp cận","example":{"en":"The website is accessible from any browser.","vi":"Trang web có thể truy cập từ bất kỳ trình duyệt nào."},"tip":"Trọng âm ở âm tiết thứ hai: ac-CES-si-ble."},
+    {"id":"b1-adapt","en":"adapt","ipa":"əˈdæpt","pos":"động từ","vi":"thích ứng, điều chỉnh cho phù hợp","example":{"en":"Older people may find it hard to adapt to new technology.","vi":"Người lớn tuổi có thể thấy khó thích ứng với công nghệ mới."},"tip":"adapt to something; đừng nhầm với adopt (nhận nuôi, áp dụng)."},
+    {"id":"b1-announce","en":"announce","ipa":"əˈnaʊns","pos":"động từ","vi":"thông báo (chính thức)","example":{"en":"The school announced a new rule about mobile phones.","vi":"Nhà trường đã thông báo một quy định mới về điện thoại di động."},"tip":"announce something to somebody; danh từ là announcement."},
+    {"id":"b1-apparent","en":"apparent","ipa":"əˈperənt","pos":"tính từ","vi":"rõ ràng, hiển nhiên","example":{"en":"It soon became apparent that the system had a serious problem.","vi":"Chẳng mấy chốc đã rõ ràng rằng hệ thống có một vấn đề nghiêm trọng."},"tip":"it becomes apparent that... là mẫu câu rất hay dùng."}
+  ],
+  "grammar": [
+    {"pattern":"Động từ khuyết thiếu + have + quá khứ phân từ (could have, should have)","meaning":"Đã có thể / lẽ ra đã nên… (nói về quá khứ)","explain":"Could have + V3 nói việc đã có thể làm nhưng thực tế không làm. Should have + V3 nói việc lẽ ra nên làm nhưng đã không làm, thường kèm ý tiếc nuối.","note":"Không dùng to sau have: should have checked, không phải should have to check.","examples":[{"en":"You should have saved your password in a safe place.","vi":"Lẽ ra bạn nên lưu mật khẩu ở một nơi an toàn."},{"en":"The company could have announced the change sooner.","vi":"Công ty đã có thể thông báo sự thay đổi sớm hơn."},{"en":"I should have updated the app before the trip.","vi":"Lẽ ra tôi nên cập nhật ứng dụng trước chuyến đi."}]}
+  ],
+  "writing": [
+    {"vi":"Bạn có thể đọc bài học trên bất kỳ thiết bị nào, kể cả điện thoại.","en":"You can read the lesson on any device, even a phone."},
+    {"vi":"Đừng bao giờ chia sẻ mật khẩu với bất kỳ ai.","en":"Never share your password with anyone."},
+    {"vi":"Hãy tải bài tập về nhà của bạn lên trang web của lớp.","en":"Please upload your homework to the class website."},
+    {"vi":"Lẽ ra bạn nên lưu mật khẩu ở một nơi an toàn.","en":"You should have saved your password in a safe place."},
+    {"vi":"Người lớn tuổi có thể thấy khó thích ứng với công nghệ mới.","en":"Older people may find it hard to adapt to new technology."}
+  ],
+  "reading": {
+    "title": "A message from the school", "titleVi": "Thông báo từ trường học",
+    "lines": [
+      {"speaker":"Office","en":"Dear parents, from next month all homework will be available on our new website.","vi":"Kính gửi quý phụ huynh, từ tháng sau toàn bộ bài tập về nhà sẽ có trên trang web mới của trường."},
+      {"speaker":"Office","en":"Students will upload their work and teachers will send messages directly to each family.","vi":"Học sinh sẽ tải bài làm lên và giáo viên sẽ gửi tin nhắn trực tiếp đến từng gia đình."},
+      {"speaker":"Office","en":"The website is accessible from any device and it protects your privacy with a personal password.","vi":"Trang web có thể truy cập từ bất kỳ thiết bị nào và bảo vệ sự riêng tư của quý vị bằng mật khẩu cá nhân."},
+      {"speaker":"Office","en":"We also plan two virtual meetings next month to explain how the new system works.","vi":"Nhà trường cũng dự kiến hai buổi họp trực tuyến vào tháng tới để giải thích cách hệ thống mới hoạt động."},
+      {"speaker":"Office","en":"Please do not share your family password with anyone. Thank you for your support.","vi":"Xin đừng chia sẻ mật khẩu gia đình với bất kỳ ai. Cảm ơn sự ủng hộ của quý vị."}
+    ],
+    "questions": [
+      {"q":"What will students do on the new website?","options":["Upload their homework","Buy digital books","Play games with teachers"],"answer":0},
+      {"q":"Why will the school hold virtual meetings?","options":["To meet the teachers for the first time","To explain how the new system works","To choose new textbooks"],"answer":1}
+    ]
+  }
+}

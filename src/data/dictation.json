@@ -1,0 +1,184 @@
+{
+  "passages": [
+    {
+      "id": "dict-a1-morning", "level": "A1", "title": "My morning routine", "titleVi": "Buổi sáng của tôi",
+      "lines": [
+        {"en": "I get up at six o'clock every morning.", "vi": "Mỗi sáng tôi thức dậy lúc sáu giờ."},
+        {"en": "I wash my face and brush my teeth.", "vi": "Tôi rửa mặt và đánh răng."},
+        {"en": "For breakfast, I have bread and milk.", "vi": "Bữa sáng, tôi ăn bánh mì và uống sữa."},
+        {"en": "Then I ride my bike to school.", "vi": "Sau đó tôi đạp xe đến trường."},
+        {"en": "My classes start at seven thirty.", "vi": "Lớp học của tôi bắt đầu lúc bảy giờ rưỡi."},
+        {"en": "I am never late for school.", "vi": "Tôi không bao giờ đến trường muộn."}
+      ],
+      "questions": [
+        {"q": "What does the speaker have for breakfast?", "options": ["Bread and milk", "Rice and eggs", "Noodles and tea"], "answer": 0},
+        {"q": "How does the speaker go to school?", "options": ["By bus", "By bike", "On foot"], "answer": 1}
+      ]
+    },
+    {
+      "id": "dict-a1-friend", "level": "A1", "title": "My new friend", "titleVi": "Người bạn mới của tôi",
+      "lines": [
+        {"en": "Linh is my new friend at school.", "vi": "Linh là người bạn mới của tôi ở trường."},
+        {"en": "She is tall and has long black hair.", "vi": "Bạn ấy cao và có mái tóc đen dài."},
+        {"en": "She lives near my house.", "vi": "Bạn ấy sống gần nhà tôi."},
+        {"en": "After school, we play badminton in the park.", "vi": "Sau giờ học, chúng tôi chơi cầu lông ở công viên."},
+        {"en": "She likes reading funny stories.", "vi": "Bạn ấy thích đọc những câu chuyện vui."},
+        {"en": "On Sunday, we often visit her grandmother.", "vi": "Chủ nhật, chúng tôi thường đến thăm bà của bạn ấy."}
+      ],
+      "questions": [
+        {"q": "What do Linh and the speaker do after school?", "options": ["Play badminton in the park", "Do homework together", "Go to the cinema"], "answer": 0},
+        {"q": "When do they visit Linh's grandmother?", "options": ["On Saturday", "On Sunday", "Every morning"], "answer": 1}
+      ]
+    },
+    {
+      "id": "dict-a2-market", "level": "A2", "title": "A trip to the market", "titleVi": "Đi chợ",
+      "lines": [
+        {"en": "On Saturday morning, my mother and I walk to the market.", "vi": "Sáng thứ Bảy, tôi và mẹ đi bộ ra chợ."},
+        {"en": "The market is always busy and full of colour.", "vi": "Khu chợ lúc nào cũng đông vui và rực rỡ sắc màu."},
+        {"en": "We buy fresh fish, vegetables and some fruit.", "vi": "Chúng tôi mua cá tươi, rau và một ít trái cây."},
+        {"en": "My mother knows every seller by name.", "vi": "Mẹ tôi biết tên từng người bán hàng."},
+        {"en": "I carry the heavy bag and she holds the flowers.", "vi": "Tôi xách chiếc túi nặng còn mẹ cầm hoa."},
+        {"en": "When we get home, we cook a big lunch together.", "vi": "Khi về nhà, hai mẹ con cùng nấu một bữa trưa thịnh soạn."}
+      ],
+      "questions": [
+        {"q": "What do they buy at the market?", "options": ["Fish, vegetables and fruit", "Bread, milk and eggs", "Clothes and shoes"], "answer": 0},
+        {"q": "What does the speaker carry?", "options": ["The flowers", "The heavy bag", "The fish"], "answer": 1}
+      ]
+    },
+    {
+      "id": "dict-a2-cooking", "level": "A2", "title": "Learning to cook", "titleVi": "Học nấu ăn",
+      "lines": [
+        {"en": "Last year, I decided to learn how to cook simple meals.", "vi": "Năm ngoái, tôi quyết định học nấu những món ăn đơn giản."},
+        {"en": "At first, I burned the rice and forgot to add salt.", "vi": "Lúc đầu, tôi làm cháy cơm và quên cho muối."},
+        {"en": "My father laughed and showed me how to boil an egg.", "vi": "Bố tôi cười và chỉ cho tôi cách luộc trứng."},
+        {"en": "Now I can make soup, fried rice and a chocolate cake.", "vi": "Bây giờ tôi có thể nấu canh, cơm chiên và làm bánh sô-cô-la."},
+        {"en": "Cooking is easier when you write down each step.", "vi": "Nấu ăn dễ hơn khi bạn ghi lại từng bước."},
+        {"en": "Next month, I am going to cook dinner for my friends.", "vi": "Tháng tới, tôi sẽ nấu bữa tối cho bạn bè."}
+      ],
+      "questions": [
+        {"q": "What did the speaker forget to add at first?", "options": ["Sugar", "Salt", "Oil"], "answer": 1},
+        {"q": "What is the speaker going to do next month?", "options": ["Cook dinner for friends", "Take a cooking class", "Open a small restaurant"], "answer": 0}
+      ]
+    },
+    {
+      "id": "dict-b1-phone", "level": "B1", "title": "A day without a phone", "titleVi": "Một ngày không có điện thoại",
+      "lines": [
+        {"en": "Last Sunday, I tried to spend a whole day without my phone.", "vi": "Chủ nhật tuần trước, tôi thử sống trọn một ngày không có điện thoại."},
+        {"en": "At first, I kept reaching into my pocket every few minutes.", "vi": "Lúc đầu, cứ vài phút tôi lại thò tay vào túi."},
+        {"en": "Then I went for a long walk and listened to the birds.", "vi": "Sau đó tôi đi bộ thật lâu và lắng nghe tiếng chim."},
+        {"en": "I also finished a book that I had started months before.", "vi": "Tôi cũng đọc xong một cuốn sách đã bắt đầu từ mấy tháng trước."},
+        {"en": "By the evening, I felt calmer and less worried about messages.", "vi": "Đến tối, tôi thấy bình tĩnh hơn và bớt lo về tin nhắn."},
+        {"en": "I still love my phone, but I plan to do this every month.", "vi": "Tôi vẫn yêu chiếc điện thoại của mình, nhưng định làm vậy mỗi tháng."}
+      ],
+      "questions": [
+        {"q": "What did the speaker do during the walk?", "options": ["Listened to the birds", "Took photos with a camera", "Called a friend"], "answer": 0},
+        {"q": "How often does the speaker plan to spend a day without a phone?", "options": ["Every week", "Every month", "Every year"], "answer": 1}
+      ]
+    },
+    {
+      "id": "dict-b1-animals", "level": "B1", "title": "Volunteering at the animal centre", "titleVi": "Tình nguyện ở trung tâm động vật",
+      "lines": [
+        {"en": "Every Saturday, a group of students volunteers at the animal centre.", "vi": "Thứ Bảy nào, một nhóm sinh viên cũng làm tình nguyện ở trung tâm động vật."},
+        {"en": "We clean the cages, feed the dogs and take them for walks.", "vi": "Chúng tôi dọn chuồng, cho chó ăn và dắt chúng đi dạo."},
+        {"en": "The centre has looked after more than one hundred animals this year.", "vi": "Năm nay trung tâm đã chăm sóc hơn một trăm con vật."},
+        {"en": "Most of them were lost or left by their owners.", "vi": "Phần lớn chúng bị lạc hoặc bị chủ bỏ rơi."},
+        {"en": "Last month, I helped a small dog find a new family.", "vi": "Tháng trước, tôi đã giúp một chú chó nhỏ tìm được gia đình mới."},
+        {"en": "If you love animals, you will enjoy this work too.", "vi": "Nếu bạn yêu động vật, bạn cũng sẽ thích công việc này."}
+      ],
+      "questions": [
+        {"q": "How many animals has the centre looked after this year?", "options": ["More than one hundred", "About fifty", "Exactly two hundred"], "answer": 0},
+        {"q": "What did the speaker help a small dog do last month?", "options": ["Find a new family", "Find its owner", "Learn a new trick"], "answer": 0}
+      ]
+    },
+    {
+      "id": "dict-b2-science-fair", "level": "B2", "title": "The science fair", "titleVi": "Hội chợ khoa học",
+      "lines": [
+        {"en": "Our school held its annual science fair in the sports hall last week.", "vi": "Tuần trước, trường chúng tôi tổ chức hội chợ khoa học thường niên ở nhà thi đấu."},
+        {"en": "My team designed a small robot that collects rubbish from the river.", "vi": "Nhóm tôi đã thiết kế một rô-bốt nhỏ thu gom rác từ sông."},
+        {"en": "We had tested the machine for two months before the show.", "vi": "Chúng tôi đã thử nghiệm cỗ máy hai tháng trước buổi triển lãm."},
+        {"en": "The judges asked us how much it would cost to produce.", "vi": "Ban giám khảo hỏi chúng tôi chi phí sản xuất sẽ là bao nhiêu."},
+        {"en": "Although we did not win first prize, we received a special award.", "vi": "Dù không giành giải nhất, chúng tôi nhận được một giải thưởng đặc biệt."},
+        {"en": "Now we are planning to make the robot faster and stronger.", "vi": "Giờ chúng tôi đang lên kế hoạch làm cho rô-bốt nhanh và mạnh hơn."}
+      ],
+      "questions": [
+        {"q": "What does the robot do?", "options": ["Collects rubbish from the river", "Waters school gardens", "Sorts plastic bottles"], "answer": 0},
+        {"q": "What prize did the team receive?", "options": ["First prize", "A special award", "No prize at all"], "answer": 1}
+      ]
+    },
+    {
+      "id": "dict-b2-remote", "level": "B2", "title": "Remote work and cities", "titleVi": "Làm việc từ xa và các thành phố",
+      "lines": [
+        {"en": "More employees are now choosing to work from home several days a week.", "vi": "Ngày càng nhiều nhân viên chọn làm việc ở nhà vài ngày mỗi tuần."},
+        {"en": "This change has reduced traffic and lowered the cost of office space.", "vi": "Sự thay đổi này đã giảm ùn tắc và hạ chi phí thuê văn phòng."},
+        {"en": "However, some managers worry that young workers may learn more slowly online.", "vi": "Tuy nhiên, một số quản lý lo rằng nhân viên trẻ có thể học chậm hơn khi làm trực tuyến."},
+        {"en": "Experts say companies should find a balance between office and home.", "vi": "Các chuyên gia nói doanh nghiệp nên tìm sự cân bằng giữa văn phòng và ở nhà."},
+        {"en": "For many families, flexible hours have made daily life easier.", "vi": "Với nhiều gia đình, giờ làm linh hoạt đã khiến cuộc sống hằng ngày dễ dàng hơn."},
+        {"en": "It is still too early to say how this trend will shape our cities.", "vi": "Còn quá sớm để nói xu hướng này sẽ định hình các thành phố của chúng ta ra sao."}
+      ],
+      "questions": [
+        {"q": "What do some managers worry about?", "options": ["That young workers may learn more slowly online", "That office rents will rise", "That traffic will get worse"], "answer": 0},
+        {"q": "What do experts suggest companies do?", "options": ["Close all their offices", "Find a balance between office and home", "Ask everyone to work six days a week"], "answer": 1}
+      ]
+    },
+    {
+      "id": "dict-c1-attention", "level": "C1", "title": "The price of attention", "titleVi": "Cái giá của sự chú ý",
+      "lines": [
+        {"en": "In the modern economy, attention has become a scarce resource.", "vi": "Trong nền kinh tế hiện đại, sự chú ý đã trở thành một nguồn lực khan hiếm."},
+        {"en": "Companies invest heavily to keep users engaged for as long as possible.", "vi": "Các công ty đầu tư mạnh để giữ người dùng gắn bó lâu nhất có thể."},
+        {"en": "Advertisements are carefully designed to appear helpful rather than intrusive.", "vi": "Quảng cáo được thiết kế kỹ lưỡng để trông có ích chứ không gây khó chịu."},
+        {"en": "Yet the endless flow of notifications can leave us feeling exhausted.", "vi": "Thế nhưng dòng thông báo không dứt có thể khiến ta kiệt sức."},
+        {"en": "Some psychologists recommend setting aside periods without screens altogether.", "vi": "Một số nhà tâm lý học khuyên dành ra những khoảng thời gian hoàn toàn không màn hình."},
+        {"en": "Such habits, simple as they seem, require deliberate and sustained effort.", "vi": "Những thói quen ấy, dù có vẻ đơn giản, đòi hỏi sự cố gắng có chủ đích và bền bỉ."}
+      ],
+      "questions": [
+        {"q": "How are advertisements described in the passage?", "options": ["Designed to seem helpful rather than intrusive", "Always loud and easy to notice", "Banned in the modern economy"], "answer": 0},
+        {"q": "What do some psychologists recommend?", "options": ["Setting aside screen-free periods", "Using more social media", "Turning off all notifications forever"], "answer": 0}
+      ]
+    },
+    {
+      "id": "dict-c1-river", "level": "C1", "title": "Restoring a river", "titleVi": "Phục hồi dòng sông",
+      "lines": [
+        {"en": "For decades, the industrial river had been treated as little more than a drain.", "vi": "Suốt nhiều thập kỷ, dòng sông công nghiệp bị đối xử chẳng khác gì một cống nước thải."},
+        {"en": "A coalition of residents, scientists and local businesses proposed a restoration plan.", "vi": "Một liên minh gồm cư dân, nhà khoa học và doanh nghiệp địa phương đã đề xuất kế hoạch phục hồi."},
+        {"en": "Their proposal was initially dismissed as unrealistic and prohibitively expensive.", "vi": "Ban đầu đề xuất của họ bị gạt đi là thiếu thực tế và đắt đỏ đến mức không thể làm."},
+        {"en": "Nevertheless, the committee gathered evidence showing how polluted water affected public health.", "vi": "Tuy vậy, ủy ban đã thu thập bằng chứng cho thấy nước ô nhiễm ảnh hưởng đến sức khỏe cộng đồng thế nào."},
+        {"en": "Within five years, the water quality had improved sufficiently to allow fish to return.", "vi": "Trong vòng năm năm, chất lượng nước đã cải thiện đủ để cá quay trở lại."},
+        {"en": "The project is now cited as an example of what persistent civic action can achieve.", "vi": "Dự án giờ được nêu như một ví dụ về những gì hành động bền bỉ của người dân có thể đạt được."}
+      ],
+      "questions": [
+        {"q": "How was the proposal received at first?", "options": ["It was dismissed as unrealistic and too expensive", "It was accepted immediately", "It was sent back without being read"], "answer": 0},
+        {"q": "What showed that the project was working?", "options": ["Fish returned within five years", "The factories moved away", "The river became shorter"], "answer": 0}
+      ]
+    },
+    {
+      "id": "dict-c2-expertise", "level": "C2", "title": "The paradox of expertise", "titleVi": "Nghịch lý của sự chuyên sâu",
+      "lines": [
+        {"en": "The more specialized knowledge one acquires, the more acutely aware one becomes of its limits.", "vi": "Kiến thức càng chuyên sâu, người ta càng ý thức sâu sắc hơn về những giới hạn của nó."},
+        {"en": "This paradox ought to foster intellectual humility rather than dogmatism.", "vi": "Nghịch lý này lẽ ra phải nuôi dưỡng sự khiêm tốn trí tuệ chứ không phải giáo điều."},
+        {"en": "Yet experts frequently overestimate the extent to which their conclusions apply outside their field.", "vi": "Thế nhưng các chuyên gia thường đánh giá quá cao mức độ mà kết luận của họ áp dụng được ra ngoài lĩnh vực của mình."},
+        {"en": "Consequently, careful scholars qualify their claims and acknowledge alternative interpretations.", "vi": "Do đó, những học giả cẩn trọng luôn giới hạn lại các khẳng định và thừa nhận những cách giải thích khác."},
+        {"en": "Such caution is frequently mistaken for uncertainty by audiences seeking simple answers.", "vi": "Sự thận trọng như vậy thường bị khán giả đang tìm kiếm câu trả lời đơn giản nhầm là sự thiếu chắc chắn."},
+        {"en": "A discerning reader, however, recognizes that precision of language reflects precision of thought.", "vi": "Tuy nhiên, một độc giả tinh ý nhận ra rằng sự chính xác của ngôn ngữ phản ánh sự chính xác của tư duy."}
+      ],
+      "questions": [
+        {"q": "What should the paradox of expertise foster, according to the passage?", "options": ["Intellectual humility", "Dogmatism", "Fierce competition"], "answer": 0},
+        {"q": "How is caution often misread?", "options": ["As uncertainty", "As arrogance", "As ignorance"], "answer": 0}
+      ]
+    },
+    {
+      "id": "dict-c2-architecture", "level": "C2", "title": "Architecture and memory", "titleVi": "Kiến trúc và ký ức",
+      "lines": [
+        {"en": "Cities preserve their history not only in archives but in the fabric of their buildings.", "vi": "Các thành phố lưu giữ lịch sử không chỉ trong kho lưu trữ mà cả trong kết cấu những công trình của mình."},
+        {"en": "When a familiar cinema is demolished, residents often mourn it with unexpected intensity.", "vi": "Khi một rạp chiếu phim quen thuộc bị phá bỏ, cư dân thường thương tiếc nó với một cường độ bất ngờ."},
+        {"en": "The nostalgia is not merely sentimental; it reflects a sense of collective identity.", "vi": "Nỗi hoài niệm ấy không chỉ là cảm tính; nó phản ánh một ý thức về bản sắc tập thể."},
+        {"en": "Preservationists therefore argue that heritage should be weighed against commercial interests.", "vi": "Vì vậy những người bảo tồn cho rằng di sản cần được cân nhắc đối trọng với lợi ích thương mại."},
+        {"en": "Their opponents counter that cities must evolve or become stagnant museums.", "vi": "Phe phản đối đáp lại rằng các thành phố phải tiến hóa hoặc sẽ biến thành những bảo tàng trì trệ."},
+        {"en": "The most convincing solutions have tended to reconcile these competing claims rather than dismiss either.", "vi": "Những giải pháp thuyết phục nhất thường có xu hướng dung hòa các đòi hỏi cạnh tranh này hơn là gạt bỏ bên nào."}
+      ],
+      "questions": [
+        {"q": "Why do preservationists say heritage should be weighed against commercial interests?", "options": ["Because the loss of familiar buildings touches collective identity", "Because old buildings are always cheaper to keep", "Because museums attract more tourists"], "answer": 0},
+        {"q": "What have the most convincing solutions tended to do?", "options": ["Reconcile the competing claims", "Dismiss both sides", "Ban all new construction"], "answer": 0}
+      ]
+    }
+  ]
+}

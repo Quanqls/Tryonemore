@@ -1,0 +1,42 @@
+{
+  "id": "B2-06", "unit": "Văn hóa & giao tiếp", "title": "Giao tiếp và thuyết phục", "titleEn": "Communication and persuasion",
+  "words": [
+    {"id":"b2-gesture","en":"gesture","ipa":"ˈdʒestʃər","pos":"danh từ","vi":"cử chỉ, điệu bộ","example":{"en":"A friendly gesture can make a new guest feel welcome.","vi":"Một cử chỉ thân thiện có thể làm khách mới thấy được chào đón."},"tip":"gesture là điệu bộ biểu lộ ý; hành động; chữ t đọc /tʃ/."},
+    {"id":"b2-fluent","en":"fluent","ipa":"ˈfluːənt","pos":"tính từ","vi":"trôi chảy, lưu loát","example":{"en":"After a year in London, she became fluent in English.","vi":"Sau một năm ở Luân Đôn, cô ấy nói tiếng Anh trôi chảy."},"tip":"fluent in a language; trọng âm ở âm tiết đầu."},
+    {"id":"b2-convey","en":"convey","ipa":"kənˈveɪ","pos":"động từ","vi":"truyền tải, truyền đạt","example":{"en":"A simple smile can convey more than a long speech.","vi":"Một nụ cười đơn giản có thể truyền đạt nhiều hơn cả một bài nói dài."},"tip":"convey a message/feeling to somebody; trọng âm ở âm tiết thứ hai."},
+    {"id":"b2-emphasis","en":"emphasis","ipa":"ˈemfəsəs","pos":"danh từ","vi":"sự nhấn mạnh","example":{"en":"The teacher put a lot of emphasis on listening skills.","vi":"Giáo viên rất nhấn mạnh vào kỹ năng nghe."},"tip":"put/place emphasis on something; số nhiều emphases; động từ emphasize."},
+    {"id":"b2-deadline","en":"deadline","ipa":"ˈdedlaɪn","pos":"danh từ","vi":"hạn chót","example":{"en":"We must finish the report before the deadline on Friday.","vi":"Chúng tôi phải hoàn thành báo cáo trước hạn chót vào thứ Sáu."},"tip":"meet a deadline (kịp hạn), miss a deadline (trễ hạn)."},
+    {"id":"b2-persuade","en":"persuade","ipa":"pərˈsweɪd","pos":"động từ","vi":"thuyết phục","example":{"en":"He persuaded his parents to let him study abroad.","vi":"Anh ấy thuyết phục bố mẹ cho mình đi du học."},"tip":"persuade somebody to do something; danh từ là persuasion, tính từ persuasive."},
+    {"id":"b2-convince","en":"convince","ipa":"kənˈvɪns","pos":"động từ","vi":"làm cho tin, thuyết phục về một điều","example":{"en":"The numbers convinced the manager that the plan would work.","vi":"Những con số thuyết phục quản lý rằng kế hoạch sẽ hiệu quả."},"tip":"convince somebody of something / that + mệnh đề; khác persuade (dẫn đến hành động)."},
+    {"id":"b2-debate","en":"debate","ipa":"dəˈbeɪt","pos":"danh từ","vi":"cuộc tranh luận","example":{"en":"The students had a debate about online learning.","vi":"Học sinh đã có một cuộc tranh luận về việc học trực tuyến."},"tip":"a debate on/about something; trọng âm ở âm tiết thứ hai."},
+    {"id":"b2-argument","en":"argument","ipa":"ˈɑːrɡjəmənt","pos":"danh từ","vi":"lập luận, lý lẽ","example":{"en":"She gave a strong argument for keeping the old library open.","vi":"Cô ấy đưa ra một lập luận mạnh mẽ cho việc giữ thư viện cũ mở cửa."},"tip":"argument for/against; an argument còn có nghĩa là cuộc cãi vã."},
+    {"id":"b2-qualified","en":"qualified","ipa":"ˈkwɑːləfaɪd","pos":"tính từ","vi":"có đủ trình độ, đủ điều kiện","example":{"en":"She is well qualified to lead the course.","vi":"Cô ấy đủ trình độ để dẫn dắt khóa học."},"tip":"qualified to do something / for something; trọng âm ở âm tiết đầu."},
+    {"id":"b2-fluency","en":"fluency","ipa":"ˈfluːənsi","pos":"danh từ","vi":"sự trôi chảy","example":{"en":"Daily reading helped me improve my fluency in English.","vi":"Đọc hằng ngày giúp tôi cải thiện sự trôi chảy tiếng Anh."},"tip":"fluency không đếm được; tính từ là fluent."},
+    {"id":"b2-persuasive","en":"persuasive","ipa":"pərˈsweɪsɪv","pos":"tính từ","vi":"có tính thuyết phục","example":{"en":"He made a persuasive speech that changed many people's minds.","vi":"Anh ấy đã có một bài phát biểu đầy sức thuyết phục làm thay đổi suy nghĩ của nhiều người."},"tip":"persuasive dùng cho lời nói, bài viết; persuade là động từ."}
+  ],
+  "grammar": [
+    {"pattern":"Tường thuật: said (that) · told somebody (that) · asked + (wh-) + mệnh đề (lùi thì)","meaning":"Kể lại lời người khác đã nói","explain":"Khi kể lại, động từ lùi một thì: hiện tại đơn → quá khứ đơn, will → would, can → could. said không cần tân ngữ, told phải có tân ngữ. Câu hỏi tường thuật dùng asked + từ để hỏi + mệnh đề, không đảo trợ động từ.","note":"Khi sự thật vẫn đúng ở hiện tại có thể giữ nguyên thì.","examples":[{"en":"The manager said that she would announce the decision the next day.","vi":"Quản lý nói rằng cô ấy sẽ thông báo quyết định vào ngày hôm sau."},{"en":"The students told the teacher they could finish the debate early.","vi":"Học sinh nói với giáo viên rằng chúng có thể kết thúc cuộc tranh luận sớm."},{"en":"The reporter asked the speaker how he had convinced the public.","vi":"Phóng viên hỏi diễn giả rằng ông đã thuyết phục công chúng như thế nào."}]}
+  ],
+  "writing": [
+    {"vi":"Một cử chỉ thân thiện có thể làm khách mới thấy được chào đón.","en":"A friendly gesture can make a new guest feel welcome."},
+    {"vi":"Anh ấy thuyết phục bố mẹ cho mình đi du học.","en":"He persuaded his parents to let him study abroad."},
+    {"vi":"Học sinh đã có một cuộc tranh luận về việc học trực tuyến.","en":"The students had a debate about online learning."},
+    {"vi":"Cô ấy đưa ra một lập luận mạnh mẽ cho việc giữ thư viện cũ mở cửa.","en":"She gave a strong argument for keeping the old library open."},
+    {"vi":"Anh ấy đã có một bài phát biểu đầy sức thuyết phục làm thay đổi suy nghĩ của nhiều người.","en":"He made a persuasive speech that changed many people's minds."}
+  ],
+  "reading": {
+    "title": "The class debate", "titleVi": "Cuộc tranh luận của lớp",
+    "lines": [
+      {"speaker":"Teacher","en":"Don't forget the deadline for the class debate is this Friday.","vi":"Các em đừng quên hạn chót cho cuộc tranh luận của lớp là thứ Sáu này."},
+      {"speaker":"Dung","en":"Ms Lan, I'm not sure I can be persuasive in front of the whole class.","vi":"Cô Lan ơi, em không chắc có thể thuyết phục trước cả lớp không."},
+      {"speaker":"Teacher","en":"You don't need to be fluent. One good argument with clear emphasis can convince everyone.","vi":"Em không cần nói thật lưu loát đâu. Một lập luận tốt với điểm nhấn rõ ràng có thể thuyết phục được mọi người."},
+      {"speaker":"Dung","en":"My father said last night that he had seen the same debate on TV.","vi":"Tối qua bố em nói rằng ông đã xem một cuộc tranh luận like thế trên TV."},
+      {"speaker":"Teacher","en":"Your father is right. Last year the winner asked the audience a question, and that gesture really helped her.","vi":"Bố em nói đúng đấy. Năm ngoái bạn thắng cuộc đã hỏi khán giả một câu, và cử chỉ đó giúp bạn ấy rất nhiều."},
+      {"speaker":"Dung","en":"Thank you. I will write my arguments tonight and tell my group what we should say.","vi":"Cảm ơn cô. Tối nay em sẽ viết các lập luận và nói với nhóm mình nên nói gì."}
+    ],
+    "questions": [
+      {"q":"What is Dung worried about?","options":["Being persuasive in front of the class","Forgetting the deadline","Not having a group"],"answer":0},
+      {"q":"What did the teacher say can convince everyone?","options":["Being very fluent and fast","One good argument with clear emphasis","A long speech with many gestures"],"answer":1}
+    ]
+  }
+}

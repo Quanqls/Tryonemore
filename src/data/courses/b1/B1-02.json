@@ -1,0 +1,42 @@
+{
+  "id": "B1-02", "unit": "Công việc & sức khỏe", "title": "Sức khỏe và lối sống", "titleEn": "Health and lifestyle",
+  "words": [
+    {"id":"b1-nutrition","en":"nutrition","ipa":"nuːˈtrɪʃən","pos":"danh từ","vi":"dinh dưỡng","example":{"en":"Good nutrition is important for young children.","vi":"Dinh dưỡng tốt rất quan trọng đối với trẻ nhỏ."},"tip":"Trọng âm ở âm tiết thứ hai: nu-TRI-tion."},
+    {"id":"b1-injury","en":"injury","ipa":"ˈɪndʒəri","pos":"danh từ","vi":"chấn thương, vết thương","example":{"en":"He could not play for a month because of a knee injury.","vi":"Anh ấy không thể thi đấu một tháng vì chấn thương đầu gối."},"tip":"injury là chấn thương (tai nạn); wound là vết thương do binh khí."},
+    {"id":"b1-recover","en":"recover","ipa":"rɪˈkʌvər","pos":"động từ","vi":"hồi phục, khỏe lại","example":{"en":"It took her two weeks to recover from the flu.","vi":"Cô ấy mất hai tuần để hồi phục sau cơn cúm."},"tip":"recover from bệnh; không nói recover the flu."},
+    {"id":"b1-stress","en":"stress","ipa":"stres","pos":"danh từ","vi":"sự căng thẳng","example":{"en":"Many students suffer from stress before their exams.","vi":"Nhiều học sinh bị căng thẳng trước kỳ thi."},"tip":"stress không đếm được: much stress, không nói many stresses."},
+    {"id":"b1-symptom","en":"symptom","ipa":"ˈsɪmptəm","pos":"danh từ","vi":"triệu chứng","example":{"en":"A high temperature is the most common symptom of this illness.","vi":"Sốt cao là triệu chứng phổ biến nhất của căn bệnh này."},"tip":"Chữ p câm: /ˈsɪmptəm/; số nhiều symptoms."},
+    {"id":"b1-treatment","en":"treatment","ipa":"ˈtriːtmənt","pos":"danh từ","vi":"sự điều trị, phác đồ điều trị","example":{"en":"The doctor explained the treatment very clearly.","vi":"Bác sĩ giải thích cách điều trị rất rõ ràng."},"tip":"treatment cho bệnh; therapy là liệu pháp lâu dài hơn."},
+    {"id":"b1-fitness","en":"fitness","ipa":"ˈfɪtnəs","pos":"danh từ","vi":"sự sung sức, thể lực","example":{"en":"She goes to the gym every day to improve her fitness.","vi":"Cô ấy đến phòng tập mỗi ngày để nâng cao thể lực."},"tip":"fitness không đếm được; nói keep fit hoặc stay fit."},
+    {"id":"b1-mental","en":"mental","ipa":"ˈmentəl","pos":"tính từ","vi":"thuộc về tinh thần","example":{"en":"Sleep affects both physical and mental health.","vi":"Giấc ngủ ảnh hưởng đến cả sức khỏe thể chất lẫn tinh thần."},"tip":"Trái nghĩa là physical; phát âm /ˈmentəl/, âm cuối là /təl/."},
+    {"id":"b1-anxiety","en":"anxiety","ipa":"æŋˈzaɪəti","pos":"danh từ","vi":"sự lo âu","example":{"en":"Talking to a friend can reduce anxiety.","vi":"Trò chuyện với một người bạn có thể làm giảm lo âu."},"tip":"Đọc /æŋˈzaɪəti/, chữ x là /z/ và trọng âm ở âm tiết thứ hai."},
+    {"id":"b1-allergic","en":"allergic","ipa":"əˈlɜːrdʒɪk","pos":"tính từ","vi":"bị dị ứng","example":{"en":"My brother is allergic to peanuts.","vi":"Em trai tôi bị dị ứng với đậu phộng."},"tip":"be allergic to something, không dùng with."},
+    {"id":"b1-appetite","en":"appetite","ipa":"ˈæpətaɪt","pos":"danh từ","vi":"sự thèm ăn, ngon miệng","example":{"en":"Exercise gives me a healthy appetite.","vi":"Tập luyện giúp tôi ăn ngon miệng hơn."},"tip":"Nói lose one's appetite (chán ăn) và have a good appetite."},
+    {"id":"b1-exhausted","en":"exhausted","ipa":"ɪɡˈzɔːstɪd","pos":"tính từ","vi":"kiệt sức","example":{"en":"After the long trip, we were completely exhausted.","vi":"Sau chuyến đi dài, chúng tôi hoàn toàn kiệt sức."},"tip":"exhausted mạnh hơn tired rất nhiều; thường nói utterly exhausted."}
+  ],
+  "grammar": [
+    {"pattern":"have / get + tân ngữ + quá khứ phân từ (nhờ ai làm gì)","meaning":"Nhờ, thuê ai làm việc gì cho mình","explain":"Cấu trúc have something done dùng khi bạn nhờ người khác làm một việc thay mình, thường là dịch vụ. Người học hay nhầm sang câu chủ động với do/make.","note":"Không dùng get + tân ngữ + V nguyên mẫu: phải là get something done.","examples":[{"en":"I had my eyes tested last week.","vi":"Tuần trước tôi đi kiểm tra mắt."},{"en":"She is getting her teeth checked on Monday.","vi":"Thứ Hai tới cô ấy sẽ đi khám răng."},{"en":"We must have our blood pressure checked every year.","vi":"Chúng ta nên kiểm tra huyết áp mỗi năm."}]}
+  ],
+  "writing": [
+    {"vi":"Cô ấy mất hai tuần để hồi phục sau cơn cúm.","en":"It took her two weeks to recover from the flu.","accept":["She took two weeks to recover from the flu."]},
+    {"vi":"Sốt cao là triệu chứng phổ biến nhất của căn bệnh này.","en":"A high temperature is the most common symptom of this illness."},
+    {"vi":"Trò chuyện với một người bạn có thể làm giảm lo âu.","en":"Talking to a friend can reduce anxiety."},
+    {"vi":"Em trai tôi bị dị ứng với đậu phộng.","en":"My brother is allergic to peanuts."},
+    {"vi":"Tuần trước tôi đi kiểm tra mắt.","en":"I had my eyes tested last week."}
+  ],
+  "reading": {
+    "title": "A year of better habits", "titleVi": "Một năm thay đổi thói quen",
+    "lines": [
+      {"speaker":"Lan","en":"You look much healthier than last year, Minh.","vi":"Trông bạn khỏe mạnh hơn năm ngoái nhiều đấy, Minh."},
+      {"speaker":"Minh","en":"Thanks. I started eating better food and doing exercise three times a week.","vi":"Cảm ơn. Tôi bắt đầu ăn uống lành mạnh hơn và tập luyện ba lần một tuần."},
+      {"speaker":"Lan","en":"What made you change? Last year you were always tired and it gave me anxiety just looking at you.","vi":"Điều gì khiến bạn thay đổi vậy? Năm ngoái lúc nào bạn cũng mệt mỏi, nhìn thôi cũng khiến tôi lo."},
+      {"speaker":"Minh","en":"I had a lot of stress at work and my doctor said my mental health needed attention.","vi":"Tôi bị căng thẳng nhiều ở chỗ làm và bác sĩ nói sức khỏe tinh thần của tôi cần được quan tâm."},
+      {"speaker":"Lan","en":"So what was the first thing you changed?","vi":"Vậy điều đầu tiên bạn thay đổi là gì?"},
+      {"speaker":"Minh","en":"I went to bed before eleven and I got my diet checked by a nutrition expert.","vi":"Tôi đi ngủ trước mười một giờ và nhờ một chuyên gia dinh dưỡng kiểm tra chế độ ăn."}
+    ],
+    "questions": [
+      {"q":"Why did Minh change his habits?","options":["Because he had a lot of stress at work and his mental health needed attention","Because his doctor told him to stop working","Because he wanted to run a marathon"],"answer":0},
+      {"q":"How often does Minh exercise now?","options":["Every day","Three times a week","Once a month"],"answer":1}
+    ]
+  }
+}

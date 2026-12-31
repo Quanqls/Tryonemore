@@ -1,0 +1,42 @@
+{
+  "id": "B2-04", "unit": "Môi trường & xã hội", "title": "Xã hội và luật lệ", "titleEn": "Society and law",
+  "words": [
+    {"id":"b2-welfare","en":"welfare","ipa":"ˈwelfer","pos":"danh từ","vi":"phúc lợi, an sinh xã hội","example":{"en":"The government spends a large part of the budget on welfare.","vi":"Chính phủ dành một phần lớn ngân sách cho an sinh xã hội."},"tip":"welfare không đếm được; trọng âm ở âm tiết đầu: WEL-fare."},
+    {"id":"b2-protest","en":"protest","ipa":"ˈproʊtest","pos":"danh từ","vi":"cuộc biểu tình","example":{"en":"Thousands of people joined the protest against the new law.","vi":"Hàng nghìn người đã tham gia cuộc biểu tình phản đối luật mới."},"tip":"Danh từ trọng âm ở đầu; động từ là protest /prəˈtest/."},
+    {"id":"b2-community","en":"community","ipa":"kəˈmjuːnəti","pos":"danh từ","vi":"cộng đồng","example":{"en":"The whole community helped to rebuild the school after the storm.","vi":"Cả cộng đồng đã giúp xây lại trường học sau cơn bão."},"tip":"Số nhiều communities; trọng âm ở âm tiết thứ hai."},
+    {"id":"b2-campaign","en":"campaign","ipa":"kæmˈpeɪn","pos":"danh từ","vi":"chiến dịch (tuyên truyền, vận động)","example":{"en":"The city started a campaign to encourage people to recycle.","vi":"Thành phố đã phát động một chiến dịch khuyến khích người dân tái chế."},"tip":"Trọng âm ở âm tiết thứ hai; g không đọc: /kæmˈpeɪn/."},
+    {"id":"b2-influence","en":"influence","ipa":"ˈɪnfluːəns","pos":"danh từ","vi":"ảnh hưởng","example":{"en":"Television still has a strong influence on young people.","vi":"Truyền hình vẫn có ảnh hưởng mạnh mẽ đến giới trẻ."},"tip":"have an influence on somebody; trọng âm ở âm tiết đầu."},
+    {"id":"b2-justice","en":"justice","ipa":"ˈdʒʌstəs","pos":"danh từ","vi":"công lý, sự công bằng","example":{"en":"The families fought for justice for more than ten years.","vi":"Các gia đình đã đấu tranh để đòi công lý trong hơn mười năm."},"tip":"justice không đếm được; tính từ là just (công bằng)."},
+    {"id":"b2-equality","en":"equality","ipa":"ɪˈkwɑːləti","pos":"danh từ","vi":"sự bình đẳng","example":{"en":"The law aims to promote equality between men and women.","vi":"Đạo luật nhằm thúc đẩy sự bình đẳng giữa nam và nữ."},"tip":"equality between A and B; tính từ là equal."},
+    {"id":"b2-poverty","en":"poverty","ipa":"ˈpɑːvərti","pos":"danh từ","vi":"sự nghèo đói","example":{"en":"Education is one of the best ways to reduce poverty.","vi":"Giáo dục là một trong những cách tốt nhất để giảm nghèo đói."},"tip":"poverty không đếm được; live in poverty."},
+    {"id":"b2-policy","en":"policy","ipa":"ˈpɑːləsi","pos":"danh từ","vi":"chính sách","example":{"en":"The company changed its policy on working from home.","vi":"Công ty đã thay đổi chính sách về làm việc ở nhà."},"tip":"policy là chính sách chung; politics là chính trị."},
+    {"id":"b2-discrimination","en":"discrimination","ipa":"dɪsˌkrɪməˈneɪʃən","pos":"danh từ","vi":"sự phân biệt đối xử","example":{"en":"Discrimination against older workers is illegal.","vi":"Phân biệt đối xử với người lao động lớn tuổi là phạm pháp."},"tip":"discrimination against somebody; trọng âm ở âm tiết cuối."},
+    {"id":"b2-legislation","en":"legislation","ipa":"ˌledʒəˈsleɪʃən","pos":"danh từ","vi":"pháp luật, đạo luật","example":{"en":"New legislation on food safety will come into force next year.","vi":"Đạo luật mới về an toàn thực phẩm sẽ có hiệu lực từ năm sau."},"tip":"legislation không đếm được; g đọc /dʒ/."},
+    {"id":"b2-citizen","en":"citizen","ipa":"ˈsɪtəzən","pos":"danh từ","vi":"công dân","example":{"en":"Every citizen has the right to vote in the election.","vi":"Mỗi công dân đều có quyền bỏ phiếu trong cuộc bầu cử."},"tip":"Trọng âm ở âm tiết đầu: CI-ti-zen."}
+  ],
+  "grammar": [
+    {"pattern":"which / who + mệnh đề, đứng sau dấu phẩy (mệnh đề quan hệ không xác định)","meaning":"…, mà điều đó… (bổ sung thông tin)","explain":"Mệnh đề quan hệ không xác định được đặt giữa hai dấu phẩy hoặc cuối câu sau dấu phẩy, dùng để thêm thông tin mà không cần thiết để nhận diện danh từ. Không dùng that trong mệnh đề này.","note":"Trong mệnh đề thêm thông tin, which có thể thay cho cả một mệnh đề phía trước: ..., which surprised everyone.","examples":[{"en":"The new policy, which was announced on Monday, will help poor families.","vi":"Chính sách mới, được công bố hôm thứ Hai, sẽ giúp các gia đình nghèo."},{"en":"My uncle, who works for the city, knows a lot about the legislation.","vi":"Bác tôi, người làm việc cho thành phố, biết rất nhiều về đạo luật này."},{"en":"The protest ended peacefully, which surprised many people.","vi":"Cuộc biểu tình kết thúc ôn hòa, điều khiến nhiều người ngạc nhiên."}]}
+  ],
+  "writing": [
+    {"vi":"Chính phủ dành một phần lớn ngân sách cho an sinh xã hội.","en":"The government spends a large part of the budget on welfare."},
+    {"vi":"Cả cộng đồng đã giúp xây lại trường học sau cơn bão.","en":"The whole community helped to rebuild the school after the storm."},
+    {"vi":"Phân biệt đối xử với người lao động lớn tuổi là phạm pháp.","en":"Discrimination against older workers is illegal."},
+    {"vi":"Đạo luật mới về an toàn thực phẩm sẽ có hiệu lực từ năm sau.","en":"New legislation on food safety will come into force next year."},
+    {"vi":"Các gia đình đã đấu tranh để đòi công lý trong hơn mười năm.","en":"The families fought for justice for more than ten years."}
+  ],
+  "reading": {
+    "title": "A street without cars", "titleVi": "Một con phố không có ô tô",
+    "lines": [
+      {"speaker":"Reporter","en":"Residents of Green Street have won a long campaign to close their road to cars on Sundays.","vi":"Cư dân phố Green đã thắng một chiến dịch lâu dài để cấm ô tô đi vào đường của họ vào Chủ nhật."},
+      {"speaker":"Reporter","en":"The plan, which was opposed by some shop owners, will start next month.","vi":"Kế hoạch này, vốn bị một số chủ cửa hàng phản đối, sẽ bắt đầu vào tháng tới."},
+      {"speaker":"Reporter","en":"Mr Nam, who has lived here for thirty years, said the street was always noisy and dangerous for children.","vi":"Ông Nam, người đã sống ở đây ba mươi năm, nói rằng con phố lúc nào cũng ồn ào và nguy hiểm cho trẻ em."},
+      {"speaker":"Reporter","en":"Some owners worry about poverty in the area and say fewer customers will visit their shops.","vi":"Một số chủ cửa hàng lo lắng về tình trạng nghèo trong khu vực và nói rằng sẽ có ít khách hơn đến cửa hàng của họ."},
+      {"speaker":"Reporter","en":"The city, which is supporting the project, will pay for new trees and benches.","vi":"Thành phố, vốn đang ủng hộ dự án, sẽ chi tiền cho cây xanh và ghế đá mới."},
+      {"speaker":"Reporter","en":"If the trial is successful, other communities may ask for the same policy.","vi":"Nếu thử nghiệm thành công, các cộng đồng khác có thể sẽ đề nghị chính sách tương tự."}
+    ],
+    "questions": [
+      {"q":"Who opposed the plan?","options":["Some shop owners","Children on the street","The city council"],"answer":0},
+      {"q":"What will the city pay for?","options":["Free buses for shoppers","New trees and benches","New shops for the owners"],"answer":1}
+    ]
+  }
+}

@@ -83,3 +83,13 @@ export interface ProgressState {
 export interface StoredProgress extends ProgressState {
   sync?: { uid: string; base: ProgressState }
 }
+
+/** Bài nghe chép chính tả theo cấp (src/data/dictation.json) */
+export interface DictationPassage {
+  id: string
+  level: string
+  title: string
+  titleVi: string
+  lines: { en: string; vi: string }[]
+  questions: { q: string; options: string[]; answer: number }[]
+}
