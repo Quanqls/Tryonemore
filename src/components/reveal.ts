@@ -1,14 +1,11 @@
-// Mở thẻ kiểu "cửa nhật thực": một khe sáng vàng rạch giữa thẻ, mặt trước tách làm hai cánh mở ra,
-// vành nhật hoa loé phía sau, đáp án đã nằm sẵn bên dưới. Lớp phủ không bắt chuột nên không phải chờ.
-const TIME = 760
-const SWING = 'cubic-bezier(0.77, 0, 0.175, 1)'
-const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)'
+// Lật thẻ: thẻ phóng lên một chút, xoay cả tấm sang mặt sau có đáp án rồi hạ xuống.
+// Mặt trước là bản chụp nằm đè lên; thẻ thật (đã mang đáp án) chỉ hiện từ lúc bản chụp quay nghiêng hẳn.
+const TIME = 660
+/** Lúc thẻ đứng nghiêng, mặt trước đổi sang mặt sau */
+const HALF = 350
+const ZOOM = 1.07
 
-const div = (name: string) => {
-  const el = document.createElement('div')
-  el.className = name
-  return el
-}
+const turned = (deg: number, size: number) => `perspective(1200px) scale(${size}) rotateY(${deg}deg)`
 
 /**
  * Gọi trước khi đổi mặt thẻ, để còn chụp được mặt trước. Trả về hàm dọn,
@@ -18,57 +15,47 @@ export const reveal = (card: HTMLElement): (() => void) | null => {
   const host = card.parentElement
   if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null
 
-  const layer = div('reveal')
-  layer.setAttribute('aria-hidden', 'true')
-  layer.inert = true
-  Object.assign(layer.style, { left: `${card.offsetLeft}px`, top: `${card.offsetTop}px`, width: `${card.offsetWidth}px`, height: `${card.offsetHeight}px` })
+  const front = card.cloneNode(true) as HTMLElement
+  front.classList.remove('lit')
+  front.classList.add('turn-front')
+  front.setAttribute('aria-hidden', 'true')
+  front.inert = true
+  Object.assign(front.style, { left: `${card.offsetLeft}px`, top: `${card.offsetTop}px`, width: `${card.offsetWidth}px`, height: `${card.offsetHeight}px` })
+  host.append(front)
+  host.classList.add('turning')
 
-  const corona = div('reveal-corona')
-  const seam = div('reveal-seam')
-  const doors = (['left', 'right'] as const).map((side) => {
-    const door = div(`reveal-door ${side}`)
-    const face = card.cloneNode(true) as HTMLElement
-    face.classList.remove('lit')
-    door.append(face, div('reveal-edge'))
-    return door
-  })
-  layer.append(corona, ...doors, seam)
-  host.append(layer)
-
-  // Khe sáng rạch dọc, rồi bung rộng và tắt
-  seam.animate(
+  // Mặt trước: phóng lên rồi quay tới khi đứng nghiêng
+  front.animate(
     [
-      { transform: 'scale(1, 0.2)', opacity: 0 },
-      { transform: 'scale(1, 1)', opacity: 1, offset: 0.16 },
-      { transform: 'scale(26, 1)', opacity: 0 },
+      { transform: turned(0, 1), filter: 'brightness(1)', easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+      { transform: turned(0, ZOOM), filter: 'brightness(1.08)', offset: 0.46, easing: 'cubic-bezier(0.55, 0, 1, 0.45)' },
+      { transform: turned(90, ZOOM), filter: 'brightness(0.7)' },
     ],
-    { duration: 460, easing: OUT, fill: 'forwards' },
+    { duration: HALF, fill: 'forwards' },
   )
-  doors.forEach((door, i) => {
-    const turn = i ? 1 : -1
-    door.animate(
-      [
-        { transform: 'rotateY(0deg)', opacity: 1, filter: 'brightness(1)' },
-        { transform: `rotateY(${turn * 66}deg)`, opacity: 1, filter: 'brightness(0.75)', offset: 0.62 },
-        { transform: `rotateY(${turn * 104}deg)`, opacity: 0, filter: 'brightness(0.5)' },
-      ],
-      { duration: 640, delay: 60, easing: SWING, fill: 'both' },
-    )
-  })
-  corona.animate(
+  // Mặt sau: quay nốt từ bên kia rồi hạ về cỡ thường
+  const back = card.animate(
     [
-      { transform: 'scale(0.7)', opacity: 0 },
-      { transform: 'scale(1)', opacity: 1, offset: 0.3 },
-      { transform: 'scale(1.22)', opacity: 0 },
+      { transform: turned(-90, ZOOM), filter: 'brightness(0.7)', easing: 'cubic-bezier(0, 0.55, 0.45, 1)' },
+      { transform: turned(0, ZOOM), filter: 'brightness(1.08)', offset: 0.62, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' },
+      { transform: turned(0, 1), filter: 'brightness(1)' },
     ],
-    { duration: 640, delay: 60, easing: OUT, fill: 'both' },
+    { duration: TIME - HALF, delay: HALF, fill: 'backwards' },
   )
+  // Giấu thẻ thật trong nửa đầu
+  const hidden = card.animate([{ opacity: 0 }, { opacity: 0 }], { duration: HALF })
   card.classList.add('lit')
 
-  const timer = window.setTimeout(() => layer.remove(), TIME)
+  const clear = () => {
+    front.remove()
+    host.classList.remove('turning')
+  }
+  const timer = window.setTimeout(clear, TIME)
   return () => {
     window.clearTimeout(timer)
-    layer.remove()
+    back.cancel()
+    hidden.cancel()
+    clear()
     card.classList.remove('lit')
   }
 }

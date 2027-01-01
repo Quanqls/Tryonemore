@@ -1610,7 +1610,7 @@ body { background: var(--page); }
   .gems-row b { font-size: 15px; }
 }
 
-/* ===== 33) Lật thẻ: viền bạch kim và vàng, nút lật là lá bài, cửa nhật thực ===== */
+/* ===== 33) Lật thẻ: viền bạch kim và vàng, nút lật là lá bài, phóng nhẹ rồi lật ===== */
 :root {
   --trim-gold: linear-gradient(135deg, #8a6a22, #f7e3a1 22%, #b98f38 42%, #fff4c8 58%, #9c7629 78%, #e9cd80);
   --trim-platinum: linear-gradient(160deg, #f8fafc, #aab2c0 24%, #eef1f6 46%, #7f8899 66%, #dfe4ec 84%, #959dac);
@@ -1639,27 +1639,13 @@ body { background: var(--page); }
 .flip-btn.down .flip-deck { transform: translateY(-16px) translateZ(40px) rotateY(180deg); }
 .flip-btn:focus-visible { outline-offset: 8px; border-radius: 10px; }
 
-/* Cửa nhật thực: hai cánh là hai nửa mặt trước, xoay quanh mép ngoài */
-.reveal { position: absolute; z-index: 5; pointer-events: none; perspective: 1100px; }
-.reveal > * { position: absolute; }
-.reveal-door { inset: 0; transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.reveal-door.left { clip-path: inset(-20px 50% -20px -20px); transform-origin: left center; }
-.reveal-door.right { clip-path: inset(-20px -20px -20px 50%); transform-origin: right center; }
-.reveal-door > .flash-card { height: 100%; min-height: 0; margin: 0; }
-.flash .reveal-door > .flash-card { background: linear-gradient(160deg, var(--surface) 60%, var(--soft)) padding-box, var(--trim-gold) border-box; }
-.reveal-edge { position: absolute; top: 6px; bottom: 6px; left: calc(50% - 2px); width: 4px; background: linear-gradient(transparent, #ffe2b0 18%, #ffc46b 50%, #ffe2b0 82%, transparent); box-shadow: 0 0 16px 3px rgb(255 196 107 / 0.7); }
-.reveal-seam { top: -10px; bottom: -10px; left: calc(50% - 2px); width: 4px; border-radius: 50%; background: radial-gradient(closest-side, #fff8e6, #ffc46b 55%, transparent); opacity: 0; }
-/* vành nhật hoa loé quanh mép thẻ */
-.reveal-corona { inset: -4px; z-index: -1; border-radius: 30px; box-shadow: 0 0 34px 8px rgb(255 196 107 / 0.55), 0 0 90px 24px rgb(111 155 255 / 0.35); opacity: 0; }
-/* đáp án hiện lần lượt, một vệt ánh kim lướt qua mặt thẻ */
+/* Lật thẻ: bản chụp mặt trước nằm đè lên thẻ thật, loa ẩn trong lúc thẻ quay */
+.flash .flash-card.turn-front { position: absolute; z-index: 5; min-height: 0; margin: 0; pointer-events: none; }
+.flash.turning > .round { visibility: hidden; }
+.flash.turning .flash-card { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5), inset 0 0 0 6px var(--surface), inset 0 0 0 7px rgb(160 170 190 / 0.55), 0 30px 50px -22px rgb(0 0 0 / 0.75), 0 0 40px -6px rgb(255 196 107 / 0.55); }
+/* một vệt ánh kim lướt qua mặt sau khi vừa lật xong */
 .flash-card.lit { position: relative; overflow: hidden; }
-.flash-card.lit > * { animation: reveal-rise 0.34s cubic-bezier(0.23, 1, 0.32, 1) 0.2s backwards; }
-.flash-card.lit > :nth-child(2) { animation-delay: 0.24s; }
-.flash-card.lit > :nth-child(3) { animation-delay: 0.28s; }
-.flash-card.lit > :nth-child(4) { animation-delay: 0.32s; }
-.flash-card.lit > :nth-child(n + 5) { animation-delay: 0.36s; }
-.flash-card.lit::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 40%, rgb(255 226 176 / 0.22) 48%, rgb(255 255 255 / 0.3) 50%, rgb(255 226 176 / 0.22) 52%, transparent 60%); transform: translateX(110%); animation: reveal-sheen 0.7s cubic-bezier(0.77, 0, 0.175, 1) 0.2s backwards; }
-@keyframes reveal-rise { from { opacity: 0; transform: translateY(10px); } }
+.flash-card.lit::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 40%, rgb(255 226 176 / 0.2) 48%, rgb(255 255 255 / 0.28) 50%, rgb(255 226 176 / 0.2) 52%, transparent 60%); transform: translateX(110%); animation: reveal-sheen 0.6s cubic-bezier(0.77, 0, 0.175, 1) 0.48s backwards; }
 @keyframes reveal-sheen { from { transform: translateX(-110%); } }
 /* Liên kết nhỏ ở đầu thẻ: vùng chạm đủ 44 px mà không đẩy chữ */
 .card-head .link { position: relative; }
