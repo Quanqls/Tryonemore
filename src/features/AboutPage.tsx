@@ -1,6 +1,6 @@
 import React from 'react'
 import warArt from '@/assets/war.webp'
-import { ArrowRight, BookOpen, FileText, Flame, GraduationCap, Headphones, Mic, PencilLine, Puzzle } from 'lucide-react'
+import { ArrowRight, BookOpen, FileText, Flame, GraduationCap, Headphones, MapPin, Mic, PencilLine, Puzzle } from 'lucide-react'
 import { AccountButton, type ThemeProps } from '@/components/AccountMenu'
 import { Biscuit, Logo } from '@/components/Biscuit'
 import { LinkButton } from '@/components/Button'
@@ -8,19 +8,20 @@ import { Credits } from '@/components/Credits'
 import { GunMascot } from '@/components/GunMascot'
 import { NightScene } from '@/components/NightScene'
 import { InstallButton } from '@/components/Install'
-import { IconTile, Pill } from '@/components/ui'
+import { PLACES } from '@/components/places'
+import { Pill } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
 import { SCENES } from '@/services/scenes'
 import { LESSONS, LEVELS, WORDS, nextLesson } from '@/services/lessons'
 
 const PARTS = [
-  { Icon: BookOpen, tone: 'sky', title: 'Học từ bằng hình', text: '10 đến 16 từ, có phiên âm, câu ví dụ và mẹo tránh lỗi người Việt hay mắc.' },
-  { Icon: GraduationCap, tone: 'yellow', title: 'Ngữ pháp ngắn gọn', text: 'Một hai mẫu câu mỗi bài, giải thích bằng tiếng Việt, có ví dụ để nghe.' },
-  { Icon: Puzzle, tone: 'coral', title: 'Luyện cho nhớ', text: 'Lật thẻ, chọn hình, nghe rồi gõ từ. Mỗi cách khó hơn một chút.' },
-  { Icon: PencilLine, tone: 'green', title: 'Viết câu, chấm ngay', text: 'Ghép câu, dịch câu. Sai chỗ nào tô đúng chỗ đó.' },
-  { Icon: FileText, tone: 'purple', title: 'Đọc hội thoại', text: 'Bài đọc ngắn dùng lại từ vừa học, bấm vào câu là thấy nghĩa.' },
-  { Icon: Headphones, tone: 'sky', title: 'Nghe và chép', text: 'Nghe từng câu, chép lại, được nghe chậm khi khó.' },
+  { Icon: BookOpen, title: 'Học từ bằng hình', text: '10 đến 16 từ, có phiên âm, câu ví dụ và mẹo tránh lỗi người Việt hay mắc.' },
+  { Icon: GraduationCap, title: 'Ngữ pháp ngắn gọn', text: 'Một hai mẫu câu mỗi bài, giải thích bằng tiếng Việt, có ví dụ để nghe.' },
+  { Icon: Puzzle, title: 'Luyện cho nhớ', text: 'Lật thẻ, chọn hình, nghe rồi gõ từ. Mỗi cách khó hơn một chút.' },
+  { Icon: PencilLine, title: 'Viết câu, chấm ngay', text: 'Ghép câu, dịch câu. Sai chỗ nào tô đúng chỗ đó.' },
+  { Icon: FileText, title: 'Đọc hội thoại', text: 'Bài đọc ngắn dùng lại từ vừa học, bấm vào câu là thấy nghĩa.' },
+  { Icon: Headphones, title: 'Nghe và chép', text: 'Nghe từng câu, chép lại, được nghe chậm khi khó.' },
 ] as const
 
 /** Tách câu thành từng chữ để CSS cho bật lên lần lượt */
@@ -80,7 +81,20 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
         <section className="about-stats"><ul>{stats.map(([n, t]) => <li key={t}><b>{n}</b>{t}</li>)}</ul></section>
         <section className="about-parts">
           <h2>Một bài học gồm những gì?</h2>
-          <ul>{PARTS.map(({ Icon, tone, title, text }) => <li key={title} className="card"><IconTile tone={tone} size={58}><Icon size={28} /></IconTile><h3>{title}</h3><p className="muted">{text}</p></li>)}</ul>
+          <ul>
+            {PARTS.map(({ Icon, title, text }, i) => (
+              <li key={title}>
+                <img src={PLACES[i].src} alt={PLACES[i].name} width={800} height={560} loading="lazy" decoding="async" />
+                <span className="place"><MapPin size={14} aria-hidden /> {PLACES[i].name}</span>
+                <h3><Icon size={24} aria-hidden /> {title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="photo-by">
+            Ảnh từ Wikimedia Commons, giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>, đã cắt và nén:{' '}
+            {PLACES.map((p, i) => <React.Fragment key={p.name}>{i > 0 && ', '}<a href={p.page}>{p.name}</a> ({p.by})</React.Fragment>)}.
+          </p>
         </section>
         <section className="about-talk">
           <div>

@@ -1,5 +1,6 @@
 // Nền sau khẩu AK-47: nhật thực trên mặt hồ trong sương đêm, vẽ bằng một shader phủ kín khung.
-// Vành sáng luôn nằm sau khẩu súng, nên súng nổi lên và nền đi theo khi súng ra giữa khung.
+// Ở trang giới thiệu, vành sáng nằm sau khẩu súng và đi theo khi súng ra giữa khung.
+// Nơi khác thì truyền `around`: đĩa tối nằm đúng vào phần tử đó, CSS lo chỗ đứng.
 import React, { useEffect, useRef } from 'react'
 import { WIDE, placeFor } from '@/components/ak47/place'
 import { openScreen, runScreen } from '@/services/gl'
@@ -113,7 +114,18 @@ void main() {
   gl_FragColor = vec4(pow(max(col, 0.0), vec3(0.88)), 1.0);
 }`
 
-export const NightScene: React.FC = () => {
+/** Tâm và bán kính đĩa tối, tính bằng px trong canvas */
+const behindGun = (w: number, h: number, open: number) => {
+  const { x, y } = placeFor(w, h, open)
+  return { x, y, r: (w >= WIDE ? 0.3 : Math.min(0.3, (w / h) * 0.34)) * (1 + open * 0.28) * h }
+}
+const within = (canvas: HTMLElement, el: HTMLElement) => {
+  const a = canvas.getBoundingClientRect()
+  const b = el.getBoundingClientRect()
+  return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, r: b.width / 2 }
+}
+
+export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null> }> = ({ around }) => {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -128,14 +140,15 @@ export const NightScene: React.FC = () => {
     let drawn = ''
     const stop = runScreen(canvas, screen, 0.8, (now, w, h) => {
       const open = Number(section?.style.getPropertyValue('--open')) || 0
-      const key = `${w} ${h} ${open}`
+      const sun = around?.current ? within(canvas, around.current) : behindGun(w, h, open)
+      const key = `${w} ${h} ${sun.x} ${sun.y} ${sun.r}`
       if (calm && key === drawn) return
       drawn = key
       eye.x += (aim.x - eye.x) * 0.06
       eye.y += (aim.y - eye.y) * 0.06
-      const gun = placeFor(w, h, open)
-      const size = w >= WIDE ? 0.3 : Math.min(0.3, (w / h) * 0.34)
-      screen.set('uSun', (gun.x - eye.x * 14) / h, 1 - (gun.y - eye.y * 10) / h, size * (1 + open * 0.28))
+      // Có phần tử nằm trong đĩa thì đĩa đứng yên cho khớp, chỉ cảnh xung quanh nhích theo con trỏ
+      const sway = around ? 0 : 1
+      screen.set('uSun', (sun.x - eye.x * 14 * sway) / h, 1 - (sun.y - eye.y * 10 * sway) / h, sun.r / h)
       screen.set('uEye', eye.x, -eye.y)
       screen.set('uTime', calm ? 20 : 20 + now / 1000)
       screen.set('uLake', w >= WIDE ? 0.17 : 0.12)
@@ -155,7 +168,7 @@ export const NightScene: React.FC = () => {
       host.removeEventListener('pointermove', move)
       host.removeEventListener('pointerleave', leave)
     }
-  }, [])
+  }, [around])
 
   return <canvas ref={ref} className="night" aria-hidden="true" />
 }

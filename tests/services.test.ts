@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { EMPTY_PROGRESS, answerWord, computeStreak, readProgress, saveScore, touchToday } from '../src/services/progress.ts'
+import { computeDashboard } from '../src/services/dashboard.ts'
 import { makeQuestion, pictureQuestion, sentenceTiles } from '../src/services/quiz.ts'
 import { computeBadges, computeXp, daysUntil, levelFromXp, longestStreak, recentDays } from '../src/services/stats.ts'
 import type { Lesson, Word } from '../src/types/index.ts'
@@ -185,4 +186,47 @@ test('tình huống giao tiếp: mọi câu mẫu và câu thay thế đều t�
       assert.equal(gradeSpeech([plainEn(s)], [l.en, ...(l.accept ?? [])]).ratio, 1, s)
       assert.ok(gradeSpeech([plainEn(s)], ['xyz'], l.key).ownWay, `key không khớp: ${s}`)
     }
+})
+
+test('bảng tiến trình: gom đúng từ theo cấp, hộp nhớ, lịch ôn, kỹ năng và ngày học', () => {
+  const now = new Date(2026, 9, 14) // thứ tư
+  const d = (n: number) => addDays(n, now)
+  const levels = [{ level: 'A1', ids: ['a', 'b', 'c', 'd'] }, { level: 'A2', ids: ['e'] }]
+  const p = {
+    words: {
+      a: { correct: 3, srs: { box: 3, due: d(5) } },
+      b: { correct: 1, wrong: 4, srs: { box: 1, due: d(-2) } },
+      c: { wrong: 2, srs: { box: 0, due: d(0) } },
+      e: { correct: 2, srs: { box: 6, due: d(40) } },
+      // Từ đã bỏ khỏi app thì không tính vào cấp nào
+      gone: { correct: 1, srs: { box: 2, due: d(1) } },
+    },
+    studyDays: [d(-9), d(-2), d(-1), d(0)],
+    scores: { L01: { practice: 1, writing: 0.5 }, L02: { practice: 0.5 }, 'talk-x': { real: 0.8 } },
+  }
+  const x = computeDashboard(p, levels, now)
+  assert.deepEqual(x.byLevel.map((l) => [l.level, l.learned, l.total]), [['A1', 2, 4], ['A2', 1, 1]])
+  assert.equal(x.learned, 3)
+  assert.equal(x.mastered, 2)
+  assert.deepEqual(x.boxes.map((b) => b.count), [1, 1, 0, 1, 0, 0, 1])
+  assert.equal(x.due[0].count, 2) // một từ trễ hai ngày và một từ hôm nay
+  assert.equal(x.due[5].count, 1)
+  assert.equal(x.due.reduce((n, x) => n + x.count, 0), 3)
+  assert.equal(x.due[13].day, d(13))
+  assert.deepEqual(x.skills.filter((s) => s.done).map((s) => [s.id, s.done, s.average]), [['practice', 2, 0.75], ['writing', 1, 0.5], ['real', 1, 0.8]])
+  assert.deepEqual(x.weak.map((w) => w.id), ['b', 'c'])
+  assert.equal(x.accuracy, 7 / 13)
+  assert.equal(x.longest, 3)
+  // Cột cuối dừng ở hôm nay: thứ hai, ba, tư
+  assert.equal(x.sky.at(-1)!.day, d(0))
+  assert.equal(x.sky.length % 7, 3)
+  assert.deepEqual(x.sky.slice(-3).map((s) => [s.on, s.linked]), [[true, true], [true, true], [true, false]])
+})
+
+test('bảng tiến trình: người mới chưa học gì thì không lỗi và không đoán nhịp học', () => {
+  const x = computeDashboard(EMPTY_PROGRESS, [{ level: 'A1', ids: ['a'] }])
+  assert.equal(x.accuracy, null)
+  assert.equal(x.pace, null)
+  assert.equal(x.learned, 0)
+  assert.ok(x.sky.every((s) => !s.on))
 })

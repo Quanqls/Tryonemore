@@ -10,8 +10,8 @@ const watchWide = (fn: () => void) => {
   return () => wide.removeEventListener('change', fn)
 }
 
-/** Thẻ chuỗi ngày ở cuối thanh bên, co giãn theo chỗ còn trống. Bấm để bắn lại chuỗi, kéo để xoay thẻ */
-const Card: React.FC = () => {
+/** Thẻ chuỗi ngày, co giãn theo chỗ còn trống. Bấm để bắn lại chuỗi, kéo để xoay thẻ */
+const Card: React.FC<{ home: boolean }> = ({ home }) => {
   const { streak, progress } = useProgress()
   const studied = progress.studyDays.includes(dayKey())
   const card = useRef<KillCardHandle>(null)
@@ -31,7 +31,7 @@ const Card: React.FC = () => {
     : 'Ace! Giữ vững nhé'
 
   return (
-    <div className="side-streak">
+    <div className={`side-streak ${home ? 'home-streak' : ''}`}>
       <button
         type="button"
         aria-label={`${streak ? `Chuỗi ${streak} ngày` : 'Chưa có chuỗi'}. ${note}. Bấm để xem lại hiệu ứng`}
@@ -44,7 +44,7 @@ const Card: React.FC = () => {
       >
         <span ref={scene} className="side-scene"><KillCard ref={card} streak={streak} mini /></span>
         <span className="side-streak-text">
-          <b>{streak ? `Chuỗi ${streak} ngày` : 'Chưa có chuỗi'}</b>
+          <b>{streak ? `Chuỗi ${streak}\u00a0ngày` : 'Chưa có chuỗi'}</b>
           <span>{note}</span>
         </span>
       </button>
@@ -52,4 +52,6 @@ const Card: React.FC = () => {
   )
 }
 
-export const SideStreak: React.FC = () => useSyncExternalStore(watchWide, () => wide.matches) ? <Card /> : null
+/** Máy tính: nằm cuối thanh bên. Điện thoại không có thanh bên nên thẻ nằm ở trang chủ (`home`) */
+export const SideStreak: React.FC<{ home?: boolean }> = ({ home = false }) =>
+  useSyncExternalStore(watchWide, () => wide.matches) !== home ? <Card home={home} /> : null

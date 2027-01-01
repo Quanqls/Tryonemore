@@ -3,6 +3,7 @@ import { ArrowRight, CalendarDays, Check, ClipboardList, Layers, Lock, Mic, Targ
 import { Blast } from '@/components/Blast'
 import { LinkButton } from '@/components/Button'
 import { InstallCard } from '@/components/Install'
+import { SideStreak } from '@/components/SideStreak'
 import { Soldier } from '@/components/Soldier'
 import { BADGE_ICONS, BADGE_TONES } from '@/components/badges'
 import { Bar, IconTile, Pill, Ring } from '@/components/ui'
@@ -30,6 +31,7 @@ export const HomePage: React.FC = () => {
       </div>
       <InstallCard />
       <Hero />
+      <SideStreak home />
       <TalkCard />
       <div className="grid-3">
         <Missions />
@@ -161,19 +163,21 @@ const DueCard: React.FC = () => {
 }
 
 const DAYS = 91
+/** Cả thẻ là lối vào bảng tiến trình học */
 const Heatmap: React.FC = () => {
   const { progress } = useProgress()
   const set = new Set(progress.studyDays)
   const days = recentDays(DAYS)
   const count = days.filter((d) => set.has(d)).length
   return (
-    <section className="card">
+    <a className="card heat-card" href="#/progress">
       <div className="card-head"><h2><CalendarDays size={22} aria-hidden /> {DAYS} ngày qua</h2><b>{count} ngày học</b></div>
       <div className="heat" role="img" aria-label={`${count} ngày có học trong ${DAYS} ngày qua`}>
         {days.map((d) => <span key={d} className={set.has(d) ? 'on' : ''} title={d.split('-').reverse().join('/')} />)}
       </div>
       <p className="legend right"><span>Chưa học</span><span className="now-day">Có học</span></p>
-    </section>
+      <p className="heat-go">Xem tiến trình học <ArrowRight size={18} aria-hidden /></p>
+    </a>
   )
 }
 

@@ -1,23 +1,12 @@
 import React from 'react'
 import { Check, ChevronRight, Play } from 'lucide-react'
 import { Bar, PageTitle, WordPicture } from '@/components/ui'
+import { LEVEL_NAMES, WEAPONS } from '@/components/weapons'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
 import { hasClearImage, wordImage } from '@/services/images'
 import { LEVELS, lessonNumber, lessonStats, levelWordCount, nextLesson } from '@/services/lessons'
 import type { Lesson } from '@/types'
-import a1 from '@/assets/weapons/a1.webp'
-import a2 from '@/assets/weapons/a2.webp'
-import b1 from '@/assets/weapons/b1.webp'
-import b2 from '@/assets/weapons/b2.webp'
-import c1 from '@/assets/weapons/c1.webp'
-import c2 from '@/assets/weapons/c2.webp'
-
-const WEAPONS: Record<string, { src: string; name: string }> = {
-  A1: { src: a1, name: 'Karambit' }, A2: { src: a2, name: 'USP-S' }, B1: { src: b1, name: 'Desert Eagle' },
-  B2: { src: b2, name: 'M4A4' }, C1: { src: c1, name: 'AK-47' }, C2: { src: c2, name: 'AWP' },
-}
-const NAMES: Record<string, string> = { A1: 'Bắt đầu', A2: 'Sơ cấp', B1: 'Trung cấp', B2: 'Trung cao cấp', C1: 'Cao cấp', C2: 'Thành thạo' }
 
 /** Hình đại diện của bài: ưu tiên hình rõ nghĩa */
 const cover = (l: Lesson) => l.words.find((w) => hasClearImage(w.id)) ?? l.words.find((w) => wordImage(w.id)) ?? l.words[0]
@@ -38,7 +27,7 @@ export const LessonsPage: React.FC = () => {
             {WEAPONS[v.level] && <img className="weapon" src={WEAPONS[v.level].src} alt={WEAPONS[v.level].name} />}
             <b className="level-name">{v.level}</b>
             <span className="grow">
-              <b>{NAMES[v.level] ?? v.level}</b>
+              <b>{LEVEL_NAMES[v.level] ?? v.level}</b>
               <span>{doneIn(v.lessons)}/{v.lessons.length} bài · {levelWordCount(v.level)} từ</span>
               <Bar value={doneIn(v.lessons)} max={v.lessons.length} tone="yellow" label={`Tiến độ ${v.level}`} />
             </span>
