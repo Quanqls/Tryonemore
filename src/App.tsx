@@ -77,11 +77,6 @@ const Shell: React.FC = () => {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
   const intro = page === 'about' || (!page && !seen && !progress.studyDays.length)
-  // Thanh trạng thái của điện thoại theo màu đầu trang: hai trang nhật thực luôn là trời đêm
-  const night = intro || page === 'progress'
-  useEffect(() => {
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', night ? '#05071a' : theme === 'dark' ? '#121317' : '#edf3ff')
-  }, [theme, night])
   // Rời trang thì ngừng đọc
   useEffect(() => stopSpeaking, [page, lessonId, step])
 
@@ -105,7 +100,7 @@ const Shell: React.FC = () => {
   return (
     <div className="shell">
       <a className="skip" href="#main">Bỏ qua tới nội dung</a>
-      <nav className="side" aria-label="Điều hướng chính">
+      <nav className="side" data-theme="dark" aria-label="Điều hướng chính">
         <a className="logo" href="#/about"><Logo /></a>
         <div className="nav-main">
           {TABS.map(link)}
@@ -118,19 +113,19 @@ const Shell: React.FC = () => {
         <InstallButton look="side" />
         <a className="card side-level" href="#/badges">
           <p><b>Cấp {level.level}</b><span className="muted">{level.into}/{level.need} XP</span></p>
-          <Bar value={level.into} max={level.need} tone="yellow" label="XP tới cấp sau" />
+          <Bar value={level.into} max={level.need} label="XP tới cấp sau" />
         </a>
         <SideStreak />
       </nav>
-      <div id="more-menu" popover="auto" className="more-menu" onClick={(e) => (e.target as Element).closest('a') && e.currentTarget.hidePopover()}>
+      <div id="more-menu" popover="auto" className="more-menu" data-theme="dark" onClick={(e) => (e.target as Element).closest('a') && e.currentTarget.hidePopover()}>
         {rest.map(({ id, label, Icon }) => (
           <a key={id} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
             <Icon size={22} aria-hidden /> {label}
           </a>
         ))}
       </div>
-      <div className="content">
-        <header className="topbar">
+      <div className="content" data-theme={page === 'progress' ? 'dark' : undefined}>
+        <header className="topbar" data-theme="dark">
           <a className="logo" href="#/about" aria-label="TryOneMore, giới thiệu"><Logo size={42} /></a>
           <a className="stat level" href="#/badges" aria-label={`Cấp ${level.level}`}><Star size={16} aria-hidden /> <span>Cấp </span>{level.level}</a>
           <StreakButton />

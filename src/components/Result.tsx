@@ -39,13 +39,13 @@ export const Result: React.FC<Props> = ({ title, text, score, xpBefore, words, c
       </div>
       <ul className="stats">
         {words && <li><IconTile size={46}><BookOpen size={24} /></IconTile><b>{words.learned}/{words.total}</b><span>từ đã nhớ</span></li>}
-        {score !== undefined && <li><IconTile tone="green" size={46}><Target size={24} /></IconTile><b>{Math.round(score * 100)}%</b><span>trả lời đúng</span></li>}
-        <li><IconTile tone="yellow" size={46}><Zap size={24} /></IconTile><b>+{Math.max(0, xp - xpBefore)}</b><span>XP</span></li>
-        <li><IconTile tone="coral" size={46}><Flame size={24} /></IconTile><b>{streak}</b><span>ngày liên tiếp</span></li>
+        {score !== undefined && <li><IconTile size={46}><Target size={24} /></IconTile><b>{Math.round(score * 100)}%</b><span>trả lời đúng</span></li>}
+        <li><IconTile size={46}><Zap size={24} /></IconTile><b>+{Math.max(0, xp - xpBefore)}</b><span>XP</span></li>
+        <li><IconTile size={46}><Flame size={24} /></IconTile><b>{streak}</b><span>ngày liên tiếp</span></li>
       </ul>
       <div className="card level-line">
         <p><b>{up ? `Lên cấp ${level.level}!` : `Cấp ${level.level}`}</b><span className="muted">{level.into}/{level.need} XP</span></p>
-        <Bar value={level.into} max={level.need} tone="yellow" label="XP tới cấp sau" />
+        <Bar value={level.into} max={level.need} label="XP tới cấp sau" />
       </div>
       <div className="row center">
         {onBack && <Button variant="outline" big onClick={onBack.onClick}>{onBack.label}</Button>}

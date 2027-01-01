@@ -30,6 +30,5 @@ export const MemoryRounds: React.FC<{ counts: number[] }> = ({ counts }) => (
         </li>
       ))}
     </ol>
-    <p>Mỗi lần nhớ đúng, từ lên một viên và được hẹn xa hơn.</p>
   </div>
 )

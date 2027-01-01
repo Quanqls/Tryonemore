@@ -1,13 +1,14 @@
 // Nền sau khẩu AK-47: nhật thực trên mặt hồ trong sương đêm, vẽ bằng một shader phủ kín khung.
 // Ở trang giới thiệu, vành sáng nằm sau khẩu súng và đi theo khi súng ra giữa khung.
 // Nơi khác thì truyền `around`: đĩa tối nằm đúng vào phần tử đó, CSS lo chỗ đứng.
-import React, { useEffect, useRef } from 'react'
+import React, { useLayoutEffect, useRef } from 'react'
 import { WIDE, placeFor } from '@/components/ak47/place'
-import { openScreen, runScreen } from '@/services/gl'
+import { openScreen, runScreen, type Screen } from '@/services/gl'
 
 // Toạ độ tính theo chiều cao khung: y từ 0 (đáy) đến 1 (đỉnh), x từ 0 đến tỉ lệ ngang/dọc
 const FRAGMENT = `
 uniform vec2 uSize;
+uniform float uTall; // chiều cao của cảnh, khung thấp thì chỉ thấy phần dưới của cảnh
 uniform vec3 uSun;   // tâm x, y và bán kính của đĩa tối
 uniform vec2 uEye;   // con trỏ lệch khỏi giữa khung
 uniform float uTime;
@@ -74,7 +75,7 @@ vec3 world(vec2 p) {
 }
 
 void main() {
-  vec2 p = gl_FragCoord.xy / uSize.y;
+  vec2 p = gl_FragCoord.xy / uTall;
   float deep = uLake - p.y;
   vec3 col;
   if (deep > 0.0) {
@@ -107,7 +108,7 @@ void main() {
   }
 
   // Tối dần về mép để chữ dễ đọc, thêm hạt mịn cho khỏi sọc màu
-  vec2 v = p / vec2(uSize.x / uSize.y, 1.0) - 0.5;
+  vec2 v = gl_FragCoord.xy / uSize - 0.5;
   col *= 1.0 - dot(v, v) * 0.75;
   col = col / (1.0 + col * 0.35) * 1.22;
   col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) * 0.014;
@@ -125,15 +126,31 @@ const within = (canvas: HTMLElement, el: HTMLElement) => {
   return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, r: b.width / 2 }
 }
 
-export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null> }> = ({ around }) => {
-  const ref = useRef<HTMLCanvasElement>(null)
+/** Khung thấp hơn mức này thì cắt bớt trời chứ không thu nhỏ núi và sao */
+const TALL = 460
 
-  useEffect(() => {
-    const canvas = ref.current!
-    const host = canvas.parentElement!
-    const section = canvas.closest<HTMLElement>('.ak-scroll')
-    const screen = openScreen(canvas, FRAGMENT, false)
-    if (!screen) return
+/** Trang nào cũng có cảnh này, nên đổi trang thì dùng lại canvas cũ cho khỏi dựng shader lần nữa */
+let spare: { canvas: HTMLCanvasElement; screen: Screen } | null = null
+const take = () => {
+  const kept = spare
+  spare = null
+  if (kept && !kept.screen.gl.isContextLost()) return kept
+  const canvas = document.createElement('canvas')
+  const screen = openScreen(canvas, FRAGMENT, false)
+  return screen && { canvas, screen }
+}
+
+export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null> }> = ({ around }) => {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const frame = ref.current!
+    const host = frame.parentElement!
+    const section = frame.closest<HTMLElement>('.ak-scroll')
+    const scene = take()
+    if (!scene) return
+    const { canvas, screen } = scene
+    frame.append(canvas)
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const aim = { x: 0, y: 0 }
     const eye = { x: 0, y: 0 }
@@ -148,7 +165,9 @@ export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>
       eye.y += (aim.y - eye.y) * 0.06
       // Có phần tử nằm trong đĩa thì đĩa đứng yên cho khớp, chỉ cảnh xung quanh nhích theo con trỏ
       const sway = around ? 0 : 1
-      screen.set('uSun', (sun.x - eye.x * 14 * sway) / h, 1 - (sun.y - eye.y * 10 * sway) / h, sun.r / h)
+      const tall = around ? Math.max(h, TALL) : h
+      screen.set('uTall', (canvas.height * tall) / h)
+      screen.set('uSun', (sun.x - eye.x * 14 * sway) / tall, (h - sun.y + eye.y * 10 * sway) / tall, sun.r / tall)
       screen.set('uEye', eye.x, -eye.y)
       screen.set('uTime', calm ? 20 : 20 + now / 1000)
       screen.set('uLake', w >= WIDE ? 0.17 : 0.12)
@@ -165,10 +184,12 @@ export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>
     host.addEventListener('pointerleave', leave)
     return () => {
       stop()
+      canvas.remove()
+      spare = scene
       host.removeEventListener('pointermove', move)
       host.removeEventListener('pointerleave', leave)
     }
   }, [around])
 
-  return <canvas ref={ref} className="night" aria-hidden="true" />
+  return <div ref={ref} className="night" aria-hidden="true" />
 }

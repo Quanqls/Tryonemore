@@ -5,8 +5,9 @@ import { LinkButton } from '@/components/Button'
 import { InstallCard } from '@/components/Install'
 import { SideStreak } from '@/components/SideStreak'
 import { Soldier } from '@/components/Soldier'
-import { BADGE_ICONS, BADGE_TONES } from '@/components/badges'
-import { Bar, IconTile, Pill, Ring } from '@/components/ui'
+import { BADGE_ICONS } from '@/components/badges'
+import { Sky } from '@/components/Sky'
+import { Bar, IconTile, Pill } from '@/components/ui'
 import { useBadges } from '@/hooks/useBadges'
 import { useLevel } from '@/hooks/useLevel'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
@@ -25,12 +26,8 @@ const todayName = () => new Date().toLocaleDateString('vi-VN', { weekday: 'long'
 export const HomePage: React.FC = () => {
   return (
     <>
-      <div>
-        <p className="kicker cap">{todayName()}</p>
-        <h1>{greeting()}</h1>
-      </div>
-      <InstallCard />
       <Hero />
+      <InstallCard />
       <SideStreak home />
       <TalkCard />
       <div className="grid-3">
@@ -55,33 +52,29 @@ const Hero: React.FC = () => {
   const left = current?.words.filter((w) => !isLearned(get(w.id))) ?? []
   const fresh = left.length === current?.words.length
   return (
-    <section className="hero">
-      <span className="hero-sky" aria-hidden="true">
-        <svg viewBox="0 0 1000 300" preserveAspectRatio="none">
-          <path d="M470 300C620 268 700 214 822 196s140 10 178 4" />
-          <path d="M540 300c96-22 168-76 262-84s150 22 198 14" />
-          <path d="M430 300c150-12 250-60 372-66s150 30 198 26v40z" />
-        </svg>
-      </span>
-      <span className="hero-sky"><Blast streak={streak} /></span>
-      <span className="hero-aa" aria-hidden="true">Wan</span>
-      <Ring value={done} max={shown.lessons.length} big={`${Math.round((done / shown.lessons.length) * 100)}%`} small={`${done}/${shown.lessons.length} bài`} className="on-blue" />
-      <div className="hero-text">
-        <p>{current ? `${shown.level} · ${current.unit}` : `Bạn đã xong mọi bài hiện có`}</p>
-        <h2>{current ? `Bài ${lessonNumber(current)}: ${current.title}` : 'Giỏi quá!'}</h2>
-        <p>{current ? (fresh ? `${left.length} từ mới` : `Còn ${left.length} từ chưa nhớ`) : 'Ôn lại mỗi ngày để nhớ lâu.'}</p>
-        <div className="row">
-          <LinkButton variant="yellow" href={current ? `#/lessons/${current.id}` : '#/practice'}>
-            {current ? (fresh ? 'Vào bài' : 'Học tiếp') : 'Tự luyện'} <ArrowRight size={18} aria-hidden />
-          </LinkButton>
-          <LinkButton variant="ghost" href="#/lessons">Đổi cấp</LinkButton>
-        </div>
+    <Sky
+      className="sky-home"
+      note={<span className="cap">{todayName()}</span>}
+      title={greeting()}
+      ring={{ value: done, max: shown.lessons.length, label: `Số bài ${shown.level} đã xong` }}
+      sun={
+        <>
+          <span className="hero-aa" aria-hidden="true">Wan</span>
+          <Blast streak={streak} />
+          <Soldier />
+          <p className="hero-say">{left[0] ? <>Mục tiêu tiếp theo: <b lang="en">{left[0].en}</b>. Chiến đấu thôi!</> : 'Xuất sắc! Mình tự hào về bạn.'}</p>
+        </>
+      }
+    >
+      <h2>{current ? `Bài ${lessonNumber(current)}: ${current.title}` : 'Bạn đã xong mọi bài hiện có'}</h2>
+      <p>{current ? `${fresh ? `${left.length} từ mới.` : `Còn ${left.length} từ chưa nhớ.`} Cấp ${shown.level} đã xong ${done}/${shown.lessons.length} bài.` : 'Ôn lại mỗi ngày để nhớ lâu.'}</p>
+      <div className="row">
+        <LinkButton variant="yellow" href={current ? `#/lessons/${current.id}` : '#/practice'}>
+          {current ? (fresh ? 'Vào bài' : 'Học tiếp') : 'Tự luyện'} <ArrowRight size={18} aria-hidden />
+        </LinkButton>
+        <LinkButton variant="ghost" href="#/lessons">Đổi cấp</LinkButton>
       </div>
-      <div className="hero-dog">
-        <p>{left[0] ? <>Mục tiêu tiếp theo: <b lang="en">{left[0].en}</b>. Chiến đấu thôi!</> : 'Xuất sắc! Mình tự hào về bạn.'}</p>
-        <Soldier />
-      </div>
-    </section>
+    </Sky>
   )
 }
 
@@ -91,20 +84,12 @@ const TalkCard: React.FC = () => {
   const scene = SCENES.find((s) => (progress.scores[s.id]?.real ?? 0) < TALK_PASS)
   return (
     <section className="card talk-card">
-      <IconTile tone="coral" size={56}><Mic size={28} aria-hidden /></IconTile>
+      <IconTile size={56}><Mic size={28} aria-hidden /></IconTile>
       <p className="grow"><b>{scene ? `Tập nói: ${scene.title}` : 'Bạn nói được mọi tình huống rồi'}</b><span className="muted">{scene ? scene.scene : 'Thử Phản xạ nhanh để giữ nhịp nhé.'}</span></p>
       <LinkButton href={scene ? `#/talk/${scene.id}` : '#/talk'}>Nói ngay <ArrowRight size={18} aria-hidden /></LinkButton>
     </section>
   )
 }
-
-/** Sóng lượn ở đáy thẻ và đáy khung bài học, màu lấy từ CSS */
-const Waves: React.FC = () => (
-  <svg className="waves" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 34C60 8 112 8 176 30s124 30 224-10v50H0z" />
-    <path d="M0 52c70-26 130-18 196-4s126 12 204-20v42H0z" />
-  </svg>
-)
 
 const Missions: React.FC = () => {
   const { progress, streak, todayCount, dueIds } = useProgress()
@@ -119,7 +104,7 @@ const Missions: React.FC = () => {
       : []),
   ]
   return (
-    <section className="card missions">
+    <section className="card">
       <div className="card-head"><h2><ClipboardList size={22} aria-hidden /> Nhiệm vụ hôm nay</h2><b>{list.filter((x) => x.done).length}/{list.length}</b></div>
       <ul className="tasks">
         {list.map((x) => (
@@ -136,7 +121,6 @@ const Missions: React.FC = () => {
           <button key={n} type="button" aria-pressed={n === goal} aria-label={`${n} lượt mỗi ngày`} onClick={() => setGoal(n)}>{n}</button>
         ))}
       </div>
-      <Waves />
     </section>
   )
 }
@@ -157,7 +141,7 @@ const DueCard: React.FC = () => {
           {n > 4 && <Pill tone="plain">+{n - 4}</Pill>}
         </p>
       )}
-      <LinkButton variant={n ? 'yellow' : 'outline'} full href={n ? '#/review' : '#/practice'}>{n ? 'Ôn ngay' : 'Tự luyện thêm'}</LinkButton>
+      <LinkButton variant={n ? 'primary' : 'outline'} full href={n ? '#/review' : '#/practice'}>{n ? 'Ôn ngay' : 'Tự luyện thêm'}</LinkButton>
     </section>
   )
 }
@@ -223,7 +207,7 @@ const RecentBadges: React.FC = () => {
           const on = b.value >= b.goal
           return (
             <li key={b.id}>
-              <IconTile tone={on ? BADGE_TONES[b.icon] : 'plain'} size={62}>{on ? <Icon size={28} /> : <Lock size={26} />}</IconTile>
+              <IconTile tone={on ? 'night' : 'plain'} size={62}>{on ? <Icon size={28} /> : <Lock size={26} />}</IconTile>
               <b>{b.title}</b>
             </li>
           )

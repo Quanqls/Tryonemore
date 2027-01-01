@@ -1,7 +1,7 @@
-import React, { useMemo, useRef } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import React, { useMemo } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { LinkButton } from '@/components/Button'
-import { NightScene } from '@/components/NightScene'
+import { Sky, SunNumber } from '@/components/Sky'
 import { SpeakButton } from '@/components/SpeakButton'
 import { StarSky } from '@/components/StarSky'
 import { BADGE_ICONS } from '@/components/badges'
@@ -29,9 +29,9 @@ export const DashboardPage: React.FC = () => {
   const met = data.boxes.some((b) => b.count)
   const thisWeek = data.sky.slice(-((data.sky.length - 1) % 7) - 1).filter((d) => d.on).length
   return (
-    <div className="dash">
+    <>
       <Top data={data} started={started} />
-      <div className="dash-body">
+      <div className="dash">
         <section>
           <h2>Bầu trời ngày học</h2>
           <p>
@@ -53,12 +53,11 @@ export const DashboardPage: React.FC = () => {
           {data.weak.length ? <Weak data={data} /> : <NextBadges />}
         </div>
       </div>
-    </div>
+    </>
   )
 }
 
 const Top: React.FC<{ data: Data; started: boolean }> = ({ data, started }) => {
-  const sun = useRef<HTMLDivElement>(null)
   const { xp, get, dueIds } = useProgress()
   const [picked] = useLevel()
   const { level, into, need } = levelFromXp(xp)
@@ -67,44 +66,37 @@ const Top: React.FC<{ data: Data; started: boolean }> = ({ data, started }) => {
   const target = data.byLevel.find((l) => l.level === picked && l.learned < l.total) ?? data.byLevel.find((l) => l.learned < l.total)
   const daysLeft = data.pace && target ? Math.ceil((target.total - target.learned) / data.pace) : 0
   return (
-    <header className="dash-top">
-      <NightScene around={sun} />
-      <div className="dash-say">
-        <a className="link" href="#/"><ArrowLeft size={18} aria-hidden /> Tổng quan</a>
-        <h1>Tiến trình học</h1>
-        <p className="lead">
-          {!started
-            ? 'Mặt trời còn sau bóng trăng. Trả lời câu đầu tiên để vành sáng bắt đầu hiện ra.'
-            : `Bạn đã nhớ ${num(data.learned)} từ, và ${num(data.mastered)} từ trong số đó đã thuộc.`}
-        </p>
-        {started && data.pace && (
-          <p>
-            Mỗi ngày học bạn nhớ thêm khoảng {num(Math.max(1, Math.round(data.pace)))} từ.
-            {daysLeft > 0 && daysLeft <= 400 && ` Giữ nhịp này thì chừng ${num(daysLeft)} ngày học nữa là hết ${target!.level}.`}
-          </p>
-        )}
-        <div className="row">
-          {dueIds.length > 0 && <LinkButton variant="yellow" href="#/review">Ôn {num(dueIds.length)} từ đến hạn</LinkButton>}
-          {lesson && <LinkButton variant={dueIds.length ? 'ghost' : 'yellow'} href={`#/lessons/${lesson.id}`}>{started ? 'Học tiếp' : 'Vào bài đầu tiên'} <ArrowRight size={18} aria-hidden /></LinkButton>}
-        </div>
-      </div>
-      <div className="dash-sun" ref={sun} role="progressbar" aria-label={`XP tới cấp ${level + 1}`} aria-valuemin={0} aria-valuemax={need} aria-valuenow={into}>
-        <svg viewBox="-110 -110 220 220" aria-hidden="true">
-          <circle r="107" />
-          {into > 0 && <circle className="on" r="107" pathLength={1000} style={{ '--to': Math.round((into / need) * 1000) } as React.CSSProperties} transform="rotate(-90)" />}
-          <g className="bead" style={{ '--turn': `${(into / need) * 360}deg` } as React.CSSProperties}><circle cx="0" cy="-107" r="4.5" /></g>
-        </svg>
-        <p><span>Cấp</span><b>{level}</b><span>{num(into)}/{num(need)} XP</span></p>
-      </div>
-      {started && (
-        <dl className="dash-strip">
+    <Sky
+      className="sky-big"
+      title="Tiến trình học"
+      back={{ href: '#/', label: 'Về Tổng quan' }}
+      ring={{ value: into, max: need, label: `XP tới cấp ${level + 1}` }}
+      sun={<SunNumber top="Cấp" bottom={`${num(into)}/${num(need)} XP`}>{level}</SunNumber>}
+      foot={started && (
+        <dl className="sky-strip">
           <div><dt>Ngày đã học</dt><dd>{num(data.days)}</dd></div>
           <div><dt>Chuỗi dài nhất</dt><dd>{num(data.longest)} <small>ngày</small></dd></div>
           <div><dt>Lượt trả lời</dt><dd>{num(data.answers)}</dd></div>
           <div><dt>Trả lời đúng</dt><dd>{data.accuracy === null ? '–' : percent(data.accuracy)}</dd></div>
         </dl>
       )}
-    </header>
+    >
+      <p className="lead">
+        {!started
+          ? 'Mặt trời còn sau bóng trăng. Trả lời câu đầu tiên để vành sáng bắt đầu hiện ra.'
+          : `Bạn đã nhớ ${num(data.learned)} từ, và ${num(data.mastered)} từ trong số đó đã thuộc.`}
+      </p>
+      {started && data.pace && (
+        <p>
+          Mỗi ngày học bạn nhớ thêm khoảng {num(Math.max(1, Math.round(data.pace)))} từ.
+          {daysLeft > 0 && daysLeft <= 400 && ` Giữ nhịp này thì chừng ${num(daysLeft)} ngày học nữa là hết ${target!.level}.`}
+        </p>
+      )}
+      <div className="row">
+        {dueIds.length > 0 && <LinkButton variant="yellow" href="#/review">Ôn {num(dueIds.length)} từ đến hạn</LinkButton>}
+        {lesson && <LinkButton variant={dueIds.length ? 'ghost' : 'yellow'} href={`#/lessons/${lesson.id}`}>{started ? 'Học tiếp' : 'Vào bài đầu tiên'} <ArrowRight size={18} aria-hidden /></LinkButton>}
+      </div>
+    </Sky>
   )
 }
 

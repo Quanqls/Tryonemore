@@ -90,7 +90,8 @@ export const runScreen = (canvas: HTMLCanvasElement, screen: Screen, sharp: numb
   }
   const seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting })
   seen.observe(canvas)
-  frame = requestAnimationFrame(tick)
+  // Vẽ ngay khung đầu để lúc chuyển trang không bị chớp đen
+  tick(performance.now())
   return () => {
     cancelAnimationFrame(frame)
     seen.disconnect()

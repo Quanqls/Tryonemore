@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import { Search } from 'lucide-react'
 import { Button } from '@/components/Button'
 import { SpeakButton } from '@/components/SpeakButton'
-import { Chips, PageTitle, StarButton, WordPicture } from '@/components/ui'
+import { Sky, SunNumber } from '@/components/Sky'
+import { Chips, StarButton, WordPicture } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
 import { wordImage } from '@/services/images'
 import { LEVELS, WORDS, levelWordCount, placeOf } from '@/services/lessons'
@@ -20,6 +21,7 @@ export const VocabularyPage: React.FC<{ level?: string }> = ({ level }) => {
   const [filter, setFilter] = useState(level && LEVELS.some((v) => v.level === level) ? level : 'all')
   const [shown, setShown] = useState(PAGE)
   const q = fold(query.trim())
+  const learned = WORDS.filter((w) => isLearned(get(w.id))).length
   const inFilter = (id: string) => {
     if (filter === 'all') return true
     if (filter === 'learned') return isLearned(get(id))
@@ -32,20 +34,26 @@ export const VocabularyPage: React.FC<{ level?: string }> = ({ level }) => {
 
   return (
     <>
-      <PageTitle kicker="Tra từ">Kho từ vựng</PageTitle>
-      <label className="search">
-        <Search size={22} aria-hidden />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value)
-            setShown(PAGE)
-          }}
-          placeholder="Tìm tiếng Anh hoặc tiếng Việt"
-          aria-label="Tìm từ"
-        />
-      </label>
+      <Sky
+        className="sky-words"
+        title="Kho từ vựng"
+        ring={{ value: learned, max: WORDS.length, label: 'Số từ đã học' }}
+        sun={<SunNumber top="Đã học" bottom={`trong ${WORDS.length.toLocaleString('vi-VN')} từ`}>{learned.toLocaleString('vi-VN')}</SunNumber>}
+      >
+        <label className="search">
+          <Search size={22} aria-hidden />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setShown(PAGE)
+            }}
+            placeholder="Tìm tiếng Anh hoặc tiếng Việt"
+            aria-label="Tìm từ"
+          />
+        </label>
+      </Sky>
       <Chips
         label="Lọc từ"
         value={filter}
@@ -56,7 +64,7 @@ export const VocabularyPage: React.FC<{ level?: string }> = ({ level }) => {
         items={[
           { id: 'all', label: 'Tất cả', count: WORDS.length },
           ...LEVELS.map((v) => ({ id: v.level, label: v.level, count: levelWordCount(v.level) })),
-          { id: 'learned', label: 'Đã học', count: WORDS.filter((w) => isLearned(get(w.id))).length },
+          { id: 'learned', label: 'Đã học', count: learned },
           { id: 'starred', label: 'Gắn sao', count: WORDS.filter((w) => get(w.id).starred).length },
         ]}
       />

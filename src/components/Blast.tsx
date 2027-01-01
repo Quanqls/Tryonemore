@@ -103,8 +103,10 @@ void main() {
   glow += mix(uHot, vec3(1.0), 0.6) * flash * exp(-r * 2.4) * 1.3;
 
   vec3 light = col * alpha + glow * (1.0 - alpha * 0.5);
-  // Mờ dần về phía chữ
-  float side = smoothstep(uWide < 1.0 ? 0.14 : 0.0, uWide < 1.0 ? 0.56 : 0.42, gl_FragCoord.x / uSize.x);
+  // Mờ dần ở bốn mép khung
+  vec2 e = gl_FragCoord.xy / uSize;
+  e = min(e, 1.0 - e);
+  float side = smoothstep(0.0, 0.2, e.x) * smoothstep(0.0, 0.16, e.y);
   float a_ = clamp(alpha + max(glow.r, max(glow.g, glow.b)) * 0.55, 0.0, 1.0);
   gl_FragColor = vec4(min(light, 1.0), a_) * side;
 }`
@@ -132,11 +134,8 @@ export const Blast: React.FC<{ streak: number }> = ({ streak }) => {
       if (calm && key === drawn) return
       drawn = key
       start ||= now
-      // Tâm nổ nằm sau ngực người lính, ở cỡ màn hình nào cũng vậy
-      const man = canvas.closest('.hero')?.querySelector<HTMLElement>('.soldier')
-      const box = man?.offsetParent as HTMLElement | undefined
-      const x = man && box ? box.offsetLeft + man.offsetLeft + man.offsetWidth / 2 - canvas.offsetLeft : w * 0.7
-      screen.set('uCenter', x / h, 0.5)
+      // Khung nổ đặt giữa đĩa tối nên tâm nổ luôn là giữa khung
+      screen.set('uCenter', w / h / 2, 0.5)
       screen.set('uWide', w < 400 ? 0.88 : 1.28)
       screen.set('uTime', calm ? 8 : 8 + now / 1000)
       screen.set('uAge', calm ? 3 : (now - start) / 1000)

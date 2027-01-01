@@ -64,7 +64,7 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
           <NightScene />
           <GunMascot />
           <div className="about-hero">
-            <Pill tone="green">Miễn phí, không cần đăng ký</Pill>
+            <Pill tone="gold">Miễn phí, không cần đăng ký</Pill>
             <h1><PopWords text="Thêm một từ nữa," /> <em><PopWords text="mỗi ngày" from={4} /></em></h1>
             <p className="muted">Tiếng Anh {LEVELS.map((v) => v.level).join(', ')} cho người Việt. Học bằng hình, nghe giọng Mỹ, tập nói trong tình huống thật. Cam nhắc bạn ôn đúng lúc sắp quên.</p>
             <div className="row">

@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import { Headphones, Mic, Play } from 'lucide-react'
-import { Biscuit, Tip } from '@/components/Biscuit'
+import { Tip } from '@/components/Biscuit'
 import { Button, LinkButton } from '@/components/Button'
 import { MemoryRounds } from '@/components/MemoryRounds'
 import { QuizSession } from '@/components/QuizSession'
 import { Result } from '@/components/Result'
-import { Focus, IconTile, PageTitle, Pill, WordPicture } from '@/components/ui'
+import { Sky, SunNumber } from '@/components/Sky'
+import { Focus, IconTile, Pill, WordPicture } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
 import { WORDS, levelOf, lessonNumber, nextLesson, wordById } from '@/services/lessons'
@@ -49,11 +50,11 @@ const Meanwhile: React.FC = () => {
           </a>
         )}
         <a className="card" href={`#/talk/${scene.id}`}>
-          <IconTile tone="coral" size={56}><Mic size={28} aria-hidden /></IconTile>
+          <IconTile size={56}><Mic size={28} aria-hidden /></IconTile>
           <span><b>Tập nói: {scene.title}</b><span className="muted">{scene.scene}</span></span>
         </a>
         <a className="card" href="#/dictation">
-          <IconTile tone="purple" size={56}><Headphones size={28} aria-hidden /></IconTile>
+          <IconTile size={56}><Headphones size={28} aria-hidden /></IconTile>
           <span><b>Nghe và chép chính tả</b><span className="muted">Nghe từng câu rồi gõ lại, sai chỗ nào tô chỗ đó.</span></span>
         </a>
       </div>
@@ -106,16 +107,11 @@ export const ReviewPage: React.FC = () => {
 
   return (
     <>
-      <PageTitle kicker="Ôn tập">Ôn đúng lúc sắp quên</PageTitle>
-      <section className="due-hero">
-        <Biscuit mood={due.length ? 'think' : 'sleep'} size={150} />
-        <div className="grow">
-          <h2>{due.length ? `${due.length} từ` : 'Chưa cần ôn'}</h2>
-          <p>{due.length ? `đến hạn hôm nay${due.length > BATCH ? `, mỗi lượt ${BATCH} từ` : `, khoảng ${Math.ceil(due.length / 4)} phút`}` : waits.length ? 'Cam đang nghỉ. Từ bạn đã học sẽ quay lại đây khi sắp quên.' : 'Học bài đầu tiên, hôm sau từ sẽ quay lại đây.'}</p>
-          {due.length ? <Button big onClick={start}><Play size={18} aria-hidden /> Bắt đầu ôn</Button> : <LinkButton big href="#/lessons">Học bài mới</LinkButton>}
-        </div>
-        <MemoryRounds counts={boxes} />
-      </section>
+      <Sky title="Ôn đúng lúc sắp quên" sun={<SunNumber bottom="từ đến hạn">{due.length}</SunNumber>} foot={<MemoryRounds counts={boxes} />}>
+        <p className="lead">{due.length ? `${due.length} từ đến hạn hôm nay${due.length > BATCH ? `, mỗi lượt ${BATCH} từ.` : `, khoảng ${Math.ceil(due.length / 4)} phút.`}` : waits.length ? 'Hôm nay chưa cần ôn. Từ bạn đã học sẽ quay lại đây khi sắp quên.' : 'Học bài đầu tiên, hôm sau từ sẽ quay lại đây.'}</p>
+        <p>Mỗi lần nhớ đúng, từ lên một viên đạn và được hẹn xa hơn.</p>
+        <div className="row">{due.length ? <Button variant="yellow" onClick={start}><Play size={18} aria-hidden /> Bắt đầu ôn</Button> : <LinkButton variant="yellow" href="#/lessons">Học bài mới</LinkButton>}</div>
+      </Sky>
       {!due.length && <Meanwhile />}
       {waits.length > 0 && (
         <div className="split">
@@ -129,7 +125,7 @@ export const ReviewPage: React.FC = () => {
                     <li key={w.id}>
                       <WordPicture word={w} />
                       <span className="grow"><b lang="en">{w.en}</b><span className="muted">{w.vi}</span></span>
-                      <Pill tone={late ? 'coral' : 'yellow'}>{late ? `Trễ ${late} ngày` : 'Hôm nay'}</Pill>
+                      <Pill tone={late ? 'coral' : 'gold'}>{late ? `Trễ ${late} ngày` : 'Hôm nay'}</Pill>
                     </li>
                   )
                 })}
