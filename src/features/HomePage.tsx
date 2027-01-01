@@ -42,8 +42,10 @@ export const HomePage: React.FC = () => {
           <SideStreak />
           <RecentBadges />
         </div>
-        <Path />
-        <Heatmap />
+        <div className="split">
+          <Path />
+          <Heatmap />
+        </div>
       </>
     )
   }

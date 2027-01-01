@@ -3,6 +3,7 @@ import { Headphones, Keyboard, Layers, ListChecks, Play, Puzzle, Shuffle } from 
 import { Button } from '@/components/Button'
 import { FlashSession } from '@/components/FlashSession'
 import { MatchSession } from '@/components/MatchSession'
+import { Panel, Share } from '@/components/Panel'
 import { QuizSession } from '@/components/QuizSession'
 import { Result } from '@/components/Result'
 import { Sky } from '@/components/Sky'
@@ -75,9 +76,25 @@ export const PracticePage: React.FC = () => {
 
   const Way = WAYS.find((w) => w.id === way)!
   const NAMES: Record<Group, string> = { learned: 'Đã học', hard: 'Hay sai', starred: 'Gắn sao', new: 'Chưa học' }
+  const pick = (id: Group) => ({ value: groups[id].length.toLocaleString('vi-VN'), unit: 'từ', onClick: () => setGroup(id), pressed: group === id })
   return (
     <>
-      <Sky planet="saturn" title="Luyện theo ý bạn" sun={<span key={way} className="sun-icon"><Way.Icon size={92} strokeWidth={1.25} aria-hidden /></span>}>
+      <Sky
+        planet="saturn"
+        title="Luyện theo ý bạn"
+        sun={<span key={way} className="sun-icon"><Way.Icon size={92} strokeWidth={1.25} aria-hidden /></span>}
+        aside={
+          <Panel
+            title={level === 'all' ? 'Chọn nhóm từ' : `Chọn nhóm từ ${level}`}
+            tiles={[
+              { label: NAMES.learned, chart: <Share value={groups.learned.length} max={inLevel.length} />, ...pick('learned') },
+              { label: NAMES.hard, tone: 'ember', note: 'Sai từ 2 lần trở lên', ...pick('hard') },
+              { label: NAMES.new, chart: <Share value={groups.new.length} max={inLevel.length} />, ...pick('new') },
+              { label: NAMES.starred, tone: 'nebula', note: 'Từ bạn tự đánh dấu', ...pick('starred') },
+            ]}
+          />
+        }
+      >
         <p className="lead">Chọn nhóm từ, chọn cách luyện, rồi bắt đầu.</p>
         <p>Bạn đã học {WORDS.filter((w) => isLearned(get(w.id))).length.toLocaleString('vi-VN')} từ. Từ hay sai và từ gắn sao có nhóm riêng để luyện lại.</p>
       </Sky>

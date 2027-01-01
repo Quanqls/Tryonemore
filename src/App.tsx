@@ -74,9 +74,11 @@ const Shell: React.FC = () => {
   useEffect(() => {
     if (page) setSeen(true)
   }, [page, setSeen])
+  // Bảng tiến trình là bầu trời sao nên cả khung app theo nền đêm
+  const shownTheme = page === 'progress' ? 'dark' : theme
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-  }, [theme])
+    document.documentElement.setAttribute('data-theme', shownTheme)
+  }, [shownTheme])
   const intro = page === 'about' || (!page && !seen && !progress.studyDays.length)
   const wide = useWide()
   useAssemble(`${page}/${lessonId ?? ''}/${step ?? ''}`, wide && !intro)

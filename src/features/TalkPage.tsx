@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { BedDouble, BriefcaseBusiness, CalendarDays, Check, Coffee, Hand, HeartPulse, House, LifeBuoy, MapPin, MessagesSquare, Mic, Plane, Play, Shirt, Sun, Utensils, type LucideIcon } from 'lucide-react'
 import { Tip } from '@/components/Biscuit'
 import { Button } from '@/components/Button'
+import { Dots, Panel, Pulse } from '@/components/Panel'
 import { Result } from '@/components/Result'
 import { Sky } from '@/components/Sky'
 import { RoleSession } from '@/components/TalkSession'
@@ -53,6 +54,9 @@ export const TalkPage: React.FC = () => {
   const inLevel = (v: string) => level === 'all' || v === level
   const talks = LESSON_TALKS.filter((l) => inLevel(levelOf(l)))
   const spoken = SCENES.filter((s) => (scores(s.id).real ?? 0) >= TALK_PASS).length
+  const nextScene = SCENES.find((s) => (scores(s.id).real ?? 0) < TALK_PASS)
+  const quick = scores(QUICK_ID).real
+  const talked = LESSON_TALKS.filter((l) => scores(l.id).real !== undefined).length
   return (
     <>
       <Sky
@@ -60,6 +64,19 @@ export const TalkPage: React.FC = () => {
         className="sky-talk"
         title="Nói được ngay khi cần"
         ring={{ value: spoken, max: SCENES.length, label: 'Số tình huống đã nói được' }}
+        aside={
+          <Panel
+            title="Tập nói"
+            tiles={[
+              { label: 'Nói được thật', value: spoken, unit: `/${SCENES.length}`, chart: <Dots on={SCENES.map((s) => (scores(s.id).real ?? 0) >= TALK_PASS)} /> },
+              nextScene
+                ? { label: 'Tập tiếp', tone: 'ember', text: true, value: nextScene.title, note: `Cấp ${nextScene.level}`, href: `#/talk/${nextScene.id}` }
+                : { label: 'Tập tiếp', tone: 'ember', text: true, value: 'Phản xạ nhanh', note: 'Giữ nhịp mỗi ngày', onClick: start },
+              { label: 'Phản xạ nhanh', value: quick === undefined ? '–' : Math.round(quick * 100), unit: '%', chart: <Pulse live={quick !== undefined} />, onClick: start },
+              { label: 'Hội thoại bài học', tone: 'ocean', value: talked, unit: `/${LESSON_TALKS.length}`, note: 'đã đóng vai' },
+            ]}
+          />
+        }
         sun={
           <span className="sun-voice" aria-hidden="true">
             <q lang="en">What do you do on weekends?</q>

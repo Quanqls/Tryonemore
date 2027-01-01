@@ -1,13 +1,15 @@
 import React from 'react'
 import { ArrowRight, Check, ChevronRight, Play } from 'lucide-react'
 import { LinkButton } from '@/components/Button'
+import { Dots, Panel, Share } from '@/components/Panel'
 import { Sky } from '@/components/Sky'
 import { Bar, WordPicture } from '@/components/ui'
 import { LEVEL_NAMES, WEAPONS } from '@/components/weapons'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
 import { hasClearImage, wordImage } from '@/services/images'
-import { LEVELS, lessonNumber, lessonStats, levelWordCount, nextLesson } from '@/services/lessons'
+import { LESSONS, LEVELS, WORDS, lessonNumber, lessonStats, levelWordCount, nextLesson, placeOf } from '@/services/lessons'
+import { isLearned } from '@/services/srs'
 import type { Lesson } from '@/types'
 
 /** Hình đại diện của bài: ưu tiên hình rõ nghĩa */
@@ -20,6 +22,8 @@ export const LessonsPage: React.FC = () => {
   const current = nextLesson(level, get)
   const openUnit = units.find((u) => u.unit === current?.unit) ?? units[0]
   const doneIn = (list: Lesson[]) => list.filter((l) => lessonStats(l, get).done).length
+  const known = WORDS.filter((w) => placeOf(w.id).level === level && isLearned(get(w.id))).length
+  const all = doneIn(LESSONS)
   return (
     <>
       <Sky
@@ -28,6 +32,20 @@ export const LessonsPage: React.FC = () => {
         title="Học theo lộ trình"
         ring={{ value: doneIn(lessons), max: lessons.length, label: `Tiến độ ${level}` }}
         sun={WEAPONS[level] && <img key={level} className="sun-weapon" src={WEAPONS[level].src} alt={WEAPONS[level].name} />}
+        aside={
+          <Panel
+            title={`Lộ trình ${level}`}
+            go={{ href: '#/progress', label: 'Xem tiến trình học' }}
+            tiles={[
+              { label: 'Bài đã xong', value: doneIn(lessons), unit: `/${lessons.length} bài`, chart: <Dots on={lessons.map((l) => lessonStats(l, get).done)} /> },
+              current
+                ? { label: 'Bài kế tiếp', tone: 'ember', text: true, value: current.title, note: `Bài ${lessonNumber(current)}, ${current.words.length} từ`, href: `#/lessons/${current.id}` }
+                : { label: 'Bài kế tiếp', tone: 'ember', text: true, value: 'Đã xong mọi bài', note: 'Ôn lại để nhớ lâu', href: '#/review' },
+              { label: 'Từ đã nhớ', value: known.toLocaleString('vi-VN'), unit: 'từ', chart: <Share value={known} max={levelWordCount(level)} />, href: `#/words/${level}` },
+              { label: 'Cả sáu cấp', tone: 'aurora', value: Math.round((all / LESSONS.length) * 100), unit: '%', note: `${all}/${LESSONS.length} bài`, href: '#/progress' },
+            ]}
+          />
+        }
         foot={
           <div className="levels" role="group" aria-label="Chọn cấp">
             {LEVELS.map((v) => (

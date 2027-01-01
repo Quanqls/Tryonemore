@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, Check, ChevronRight, Play, Star, Volume2 } from 'lucide-react'
 import { Biscuit } from '@/components/Biscuit'
 import { Button, LinkButton } from '@/components/Button'
+import { Dots, Panel, Share } from '@/components/Panel'
 import { Sky, SunNumber } from '@/components/Sky'
 import { Bar } from '@/components/ui'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
@@ -43,12 +44,28 @@ const DichList: React.FC = () => {
   }, [byDate])
   const full = byDate.filter(isFull).length
   const started = byDate.some((d) => (store[String(d.n)]?.done.length ?? 0) > 0)
+  const doneItems = (d: (typeof DICH_DAYS)[number]) => (isFull(d) ? d.items : store[String(d.n)]?.done.length ?? 0)
+  const sentences = byDate.reduce((n, d) => n + doneItems(d), 0)
+  const half = byDate.filter((d) => doneItems(d) > 0 && !isFull(d)).length
   return (
     <>
       <Sky
         planet="mars"
         title="Việt → Anh mỗi ngày"
         ring={{ value: full, max: byDate.length, label: 'Số ngày đã dịch xong' }}
+        aside={
+          <Panel
+            title="Dịch mỗi ngày"
+            tiles={[
+              { label: 'Ngày đã xong', value: full, unit: `/${byDate.length}`, chart: <Dots on={byDate.map(isFull)} /> },
+              next
+                ? { label: `Ngữ pháp ngày ${next.n}`, tone: 'ember', text: true, value: next.focus.split(/\s+[—–-]\s+vòng/)[0], note: `${next.items} câu`, href: `#/dich/${String(next.n).padStart(3, '0')}` }
+                : { label: 'Ngữ pháp', tone: 'ember', text: true, value: 'Đã xong mọi ngày', note: 'Quay lại ngày khó nhé' },
+              { label: 'Câu đã dịch', value: sentences.toLocaleString('vi-VN'), unit: 'câu', chart: <Share value={sentences} max={byDate.reduce((n, d) => n + d.items, 0)} /> },
+              { label: 'Đang dịch dở', tone: 'ocean', value: half, unit: 'ngày', note: half ? 'Bản nháp vẫn còn đó' : 'Không có ngày nào dở' },
+            ]}
+          />
+        }
         sun={next ? <SunNumber top="Ngày" bottom={`trong ${byDate.length} ngày`}>{next.n}</SunNumber> : <SunNumber bottom="ngày đã xong">{full}</SunNumber>}
       >
         {next && <p className="lead">{next.focus}: đã dịch {store[String(next.n)]?.done.length ?? 0}/{next.items} câu.</p>}

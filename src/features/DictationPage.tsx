@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Check, ChevronRight, Headphones, Play, Turtle, Volume2, X } from 'lucide-react'
 import { Button, LinkButton } from '@/components/Button'
+import { Bars, Dots, Panel } from '@/components/Panel'
 import { Result } from '@/components/Result'
 import { Sky, SunNumber } from '@/components/Sky'
 import { useProgress } from '@/hooks/useProgress'
@@ -23,12 +24,26 @@ const DictationList: React.FC = () => {
   const list = level === 'all' ? PASSAGES : PASSAGES.filter((p) => p.level === level)
   const best = (p: DictationPassage) => progress.scores[p.id]?.dictation
   const left = PASSAGES.filter((p) => best(p) === undefined)
+  const heard = PASSAGES.flatMap((p) => best(p) ?? [])
   return (
     <>
       <Sky
         planet="earth"
         title="Luyện nghe và chép chính tả"
         ring={{ value: PASSAGES.length - left.length, max: PASSAGES.length, label: 'Số bài đã nghe' }}
+        aside={
+          <Panel
+            title="Luyện nghe"
+            tiles={[
+              { label: 'Bài đã nghe', value: heard.length, unit: `/${PASSAGES.length} bài`, chart: <Dots on={PASSAGES.map((p) => best(p) !== undefined)} /> },
+              left[0]
+                ? { label: 'Nghe tiếp', tone: 'ember', text: true, value: <span lang="en">{left[0].title}</span>, note: `Cấp ${left[0].level}, ${left[0].lines.length} câu`, href: `#/dictation/${left[0].id}` }
+                : { label: 'Nghe tiếp', tone: 'ember', text: true, value: 'Đã nghe hết', note: 'Nghe lại bài điểm thấp nhé' },
+              { label: 'Điểm trung bình', value: heard.length ? Math.round((heard.reduce((a, b) => a + b, 0) / heard.length) * 100) : '–', unit: '%', chart: <Bars values={PASSAGES.map((p) => best(p) ?? 0)} /> },
+              { label: 'Đúng từ 80%', tone: 'aurora', value: heard.filter((s) => s >= 0.8).length, unit: 'bài', note: `trong ${heard.length} bài đã nghe` },
+            ]}
+          />
+        }
         sun={<span className="sun-icon"><Headphones size={92} strokeWidth={1.25} aria-hidden /></span>}
       >
         <p className="lead">Nghe từng câu, chép lại đúng chính tả, rồi trả lời câu hỏi nghe hiểu.</p>

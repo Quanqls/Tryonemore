@@ -20,12 +20,14 @@ const PAGE: Step[] = [
   ['.sky-text > *', ENTER, 260, 100, 750],
   ['.stage-left > *', ENTER, 180, 140, 750],
   ['.stage-right > *', ENTER, 400, 160, 750],
+  ['.sky-aside > *', ENTER, 340, 0, 750],
   ['.stage-bottom > *', ENTER, 680, 130, 750],
   ['.sky-foot', ENTER, 550, 0, 750],
   // Thân trang: lưới thẻ thì từng thẻ hiện, còn lại hiện cả khối
   ['.page > :not(.sky, .stage, .grid-3, .split, .stack, dialog, .focus), :is(.page > .grid-3, .page > .split, .page > .stack) > *', ENTER, 520, 90, 750],
   ['.page .bar > div', GROW, 950, 60, 900],
-  ['.stat-heat i, .heat span', CELL, 1000, 7, 350],
+  ['.stat-heat i, .stat-dots i, .heat span', CELL, 1000, 7, 350],
+  ['.stat-tile', ENTER, 480, 90, 650],
   ['.tasks li, .path li, .mini-badges li', ENTER, 900, 70, 500],
 ]
 

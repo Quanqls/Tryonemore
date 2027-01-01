@@ -1,7 +1,8 @@
 // Trang chủ trên máy tính: người lính đứng giữa, các ô kính vây quanh hiện lần lượt.
 // Mọi con số đều là của người học.
 import React from 'react'
-import { ArrowRight, ArrowUpRight, Headphones, Mic, Play, RotateCcw } from 'lucide-react'
+import { ArrowRight, Headphones, Mic, Play, RotateCcw } from 'lucide-react'
+import { Dots, Panel, Pulse } from '@/components/Panel'
 import { useLevel } from '@/hooks/useLevel'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useProgress } from '@/hooks/useProgress'
@@ -76,31 +77,16 @@ export const StageRight: React.FC = () => {
   const scene = SCENES.find((s) => (progress.scores[s.id]?.real ?? 0) < TALK_PASS)
   return (
     <div className="stage-right">
-      <section className="card panel">
-        <h2>Tiến độ học <a className="go" href="#/progress" aria-label="Xem tiến trình học"><ArrowUpRight size={16} /></a></h2>
-        <div>
-          <a className="stat-tile" href="#/progress">
-            <span>91 ngày qua</span>
-            <span className="stat-heat" aria-hidden="true">{days.map((d) => <i key={d} className={set.has(d) ? 'on' : ''} />)}</span>
-            <b>{days.filter((d) => set.has(d)).length}<small>ngày</small></b>
-          </a>
-          <a className="stat-tile sun" href="#/review">
-            <span>Cần ôn</span>
-            <b>{dueIds.length}<small>từ</small></b>
-            <em>{dueIds.length ? `Khoảng ${Math.ceil(dueIds.length / 4)} phút` : 'Hôm nay chưa cần'}</em>
-          </a>
-          <a className="stat-tile" href="#/practice">
-            <span>Hôm nay</span>
-            <svg viewBox="0 0 120 40" aria-hidden="true"><path className="pulse" pathLength="1" d={todayCount ? 'M0 26h26l5-7 5 7h8l5-22 6 32 4-10h18l5-9 5 9h33' : 'M0 26h120'} /></svg>
-            <b>{num(todayCount)}<small>lượt</small></b>
-          </a>
-          <a className="stat-tile sea" href="#/badges">
-            <span>Trả lời đúng</span>
-            <b>{all ? Math.round((right / all) * 100) : '–'}<small>%</small></b>
-            <em>{all ? `${num(right)}/${num(all)} lượt` : 'Chưa trả lời lượt nào'}</em>
-          </a>
-        </div>
-      </section>
+      <Panel
+        title="Tiến độ học"
+        go={{ href: '#/progress', label: 'Xem tiến trình học' }}
+        tiles={[
+          { label: '91 ngày qua', value: days.filter((d) => set.has(d)).length, unit: 'ngày', chart: <Dots on={days.map((d) => set.has(d))} />, href: '#/progress' },
+          { label: 'Cần ôn', tone: 'ember', value: num(dueIds.length), unit: 'từ', note: dueIds.length ? `Khoảng ${Math.ceil(dueIds.length / 4)} phút` : 'Hôm nay chưa cần', href: '#/review' },
+          { label: 'Hôm nay', value: num(todayCount), unit: 'lượt', chart: <Pulse live={todayCount > 0} />, href: '#/practice' },
+          { label: 'Trả lời đúng', tone: 'aurora', value: all ? Math.round((right / all) * 100) : '–', unit: '%', note: all ? `${num(right)}/${num(all)} lượt` : 'Chưa trả lời lượt nào', href: '#/badges' },
+        ]}
+      />
       <a className="card talk-dark" href={scene ? `#/talk/${scene.id}` : '#/talk'}>
         <b>{scene ? `Tập nói: ${scene.title}` : 'Bạn nói được mọi tình huống rồi'}</b>
         <svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path className="wave-line" d={WAVE} /></svg>
@@ -118,9 +104,9 @@ export const StageBottom: React.FC = () => {
   const done = LEVELS.flatMap((v) => v.lessons).filter((l) => lessonStats(l, get).done).length
   return (
     <div className="stage-bottom">
-      <a className="mini rose" href="#/progress"><span>Chuỗi ngày</span><b>{streak}</b><em>{studied ? 'Đã giữ hôm nay' : 'Chưa học hôm nay'}</em></a>
-      <a className="mini blue" href="#/words"><span>Từ đã nhớ</span><b>{num(learned)}</b><em>trong kho từ</em></a>
-      <a className="mini teal" href="#/lessons"><span>Bài đã xong</span><b>{num(done)}</b><em>từ A1 đến C2</em></a>
+      <a className="mini nebula" href="#/progress"><span>Chuỗi ngày</span><b>{streak}</b><em>{studied ? 'Đã giữ hôm nay' : 'Chưa học hôm nay'}</em></a>
+      <a className="mini ocean" href="#/words"><span>Từ đã nhớ</span><b>{num(learned)}</b><em>trong kho từ</em></a>
+      <a className="mini aurora" href="#/lessons"><span>Bài đã xong</span><b>{num(done)}</b><em>từ A1 đến C2</em></a>
     </div>
   )
 }

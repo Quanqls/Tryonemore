@@ -4,11 +4,13 @@ import { NightScene } from '@/components/NightScene'
 import { BlackHole } from '@/components/BlackHole'
 import { Planet } from '@/components/Planet'
 import { PLANETS, type PlanetId } from '@/components/planets'
+import { useWide } from '@/hooks/useWide'
 
 /**
  * Đầu trang chung của cả app, lấy từ trang giới thiệu: cảnh nhật thực, chữ bên trái,
  * vật riêng của trang nằm trong đĩa tối. Mỗi mục ở thanh bên có một hành tinh che kín đĩa đó.
  * Trang con dùng bản thấp (`slim`) có nút quay lại.
+ * Máy tính: trang có `aside` bày như Tổng quan, hành tinh ở giữa, chữ bên trái, bảng kính bên phải.
  */
 export const Sky: React.FC<{
   title: React.ReactNode
@@ -25,14 +27,17 @@ export const Sky: React.FC<{
   scene?: React.ReactNode
   /** Nằm trên mặt hồ, dưới chữ */
   foot?: React.ReactNode
+  /** Bảng kính bên phải hành tinh, chỉ có trên máy tính */
+  aside?: React.ReactNode
   slim?: boolean
   className?: string
   children?: React.ReactNode
-}> = ({ title, note, back, planet, sun, scene, ring, foot, slim, className = '', children }) => {
+}> = ({ title, note, back, planet, sun, scene, ring, foot, aside, slim, className = '', children }) => {
   const disc = useRef<HTMLDivElement>(null)
+  const staged = useWide() && !!aside
   const share = ring?.max ? Math.min(1, ring.value / ring.max) : 0
   return (
-    <header className={`sky ${slim ? 'slim' : ''} ${className}`} data-theme="dark">
+    <header className={`sky ${slim ? 'slim' : ''} ${staged ? 'staged' : ''} ${className}`} data-theme="dark">
       <NightScene around={disc} stop={planet && PLANETS[planet].order} size={scene ? 0.02 : planet && PLANETS[planet].body} pull={planet === 'hole'} />
       {scene}
       <div className="sky-head">
@@ -52,6 +57,7 @@ export const Sky: React.FC<{
         </svg>
         {sun}
       </div>
+      {staged && <div className="sky-aside">{aside}</div>}
       {foot && <div className="sky-foot">{foot}</div>}
     </header>
   )

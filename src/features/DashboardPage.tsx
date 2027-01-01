@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { LinkButton } from '@/components/Button'
+import { Dots, Panel, Pulse } from '@/components/Panel'
 import { Sky, SunNumber } from '@/components/Sky'
 import { SpeakButton } from '@/components/SpeakButton'
 import { StarSky } from '@/components/StarSky'
@@ -9,6 +10,7 @@ import { LEVEL_NAMES, WEAPONS } from '@/components/weapons'
 import { useBadges } from '@/hooks/useBadges'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
+import { useWide } from '@/hooks/useWide'
 import { computeDashboard } from '@/services/dashboard'
 import { LEVELS, WORDS, lessonStats, nextLesson, placeOf, wordById } from '@/services/lessons'
 import { MASTER_BOX } from '@/services/srs'
@@ -58,12 +60,13 @@ export const DashboardPage: React.FC = () => {
 }
 
 const Top: React.FC<{ data: Data; started: boolean }> = ({ data, started }) => {
-  const { xp, get, dueIds } = useProgress()
+  const { xp, get, dueIds, streak } = useProgress()
   const [picked] = useLevel()
   const { level, into, need } = levelFromXp(xp)
   const lesson = nextLesson(picked, get)
   // Cấp để ước lượng: cấp đang học, xong rồi thì cấp kế tiếp còn từ chưa nhớ
   const target = data.byLevel.find((l) => l.level === picked && l.learned < l.total) ?? data.byLevel.find((l) => l.learned < l.total)
+  const wide = useWide()
   const daysLeft = data.pace && target ? Math.ceil((target.total - target.learned) / data.pace) : 0
   return (
     <Sky
@@ -73,7 +76,18 @@ const Top: React.FC<{ data: Data; started: boolean }> = ({ data, started }) => {
       back={{ href: '#/', label: 'Về Tổng quan' }}
       ring={{ value: into, max: need, label: `XP tới cấp ${level + 1}` }}
       sun={<SunNumber top="Cấp" bottom={`${num(into)}/${num(need)} XP`}>{level}</SunNumber>}
-      foot={started && (
+      aside={
+        <Panel
+          title="Tới hôm nay"
+          tiles={[
+            { label: 'Ngày đã học', value: num(data.days), unit: 'ngày', chart: <Dots on={data.sky.slice(-91).map((d) => d.on)} /> },
+            { label: 'Chuỗi dài nhất', tone: 'ember', value: num(data.longest), unit: 'ngày', note: streak ? `Đang giữ ${streak} ngày` : 'Học hôm nay để bắt đầu' },
+            { label: 'Lượt trả lời', value: num(data.answers), unit: 'lượt', chart: <Pulse live={started} /> },
+            { label: 'Trả lời đúng', tone: 'aurora', value: data.accuracy === null ? '–' : Math.round(data.accuracy * 100), unit: '%', note: started ? `${num(data.learned)} từ đã nhớ` : 'Chưa trả lời lượt nào' },
+          ]}
+        />
+      }
+      foot={started && !wide && (
         <dl className="sky-strip">
           <div><dt>Ngày đã học</dt><dd>{num(data.days)}</dd></div>
           <div><dt>Chuỗi dài nhất</dt><dd>{num(data.longest)} <small>ngày</small></dd></div>
