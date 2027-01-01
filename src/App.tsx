@@ -91,7 +91,7 @@ const Shell: React.FC = () => {
   // Bảng tiến trình mở ra từ trang chủ nên vẫn tính là đang ở Tổng quan
   const at = page === 'progress' ? '' : page
   const link = ({ id, label, Icon }: (typeof TABS)[number]) => (
-    <a key={id} className={PHONE.includes(id) ? undefined : 'far'} href={`#/${id}`} aria-current={at === id ? 'page' : undefined}>
+    <a key={id} className={PHONE.includes(id) ? undefined : 'far'} title={label} href={`#/${id}`} aria-current={at === id ? 'page' : undefined}>
       <span className="nav-icon"><Icon size={21} aria-hidden /></span>
       <span>{label}</span>
       {id === 'review' && dueIds.length > 0 && <b className="count" aria-label={`${dueIds.length} từ đến hạn`}>{dueIds.length}</b>}

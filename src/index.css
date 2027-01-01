@@ -1680,8 +1680,8 @@ body { background: var(--page); }
 
   /* Trang chủ: sân khấu vừa một màn hình */
   .shell .page:has(> .stage) { max-width: none; padding: 0 0 48px; gap: 20px; }
-  .shell .page > .stage { position: relative; width: 100%; max-width: 1440px; --stage-h: max(800px, calc(100svh - var(--bar-h))); }
-  .stage > .sky.sky-home { display: block; height: var(--stage-h); --d: clamp(270px, 27vw, 410px); padding: 24px 24px 0; }
+  .shell .page > .stage { position: relative; width: 100%; --side: max(24px, calc(50% - 696px)); --stage-h: max(800px, calc(100svh - var(--bar-h))); }
+  .stage > .sky.sky-home { display: block; height: var(--stage-h); --d: clamp(270px, 27vw, 410px); padding: 24px var(--side) 0; }
   .stage .sky-head, .stage .sky-text { max-width: clamp(250px, 23vw, 320px); }
   .stage .sky h1, .stage .sky-home h1 { font-size: clamp(30px, 2.9vw, 42px); }
   .stage .sky-text { margin-top: 6px; }
@@ -1693,8 +1693,8 @@ body { background: var(--page); }
   .stage .hero-say { bottom: 118%; right: auto; left: calc(100% - var(--d) * 0.16); max-width: 176px; font-size: 13.5px; border-radius: 18px 18px 18px 5px; }
   .stage .blast { left: calc(50% - 35px); right: auto; translate: -50% 0; top: 10%; width: min(720px, 62%); height: 82%; -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent); mask-image: radial-gradient(closest-side, #000 62%, transparent); }
   .stage-left, .stage-right, .stage-bottom { position: absolute; z-index: 2; display: flex; gap: 14px; }
-  .stage-left { left: 24px; top: 270px; width: clamp(250px, 22vw, 310px); flex-direction: column; }
-  .stage-right { right: 24px; top: 16px; width: clamp(290px, 27vw, 390px); flex-direction: column; }
+  .stage-left { left: var(--side); top: 270px; width: clamp(250px, 22vw, 310px); flex-direction: column; }
+  .stage-right { right: var(--side); top: 16px; width: clamp(290px, 27vw, 390px); flex-direction: column; }
   .stage-bottom { left: calc(50% - 35px); translate: -50% 0; bottom: 44px; width: min(470px, calc(100% - 660px)); }
   .stage .card { margin: 0; padding: 16px 18px; }
 
@@ -1782,7 +1782,9 @@ body { background: var(--page); }
   .shell .side :is(.nav-main, .nav-more) { gap: 3px; }
   .shell .side .logo { display: none; }
   .shell .topbar .level { display: none; }
-  .stage-bottom b { font-size: 32px; }
+  .stage .stage-bottom { width: min(400px, calc(100% - 628px)); gap: 10px; }
+  .stage-bottom b { font-size: 29px; }
+  .stage .hero-say { left: 50%; bottom: 131%; translate: -50% 0; }
   .stage-bottom .mini { padding: 11px; font-size: 12px; }
   .stat-tile { height: 128px; padding: 11px; }
 }
