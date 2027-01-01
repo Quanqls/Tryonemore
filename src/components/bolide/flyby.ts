@@ -1,38 +1,34 @@
 // Siêu xe phóng qua một làn gió xanh, và cuốn mặt trước của thẻ đi. Mặt sau đã nằm sẵn bên dưới:
 // cảnh tan dần phía sau xe, lớp phủ không bắt chuột, chạm hay bấm phím bất kỳ là tắt.
 import { createBackdrop, type Backdrop } from './backdrop.ts'
-import { createCarView, project, type CarPose, type CarView } from './renderer.ts'
+import { CONTACTS, drawCar, loadCar, place, type CarPose } from './car.ts'
 import { trail } from './smoke.ts'
-import { WHEELS } from './model.ts'
 
 /** Xe chạy qua trong chừng này, sau đó sương tan nốt tới hết TIME */
 const DRIVE = 1500
 const TIME = 1900
 
-let views: { car: CarView; scene: Backdrop } | null | undefined
+let scene: Backdrop | null | undefined
 const load = () => {
-  if (views === undefined) {
-    const car = createCarView()
-    const scene = createBackdrop()
-    views = car && scene ? { car, scene } : null
-  }
-  return views
+  if (scene === undefined) scene = createBackdrop()
+  loadCar()
+  return scene
 }
 
-/** Dựng mô hình trước để lần lật đầu không bị khựng */
+/** Tải ảnh xe và dựng cảnh trước để lần lật đầu không bị khựng */
 export const warmUp = () => {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) load()
 }
 
 /**
  * Gọi trước khi đổi mặt thẻ, để còn chụp được mặt trước. Trả về hàm dừng,
- * hoặc null khi máy bật giảm chuyển động hay không có WebGL.
+ * hoặc null khi máy bật giảm chuyển động, không có WebGL hay ảnh xe chưa tải xong.
  */
 export const flyby = (card: HTMLElement): (() => void) | null => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null
-  const view = load()
-  if (!view) return null
-  const { car, scene } = view
+  const scene = load()
+  if (!scene || !loadCar()) return null
+  const canvas = document.createElement('canvas')
 
   const rect = card.getBoundingClientRect()
   const layer = document.createElement('div')
@@ -48,8 +44,8 @@ export const flyby = (card: HTMLElement): (() => void) | null => {
   const ghost = card.cloneNode(true) as HTMLElement
   ghost.classList.add('flyby-card')
   Object.assign(ghost.style, { left: `${rect.left}px`, top: `${rect.top - top}px`, width: `${rect.width}px`, height: `${rect.height}px` })
-  car.canvas.className = 'flyby-car'
-  band.append(scene.canvas, ghost, car.canvas)
+  canvas.className = 'flyby-car'
+  band.append(scene.canvas, ghost, canvas)
   layer.append(band)
   document.body.append(layer)
 
@@ -57,7 +53,7 @@ export const flyby = (card: HTMLElement): (() => void) | null => {
   const cx = rect.left + rect.width / 2
   const cy = rect.top - top + rect.height * 0.56
   /** Bề dài xe trên màn hình */
-  const length = Math.min(Math.max(rect.width * 0.96, 420), w * 1.06, 660)
+  const length = Math.min(Math.max(rect.width * 1.05, 430), w * 1.08, 700)
   const from = w + length * 0.65
   const to = -length * 0.85
 
@@ -68,19 +64,19 @@ export const flyby = (card: HTMLElement): (() => void) | null => {
   }
   const poseAt = (ms: number): CarPose => {
     const p = along(ms)
+    const size = 0.74 + 0.4 * p
     return {
       x: from + (to - from) * p,
-      y: cy - (0.5 - p) * rect.height * 0.14,
-      unit: (length / 4.6) * (0.82 + 0.3 * p),
-      // Mũi hướng sang trái và chếch về phía người xem
-      yaw: Math.PI + 0.72 - p * 0.44,
-      pitch: 0.19,
+      // Từ xa lao gần lại: to dần và trôi xuống một chút theo hướng mũi xe
+      y: cy - (0.5 - p) * rect.height * 0.2,
+      width: length * size,
+      lean: -0.035 + 0.05 * p,
       spin: p * 40,
+      // Nhanh lúc vào và lúc ra, chậm ở giữa để thấy rõ xe
+      speed: ms < DRIVE ? Math.max(0, Math.cos(2 * Math.PI * (ms / DRIVE))) ** 2 : 1,
     }
   }
-  // Hai bánh sau rồi hai bánh trước
-  const contacts = [2, 3, 0, 1].map((i) => [WHEELS[i].x, 0.05, WHEELS[i].z] as const)
-  const ground = project(poseAt(DRIVE / 2), [0, 0, 0], w, height).y
+  const ground = place(poseAt(DRIVE / 2), [650, 410]).y
 
   let frame = 0
   let hit = false
@@ -96,8 +92,8 @@ export const flyby = (card: HTMLElement): (() => void) | null => {
   const tick = (now: number) => {
     const ms = now - start
     const pose = poseAt(ms)
-    const { back, front } = trail(ms, DRIVE * 0.92, length, (born, wheel) => project(poseAt(born), contacts[wheel], w, height))
-    car.draw(pose, back, front)
+    const { back, front } = trail(ms, DRIVE * 0.92, length, (born, wheel) => place(poseAt(born), CONTACTS[wheel]))
+    drawCar(canvas, pose, back, front)
     scene.draw({
       time: ms / 1000,
       fade: Math.min(1, ms / 110),
@@ -108,8 +104,8 @@ export const flyby = (card: HTMLElement): (() => void) | null => {
       length,
     })
     // Sương tan nốt ở cuối
-    car.canvas.style.opacity = String(Math.min(1, (TIME - ms) / 350))
-    if (!hit && pose.x - length * 0.3 <= cx) {
+    canvas.style.opacity = String(Math.min(1, (TIME - ms) / 350))
+    if (!hit && pose.x - pose.width * 0.3 <= cx) {
       hit = true
       ghost.animate(
         [
