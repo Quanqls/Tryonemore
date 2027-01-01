@@ -97,7 +97,8 @@ export const GunMascot: React.FC = () => {
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
   const shots = useRef(0)
   const press = useRef<{ x: number; y: number; moved: boolean; fired: boolean; timer: number } | null>(null)
-  const turn = useRef({ yaw: 0, pitch: 0, at: 0 })
+  /** Góc người dùng xoay tới, và đà quay còn lại sau khi thả tay (radian mỗi giây) */
+  const turn = useRef({ yaw: 0, pitch: 0, vYaw: 0, vPitch: 0, at: 0 })
   const opened = useRef(0)
 
   useEffect(() => {
@@ -117,6 +118,11 @@ export const GunMascot: React.FC = () => {
     const recoil = { kick: 0, climb: 0, vKick: 0, vClimb: 0 }
     let parts: Particle[] = []
     let last = performance.now()
+    // Góc đang vẽ bám theo góc người dùng cho khỏi giật theo từng sự kiện chuột
+    const shownTurn = { yaw: 0, pitch: 0 }
+    let openSpeed = 0
+    let swayAmp = calm ? 0 : 1
+    let swayPhase = 0
 
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick)
@@ -142,26 +148,57 @@ export const GunMascot: React.FC = () => {
 
       const w = fx.clientWidth
       const h = fx.clientHeight
-      // Cuộn qua khung bao nhiêu thì súng rời ra bấy nhiêu, có độ trễ cho mượt
+      // Cuộn qua khung bao nhiêu thì súng rời ra bấy nhiêu, đuổi theo như lò xo cho mượt
       const room = section ? section.offsetHeight - h : 0
       const scrolled = section && room > 0 ? clamp((canvas.getBoundingClientRect().top - section.getBoundingClientRect().top) / room) : 0
       const target = Math.min(DONE, scrolled * 1.08)
-      opened.current += (target - opened.current) * (calm ? 1 : 1 - Math.pow(0.86, step))
-      if (Math.abs(target - opened.current) < 0.0005) opened.current = target
+      // Lò xo tắt dần tới hạn: lăn chuột từng nấc thì súng vẫn tăng giảm tốc đều, không khựng
+      const dt = step / 60
+      if (calm) opened.current = target
+      else for (let i = 0; i < 4; i++) {
+        openSpeed += (81 * (target - opened.current) - 18 * openSpeed) * (dt / 4)
+        opened.current += openSpeed * (dt / 4)
+      }
+      if (Math.abs(target - opened.current) < 0.0005 && Math.abs(openSpeed) < 0.005) {
+        opened.current = target
+        openSpeed = 0
+      }
       const progress = opened.current
       section?.style.setProperty('--open', progress.toFixed(3))
       section?.toggleAttribute('data-open', progress > SHOOTABLE)
 
-      // Xoay xong để yên một lúc thì súng từ từ về góc đẹp, khỏi kẹt ở góc chỉ thấy sống súng
-      if (!press.current && now - turn.current.at > 1600) {
-        const back = calm ? 0 : Math.pow(0.955, step)
-        turn.current.yaw = Math.atan2(Math.sin(turn.current.yaw), Math.cos(turn.current.yaw)) * back
-        turn.current.pitch *= back
+      // Thả tay thì còn đà quay một chút; để yên một lúc thì từ từ về góc đẹp, khỏi kẹt ở góc chỉ thấy sống súng
+      const t = turn.current
+      if (!press.current) {
+        if (calm) t.vYaw = t.vPitch = 0
+        if (now - t.at > 1600) {
+          // Quy về vòng gần nhất để không quay ngược cả mấy vòng
+          const whole = Math.round(t.yaw / (Math.PI * 2)) * Math.PI * 2
+          t.yaw -= whole
+          shownTurn.yaw -= whole
+          if (calm) t.yaw = t.pitch = 0
+          else {
+            t.vYaw += (-5 * t.yaw - 4.5 * t.vYaw) * dt
+            t.vPitch += (-5 * t.pitch - 4.5 * t.vPitch) * dt
+          }
+        } else {
+          t.vYaw *= Math.pow(0.94, step)
+          t.vPitch *= Math.pow(0.94, step)
+        }
+        t.yaw += t.vYaw * dt
+        t.pitch = Math.max(-0.7, Math.min(0.7, t.pitch + t.vPitch * dt))
       }
-      const sway = calm || press.current ? 0 : Math.sin(now / 1700) * lerp(0.3, 0.12, progress / DONE)
+      const chase = calm ? 1 : 1 - Math.pow(0.6, step)
+      shownTurn.yaw += (t.yaw - shownTurn.yaw) * chase
+      shownTurn.pitch += (t.pitch - shownTurn.pitch) * chase
+      // Đung đưa nhẹ: tắt dần khi đang giữ hoặc đang xoay, rồi từ từ trở lại, không nhảy góc
+      const resting = !press.current && now - t.at > 1600
+      swayAmp += ((calm || !resting ? 0 : 1) - swayAmp) * (1 - Math.pow(0.97, step))
+      swayPhase += (dt / 1.7) * swayAmp
+      const sway = Math.sin(swayPhase) * swayAmp * lerp(0.3, 0.12, progress / DONE)
       const place = placeFor(w, h, progress)
       const { muzzle, spots } = view.draw(
-        { yaw: sway + turn.current.yaw, pitch: lerp(0.08, 0.16, progress / DONE) + turn.current.pitch, kick: recoil.kick, climb: recoil.climb },
+        { yaw: sway + shownTurn.yaw, pitch: lerp(0.08, 0.16, progress / DONE) + shownTurn.pitch, kick: recoil.kick, climb: recoil.climb },
         place,
         calm ? 0.4 : now / 1500,
       )
@@ -282,6 +319,8 @@ export const GunMascot: React.FC = () => {
     if (!p) return
     clearTimeout(p.timer)
     press.current = null
+    // Dừng tay rồi mới thả thì không quăng tiếp
+    if (performance.now() - turn.current.at > 90) turn.current.vYaw = turn.current.vPitch = 0
     if (shoot && !p.moved && !p.fired) fire()
   }
 
@@ -315,9 +354,14 @@ export const GunMascot: React.FC = () => {
         p.moved = true
         p.x = e.clientX
         p.y = e.clientY
-        turn.current.yaw += dx * 0.011
-        turn.current.pitch = Math.max(-0.7, Math.min(0.7, turn.current.pitch + dy * 0.008))
-        turn.current.at = performance.now()
+        const t = turn.current
+        const now = performance.now()
+        const dt = Math.max(0.008, Math.min(0.1, (now - t.at) / 1000))
+        t.yaw += dx * 0.011
+        t.pitch = Math.max(-0.7, Math.min(0.7, t.pitch + dy * 0.008))
+        t.vYaw = t.vYaw * 0.5 + ((dx * 0.011) / dt) * 0.5
+        t.vPitch = t.vPitch * 0.5 + ((dy * 0.008) / dt) * 0.5
+        t.at = now
       }}
       onPointerUp={() => release(true)}
       onPointerCancel={() => release(false)}

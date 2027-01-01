@@ -3,24 +3,25 @@
 export const VERTEX_SHADER = `
       attribute vec3 aPos;
       attribute vec3 aNorm;
-      attribute vec2 aUV;
+      attribute vec4 aInfo;
       uniform mat4 uMVP;
       uniform mat4 uModel;
       varying vec3 vObjPos;
       varying vec3 vWorldPos;
       varying vec3 vNorm;
-      varying vec2 vUV;
+      varying vec4 vInfo;
       void main() {
         vObjPos = aPos;
         vec4 wp = uModel * vec4(aPos, 1.0);
         vWorldPos = wp.xyz;
         vNorm = (uModel * vec4(aNorm, 0.0)).xyz;
-        vUV = aUV;
+        vInfo = aInfo;
         gl_Position = uMVP * vec4(aPos, 1.0);
       }
     `
 
-export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_OES_standard_derivatives : enable\n` : '') + `
+/** Số vật liệu phải khớp với scripts/build-ak47.mjs */
+export const FRAGMENT_SHADER = `
       #ifdef GL_FRAGMENT_PRECISION_HIGH
         precision highp float;
       #else
@@ -29,14 +30,9 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
       varying vec3 vObjPos;
       varying vec3 vWorldPos;
       varying vec3 vNorm;
-      varying vec2 vUV;
+      varying vec4 vInfo;
 
-      uniform sampler2D uBase;
-      uniform sampler2D uMetal;
-      uniform sampler2D uNormal;
-      uniform sampler2D uRough;
       uniform vec3 uCamPos;
-      uniform float uKind;
       uniform float uGlow;
       uniform float uTime;
 
@@ -95,180 +91,126 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
         return vec4(c, 0.52 + pore * 0.28 + (1.0 - fibre) * 0.10);
       }
 
-      // Thép tôi màu: nền vàng đồng, mảng xanh dương viền tím nâu. Chỗ nào xanh, chỗ nào vàng đặt theo vị trí trên súng.
-      vec3 hardened(vec3 p) {
-        vec2 q = vec2(p.x + p.z * 0.6, p.y + abs(p.z) * 0.5);
+      // Thép tôi màu: nền vàng rơm, mảng xanh dương viền tím nâu. Mỗi bộ phận nghiêng về xanh hay vàng theo bias.
+      vec3 hardened(vec3 p, float bias, float scale) {
+        vec2 q = vec2(p.x + p.z * 0.6, p.y + abs(p.z) * 0.5) * scale;
         vec2 warp = vec2(fbm(q * 3.1 + 2.7), fbm(q * 3.1 + 9.4)) - 0.5;
-        float n = fbm(q * vec2(4.6, 6.4) + warp * 2.6 + 4.1);
         float grain = fbm(q * 34.0 + warp * 6.0);
-        n += (grain - 0.5) * 0.16;
+        float n = fbm(q * vec2(6.4, 8.6) + warp * 2.8 + 4.1) + (grain - 0.5) * 0.2 + bias;
 
-        float cover = smoothstep(0.338, 0.362, p.y) * smoothstep(-0.34, -0.26, p.x);
-        float magazine = (1.0 - smoothstep(0.12, 0.17, p.y)) * (1.0 - smoothstep(0.24, 0.26, p.x)) * smoothstep(-0.32, -0.28, p.x);
-        float front = 1.0 - smoothstep(-0.34, -0.26, p.x);
-        float gas = front * smoothstep(0.305, 0.325, p.y);
-        float sight = 1.0 - smoothstep(-1.32, -1.28, p.x);
-        float barrel = front * (1.0 - gas);
-
-        // Thân súng: nhiều đốm tím xanh nhỏ rải rác thay vì một mảng lớn
-        float body = smoothstep(-0.20, -0.14, p.x) * (1.0 - cover) * (1.0 - magazine);
-        float spots = fbm(q * vec2(13.0, 17.0) + warp * 2.0 + 17.3);
-        n = mix(n, spots + (grain - 0.5) * 0.14, body * 0.8);
-
-        float bias = -0.105;
-        // Nắp trên xanh gần kín, chỉ ngả vàng ở mép sau
-        bias = mix(bias, 0.30 - smoothstep(0.50, 0.72, p.x) * 0.22, cover);
-        // Băng đạn vàng, xanh dọc gờ trước và ở chóp
-        float edge = p.x + 0.01 + 0.35 * (0.15 - p.y);
-        bias = mix(bias, -0.10 + (1.0 - smoothstep(0.02, 0.085, edge)) * 0.34 + (1.0 - smoothstep(-0.43, -0.28, p.y)) * 0.25, magazine);
-        bias = mix(bias, 0.16, gas);
-        bias = mix(bias, 0.24, sight * smoothstep(0.20, 0.31, p.y));
-        n += bias;
-
-        vec3 pale = vec3(0.94, 0.68, 0.34);
-        vec3 gold = vec3(0.97, 0.52, 0.12);
-        vec3 rust = vec3(0.34, 0.11, 0.05);
-        vec3 plum = vec3(0.17, 0.045, 0.27);
-        vec3 blue = vec3(0.012, 0.135, 0.62);
-        vec3 sky = vec3(0.060, 0.33, 0.98);
-        vec3 c = mix(pale, gold, smoothstep(0.16, 0.40, n));
-        c = mix(c, rust, smoothstep(0.455, 0.500, n));
-        c = mix(c, plum, smoothstep(0.500, 0.535, n));
-        c = mix(c, blue, smoothstep(0.540, 0.590, n));
-        c = mix(c, sky, smoothstep(0.640, 0.800, n));
-        // Nòng giữ thép sáng, chỉ ám vàng
-        c = mix(c, mix(vec3(0.50, 0.50, 0.48), c, 0.22), barrel * (1.0 - sight));
-        // Đầu nòng ngả màu đồng cháy
-        c = mix(c, mix(vec3(0.42, 0.15, 0.045), vec3(0.72, 0.34, 0.09), smoothstep(0.35, 0.65, grain)), 1.0 - smoothstep(-1.43, -1.41, p.x));
-        return c * (0.86 + grain * 0.28);
+        vec3 c = mix(vec3(0.82, 0.62, 0.32), vec3(0.74, 0.40, 0.09), smoothstep(0.18, 0.42, n));
+        c = mix(c, vec3(0.50, 0.25, 0.06), smoothstep(0.42, 0.47, n));
+        c = mix(c, vec3(0.24, 0.065, 0.035), smoothstep(0.47, 0.505, n));
+        c = mix(c, vec3(0.16, 0.035, 0.25), smoothstep(0.505, 0.54, n));
+        c = mix(c, vec3(0.012, 0.075, 0.43), smoothstep(0.54, 0.60, n));
+        c = mix(c, vec3(0.03, 0.27, 0.78), smoothstep(0.66, 0.82, n));
+        return c * (0.84 + grain * 0.32);
       }
 
-      // High-contrast HDR-like studio reflection map — key secret to liquid-chrome metal!
-      vec3 sampleEnv(vec3 R, float rough) {
-        float y = R.y;
-        float blur = rough * 0.35;
-        vec3 skyTop = vec3(0.86, 0.94, 1.12);
-        vec3 horCol = vec3(1.05, 0.96, 0.82);
-        vec3 darkBand = vec3(0.18, 0.15, 0.12);
-        vec3 gndCol = vec3(0.42, 0.36, 0.28);
-
-        vec3 env = y > 0.0 ? mix(horCol, skyTop, pow(y, 0.45)) : mix(darkBand, gndCol, smoothstep(0.0, -0.75, y));
-
-        // Crisp overhead softbox strip reflecting brightly on dust cover, barrel & banana mag!
-        float softbox1 = smoothstep(0.38 - blur, 0.52 + blur, y) * (1.0 - smoothstep(0.76 - blur, 0.90 + blur, y))
-                       * (0.45 + 0.55 * smoothstep(-0.3, 0.9, cos(R.x * 2.4 + uTime * 0.6)));
-        float softbox2 = exp(-pow((y - 0.12) * 14.0, 2.0)) * (0.5 + 0.5 * sin(R.x * 6.0 - uTime * 0.9 + R.z * 3.0));
-        env += vec3(1.55, 1.50, 1.40) * softbox1 * (1.0 - rough * 0.72);
-        env += vec3(1.15, 1.24, 1.38) * softbox2 * (1.0 - rough * 0.65);
-
-        // Dark architectural contrast stripes so metallic curves read unmistakably glossy
-        float stripe = exp(-pow((y + 0.08) * 16.0, 2.0));
-        env = mix(env, darkBand, stripe * 0.62 * (1.0 - rough * 0.6));
-
-        // Moving warm sun specular glint
-        vec3 sunDir = normalize(vec3(sin(uTime * 0.55) * 0.75, 0.72, cos(uTime * 0.55) * 0.65 + 0.25));
-        float sun = pow(max(dot(R, sunDir), 0.0), mix(96.0, 10.0, rough));
-        env += vec3(2.2, 2.0, 1.7) * sun;
+      // Phòng chụp: trời lạnh, sàn tối, hai đèn hộp dài cho vệt sáng sắc trên thép
+      vec3 studio(vec3 R, float rough) {
+        float blur = 0.03 + rough * rough * 0.9;
+        vec3 env = mix(vec3(0.16, 0.14, 0.13), vec3(0.20, 0.24, 0.36), smoothstep(-0.5, 0.5, R.y));
+        env += vec3(0.42, 0.34, 0.24) * smoothstep(-0.25, -0.85, R.y);
+        float top = smoothstep(0.44 - blur, 0.50 + blur, R.y) * (1.0 - smoothstep(0.72 - blur, 0.80 + blur, R.y));
+        env += vec3(2.1, 2.0, 1.85) * top * (0.6 + 0.4 * sin(R.x * 2.2 + uTime * 0.25)) * (1.0 - rough * 0.6);
+        float strip = 1.0 - smoothstep(0.0, 0.07 + blur, abs(R.y - 0.08));
+        env += vec3(0.85, 0.95, 1.15) * strip * (0.55 + 0.45 * sin(R.x * 3.4 - uTime * 0.3)) * (1.0 - rough * 0.7);
+        env += vec3(1.6, 1.25, 0.8) * pow(max(dot(R, normalize(vec3(0.75, 0.45, -0.5))), 0.0), mix(40.0, 6.0, rough));
         return env;
       }
 
-      ${hasDeriv ? `
-      vec3 perturbNormal(vec3 N, vec3 wp, vec2 uv) {
-        vec3 mapN = texture2D(uNormal, uv).xyz * 2.0 - 1.0;
-        mapN.xy *= 1.24;
-        vec3 dp1 = dFdx(wp); vec3 dp2 = dFdy(wp);
-        vec2 duv1 = dFdx(uv); vec2 duv2 = dFdy(uv);
-        vec3 dp2perp = cross(dp2, N);
-        vec3 dp1perp = cross(N, dp1);
-        vec3 T = dp2perp * duv1.x + dp1perp * duv2.x;
-        vec3 B = dp2perp * duv1.y + dp1perp * duv2.y;
-        float invmax = inversesqrt(max(dot(T, T), dot(B, B)) + 1e-6);
-        return normalize(mat3(T * invmax, B * invmax, N) * mapN);
-      }
-      ` : ''}
-
       void main() {
-        vec3 geoN = normalize(vNorm);
-        if (!gl_FrontFacing) geoN = -geoN;
-        vec3 N = ${hasDeriv ? 'perturbNormal(geoN, vWorldPos, vUV)' : 'geoN'};
+        vec3 N = normalize(vNorm);
         vec3 V = normalize(uCamPos - vWorldPos);
-        vec3 R = reflect(-V, N);
-        float NdotV = max(dot(N, V), 0.001);
+        if (dot(N, V) < 0.0) N = normalize(N - 2.0 * dot(N, V) * V);
+        vec3 p = vObjPos;
+        float mat = floor(vInfo.x + 0.5);
+        float ao = vInfo.y;
+        float edge = vInfo.z;
 
-        vec3 origBase = texture2D(uBase, vUV).rgb;
-        float metalMask = texture2D(uMetal, vUV).r;
-        float roughMap = texture2D(uRough, vUV).r;
+        float speck = fbm(p.xy * 26.0 + p.z * 31.0);
+        float brush = vnoise(vec2(p.x * 18.0, p.y * 520.0 + p.z * 390.0));
+        // Vết xước mảnh và lỗ rỗ
+        float scratch = smoothstep(0.80, 0.93, vnoise(vec2(p.x * 40.0 + p.y * 190.0, p.y * 7.0 - p.x * 3.0 + p.z * 60.0))) * smoothstep(0.45, 0.7, speck);
 
-        float lum = dot(origBase, vec3(0.299, 0.587, 0.114));
-        float steel = (uKind > 0.5 && uKind < 2.5) ? smoothstep(0.35, 0.65, metalMask) : 1.0;
-
-        // Bề mặt phay mịn, mép và đinh tán mòn lộ thép sáng
-        float brush = vnoise(vec2(vObjPos.x * 14.0, vObjPos.y * 420.0 + vObjPos.z * 260.0));
-        float speck = fbm(vObjPos.xy * 26.0 + vObjPos.z * 31.0);
-        float wear = smoothstep(0.30, 0.62, lum + (speck - 0.5) * 0.14);
-        vec3 metalCol = hardened(vObjPos) * clamp(0.68 + lum * 2.1, 0.68, 1.35) * (0.93 + brush * 0.14);
-        metalCol = mix(metalCol, vec3(0.62, 0.62, 0.60), wear * 0.38);
-        float metalRough = clamp(0.34 + roughMap * 0.18 + (speck - 0.5) * 0.20 + brush * 0.04, 0.30, 0.6);
-        if (uKind > 2.5) {
-          metalCol = vec3(0.235, 0.245, 0.265) * (0.74 + brush * 0.42);
-          metalRough = 0.40 + brush * 0.10;
-        }
-
-        vec3 albedo = metalCol;
-        float rough = metalRough;
-        if (steel < 1.0) {
-          // Tay cầm thì thớ gỗ chạy dọc theo tay cầm
-          vec3 g = uKind > 1.5 ? vec3(vObjPos.y + vObjPos.x * 0.28, vObjPos.x - vObjPos.y * 0.28, vObjPos.z) : vObjPos;
+        vec3 albedo;
+        float rough;
+        float metal = 0.72;
+        if (mat > 5.5 && mat < 7.5) {
+          // Gỗ: thớ chạy dọc báng và ốp; tay cầm thì chạy dọc tay cầm
+          vec3 g = mat > 6.5 ? vec3(p.y * 0.9 - p.x * 0.42, p.x * 0.9 + p.y * 0.42, p.z) : p;
           vec4 w = wood(g);
-          // Ảnh gốc chỉ còn giữ phần tối ở khe và mép
-          albedo = mix(w.rgb * clamp(0.45 + lum * 2.5, 0.45, 1.25), metalCol, steel);
-          rough = mix(w.a, metalRough, steel);
+          albedo = w.rgb * 0.92 * (0.88 + speck * 0.24);
+          albedo = mix(albedo, albedo * 1.7 + vec3(0.04, 0.015, 0.0), edge * smoothstep(0.35, 0.65, speck));
+          rough = w.a * 0.72;
+          metal = 0.0;
+        } else {
+          if (mat < 0.5) {
+            // Thân: vàng là chính, đốm xanh tím rải rác
+            albedo = hardened(p, -0.095, 1.7);
+          } else if (mat < 1.5) {
+            // Nắp trên xanh gần kín, ngả vàng ở đuôi
+            albedo = hardened(p, 0.14 - smoothstep(0.20, 0.62, p.x) * 0.22, 1.0);
+          } else if (mat < 2.5) {
+            // Băng đạn vàng, xanh dọc gờ trước và ở chóp
+            float lead = 1.0 - smoothstep(0.04, 0.34, vInfo.w);
+            float tip = 1.0 - smoothstep(-0.44, -0.24, p.y);
+            albedo = hardened(p, -0.09 + lead * 0.26 + tip * 0.24, 1.15);
+          } else if (mat < 3.5) {
+            albedo = hardened(p, 0.07, 1.5);
+          } else if (mat < 4.5) {
+            albedo = mix(vec3(0.34, 0.34, 0.35), hardened(p, 0.0, 1.4), 0.3);
+          } else if (mat < 5.5) {
+            albedo = mix(vec3(0.34, 0.12, 0.04), vec3(0.72, 0.36, 0.10), smoothstep(0.35, 0.65, speck));
+          } else if (mat < 8.5) {
+            albedo = vec3(0.36, 0.37, 0.39) * (0.75 + brush * 0.45);
+          } else {
+            albedo = vec3(0.045, 0.047, 0.055) * (0.8 + speck * 0.4);
+          }
+          albedo *= 0.94 + brush * 0.12;
+          rough = clamp(0.27 + (speck - 0.5) * 0.34 + brush * 0.05, 0.18, 0.5);
+          // Mép và cạnh hay cọ vào tay nên mòn lộ thép sáng
+          float wear = clamp(edge * smoothstep(0.42, 0.72, speck) + scratch * 0.35, 0.0, 1.0);
+          albedo = mix(albedo, vec3(0.66, 0.65, 0.62), wear * 0.7);
+          rough = mix(rough, 0.28, wear);
         }
-        // Lớp màu tôi bớt phản chiếu để xanh và vàng không bị trời làm nhạt
-        float metal = steel * (uKind > 2.5 ? 0.94 : 0.45);
 
-        // Colored metallic Fresnel F0
+        float NdotV = max(dot(N, V), 0.001);
+        vec3 R = reflect(-V, N);
         vec3 F0 = mix(vec3(0.04), albedo, metal);
         vec3 F = F_Schlick(NdotV, F0);
-        vec3 kD = (1.0 - F) * (1.0 - metal * 0.86);
+        vec3 kD = (1.0 - F) * (1.0 - metal * 0.82);
 
-        // Moving sweeping key light + crisp rim light
-        float ang = uTime * 0.65;
-        vec3 L1 = normalize(vec3(sin(ang) * 0.62 + 0.25, 0.76, cos(ang) * 0.55 + 0.45));
-        vec3 L2 = normalize(vec3(-0.78, 0.34, -0.56));
-        vec3 L3 = normalize(vec3(0.15, -0.45, 0.85)); // subtle lower bounce catching magazine underside!
+        vec3 lDirs[3];
+        lDirs[0] = normalize(vec3(-0.35, 0.72, 0.60));
+        lDirs[1] = normalize(vec3(0.80, 0.25, -0.55));
+        lDirs[2] = normalize(vec3(0.20, -0.55, 0.80));
+        vec3 lCols[3];
+        lCols[0] = vec3(2.30, 2.15, 1.92);
+        lCols[1] = vec3(1.60, 1.20, 0.75);
+        lCols[2] = vec3(0.30, 0.36, 0.52);
 
         vec3 Lo = vec3(0.0);
-        vec3 lDirs[3]; lDirs[0]=L1; lDirs[1]=L2; lDirs[2]=L3;
-        vec3 lCols[3];
-        lCols[0] = vec3(2.35, 2.22, 2.02);
-        lCols[1] = vec3(0.88, 1.05, 1.38);
-        lCols[2] = vec3(0.52, 0.50, 0.45);
-
         for (int i = 0; i < 3; i++) {
           vec3 L = lDirs[i];
           vec3 H = normalize(V + L);
           float NdotL = max(dot(N, L), 0.0);
-          float NdotH = max(dot(N, H), 0.0);
-          float D = D_GGX(NdotH, rough);
+          float D = D_GGX(max(dot(N, H), 0.0), rough);
           float G = G_Schlick(NdotV, rough) * G_Schlick(max(NdotL, 0.001), rough);
           vec3 Fs = F_Schlick(max(dot(H, V), 0.0), F0);
           vec3 spec = (D * G * Fs) / (4.0 * NdotV * max(NdotL, 0.001) + 1e-4);
-          // Lớp dầu bóng trên gỗ và thép
-          float cc = D_GGX(NdotH, max(0.34, rough * 0.7)) * 0.012;
-          Lo += (kD * albedo / PI + spec + vec3(cc)) * lCols[i] * NdotL;
+          Lo += (kD * albedo / PI + spec) * lCols[i] * NdotL;
         }
 
-        // Image-based HDR reflection
-        vec3 envCol = sampleEnv(R, rough);
-        vec3 envIrr = mix(vec3(0.34, 0.36, 0.42), vec3(0.74, 0.80, 0.92), 0.5 + 0.5 * N.y);
-        vec3 ambient = kD * albedo * envIrr * 0.95 + envCol * F * mix(0.22, 0.82, metal);
-
-        // Viền sáng lạnh khi bộ phận đang rời ra
-        // ACES-like filmic tone mapping for dazzling metallic sheen without washed-out white clipping
-        vec3 col = ambient + Lo + vec3(0.45, 0.72, 1.25) * pow(1.0 - NdotV, 1.6) * uGlow;
+        vec3 irr = mix(vec3(0.20, 0.18, 0.18), vec3(0.62, 0.68, 0.86), 0.5 + 0.5 * N.y);
+        vec3 ambient = kD * albedo * irr + studio(R, rough) * F * mix(0.5, 1.0, metal);
+        // Khe kẽ tối đi, để từng chi tiết nổi rõ
+        vec3 col = ambient * ao + Lo * mix(0.45, 1.0, ao);
+        // Viền sáng lạnh: tách súng khỏi nền đêm, sáng hơn khi bộ phận đang rời ra
+        col += vec3(0.30, 0.46, 0.95) * pow(1.0 - NdotV, 3.0) * (0.28 * ao + uGlow * 1.2);
         col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
         col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
         gl_FragColor = vec4(col, 1.0);
       }
-    `;
+    `
