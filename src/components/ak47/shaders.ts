@@ -1,4 +1,4 @@
-// Vật liệu của khẩu AK-47 (WebGL thuần, ánh sáng GGX): gỗ óc chó có vân và thép nhuộm đen
+// Vật liệu của khẩu AK-47 (WebGL thuần, ánh sáng GGX): gỗ có vân và thép tôi màu kiểu Case Hardened
 
 export const VERTEX_SHADER = `
       attribute vec3 aPos;
@@ -89,10 +89,58 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
         float fibre = vnoise(vec2(p.x * 9.0, p.y * 330.0 + p.z * 290.0 + bend * 14.0));
         float pore = smoothstep(0.70, 0.90, vnoise(vec2(p.x * 26.0, p.y * 210.0 + p.z * 190.0 + bend * 9.0)));
         float cloud = fbm(vec2(p.x * 3.1 + 7.0, p.y * 3.4 + p.z * 2.0));
-        vec3 c = mix(vec3(0.085, 0.026, 0.009), vec3(0.40, 0.165, 0.050), ring * 0.62 + cloud * 0.42);
+        vec3 c = mix(vec3(0.070, 0.016, 0.007), vec3(0.33, 0.092, 0.034), ring * 0.62 + cloud * 0.42);
         c *= 0.80 + fibre * 0.40;
         c = mix(c, vec3(0.030, 0.010, 0.004), pore * 0.62);
         return vec4(c, 0.52 + pore * 0.28 + (1.0 - fibre) * 0.10);
+      }
+
+      // Thép tôi màu: nền vàng đồng, mảng xanh dương viền tím nâu. Chỗ nào xanh, chỗ nào vàng đặt theo vị trí trên súng.
+      vec3 hardened(vec3 p) {
+        vec2 q = vec2(p.x + p.z * 0.6, p.y + abs(p.z) * 0.5);
+        vec2 warp = vec2(fbm(q * 3.1 + 2.7), fbm(q * 3.1 + 9.4)) - 0.5;
+        float n = fbm(q * vec2(4.6, 6.4) + warp * 2.6 + 4.1);
+        float grain = fbm(q * 34.0 + warp * 6.0);
+        n += (grain - 0.5) * 0.16;
+
+        float cover = smoothstep(0.338, 0.362, p.y) * smoothstep(-0.34, -0.26, p.x);
+        float magazine = (1.0 - smoothstep(0.12, 0.17, p.y)) * (1.0 - smoothstep(0.24, 0.26, p.x)) * smoothstep(-0.32, -0.28, p.x);
+        float front = 1.0 - smoothstep(-0.34, -0.26, p.x);
+        float gas = front * smoothstep(0.305, 0.325, p.y);
+        float sight = 1.0 - smoothstep(-1.32, -1.28, p.x);
+        float barrel = front * (1.0 - gas);
+
+        // Thân súng: nhiều đốm tím xanh nhỏ rải rác thay vì một mảng lớn
+        float body = smoothstep(-0.20, -0.14, p.x) * (1.0 - cover) * (1.0 - magazine);
+        float spots = fbm(q * vec2(13.0, 17.0) + warp * 2.0 + 17.3);
+        n = mix(n, spots + (grain - 0.5) * 0.14, body * 0.8);
+
+        float bias = -0.105;
+        // Nắp trên xanh gần kín, chỉ ngả vàng ở mép sau
+        bias = mix(bias, 0.30 - smoothstep(0.50, 0.72, p.x) * 0.22, cover);
+        // Băng đạn vàng, xanh dọc gờ trước và ở chóp
+        float edge = p.x + 0.01 + 0.35 * (0.15 - p.y);
+        bias = mix(bias, -0.10 + (1.0 - smoothstep(0.02, 0.085, edge)) * 0.34 + (1.0 - smoothstep(-0.43, -0.28, p.y)) * 0.25, magazine);
+        bias = mix(bias, 0.16, gas);
+        bias = mix(bias, 0.24, sight * smoothstep(0.20, 0.31, p.y));
+        n += bias;
+
+        vec3 pale = vec3(0.94, 0.68, 0.34);
+        vec3 gold = vec3(0.97, 0.52, 0.12);
+        vec3 rust = vec3(0.34, 0.11, 0.05);
+        vec3 plum = vec3(0.17, 0.045, 0.27);
+        vec3 blue = vec3(0.012, 0.135, 0.62);
+        vec3 sky = vec3(0.060, 0.33, 0.98);
+        vec3 c = mix(pale, gold, smoothstep(0.16, 0.40, n));
+        c = mix(c, rust, smoothstep(0.455, 0.500, n));
+        c = mix(c, plum, smoothstep(0.500, 0.535, n));
+        c = mix(c, blue, smoothstep(0.540, 0.590, n));
+        c = mix(c, sky, smoothstep(0.640, 0.800, n));
+        // Nòng giữ thép sáng, chỉ ám vàng
+        c = mix(c, mix(vec3(0.50, 0.50, 0.48), c, 0.22), barrel * (1.0 - sight));
+        // Đầu nòng ngả màu đồng cháy
+        c = mix(c, mix(vec3(0.42, 0.15, 0.045), vec3(0.72, 0.34, 0.09), smoothstep(0.35, 0.65, grain)), 1.0 - smoothstep(-1.43, -1.41, p.x));
+        return c * (0.86 + grain * 0.28);
       }
 
       // High-contrast HDR-like studio reflection map — key secret to liquid-chrome metal!
@@ -154,13 +202,13 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
         float lum = dot(origBase, vec3(0.299, 0.587, 0.114));
         float steel = (uKind > 0.5 && uKind < 2.5) ? smoothstep(0.35, 0.65, metalMask) : 1.0;
 
-        // Thép nhuộm đen: bề mặt phay mịn, mép và đinh tán mòn lộ thép sáng
+        // Bề mặt phay mịn, mép và đinh tán mòn lộ thép sáng
         float brush = vnoise(vec2(vObjPos.x * 14.0, vObjPos.y * 420.0 + vObjPos.z * 260.0));
         float speck = fbm(vObjPos.xy * 26.0 + vObjPos.z * 31.0);
         float wear = smoothstep(0.30, 0.62, lum + (speck - 0.5) * 0.14);
-        vec3 metalCol = vec3(0.070, 0.078, 0.096) * (0.55 + lum * 2.3) * (0.84 + brush * 0.32);
-        metalCol = mix(metalCol, vec3(0.50, 0.51, 0.53), wear * 0.55);
-        float metalRough = clamp(0.40 + roughMap * 0.18 + (speck - 0.5) * 0.20 + brush * 0.05, 0.34, 0.7);
+        vec3 metalCol = hardened(vObjPos) * clamp(0.68 + lum * 2.1, 0.68, 1.35) * (0.93 + brush * 0.14);
+        metalCol = mix(metalCol, vec3(0.62, 0.62, 0.60), wear * 0.38);
+        float metalRough = clamp(0.34 + roughMap * 0.18 + (speck - 0.5) * 0.20 + brush * 0.04, 0.30, 0.6);
         if (uKind > 2.5) {
           metalCol = vec3(0.235, 0.245, 0.265) * (0.74 + brush * 0.42);
           metalRough = 0.40 + brush * 0.10;
@@ -176,7 +224,8 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
           albedo = mix(w.rgb * clamp(0.45 + lum * 2.5, 0.45, 1.25), metalCol, steel);
           rough = mix(w.a, metalRough, steel);
         }
-        float metal = steel * 0.94;
+        // Lớp màu tôi bớt phản chiếu để xanh và vàng không bị trời làm nhạt
+        float metal = steel * (uKind > 2.5 ? 0.94 : 0.45);
 
         // Colored metallic Fresnel F0
         vec3 F0 = mix(vec3(0.04), albedo, metal);
