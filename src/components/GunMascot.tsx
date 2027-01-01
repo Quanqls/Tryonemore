@@ -92,8 +92,8 @@ export const GunMascot: React.FC = () => {
           p.life -= 0.045 * step
           ctx.rotate(Math.atan2(p.vy, p.vx))
           const g = ctx.createLinearGradient(-46, 0, 4, 0)
-          g.addColorStop(0, 'rgba(255,214,120,0)')
-          g.addColorStop(1, '#fff6d8')
+          g.addColorStop(0, 'rgba(255,140,30,0)')
+          g.addColorStop(1, '#ff8a1f')
           ctx.fillStyle = g
           ctx.fillRect(-46, -2, 50, 4)
         } else if (p.kind === 'shell') {
@@ -107,7 +107,7 @@ export const GunMascot: React.FC = () => {
         } else {
           p.life -= 0.03 * step
           ctx.globalAlpha *= 0.28
-          ctx.fillStyle = '#e8e4dc'
+          ctx.fillStyle = '#6b7488'
           ctx.beginPath()
           ctx.arc(0, 0, 6 + (1 - p.life) * 22, 0, Math.PI * 2)
           ctx.fill()

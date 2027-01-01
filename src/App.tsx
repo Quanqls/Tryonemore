@@ -62,8 +62,9 @@ const Shell: React.FC = () => {
   const [page = '', lessonId, step] = useHashRoute()
   const { dueIds, progress, xp } = useProgress()
   const [theme, setTheme] = useLocalStorage<ThemeMode>(
-    'tom_theme',
-    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+    // Khoá mới để bảng màu sáng là mặc định, kể cả trên máy đã lưu nền tối của giao diện cũ
+    'tom_theme2',
+    'light',
   )
   // Người mới mở app thấy trang giới thiệu trước, đi đâu đó rồi thì trang chủ là Tổng quan
   const [seen, setSeen] = useLocalStorage('tom_seen', false)
@@ -72,7 +73,7 @@ const Shell: React.FC = () => {
   }, [page, setSeen])
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#12172B' : '#F4F7FE')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#121317' : '#edf3ff')
   }, [theme])
   // Rời trang thì ngừng đọc
   useEffect(() => stopSpeaking, [page, lessonId, step])

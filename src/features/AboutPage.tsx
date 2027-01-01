@@ -6,6 +6,7 @@ import { Biscuit, Logo } from '@/components/Biscuit'
 import { LinkButton } from '@/components/Button'
 import { Credits } from '@/components/Credits'
 import { GunMascot } from '@/components/GunMascot'
+import { SnowScene } from '@/components/SnowScene'
 import { InstallButton } from '@/components/Install'
 import { IconTile, Pill } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
@@ -53,6 +54,7 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
             </div>
           </div>
           <div className="about-dog">
+            <SnowScene />
             <GunMascot />
             <div className="about-card"><img src={warArt} width={120} height={90} alt="" /><span><b lang="en">war</b><span className="ipa">/wɔr/ · chiến tranh</span></span></div>
             <span className="about-streak"><Flame size={20} aria-hidden /> Học đều mỗi ngày</span>

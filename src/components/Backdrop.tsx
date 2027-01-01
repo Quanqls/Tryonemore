@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from 'react'
 
-/** Số tàn lửa bay trên nền */
-const EMBERS = 46
+/** Số vạch xanh trôi trên nền */
+const DASHES = 130
 
 /**
- * Phông nền chung: sàn lưới 3D trôi về phía người xem và tàn lửa bay lên, lệch nhẹ theo con trỏ.
+ * Phông nền chung: những vạch xanh nhỏ trôi chậm, xoay quanh con trỏ và lệch nhẹ theo nó.
  * Màu lấy từ biến CSS nên tự đổi theo nền sáng/tối.
  */
 export const Backdrop: React.FC = () => {
@@ -16,16 +16,14 @@ export const Backdrop: React.FC = () => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     const aim = { x: 0, y: 0 }
     const eye = { x: 0, y: 0 }
-    const embers = Array.from({ length: EMBERS }, () => ({ x: Math.random(), y: Math.random(), z: 0.3 + Math.random() * 0.7, s: Math.random() * 6 }))
-    let line = ''
+    const dots = Array.from({ length: DASHES }, () => ({ x: Math.random(), y: Math.random(), z: 0.3 + Math.random() * 0.7, s: Math.random() * 6 }))
+    const pointer = { x: -1, y: -1 }
     let spark = ''
     let frame = 0
     let last = 0
 
     const paint = () => {
-      const css = getComputedStyle(document.documentElement)
-      line = css.getPropertyValue('--grid').trim()
-      spark = css.getPropertyValue('--ember').trim()
+      spark = getComputedStyle(document.documentElement).getPropertyValue('--ember').trim()
     }
     const draw = (now: number) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
@@ -40,33 +38,26 @@ export const Backdrop: React.FC = () => {
       eye.x += (aim.x - eye.x) * 0.06
       eye.y += (aim.y - eye.y) * 0.06
 
-      const horizon = h * 0.56 + eye.y * 18
-      const cx = w / 2 - eye.x * 60
-      ctx.strokeStyle = line
-      ctx.lineWidth = 1
-      ctx.beginPath()
-      for (let i = -14; i <= 14; i++) {
-        ctx.moveTo(cx + i * 14, horizon)
-        ctx.lineTo(cx + i * w * 0.16, h)
-      }
-      const roll = calm.matches ? 0 : (now / 2600) % 1
-      for (let i = 0; i < 14; i++) {
-        const t = (i + roll) / 14
-        const y = horizon + (h - horizon) * t * t
-        ctx.moveTo(0, y)
-        ctx.lineTo(w, y)
-      }
-      ctx.stroke()
-
-      ctx.fillStyle = spark
-      for (const e of embers) {
-        const rise = calm.matches ? 0 : now / 26000
-        const y = ((((e.y - rise * e.z) % 1) + 1) % 1) * h
-        const x = e.x * w + Math.sin(now / 1400 + e.s) * (calm.matches ? 0 : 10) - eye.x * 46 * e.z
-        ctx.globalAlpha = 0.25 + e.z * 0.6
+      ctx.strokeStyle = spark
+      ctx.lineCap = 'round'
+      for (const d of dots) {
+        const drift = calm.matches ? 0 : now / 30000
+        const x = d.x * w + Math.sin(now / 1900 + d.s) * (calm.matches ? 0 : 12) - eye.x * 50 * d.z
+        const y = ((((d.y - drift * d.z) % 1) + 1) % 1) * h - eye.y * 24 * d.z
+        // Vạch xoay thành vòng quanh con trỏ; càng gần càng đậm
+        const px = pointer.x < 0 ? w / 2 : pointer.x
+        const py = pointer.y < 0 ? h / 2 : pointer.y
+        const angle = Math.atan2(y - py, x - px) + Math.PI / 2
+        const near = Math.max(0, 1 - Math.hypot(x - px, y - py) / 420)
+        const len = 2 + d.z * 4 + near * 5
+        const dx = (Math.cos(angle) * len) / 2
+        const dy = (Math.sin(angle) * len) / 2
+        ctx.globalAlpha = 0.14 + d.z * 0.22 + near * 0.35
+        ctx.lineWidth = 1 + d.z * 1.4
         ctx.beginPath()
-        ctx.arc(x, y - eye.y * 20 * e.z, e.z * 2.2, 0, Math.PI * 2)
-        ctx.fill()
+        ctx.moveTo(x - dx, y - dy)
+        ctx.lineTo(x + dx, y + dy)
+        ctx.stroke()
       }
       ctx.globalAlpha = 1
     }
@@ -85,6 +76,8 @@ export const Backdrop: React.FC = () => {
     }
     const move = (e: PointerEvent) => {
       if (calm.matches || e.pointerType !== 'mouse') return
+      pointer.x = e.clientX
+      pointer.y = e.clientY
       aim.x = e.clientX / window.innerWidth - 0.5
       aim.y = e.clientY / window.innerHeight - 0.5
     }
