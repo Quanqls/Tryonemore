@@ -1,5 +1,6 @@
 // Vẽ chiếc Bolide bằng WebGL thuần, trên một canvas phủ màn hình
 import { WHEELS, WHEEL_Y, buildBolide, type Mesh } from './model.ts'
+import type { Puff } from './smoke.ts'
 
 const VERTEX = `
 attribute vec3 aPos;
@@ -107,17 +108,58 @@ void main() {
   gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
 }`
 
-const FOV = 0.5
+const PUFF_VERTEX = `
+attribute vec2 aCorner;
+uniform vec2 uCenter;
+uniform vec2 uHalf;
+uniform vec2 uView;
+varying vec2 vAt;
+void main() {
+  vAt = aCorner;
+  vec2 p = (uCenter + aCorner * uHalf) / uView;
+  gl_Position = vec4(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0);
+}`
+
+const PUFF_FRAGMENT = `
+precision mediump float;
+varying vec2 vAt;
+uniform vec3 uColor;
+uniform float uAlpha, uSeed, uSpark;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+void main() {
+  float d = length(vAt);
+  float a;
+  vec3 col = uColor;
+  if (uSpark > 0.5) {
+    a = smoothstep(1.0, 0.1, d);
+    col = mix(col, vec3(1.0), smoothstep(0.5, 0.0, d));
+  } else {
+    float n = noise(vAt * 2.3 + uSeed) * 0.65 + noise(vAt * 5.1 + uSeed * 1.7) * 0.35;
+    a = smoothstep(1.0, 0.15, d + (n - 0.5) * 0.85);
+    // Mặt trên hứng sáng, mặt dưới tối hơn
+    col *= 0.72 + 0.4 * n - vAt.y * 0.18;
+  }
+  a *= uAlpha;
+  gl_FragColor = vec4(col * a, a);
+}`
+
+/** Máy quay đứng cách xe chừng này mét, canvas cao thấp gì phối cảnh vẫn vậy */
+const ZOOM = 14
 const mul = (a: Float32Array, b: Float32Array) => {
   const o = new Float32Array(16)
   for (let r = 0; r < 4; r++)
     for (let c = 0; c < 4; c++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]
   return o
 }
-const persp = (aspect: number, n = 0.5, f = 60) => {
-  const k = 1 / Math.tan(FOV / 2)
+/** Phối cảnh sao cho ở khoảng cách ZOOM một mét bằng `unit` pixel */
+const persp = (w: number, h: number, unit: number, n = 0.5, f = 60) => {
   const nf = 1 / (n - f)
-  return new Float32Array([k / aspect, 0, 0, 0, 0, k, 0, 0, 0, 0, (f + n) * nf, -1, 0, 0, 2 * f * n * nf, 0])
+  return new Float32Array([(2 * unit * ZOOM) / w, 0, 0, 0, 0, (2 * unit * ZOOM) / h, 0, 0, 0, 0, (f + n) * nf, -1, 0, 0, 2 * f * n * nf, 0])
 }
 const trans = (x: number, y: number, z: number) => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1])
 const rotX = (a: number) => new Float32Array([1, 0, 0, 0, 0, Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1])
@@ -136,9 +178,21 @@ export interface CarPose {
   spin: number
 }
 
+const carMatrix = ({ yaw, pitch }: CarPose) => mul(rotX(pitch), mul(rotY(yaw), trans(0, -0.5, 0)))
+// Dời tâm sau phép chiếu nên xe ở đâu trên màn hình cũng cùng một góc nhìn
+const cameraFor = ({ x, y, unit }: CarPose, w: number, h: number) =>
+  mul(mul(trans((x / w) * 2 - 1, 1 - (y / h) * 2, 0), persp(w, h, unit)), trans(0, 0, -ZOOM))
+
+/** Một điểm trên xe nằm ở đâu trên canvas (pixel CSS) */
+export const project = (pose: CarPose, [px, py, pz]: readonly [number, number, number], w: number, h: number) => {
+  const m = mul(cameraFor(pose, w, h), carMatrix(pose))
+  const c = [0, 1, 3].map((r) => m[r] * px + m[4 + r] * py + m[8 + r] * pz + m[12 + r])
+  return { x: (c[0] / c[2] / 2 + 0.5) * w, y: (0.5 - c[1] / c[2] / 2) * h }
+}
+
 export interface CarView {
   canvas: HTMLCanvasElement
-  draw: (pose: CarPose) => void
+  draw: (pose: CarPose, back?: Puff[], front?: Puff[]) => void
 }
 
 /** Trả về null khi máy không có WebGL */
@@ -155,8 +209,44 @@ export const createCarView = (): CarView | null => {
   }
   gl.linkProgram(prog)
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null
-  gl.useProgram(prog)
-  gl.enable(gl.DEPTH_TEST)
+
+  const smoke = gl.createProgram()!
+  for (const [type, src] of [[gl.VERTEX_SHADER, PUFF_VERTEX], [gl.FRAGMENT_SHADER, PUFF_FRAGMENT]] as const) {
+    const shader = gl.createShader(type)!
+    gl.shaderSource(shader, src)
+    gl.compileShader(shader)
+    gl.attachShader(smoke, shader)
+  }
+  gl.bindAttribLocation(smoke, 0, 'aCorner')
+  gl.linkProgram(smoke)
+  if (!gl.getProgramParameter(smoke, gl.LINK_STATUS)) return null
+  const corners = gl.createBuffer()
+  gl.bindBuffer(gl.ARRAY_BUFFER, corners)
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
+  const [uCenter, uHalf, uView, uColor, uAlpha, uSeed, uSpark] = ['uCenter', 'uHalf', 'uView', 'uColor', 'uAlpha', 'uSeed', 'uSpark'].map((n) => gl.getUniformLocation(smoke, n))
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  gl.enableVertexAttribArray(0)
+
+  const puffs = (list: Puff[], w: number, h: number) => {
+    gl.useProgram(smoke)
+    gl.disable(gl.DEPTH_TEST)
+    gl.enable(gl.BLEND)
+    gl.bindBuffer(gl.ARRAY_BUFFER, corners)
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+    gl.uniform2f(uView, w, h)
+    for (const p of list) {
+      gl.uniform2f(uCenter, p.x, p.y)
+      gl.uniform2f(uHalf, p.w, p.h)
+      gl.uniform3f(uColor, ...p.color)
+      gl.uniform1f(uAlpha, p.alpha)
+      gl.uniform1f(uSeed, p.seed)
+      gl.uniform1f(uSpark, p.spark ? 1 : 0)
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+    }
+    gl.useProgram(prog)
+    gl.disable(gl.BLEND)
+    gl.enable(gl.DEPTH_TEST)
+  }
 
   const attrs = (['aPos', 'aNorm', 'aMat'] as const).map((name) => {
     const at = gl.getAttribLocation(prog, name)
@@ -191,9 +281,13 @@ export const createCarView = (): CarView | null => {
   const drawBody = upload(meshes.body)
   const drawWheel = upload(meshes.wheel)
 
+  gl.useProgram(prog)
+  gl.enable(gl.DEPTH_TEST)
+
   return {
     canvas,
-    draw({ x, y, unit, yaw, pitch, spin }) {
+    draw(pose, back = [], front = []) {
+      const { spin } = pose
       const w = canvas.clientWidth || 1
       const h = canvas.clientHeight || 1
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -205,17 +299,17 @@ export const createCarView = (): CarView | null => {
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
 
-      const zoom = h / 2 / Math.tan(FOV / 2) / unit
-      // Dời tâm sau phép chiếu nên xe ở đâu trên màn hình cũng cùng một góc nhìn
-      const camera = mul(mul(trans((x / w) * 2 - 1, 1 - (y / h) * 2, 0), persp(w / h)), trans(0, 0, -zoom))
-      const car = mul(rotX(pitch), mul(rotY(yaw), trans(0, -0.5, 0)))
-      gl.uniform3f(uCam, 0, 0, zoom)
+      const camera = cameraFor(pose, w, h)
+      const car = carMatrix(pose)
+      puffs(back, w, h)
+      gl.uniform3f(uCam, 0, 0, ZOOM)
       drawBody(mul(camera, car), car)
       for (const wheel of WHEELS) {
         const side = wheel.z > 0 ? 0 : Math.PI
         const model = mul(car, mul(trans(wheel.x, WHEEL_Y, wheel.z), mul(rotY(side), rotZ(wheel.z > 0 ? -spin : spin))))
         drawWheel(mul(camera, model), model)
       }
+      puffs(front, w, h)
     },
   }
 }
