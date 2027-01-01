@@ -14,8 +14,8 @@
     <!-- Đặt chủ đề đã lưu trước khi app tải để không nháy sáng -->
     <script>
       try {
-        var t = JSON.parse(localStorage.getItem('tom_theme2') || 'null')
-        if (t !== 'dark') t = 'light'
+        var t = JSON.parse(localStorage.getItem('tom_theme3') || 'null')
+        if (t !== 'light') t = 'dark'
         document.documentElement.setAttribute('data-theme', t)
       } catch (e) {}
     </script>
