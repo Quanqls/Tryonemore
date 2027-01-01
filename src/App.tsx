@@ -5,9 +5,9 @@ import { Backdrop } from '@/components/Backdrop'
 import { Logo } from '@/components/Biscuit'
 import { Credits } from '@/components/Credits'
 import { InstallButton, UpdateToast } from '@/components/Install'
-import { SideStreak } from '@/components/SideStreak'
 import { StreakButton } from '@/components/StreakButton'
 import { Bar } from '@/components/ui'
+import { useAssemble } from '@/components/assemble'
 import { AboutPage } from '@/features/AboutPage'
 import { BadgesPage } from '@/features/BadgesPage'
 import { DictationPage } from '@/features/DictationPage'
@@ -24,6 +24,7 @@ import { VocabularyPage } from '@/features/VocabularyPage'
 import { useHashRoute } from '@/hooks/useHashRoute'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider, useProgress } from '@/hooks/useProgress'
+import { useWide } from '@/hooks/useWide'
 import { useTilt } from '@/hooks/useTilt'
 import { LESSONS } from '@/services/lessons'
 import { stopSpeaking } from '@/services/speech'
@@ -77,6 +78,8 @@ const Shell: React.FC = () => {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
   const intro = page === 'about' || (!page && !seen && !progress.studyDays.length)
+  const wide = useWide()
+  useAssemble(`${page}/${lessonId ?? ''}/${step ?? ''}`, wide && !intro)
   // Rời trang thì ngừng đọc
   useEffect(() => stopSpeaking, [page, lessonId, step])
 
@@ -115,7 +118,6 @@ const Shell: React.FC = () => {
           <p><b>Cấp {level.level}</b><span className="muted">{level.into}/{level.need} XP</span></p>
           <Bar value={level.into} max={level.need} label="XP tới cấp sau" />
         </a>
-        <SideStreak />
       </nav>
       <div id="more-menu" popover="auto" className="more-menu" data-theme="dark" onClick={(e) => (e.target as Element).closest('a') && e.currentTarget.hidePopover()}>
         {rest.map(({ id, label, Icon }) => (

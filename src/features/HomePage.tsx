@@ -4,6 +4,8 @@ import { Blast } from '@/components/Blast'
 import { LinkButton } from '@/components/Button'
 import { InstallCard } from '@/components/Install'
 import { SideStreak } from '@/components/SideStreak'
+import { StageBottom, StageLeft, StageRight } from '@/components/Stage'
+import { useWide } from '@/hooks/useWide'
 import { Soldier } from '@/components/Soldier'
 import { BADGE_ICONS } from '@/components/badges'
 import { Sky } from '@/components/Sky'
@@ -24,11 +26,32 @@ const greeting = (h = new Date().getHours()) => (h < 11 ? 'Chào buổi sáng!' 
 const todayName = () => new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' })
 
 export const HomePage: React.FC = () => {
+  // Máy tính: người lính đứng giữa, các ô vây quanh. Điện thoại giữ nguyên như cũ
+  if (useWide()) {
+    return (
+      <>
+        <div className="stage">
+          <Hero />
+          <StageLeft />
+          <StageRight />
+          <StageBottom />
+        </div>
+        <InstallCard />
+        <div className="grid-3">
+          <Missions />
+          <SideStreak />
+          <RecentBadges />
+        </div>
+        <Path />
+        <Heatmap />
+      </>
+    )
+  }
   return (
     <>
       <Hero />
       <InstallCard />
-      <SideStreak home />
+      <SideStreak />
       <TalkCard />
       <div className="grid-3">
         <Missions />
