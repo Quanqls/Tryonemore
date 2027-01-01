@@ -2,6 +2,7 @@ import React from 'react'
 import { ArrowRight, BookOpen, Flame, Target, Zap } from 'lucide-react'
 import { Biscuit } from '@/components/Biscuit'
 import { Button, LinkButton } from '@/components/Button'
+import { KillCard } from '@/components/KillCard'
 import { Bar, IconTile } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
 import { levelFromXp } from '@/services/stats'
@@ -25,11 +26,14 @@ export const Result: React.FC<Props> = ({ title, text, score, xpBefore, words, c
   const { xp, streak } = useProgress()
   const level = levelFromXp(xp)
   const up = level.level > levelFromXp(xpBefore).level
+  const good = score === undefined || score >= 0.6
   return (
     <section className="result">
       <div className="result-top">
         {confetti && <span className="confetti" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</span>}
-        <Biscuit mood={score === undefined || score >= 0.6 ? 'happy' : 'oops'} size={confetti ? 210 : 150} />
+        {streak > 0 && good
+          ? <KillCard streak={streak} />
+          : <Biscuit mood={good ? 'happy' : 'oops'} size={confetti ? 210 : 150} />}
         <h2 role="status">{title}</h2>
         <p className="muted">{text}</p>
       </div>
