@@ -23,7 +23,7 @@ export const LessonsPage: React.FC = () => {
   return (
     <>
       <Sky
-        planet="mercury"
+        planet="hole"
         className="sky-levels"
         title="Học theo lộ trình"
         ring={{ value: doneIn(lessons), max: lessons.length, label: `Tiến độ ${level}` }}

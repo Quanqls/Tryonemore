@@ -1,6 +1,7 @@
 import React, { useRef } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { NightScene } from '@/components/NightScene'
+import { BlackHole } from '@/components/BlackHole'
 import { Planet } from '@/components/Planet'
 import { PLANETS, type PlanetId } from '@/components/planets'
 
@@ -20,17 +21,20 @@ export const Sky: React.FC<{
   sun?: React.ReactNode
   /** Vành vàng quanh đĩa: phần đã làm được */
   ring?: { value: number; max: number; label: string }
+  /** Lớp phủ kín đầu trang, nằm sau chữ; có lớp này thì cảnh đêm bỏ đĩa tối */
+  scene?: React.ReactNode
   /** Nằm trên mặt hồ, dưới chữ */
   foot?: React.ReactNode
   slim?: boolean
   className?: string
   children?: React.ReactNode
-}> = ({ title, note, back, planet, sun, ring, foot, slim, className = '', children }) => {
+}> = ({ title, note, back, planet, sun, scene, ring, foot, slim, className = '', children }) => {
   const disc = useRef<HTMLDivElement>(null)
   const share = ring?.max ? Math.min(1, ring.value / ring.max) : 0
   return (
     <header className={`sky ${slim ? 'slim' : ''} ${className}`} data-theme="dark">
-      <NightScene around={disc} stop={planet && PLANETS[planet].order} size={planet && PLANETS[planet].body} />
+      <NightScene around={disc} stop={planet && PLANETS[planet].order} size={scene ? 0.02 : planet && PLANETS[planet].body} pull={planet === 'hole'} />
+      {scene}
       <div className="sky-head">
         {back && <a className="round" href={back.href} aria-label={back.label}><ArrowLeft size={20} /></a>}
         <div>
@@ -40,9 +44,9 @@ export const Sky: React.FC<{
       </div>
       {children && <div className="sky-text">{children}</div>}
       <div className={`sky-sun ${planet ? `on-${planet}` : ''}`} ref={disc}>
-        {planet && <Planet id={planet} />}
+        {planet && (planet === 'hole' ? <BlackHole /> : <Planet id={planet} />)}
         <svg className="sky-ring" viewBox="-110 -110 220 220" {...(ring ? { role: 'progressbar', 'aria-label': ring.label, 'aria-valuemin': 0, 'aria-valuemax': ring.max, 'aria-valuenow': ring.value } : { 'aria-hidden': true })}>
-          {(ring || !planet) && <circle r="107" />}
+          {(ring || !(planet || scene)) && <circle r="107" />}
           {share > 0 && <circle className="on" r="107" pathLength={1000} style={{ '--to': Math.round(share * 1000) } as React.CSSProperties} transform="rotate(-90)" />}
           {ring && <g className="bead" style={{ '--turn': `${share * 360}deg` } as React.CSSProperties}><circle cx="0" cy="-107" r="4.5" /></g>}
         </svg>

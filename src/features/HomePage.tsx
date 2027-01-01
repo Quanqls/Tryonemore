@@ -56,11 +56,9 @@ const Hero: React.FC = () => {
       className="sky-home"
       note={<span className="cap">{todayName()}</span>}
       title={greeting()}
-      ring={{ value: done, max: shown.lessons.length, label: `Số bài ${shown.level} đã xong` }}
+      scene={<Blast streak={streak} />}
       sun={
         <>
-          <span className="hero-aa" aria-hidden="true">Wan</span>
-          <Blast streak={streak} />
           <Soldier />
           <p className="hero-say">{left[0] ? <>Mục tiêu tiếp theo: <b lang="en">{left[0].en}</b>. Chiến đấu thôi!</> : 'Xuất sắc! Mình tự hào về bạn.'}</p>
         </>

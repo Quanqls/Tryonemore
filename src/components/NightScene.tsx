@@ -13,6 +13,7 @@ uniform vec3 uSun;   // tâm x, y và bán kính của đĩa tối
 uniform vec2 uEye;   // con trỏ lệch khỏi giữa khung
 uniform float uTime;
 uniform float uLake; // đường chân trời
+uniform float uPull; // 1: đĩa tối là hố đen, hút và bẻ cong ánh sáng quanh nó
 
 float ridge(float x, float seed) {
   float v = 0.0, a = 0.5, s = 1.0;
@@ -33,15 +34,23 @@ vec3 world(vec2 p) {
 
   // Trời đêm, sáng dần về chân trời
   vec3 col = mix(vec3(0.045, 0.06, 0.17), vec3(0.008, 0.011, 0.035), smoothstep(0.0, 0.75, up));
+  // Hố đen bẻ cong nền trời: sao và tinh vân ở gần bị kéo dãn thành vòng quanh nó
+  vec2 sky = p;
+  float deep = log(max(r, 0.001) / uSun.z);
+  float whirl = 1.9 * deep;
+  vec2 arm = mat2(cos(whirl), -sin(whirl), sin(whirl), cos(whirl)) * dir;
+  if (uPull > 0.5) sky = uSun.xy + dir * (r - 1.7 * uSun.z * uSun.z / max(r, uSun.z * 0.7));
   // Tinh vân uốn lượn, chỉ hiện rõ ở phần được vành sáng soi tới
-  vec2 q = p * 1.5 + uEye * 0.05;
+  vec2 q = sky * 1.5 + uEye * 0.05;
   float warp = fbm(q + uTime * 0.012);
   float cloud = fbm(q * 1.35 + warp * 2.1 - vec2(uTime * 0.016, 0.0));
   float lit = exp(-out_ * 2.3);
+  // Quanh hố đen, tinh vân xoáy thành cánh và trôi dần vào trong
+  if (uPull > 0.5) cloud = mix(cloud, fbm(arm * 1.7 + deep * vec2(1.1, 0.8) + uTime * vec2(0.17, 0.12)) * 1.06, exp(-out_ * 1.5));
   col += mix(BLUE, VIOLET, warp * 1.3) * pow(cloud, 2.4) * (0.16 + 0.95 * lit);
 
   // Sao
-  vec2 g = (p + uEye * 0.02) * 46.0, c = floor(g);
+  vec2 g = (sky + uEye * 0.02) * 46.0, c = floor(g);
   float k = hash(c);
   float star = smoothstep(0.16, 0.0, length(fract(g) - 0.5 - (vec2(hash(c + 7.0), hash(c + 3.0)) - 0.5) * 0.6));
   col += vec3(0.8, 0.88, 1.0) * star * step(0.93, k) * (0.45 + 0.55 * sin(uTime * (0.6 + k) + k * 90.0)) * smoothstep(0.05, 0.4, up) * (1.0 - cloud);
@@ -51,10 +60,19 @@ vec3 world(vec2 p) {
   float corona = exp(-out_ * mix(17.0, 5.0, rays)) * (0.35 + rays);
   float spark = pow(max(dot(dir, normalize(vec2(0.62 + uEye.x, 0.78))), 0.0), 7.0);
   float shade = smoothstep(uSun.z - 0.004, uSun.z + 0.003, r);
+  if (uPull > 0.5) {
+    // Ánh sáng bị hút thành những sợi mảnh, chạy theo cánh xoáy vào tâm rồi tắt hẳn
+    float thread = pow(noise(arm * 8.0 + 3.0) * 0.62 + noise(arm * 21.0) * 0.38, 3.2);
+    float pulse = 0.35 + 1.3 * smoothstep(0.45, 0.8, noise(vec2(deep * 2.6 + uTime * 0.85, noise(arm * 4.0) * 8.0)));
+    col *= smoothstep(0.0, 0.16, out_) * 0.75 + 0.25;
+    col += shade * thread * pulse * mix(BLUE * 1.1 + VIOLET * 0.5, GOLD * 1.25, exp(-out_ * 5.0)) * exp(-out_ * 3.2) * 1.4;
+    corona = exp(-out_ * 8.0) * 0.2;
+    spark = 0.0;
+  }
   col *= mix(0.1, 1.0, shade);
   col += shade * corona * mix(BLUE * 0.75 + VIOLET * 0.35, GOLD, exp(-out_ * 13.0)) * (0.62 + spark * 0.7);
   // Viền mảnh và điểm loé như nhẫn kim cương
-  float rim = exp(-abs(r - uSun.z) * 300.0);
+  float rim = exp(-abs(r - uSun.z) * 300.0) * (1.0 - uPull);
   col += mix(vec3(0.75, 0.84, 1.0), GOLD * 1.25, 0.6) * rim * (0.5 + spark * 2.2);
   col += GOLD * exp(-abs(r - uSun.z) * 46.0) * pow(spark, 2.6) * 0.95;
 
@@ -143,7 +161,7 @@ const take = () => {
 /** Lần trước đứng ở hành tinh thứ mấy, để đổi trang thì trời sao lướt theo đúng chiều bay */
 let stood = 0
 
-export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>; stop?: number; size?: number }> = ({ around, stop: at = 0, size = 1 }) => {
+export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>; stop?: number; size?: number; pull?: boolean }> = ({ around, stop: at = 0, size = 1, pull = false }) => {
   const ref = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
@@ -174,6 +192,7 @@ export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>
       screen.set('uSun', (sun.x - eye.x * 14 * sway) / tall, (h - sun.y + eye.y * 10 * sway) / tall, (sun.r * size) / tall)
       screen.set('uEye', eye.x, -eye.y)
       screen.set('uTime', calm ? 20 : 20 + now / 1000)
+      screen.set('uPull', +pull)
       screen.set('uLake', w >= WIDE ? 0.17 : 0.12)
       screen.draw()
     })
@@ -193,7 +212,7 @@ export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>
       host.removeEventListener('pointermove', move)
       host.removeEventListener('pointerleave', leave)
     }
-  }, [around, at, size])
+  }, [around, at, size, pull])
 
   return <div ref={ref} className="night" aria-hidden="true" />
 }

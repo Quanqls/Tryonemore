@@ -66,7 +66,7 @@ export const LessonPage: React.FC<{ lesson: Lesson; step?: string }> = ({ lesson
   return (
     <>
       <Sky
-        planet="mercury"
+        planet="hole"
         slim
         back={{ href: '#/lessons', label: 'Về Giáo trình' }}
         note={`${level}, ${lesson.unit}`}

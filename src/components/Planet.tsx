@@ -2,6 +2,7 @@
 // hành tinh mới từ xa bay tới. Kéo để xoay, bấm để nghe tên tiếng Anh.
 import React, { useId, useLayoutEffect, useRef } from 'react'
 import { PLANETS, type PlanetId } from '@/components/planets'
+import { holdable, release, snap, stage } from '@/components/planetStage'
 import { openScreen, runScreen, type Screen } from '@/services/gl'
 import { canSpeak, speak } from '@/services/speech'
 
@@ -82,7 +83,11 @@ void main() {
       float day = smoothstep(-0.1, 0.22, dot(n, LIGHT)) * max(face, 0.0);
       vec3 skin = ground(uv);
       // Ảnh Sao Thiên Vương gần như trơn: thêm dải mây mảnh và chỏm cực sáng
-      if (uSide.y > 0.5) skin *= 0.7 + 0.42 * fbm(vec2(q.y * 9.0, uv.x * 1.6)) + 0.5 * smoothstep(0.35, 1.0, q.y);
+      if (uSide.y > 0.5) {
+        skin *= 0.7 + 0.42 * fbm(vec2(q.y * 9.0, uv.x * 1.6)) + 0.5 * smoothstep(0.35, 1.0, q.y);
+        float puff = fbm(vec2(uv.x * 15.0, q.y * 7.0 + 3.0));
+        skin += vec3(0.5, 0.62, 0.64) * smoothstep(0.52, 0.78, puff) * smoothstep(0.95, 0.5, abs(q.y)) * 0.5;
+      }
       // Vành hắt bóng lên thân Sao Thổ
       if (uKind.y > 0.5) {
         float t = -dot(n, up) / dot(LIGHT, up);
@@ -110,6 +115,10 @@ void main() {
         float along = dot(at, LIGHT);
         float dark = along < 0.0 ? smoothstep(1.03, 0.96, length(at - along * LIGHT)) : 0.0;
         vec3 ice = mix(vec3(0.5, 0.38, 0.25), vec3(0.95, 0.84, 0.66), noise(vec2(d * 34.0, 1.0)));
+        // Đám băng sáng tối trôi theo vành, nhìn vào là thấy vành đang quay
+        vec3 side = normalize(cross(up, vec3(0.0, 0.0, 1.0)));
+        float lap = atan(dot(at, cross(up, side)), dot(at, side)) - uTurn.z * 6.28318 * 0.8 / (0.4 + d * 0.5);
+        ice *= 0.72 + 0.56 * noise(vec2(cos(lap), sin(lap)) * 2.6 + d * 1.3);
         ice *= ice * (1.0 - dark * 0.93) * 1.1;
         col = mix(col, ice, thick);
         alpha = max(alpha, thick);
@@ -125,8 +134,6 @@ void main() {
 /** Canvas và chương trình dùng lại giữa các trang, mỗi bề mặt chỉ tải một lần */
 let spare: { canvas: HTMLCanvasElement; screen: Screen } | null = null
 const maps = new Map<string, { gl: WebGLRenderingContext; tex: Promise<WebGLTexture | null> }>()
-/** Hành tinh vừa rời đi, giữ lại một tấm hình để bay tiếp ra ngoài khung */
-let gone: { id: PlanetId; ghost: HTMLCanvasElement | null } | null = null
 
 const take = () => {
   const kept = spare
@@ -166,10 +173,21 @@ const mapOf = (gl: WebGLRenderingContext, id: PlanetId, need: number) => {
   return tex
 }
 
+/** Tên chạy cong dưới đĩa như chữ khắc trên vành đồng hồ */
+export const PlanetName: React.FC<{ id: PlanetId }> = ({ id }) => {
+  const arc = useId()
+  const { en, vi } = PLANETS[id]
+  return (
+    <svg className="planet-name" viewBox="-110 -110 220 220" aria-hidden="true">
+      <path id={arc} d="M-129 0A129 129 0 0 0 129 0" />
+      <text textAnchor="middle"><textPath href={`#${arc}`} startOffset="50%"><tspan lang="en">{en}</tspan> <tspan className="vi" dx="0.35em">{vi}</tspan></textPath></text>
+    </svg>
+  )
+}
+
 export const Planet: React.FC<{ id: PlanetId }> = ({ id }) => {
   const look = PLANETS[id]
   const ref = useRef<HTMLButtonElement>(null)
-  const arc = useId()
 
   useLayoutEffect(() => {
     const button = ref.current!
@@ -183,18 +201,15 @@ export const Planet: React.FC<{ id: PlanetId }> = ({ id }) => {
     }
     const { canvas, screen } = scene
     const { gl } = screen
+    const { gone } = stage
     const fresh = gone?.id !== id
     const way = gone && PLANETS[gone.id].order > look.order ? -1 : 1
     const fly = fresh && !calm
     frame.style.setProperty('--way', String(way))
     canvas.className = ''
     frame.append(canvas)
-    if (fly && gone?.ghost) {
-      const { ghost } = gone
-      ghost.className = 'ghost'
-      ghost.addEventListener('animationend', () => ghost.remove())
-      frame.append(ghost)
-    }
+    // Hố đen thì khép lại tại chỗ, hành tinh thì lướt ra sau lưng
+    if (fly && gone?.ghost) release(frame, gone.ghost, gone.id === 'hole' ? 'shut' : 'ghost')
 
     let tex: WebGLTexture | null = null
     let born = 0
@@ -207,20 +222,15 @@ export const Planet: React.FC<{ id: PlanetId }> = ({ id }) => {
       if (fly) canvas.className = 'come'
     })
 
-    // Kéo ngang để xoay, kéo dọc để cúi; thả tay thì còn trôi một đoạn
-    const held = { x: 0, y: 0, far: 0, on: false }
-    const turn = { spin: 0, nod: 0, speed: 0 }
+    const hand = holdable(button, () => { if (canSpeak) speak(look.en, 0.8) })
+    const { turn } = hand
     let drawn = ''
     let was = performance.now()
     const rad = Math.PI / 180
     const stop = runScreen(canvas, screen, sharp, (now, w) => {
       const dt = Math.min(0.1, (now - was) / 1000)
       was = now
-      if (!held.on) {
-        turn.spin += turn.speed * dt
-        turn.speed *= Math.exp(-dt * 2.2)
-        turn.nod *= Math.exp(-dt * 1.6)
-      }
+      hand.step(dt)
       const key = `${w} ${tex ? 1 : 0} ${turn.spin} ${turn.nod}`
       if (calm && key === drawn) return
       drawn = key
@@ -238,64 +248,25 @@ export const Planet: React.FC<{ id: PlanetId }> = ({ id }) => {
       screen.draw()
     })
 
-    const down = (e: PointerEvent) => {
-      held.on = true
-      held.x = e.clientX
-      held.y = e.clientY
-      held.far = 0
-      turn.speed = 0
-      button.setPointerCapture(e.pointerId)
-    }
-    const move = (e: PointerEvent) => {
-      if (!held.on) return
-      const dx = e.clientX - held.x
-      const dy = e.clientY - held.y
-      held.x = e.clientX
-      held.y = e.clientY
-      held.far += Math.abs(dx) + Math.abs(dy)
-      const size = button.clientWidth
-      turn.spin -= (dx / size) * 0.36
-      turn.speed = (-dx / size) * 0.36 * 22
-      turn.nod = Math.max(-0.6, Math.min(0.6, turn.nod + (dy / size) * 1.6))
-    }
-    const up = () => { held.on = false }
-    // detail = 0 là bấm bằng bàn phím
-    const click = (e: MouseEvent) => { if ((held.far < 8 || !e.detail) && canSpeak) speak(look.en, 0.8) }
-    button.addEventListener('pointerdown', down)
-    button.addEventListener('pointermove', move)
-    button.addEventListener('pointerup', up)
-    button.addEventListener('pointercancel', up)
-    button.addEventListener('click', click)
     return () => {
       alive = false
       let ghost: HTMLCanvasElement | null = null
       if (tex && !calm && canvas.width) {
         screen.draw()
-        ghost = document.createElement('canvas')
-        ghost.width = canvas.width
-        ghost.height = canvas.height
-        ghost.getContext('2d')?.drawImage(canvas, 0, 0)
+        ghost = snap(canvas)
       }
-      gone = { id, ghost }
+      stage.gone = { id, ghost }
       stop()
       canvas.remove()
       spare = scene
-      button.removeEventListener('pointerdown', down)
-      button.removeEventListener('pointermove', move)
-      button.removeEventListener('pointerup', up)
-      button.removeEventListener('pointercancel', up)
-      button.removeEventListener('click', click)
+      hand.stop()
     }
   }, [id, look])
 
   return (
     <button ref={ref} type="button" className="planet" aria-label={`${look.en}, ${look.vi}. Bấm để nghe đọc`}>
       <span className="planet-view" style={{ '--box': look.box } as React.CSSProperties} aria-hidden="true" />
-      {/* Tên chạy cong dưới đĩa như chữ khắc trên vành đồng hồ */}
-      <svg className="planet-name" viewBox="-110 -110 220 220" aria-hidden="true">
-        <path id={arc} d="M-129 0A129 129 0 0 0 129 0" />
-        <text textAnchor="middle"><textPath href={`#${arc}`} startOffset="50%"><tspan lang="en">{look.en}</tspan> <tspan className="vi" dx="0.35em">{look.vi}</tspan></textPath></text>
-      </svg>
+      <PlanetName id={id} />
     </button>
   )
 }
