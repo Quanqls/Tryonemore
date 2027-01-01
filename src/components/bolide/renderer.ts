@@ -32,8 +32,18 @@ float seg(vec2 p, vec2 a, vec2 b) {
   vec2 d = b - a;
   return length(p - a - d * clamp(dot(p - a, d) / dot(d, d), 0.0, 1.0));
 }
-const vec3 BLUE = vec3(0.003, 0.16, 0.66);
+const vec3 BLUE = vec3(0.001, 0.125, 0.6);
 const vec3 CARBON = vec3(0.014, 0.017, 0.024);
+
+// Điểm có nằm trong tam giác abc không
+float poly3(vec2 p, vec2 a, vec2 b, vec2 c) {
+  float d1 = (p.x - b.x) * (a.y - b.y) - (a.x - b.x) * (p.y - b.y);
+  float d2 = (p.x - c.x) * (b.y - c.y) - (b.x - c.x) * (p.y - c.y);
+  float d3 = (p.x - a.x) * (c.y - a.y) - (c.x - a.x) * (p.y - a.y);
+  bool neg = d1 < 0.0 || d2 < 0.0 || d3 < 0.0;
+  bool pos = d1 > 0.0 || d2 > 0.0 || d3 > 0.0;
+  return neg && pos ? 0.0 : 1.0;
+}
 
 void main() {
   vec3 V = normalize(uCam - vWorld);
@@ -49,30 +59,41 @@ void main() {
     float s = vMat.y;
     float x = vObj.x;
     float z = abs(vObj.z);
-    // Mũi và vòm trước xanh, sống giữa và phần dưới carbon, đuôi có dải xanh chạy trên vòm sau
-    float front = step(0.18 - s * 0.16, x) * step(0.75, s) * step(s, 6.1 - smoothstep(1.2, 0.2, x) * 1.9);
-    float rear = step(x, -0.55 - (s - 2.4) * 0.22) * step(2.5, s) * step(s, 4.9);
-    float sill = step(5.7, s) * step(s, 6.35) * step(x, 0.9) * step(-0.9, x);
-    float paint = max(max(front, rear), sill);
-    // Hốc hút gió đen trên mũi và bên sườn
-    float vent = step(length((vec2(x, z) - vec2(1.93, 0.36)) * vec2(2.6, 6.4) + vec2(0.0, (x - 1.93) * 1.6)), 1.0) * step(s, 4.0);
-    float intake = step(length((vec2(x, vObj.y) - vec2(-0.5, 0.42)) * vec2(2.4, 5.0)), 1.0) * step(3.5, s);
-    paint *= (1.0 - vent) * (1.0 - intake);
+    vec2 top = vec2(x, z);
+    vec2 side = vec2(x, vObj.y);
+    float paint = 0.0;
+    if (s < 8.9) {
+      float strip = floor(s);
+      // Sống giữa carbon; rãnh và vòm trước xanh; đuôi xanh dần theo đường chéo
+      float front = step(1.0, strip) * step(strip, 4.0) * step(0.2 - s * 0.2, x);
+      float rear = step(3.0, strip) * step(strip, 4.0) * step(x, -0.65 - (s - 3.0) * 0.45);
+      // Mảng xanh chéo sắc cạnh ở sườn, như hình chữ C của xe thật
+      float flank = step(4.9, s) * step(s, 6.0) * step(0.85 + (s - 5.0) * 0.4, x);
+      float blade = poly3(side, vec2(-0.95, 0.2), vec2(0.5, 0.2), vec2(-0.62, 0.5)) * step(4.9, s);
+      paint = max(max(front, rear), max(flank, blade));
+    }
+    // Khe hút gió tam giác đen trên vòm trước, hốc gió lớn bên cửa
+    float vent = max(poly3(top, vec2(2.2, 0.3), vec2(1.2, 0.22), vec2(1.5, 0.46)), poly3(top, vec2(0.95, 0.34), vec2(0.35, 0.3), vec2(0.5, 0.6))) * step(s, 4.0);
+    float intake = max(poly3(side, vec2(0.75, 0.6), vec2(-0.75, 0.52), vec2(-0.1, 0.24)), poly3(side, vec2(2.34, 0.3), vec2(1.95, 0.2), vec2(2.3, 0.14))) * step(3.9, s);
+    float hole = max(vent, intake);
+    paint *= 1.0 - hole;
     albedo = mix(CARBON, BLUE, paint);
-    gloss = mix(0.6, 0.95, paint);
-    metal = mix(0.22, 0.5, paint);
-    // Đèn pha chữ X trên hai vòm trước
-    vec2 q = vec2(x, z);
-    float cross = min(seg(q, vec2(1.5, 0.56), vec2(1.98, 0.8)), seg(q, vec2(1.62, 0.84), vec2(1.86, 0.52)));
-    if (s < 5.5 && vObj.y > 0.4 && cross < 0.022) { albedo = vec3(0.9, 0.97, 1.0); glow = 1.0; }
-    gloss *= 1.0 - 0.6 * max(vent, intake);
-    if (s > 8.5) { albedo = CARBON * 0.4; gloss = 0.1; }
+    // Vân dệt sợi carbon
+    float weave = step(0.5, fract((vObj.x + vObj.y) * 38.0)) + step(0.5, fract((vObj.z - vObj.y) * 38.0));
+    albedo *= mix(0.78 + 0.22 * weave, 1.0, paint);
+    albedo *= 1.0 - 0.85 * hole;
+    gloss = mix(0.45, 0.72, paint) * (1.0 - 0.8 * hole);
+    metal = mix(0.2, 0.62, paint);
+    // Đèn pha: hai vạch mảnh bắt chéo trên mỗi vòm trước
+    float cross = min(seg(top, vec2(1.52, 0.58), vec2(2.06, 0.82)), seg(top, vec2(1.68, 0.86), vec2(1.9, 0.56)));
+    if (s < 5.0 && vObj.y > 0.4 && cross < 0.017) { albedo = vec3(0.9, 0.97, 1.0); glow = 1.0; }
+    if (s > 8.9) { albedo = CARBON * 0.3; gloss = 0.05; }
   } else if (m == 2.0) {
-    albedo = vec3(0.004, 0.008, 0.016); gloss = 0.8; metal = 0.15;
+    albedo = vec3(0.004, 0.008, 0.016); gloss = 0.55; metal = 0.1;
   } else if (m == 3.0) {
-    albedo = BLUE; gloss = 0.95; metal = 0.5;
+    albedo = BLUE; gloss = 0.7; metal = 0.6;
   } else if (m == 4.0) {
-    albedo = vec3(0.72, 0.74, 0.8); gloss = 0.85; metal = 0.95;
+    albedo = vec3(0.5, 0.54, 0.62); gloss = 0.8; metal = 0.9;
   } else if (m == 5.0) {
     albedo = vec3(0.9, 0.95, 1.0); glow = 1.0;
   } else if (m == 6.0) {
@@ -85,7 +106,7 @@ void main() {
     albedo = vec3(0.016, 0.02, 0.03); gloss = 0.75;
     // Vòng xanh và khe ốp bánh để thấy bánh đang quay
     float band = step(0.215, r) * step(r, 0.243);
-    float slot = step(0.09, r) * step(r, 0.18) * step(0.86, cos(a * 3.0));
+    float slot = step(0.085, r) * step(r, 0.19) * step(0.78, cos(a * 5.0 + r * 16.0));
     albedo = mix(albedo, BLUE * 1.3, band);
     albedo = mix(albedo, vec3(0.55, 0.6, 0.7), slot);
   }
@@ -93,17 +114,18 @@ void main() {
   vec3 R = reflect(-V, N);
   // Phòng chụp: trời sáng, hai dải đèn trên cao, sàn tối
   vec3 env = mix(vec3(0.07, 0.08, 0.11), vec3(0.42, 0.52, 0.72), smoothstep(-0.15, 0.6, R.y));
-  env += vec3(1.5) * smoothstep(0.5, 0.62, R.y) * (1.0 - smoothstep(0.78, 0.9, R.y));
+  env += vec3(1.7) * smoothstep(0.52, 0.56, R.y) * (1.0 - smoothstep(0.8, 0.86, R.y));
+  env += vec3(0.5, 0.75, 1.2) * smoothstep(-0.02, 0.01, R.y - 0.24) * (1.0 - smoothstep(0.31, 0.34, R.y));
   env += vec3(0.9, 0.75, 0.5) * exp(-pow((R.y - 0.08) * 11.0, 2.0)) * 0.7;
   vec3 L = normalize(vec3(-0.35, 0.8, 0.5));
   float diff = max(dot(N, L), 0.0);
   float spec = pow(max(dot(N, normalize(L + V)), 0.0), mix(8.0, 90.0, gloss));
   float fres = pow(1.0 - max(dot(N, V), 0.0), 4.0);
   vec3 tint = mix(vec3(1.0), albedo * 2.2 + 0.08, metal);
-  vec3 col = albedo * (0.4 + diff * 0.95)
+  vec3 col = albedo * (0.34 + diff * 0.9)
     + env * tint * gloss * (0.07 + metal * 0.16 + fres * 0.65)
     + vec3(spec * gloss * 0.65)
-    + vec3(0.25, 0.55, 1.0) * fres * 0.35;
+    + vec3(0.2, 0.5, 1.0) * fres * 0.28;
   col = mix(col, albedo * 1.25, glow);
   gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
 }`

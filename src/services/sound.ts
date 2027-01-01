@@ -173,8 +173,8 @@ export const sfx = {
       o.stop(t + 1.1)
     }
     window.setTimeout(() => noise(0.45, 1800, 0.14), 330)
-    // Lốp rít và bụi đường cuộn theo sau
-    window.setTimeout(() => noise(0.9, 900, 0.16), 620)
+    // Luồng gió cuốn theo sau
+    window.setTimeout(() => noise(0.9, 700, 0.12), 560)
   },
   tap() {
     if (!isSoundOn()) return

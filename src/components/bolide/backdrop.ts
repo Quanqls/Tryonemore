@@ -1,4 +1,4 @@
-// Đường đua đêm quanh siêu xe: trời, đèn pha, khán đài, rào chắn, lề sơn và mặt đường trôi nhanh, cùng màu với cảnh nhật thực
+// Làn gió xanh quanh siêu xe: một sắc xanh cùng màu xe, sợi gió rẽ theo dáng xe như trong hầm gió
 import { openScreen, type Screen } from '@/services/gl'
 
 const FRAGMENT = `
@@ -6,72 +6,47 @@ uniform vec2 uSize;
 uniform float uTime, uFade, uWipe, uPx;
 uniform vec3 uCar; // x, mặt đất (từ trên xuống), bề dài xe
 
-const vec3 GOLD = vec3(1.0, 0.77, 0.42);
-const vec3 BLUE = vec3(0.07, 0.36, 0.95);
-
-float lamp(vec2 d, float r) { return r * r / (dot(d, d) + r * r); }
+// Cùng một sắc xanh với xe, chỉ khác đậm nhạt
+const vec3 DEEP = vec3(0.012, 0.06, 0.2);
+const vec3 BLUE = vec3(0.03, 0.3, 0.86);
+const vec3 LIGHT = vec3(0.5, 0.78, 1.0);
 
 void main() {
   vec2 p = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y) / uPx;
   vec2 size = uSize / uPx;
   float L = uCar.z;
-  float ground = uCar.y;
-  float hor = ground - L * 0.2;
-  // Máy quay lia theo xe nên cảnh trôi sang phải
-  float run = uTime * 900.0;
-  vec3 col;
-  if (p.y < hor) {
-    float up = (hor - p.y) / max(hor, 1.0);
-    col = mix(vec3(0.09, 0.11, 0.29), vec3(0.015, 0.02, 0.07), smoothstep(0.0, 0.8, up));
-    col += GOLD * 0.34 * exp(-up * 7.0);
-    // Vệt sáng kéo dài vì tốc độ
-    float streak = noise(vec2((p.x - run * 1.6) / 190.0, p.y / 3.2));
-    col += mix(BLUE, GOLD, step(0.5, noise(vec2(p.y / 11.0, 3.0)))) * smoothstep(0.68, 0.95, streak) * 0.55;
-    // Khán đài có ô đèn
-    float tall = L * 0.1 + L * 0.09 * noise(vec2(floor((p.x - run * 0.45) / 74.0), 7.0));
-    float h = hor - p.y;
-    if (h < tall) {
-      vec2 cell = vec2((p.x - run * 0.45) / 26.0, h / 7.0);
-      float on = step(0.62, noise(floor(cell) * 1.7));
-      col = vec3(0.025, 0.03, 0.08) + mix(GOLD, vec3(0.75, 0.85, 1.0), step(0.6, hash(floor(cell)))) * on * 0.42 * step(0.45, fract(cell.y));
-    }
-    // Dàn đèn pha
-    float gap = max(210.0, L * 0.7);
-    float fx = mod(p.x - run * 0.55, gap) - gap * 0.5;
-    vec2 d = vec2(fx, p.y - (hor - L * 0.36));
-    col += vec3(0.85, 0.9, 1.0) * (lamp(d * vec2(1.0, 2.4), 7.0) + lamp(d * vec2(0.22, 3.0), 4.0) * 0.6 + lamp(d, 40.0) * 0.12);
-    // Rào chắn sơn xanh trắng
-    if (h < L * 0.055) {
-      float block = step(0.5, fract((p.x - run * 0.8) / 120.0));
-      col = mix(BLUE * 0.6, vec3(0.62, 0.66, 0.76), block) * (0.55 + 0.45 * smoothstep(0.0, L * 0.055, h));
-      col += GOLD * smoothstep(2.0, 0.0, abs(h - L * 0.055));
-    }
-  } else {
-    float deep = (p.y - hor) / max(size.y - hor, 1.0);
-    col = mix(vec3(0.05, 0.065, 0.14), vec3(0.016, 0.02, 0.05), deep);
-    // Nhựa đường nhoè theo chiều chạy
-    float grain = noise(vec2((p.x - run * (1.0 + deep)) / 130.0, p.y / 1.6));
-    col += (grain - 0.5) * 0.09;
-    // Lề đường vằn vàng và xanh
-    float kerb = p.y - hor;
-    if (kerb < L * 0.04) {
-      float tile = step(0.5, fract((p.x + (p.y - hor) * 1.4 - run) / 96.0));
-      col = mix(GOLD * 0.9, BLUE * 0.75, tile);
-    }
-    float dash = step(0.45, fract((p.x - run * 1.7) / 240.0)) * smoothstep(3.0, 1.0, abs(p.y - (ground + L * 0.11)));
-    col += vec3(0.85, 0.88, 1.0) * dash * 0.7;
-    // Bóng xe và ánh xanh hắt xuống đường
-    vec2 d = (p - vec2(uCar.x, ground)) / vec2(L * 0.5, L * 0.075);
-    col += BLUE * 0.5 * exp(-dot(d * 0.72, d * 0.72));
-    col *= 1.0 - 0.85 * exp(-dot(d, d) * 1.6);
+  float mid = uCar.y - L * 0.11;
+  float run = uTime * 1100.0;
+  // Gió rẽ ra khi gặp thân xe, như trong hầm gió
+  float near = exp(-pow((p.x - uCar.x) / (L * 0.5), 2.0));
+  float off = p.y - mid;
+  float bend = off - sign(off) * near * L * 0.13 * exp(-abs(off) / (L * 0.24));
+  float y = mid + bend + sin(p.x / 150.0 - uTime * 7.0) * 5.0 + (noise(vec2((p.x - run) / 260.0, p.y / 70.0)) - 0.5) * 18.0;
+
+  float glow = exp(-pow(off / (L * 0.34), 2.0));
+  vec3 col = mix(DEEP, BLUE * 0.72, glow * (0.45 + 0.55 * exp(-pow((p.x - uCar.x) / (L * 0.9), 2.0))));
+  // Ba tầng sợi gió: dải rộng mờ, sợi vừa, tia mảnh sáng
+  col += BLUE * smoothstep(0.42, 0.85, noise(vec2((p.x - run * 0.7) / 300.0, y / 17.0))) * 0.6;
+  col += LIGHT * smoothstep(0.62, 0.92, noise(vec2((p.x - run) / 210.0, y / 6.0 + 31.0))) * 0.42;
+  col += LIGHT * smoothstep(0.74, 0.95, noise(vec2((p.x - run * 1.5) / 150.0, y / 2.2 + 7.0))) * 0.7;
+  // Mấy dải lụa gió chạy liền, ôm theo dáng xe
+  for (int i = 0; i < 5; i++) {
+    float k = float(i);
+    float lane = mid + (k - 2.0) * L * 0.13 - L * 0.02;
+    float d = y - lane - sin(p.x / (90.0 + k * 23.0) - uTime * (9.0 + k) + k * 2.1) * 7.0;
+    float pulse = smoothstep(0.25, 0.8, noise(vec2((p.x - run * (1.0 + k * 0.12)) / 190.0, k * 9.0)));
+    col += LIGHT * (1.4 / (1.0 + d * d * 0.55) + 0.18 * exp(-d * d / 160.0)) * pulse;
   }
-  // Hai đường viền vàng mảnh ở mép trên và dưới
-  float edge = min(p.y, size.y - p.y);
-  col += GOLD * smoothstep(1.6, 0.2, abs(edge - 5.0));
-  // Phía sau xe, cảnh tan dần như bị cuốn đi, để lộ mặt đáp án
-  float ragged = (fbm(vec2(p.x - run * 0.2, p.y) / 46.0) - 0.5) * L * 0.34;
-  float keep = 1.0 - smoothstep(-L * 0.16, L * 0.16, p.x + ragged - uWipe);
-  float a = keep * uFade;
+  // Bóng xe
+  vec2 s = (p - vec2(uCar.x, uCar.y)) / vec2(L * 0.46, L * 0.055);
+  col *= 1.0 - 0.7 * exp(-dot(s, s) * 1.5);
+  col = min(col, vec3(0.93, 0.97, 1.0));
+
+  // Mép trên dưới tan mềm, không thành khung chữ nhật
+  float soft = smoothstep(0.0, 54.0, min(p.y, size.y - p.y) + (noise(vec2((p.x - run * 0.6) / 120.0, 2.0)) - 0.5) * 34.0);
+  float ragged = (fbm(vec2((p.x - run * 0.3) / 150.0, p.y / 22.0)) - 0.5) * L * 0.5;
+  float keep = 1.0 - smoothstep(-L * 0.18, L * 0.18, p.x + ragged - uWipe);
+  float a = keep * uFade * soft;
   gl_FragColor = vec4(col * a, a);
 }`
 
