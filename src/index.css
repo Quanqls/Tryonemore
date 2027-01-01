@@ -1470,7 +1470,7 @@ body { background: var(--page); }
 /* Người lính đứng trong đĩa tối, "Wan" và vụ nổ ở sau lưng */
 .sky-home .sky-sun { isolation: isolate; }
 .hero-aa { position: absolute; z-index: -1; right: 95%; top: 38%; translate: 0 -50%; color: #ffcf94; font: 800 calc(var(--d) * 0.42)/1 var(--display); letter-spacing: 0.01em; white-space: nowrap; opacity: 0.34; }
-.blast { position: absolute; z-index: -2; left: 50%; top: 50%; width: calc(var(--d) * 1.56); height: calc(var(--d) * 1.56); max-width: none; translate: -50% -50%; pointer-events: none; -webkit-mask-image: radial-gradient(closest-side, #000 56%, rgb(0 0 0 / 0.3) 66%, transparent 92%); mask-image: radial-gradient(closest-side, #000 56%, rgb(0 0 0 / 0.3) 66%, transparent 92%); }
+.blast { position: absolute; z-index: -2; left: 50%; top: 50%; width: calc(var(--d) * 1.56); height: calc(var(--d) * 1.56); max-width: none; translate: -50% -50%; pointer-events: none; --fade: radial-gradient(closest-side, #000 57%, rgb(0 0 0 / calc(0.24 + var(--p) * 0.5)) calc(65% + var(--p) * 8%), transparent 96%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
 .sky-home .sky-ring { z-index: -1; }
 .sky-home .soldier { position: absolute; left: 50%; bottom: -3%; width: calc(var(--d) * 0.78); height: calc(var(--d) * 1.1); margin: 0; transform: translateX(-50%); transform-origin: bottom; }
 .hero-say { position: absolute; right: calc(100% - var(--d) * 0.2); bottom: 4%; width: max-content; max-width: 200px; padding: 9px 15px; border-radius: 18px 18px 5px; background: rgb(226 233 255 / 0.95); color: #0c1740; font-size: 14.5px; font-weight: 600; line-height: 1.4; }

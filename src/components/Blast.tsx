@@ -21,7 +21,6 @@ uniform float uTime;
 uniform float uAge;   // giây kể từ lúc nổ
 uniform float uPower; // 0 đến 1
 uniform float uPrism;
-uniform float uWide;
 uniform vec3 uDeep;
 uniform vec3 uMid;
 uniform vec3 uHot;
@@ -46,7 +45,6 @@ vec3 rainbow(float h) { return 0.5 + 0.5 * cos(6.2832 * (h + vec3(0.0, 0.33, 0.6
 
 void main() {
   vec2 p = gl_FragCoord.xy / uSize.y - uCenter;
-  p.x /= uWide;
   float grow = 1.0 - exp(-uAge * 3.2);
   float radius = (0.43 + 0.04 * smoothstep(0.0, 0.2, uPower) + 0.15 * uPower) * grow * (1.0 + 0.025 * sin(uTime * 1.3));
   float r = length(p);
@@ -61,17 +59,19 @@ void main() {
   // Khói đen bao ngoài
   float outer = radius * 1.2 + (n - 0.42) * 0.55 - r;
   float smoke = smoothstep(-0.02, 0.13, outer);
-  // Lửa bên trong: nóng nhất ở tâm, tắt dần ở khe và ở rìa
-  float heat = 1.13 + 0.1 * smoothstep(0.0, 0.2, uPower) + 0.16 * uPower - r / max(radius, 0.05) * 1.02 + (n - 0.44) * 1.55;
+  // Lửa bên trong: nóng nhất ở tâm, tắt dần ở khe và ở rìa. Tính theo cỡ đĩa chứ không theo cỡ vụ nổ,
+  // để bậc cao thì màu rực hơn mà lõi trắng không nuốt hết đĩa
+  float heat = (0.98 + 0.08 * smoothstep(0.0, 0.2, uPower) + 0.1 * uPower) * grow - r * 2.5 + (n - 0.44) * 1.55;
 
   float hue = ang / 6.2832 + r * 0.8 - uTime * 0.04;
   vec3 mid = mix(uMid, mix(uMid, rainbow(hue) * vec3(1.2, 1.0, 1.25), 0.85), uPrism);
   vec3 deep = mix(uDeep, rainbow(hue + 0.12) * 0.6, uPrism * 0.8);
+  vec3 hot = mix(uHot, 0.35 + 0.75 * rainbow(hue + 0.06), uPrism * 0.7);
   vec3 col = mix(vec3(0.03, 0.03, 0.07), mix(vec3(0.2, 0.19, 0.27), deep, 0.55), lit * 0.75 + n * 0.2);
   col = mix(col, deep * (0.75 + lit * 0.7), smoothstep(0.05, 0.34, heat));
   col = mix(col, mid * (0.8 + lit * 0.4), smoothstep(0.26, 0.55, heat));
-  col = mix(col, uHot, smoothstep(0.55, 0.9, heat));
-  col = mix(col, vec3(1.0, 0.99, 0.94), smoothstep(0.9, 1.3, heat) * (0.5 + 0.5 * uPower));
+  col = mix(col, hot, smoothstep(0.55, 0.95, heat));
+  col = mix(col, vec3(1.0, 0.99, 0.94), smoothstep(0.95, 1.4, heat) * (0.5 + 0.3 * uPower));
   float alpha = smoke * mix(0.78, 0.96, max(uPower, smoothstep(0.1, 0.4, heat)));
 
   // Phần sáng cộng thêm, không che nền
@@ -136,12 +136,11 @@ export const Blast: React.FC<{ streak: number }> = ({ streak }) => {
       start ||= now
       // Khung nổ đặt giữa đĩa tối nên tâm nổ luôn là giữa khung
       screen.set('uCenter', w / h / 2, 0.5)
-      screen.set('uWide', w < 400 ? 0.88 : 1.28)
       screen.set('uTime', calm ? 8 : 8 + now / 1000)
       screen.set('uAge', calm ? 3 : (now - start) / 1000)
       screen.draw()
     })
   }, [level])
 
-  return <canvas ref={ref} className="blast" data-level={Math.min(level, 10)} aria-hidden="true" />
+  return <canvas ref={ref} className="blast" data-level={Math.min(level, 10)} style={{ '--p': Math.min(level, 10) / 10 } as React.CSSProperties} aria-hidden="true" />
 }
