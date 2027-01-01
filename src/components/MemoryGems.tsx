@@ -231,7 +231,7 @@ export const MemoryGems: React.FC<{ stages: Word[][] }> = ({ stages }) => {
       <div className="gems-say">
         <p aria-live="polite">
           <b>{gem.vi[0].toUpperCase() + gem.vi.slice(1)}</b> <button type="button" lang="en" className="gem-en" disabled={!canSpeak} onClick={() => speak(gem.en, 0.85)}><Volume2 size={15} aria-hidden /> {gem.en}</button>{' '}
-          {counts[at] ? (at ? `Nhớ đúng ${at + 1} lần liền, ${days[at]} ngày sau mới hỏi lại. ` : 'Vừa nhớ đúng lần đầu, ngày mai hỏi lại. ') : `Nhớ đúng ${at + 1} lần liền là từ lên tới nấc này. `}
+          {counts[at] ? (at ? `Nhớ đúng ${at + 1} lần liền, ${days[at]} ngày sau mới hỏi lại. ` : 'Vừa nhớ đúng lần đầu, ngày mai hỏi lại. ') : `Nhớ đúng ${at ? `${at + 1} lần liền` : 'lần đầu'} là từ lên tới nấc này. `}
           {next ? `Đúng thêm một lần thì mài thành ${next.vi}.` : 'Đây là nấc cao nhất.'}
         </p>
         {counts[at] > 0 && (
