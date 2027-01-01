@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
   const fresh = left.length === current?.words.length
   return (
     <section className="hero">
-      <span className="hero-aa" aria-hidden="true">Aa</span>
+      <span className="hero-aa" aria-hidden="true">Wan</span>
       <Ring value={done} max={shown.lessons.length} big={`${Math.round((done / shown.lessons.length) * 100)}%`} small={`${done}/${shown.lessons.length} bài`} className="on-blue" />
       <div className="hero-text">
         <p>{current ? `${shown.level} · ${current.unit}` : `Bạn đã xong mọi bài hiện có`}</p>
