@@ -28,19 +28,49 @@ const DichList: React.FC = () => {
   const { progress } = useProgress()
   const [store] = useLocalStorage<DichStore>('tom_dich_v1', {})
   const byDate = useMemo(() => DICH_DAYS, [])
+  const isFull = (d: (typeof DICH_DAYS)[number]) =>
+    (d.items > 0 && (store[String(d.n)]?.done.length ?? 0) >= d.items) || progress.scores[dichScoreKey(d.n)]?.translation === 1
+  // Ngày chưa xong đầu tiên: nút "Học tiếp" và nhóm được mở sẵn
+  const next = byDate.find((d) => !isFull(d))
+  const groups = useMemo(() => {
+    const map = new Map<number, typeof DICH_DAYS>()
+    for (const d of byDate) {
+      const key = Math.floor((d.n - 1) / 10)
+      map.set(key, [...(map.get(key) ?? []), d])
+    }
+    return [...map.values()]
+  }, [byDate])
+  const started = byDate.some((d) => (store[String(d.n)]?.done.length ?? 0) > 0)
   return (
     <>
       <PageTitle kicker="Dịch câu mỗi ngày">Việt → Anh mỗi ngày</PageTitle>
       <div className="says">
-        <Biscuit size={84} />
         <p>Mỗi ngày một chủ đề ngữ pháp: <b>dịch câu Việt sang Anh</b>, học từ vựng cần biết, nghe và chép chính tả. Có {byDate.length} ngày, đánh số {byDate[0]?.n}–{byDate[byDate.length - 1]?.n}. Đánh dấu từng câu đã dịch xong để nhận XP.</p>
       </div>
-      <ul className="dich-grid">
-        {byDate.map((d) => {
+      {next && (
+        <section className="card dich-next">
+          <p className="grow">
+            <b>Ngày {next.n}: {next.focus}</b>
+            <span className="muted">{store[String(next.n)]?.done.length ?? 0}/{next.items} câu đã dịch</span>
+          </p>
+          <LinkButton href={`#/dich/${String(next.n).padStart(3, '0')}`}>{started ? 'Học tiếp' : 'Bắt đầu'}</LinkButton>
+        </section>
+      )}
+      {groups.map((days) => {
+        const finished = days.filter(isFull).length
+        const open = next ? days.includes(next) : days === groups[0]
+        return (
+          <details key={days[0].n} className="unit" open={open}>
+            <summary>
+              <h2>Ngày {days[0].n}–{days[days.length - 1].n}</h2>
+              <b>{finished}/{days.length} ngày</b>
+              <ChevronRight size={20} aria-hidden />
+            </summary>
+            <ul className="dich-grid">
+        {days.map((d) => {
           const st = store[String(d.n)]
           const done = st?.done.length ?? 0
-          const score = progress.scores[dichScoreKey(d.n)]?.translation
-          const full = d.items > 0 && done >= d.items
+          const full = isFull(d)
           return (
             <li key={d.n}>
               <a className={`dich-day-card ${full ? 'done' : ''}`} href={`#/dich/${String(d.n).padStart(3, '0')}`}>
@@ -59,13 +89,16 @@ const DichList: React.FC = () => {
                   {done > 0 && <Bar value={done} max={d.items} tone="green" label={`Đã dịch ${done}/${d.items} câu`} />}
                 </span>
                 <span className="lesson-go">
-                  {full || score === 1 ? <Check size={18} aria-hidden /> : <ChevronRight size={18} aria-hidden />}
+                  {full ? <Check size={18} aria-hidden /> : <ChevronRight size={18} aria-hidden />}
                 </span>
               </a>
             </li>
           )
         })}
-      </ul>
+            </ul>
+          </details>
+        )
+      })}
     </>
   )
 }

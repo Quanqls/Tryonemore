@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { BookOpen, Flame, Headphones, House, Languages, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
+import { BookOpen, Ellipsis, Flame, Headphones, House, Languages, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
 import { AccountButton } from '@/components/AccountMenu'
 import { Logo } from '@/components/Biscuit'
 import { Credits } from '@/components/Credits'
@@ -41,6 +41,9 @@ const MORE = [
   { id: 'about', label: 'Giới thiệu', Icon: Sparkles },
 ]
 
+/** Trên điện thoại thanh dưới chỉ giữ 4 mục này, còn lại nằm trong "Thêm" */
+const PHONE = ['', 'lessons', 'talk', 'review']
+
 export const App: React.FC = () => (
   <ProgressProvider>
     <Shell />
@@ -73,19 +76,27 @@ const Shell: React.FC = () => {
   const lesson = page === 'lessons' ? LESSONS.find((l) => l.id === lessonId) : undefined
   const level = levelFromXp(xp)
   const link = ({ id, label, Icon }: (typeof TABS)[number]) => (
-    <a key={id} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
+    <a key={id} className={PHONE.includes(id) ? undefined : 'far'} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
       <span className="nav-icon"><Icon size={21} aria-hidden /></span>
       <span>{label}</span>
       {id === 'review' && dueIds.length > 0 && <b className="count" aria-label={`${dueIds.length} từ đến hạn`}>{dueIds.length}</b>}
     </a>
   )
 
+  const rest = [...TABS.filter((t) => !PHONE.includes(t.id)), ...MORE]
+
   return (
     <div className="shell">
       <a className="skip" href="#main">Bỏ qua tới nội dung</a>
       <nav className="side" aria-label="Điều hướng chính">
         <a className="logo" href="#/about"><Logo /></a>
-        <div className="nav-main">{TABS.map(link)}</div>
+        <div className="nav-main">
+          {TABS.map(link)}
+          <button type="button" className="more-btn" popoverTarget="more-menu" aria-current={rest.some((t) => t.id === page) ? 'page' : undefined}>
+            <span className="nav-icon"><Ellipsis size={21} aria-hidden /></span>
+            <span>Thêm</span>
+          </button>
+        </div>
         <div className="nav-more">{MORE.map(link)}</div>
         <InstallButton look="side" />
         <a className="card side-level" href="#/badges">
@@ -93,6 +104,13 @@ const Shell: React.FC = () => {
           <Bar value={level.into} max={level.need} tone="yellow" label="XP tới cấp sau" />
         </a>
       </nav>
+      <div id="more-menu" popover="auto" className="more-menu" onClick={(e) => (e.target as Element).closest('a') && e.currentTarget.hidePopover()}>
+        {rest.map(({ id, label, Icon }) => (
+          <a key={id} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
+            <Icon size={22} aria-hidden /> {label}
+          </a>
+        ))}
+      </div>
       <div className="content">
         <header className="topbar">
           <a className="logo" href="#/about" aria-label="TryOneMore, giới thiệu"><Logo size={42} /></a>

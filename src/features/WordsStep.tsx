@@ -34,7 +34,7 @@ export const WordsStep: React.FC<{ lesson: Lesson; done: React.ReactNode }> = ({
             <WordPicture key={word.id} word={word} eager />
             <div>
               <p className="row"><Pill>{index + 1} / {words.length}</Pill><Pill tone="plain">{word.pos}</Pill></p>
-              <h2 className="word-en" lang="en" style={{ fontSize: `clamp(30px, ${Math.min(72, 520 / word.en.length)}px, 72px)` }}>{word.en}</h2>
+              <h2 className="word-en" lang="en" style={{ '--en-size': `clamp(30px, ${Math.min(72, 520 / word.en.length)}px, 72px)` } as React.CSSProperties}>{word.en}</h2>
               <div className="row"><span className="ipa big">/{word.ipa}/</span><SpeakButton text={word.en} solid /><StarButton word={word} /></div>
               <p className="word-vi">{word.vi}</p>
               {word.example && (
@@ -47,7 +47,7 @@ export const WordsStep: React.FC<{ lesson: Lesson; done: React.ReactNode }> = ({
               )}
             </div>
           </div>
-          <div className="row spread">
+          <div className="row spread word-nav">
             <Button variant="outline" disabled={!index} onClick={() => go(index - 1)}><ArrowLeft size={18} aria-hidden /> Từ trước</Button>
             {index < words.length - 1 ? <Button onClick={() => go(index + 1)}>Từ tiếp <ArrowRight size={18} aria-hidden /></Button> : done}
           </div>

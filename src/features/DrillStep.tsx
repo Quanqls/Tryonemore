@@ -106,7 +106,7 @@ export const DrillStep: React.FC<{ lesson: Lesson; next: NextLink }> = ({ lesson
               ))}
             </ul>
           </section>
-          <Tip mood="hello">Mỗi cách khó hơn một chút. Làm lần lượt từ trên xuống là nhớ lâu nhất.</Tip>
+          <Tip>Mỗi cách khó hơn một chút. Làm lần lượt từ trên xuống là nhớ lâu nhất.</Tip>
           {scores.practice !== undefined && <LinkButton big full href={next.href}>{next.label}</LinkButton>}
         </div>
       </div>

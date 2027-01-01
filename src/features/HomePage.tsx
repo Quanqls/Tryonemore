@@ -127,12 +127,9 @@ const DueCard: React.FC = () => {
   return (
     <section className="card due">
       <h2>Cần ôn</h2>
-      <div className="row nowrap">
-        <Biscuit mood={n ? 'think' : 'sleep'} size={84} />
-        <div>
-          <b className="huge-number">{n} từ</b>
-          <p>{n ? `sắp quên, ôn khoảng ${Math.ceil(n / 4)} phút` : 'Cam đang nghỉ, hôm nay chưa cần ôn'}</p>
-        </div>
+      <div>
+        <b className="huge-number">{n} từ</b>
+        <p>{n ? `sắp quên, ôn khoảng ${Math.ceil(n / 4)} phút` : 'Cam đang nghỉ, hôm nay chưa cần ôn'}</p>
       </div>
       {n > 0 && (
         <p className="chips">

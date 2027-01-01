@@ -1,6 +1,5 @@
 import React from 'react'
 import { Check, ChevronRight, Play } from 'lucide-react'
-import { Biscuit } from '@/components/Biscuit'
 import { Bar, PageTitle, WordPicture } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
@@ -36,7 +35,6 @@ export const LessonsPage: React.FC = () => {
         ))}
       </div>
       <div className="says">
-        <Biscuit size={72} />
         <p>Học lần lượt từ trên xuống nhé. Nhớ được <b>80% số từ trong bài</b> là xong bài. Từ mới còn lại của cấp nằm trong <a className="link" href={`#/words/${level}`}>kho từ vựng {level} ({levelWordCount(level)} từ)</a>.</p>
       </div>
       {units.map(({ unit, lessons }, i) => {

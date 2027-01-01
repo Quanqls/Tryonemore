@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { AlertTriangle, Cloud, CloudOff, LogOut, Moon, RefreshCw, Sun, Volume2, VolumeX, X } from 'lucide-react'
-import cs2Icon from '@/assets/cs2-icon.jpg'
+import { AlertTriangle, Cloud, CloudOff, LogOut, Moon, RefreshCw, Settings as Gear, Sun, Volume2, VolumeX, X } from 'lucide-react'
 import { BackupLinks } from '@/components/BackupLinks'
 import { Biscuit } from '@/components/Biscuit'
 import { Button } from '@/components/Button'
@@ -42,8 +41,8 @@ export const AccountButton: React.FC<ThemeProps & { text?: boolean }> = ({ theme
           Đăng nhập
         </button>
       ) : (
-        <button type="button" className="round account-default" onClick={() => setOpen(true)} aria-label="Cài đặt và sao lưu">
-          <img className="avatar" src={cs2Icon} alt="" />
+        <button type="button" className="round" onClick={() => setOpen(true)} aria-label="Cài đặt và sao lưu">
+          <Gear size={20} aria-hidden />
         </button>
       )}
       {open && <AccountDialog theme={theme} onTheme={onTheme} onClose={() => setOpen(false)} />}
