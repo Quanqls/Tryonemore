@@ -1,13 +1,13 @@
-// Siêu xe phóng qua một đoạn đường đua đêm, khói bụi cuộn theo, và cuốn mặt trước của thẻ đi. Mặt sau đã nằm sẵn bên dưới:
+// Siêu xe phóng qua một làn gió xanh, và cuốn mặt trước của thẻ đi. Mặt sau đã nằm sẵn bên dưới:
 // cảnh tan dần phía sau xe, lớp phủ không bắt chuột, chạm hay bấm phím bất kỳ là tắt.
 import { createBackdrop, type Backdrop } from './backdrop.ts'
 import { createCarView, project, type CarPose, type CarView } from './renderer.ts'
 import { trail } from './smoke.ts'
 import { WHEELS } from './model.ts'
 
-/** Xe chạy qua trong chừng này, sau đó khói còn lơ lửng tới hết TIME */
+/** Xe chạy qua trong chừng này, sau đó sương tan nốt tới hết TIME */
 const DRIVE = 1500
-const TIME = 2100
+const TIME = 1900
 
 let views: { car: CarView; scene: Backdrop } | null | undefined
 const load = () => {
@@ -107,7 +107,7 @@ export const flyby = (card: HTMLElement): (() => void) | null => {
       ground,
       length,
     })
-    // Khói tan nốt ở cuối
+    // Sương tan nốt ở cuối
     car.canvas.style.opacity = String(Math.min(1, (TIME - ms) / 350))
     if (!hit && pose.x - length * 0.3 <= cx) {
       hit = true

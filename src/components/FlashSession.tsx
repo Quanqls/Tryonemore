@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Check, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/Button'
 import { flyby, warmUp } from '@/components/bolide/flyby'
-import { LaunchButton } from '@/components/LaunchButton'
+import { FlipButton } from '@/components/FlipButton'
 import { SpeakButton } from '@/components/SpeakButton'
 import { Focus, WordPicture } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
@@ -120,7 +120,7 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
             <Button variant="green" big onClick={() => rate(true)}><Check size={18} aria-hidden /> Nhớ rồi</Button>
           </>
         ) : (
-          <LaunchButton label="Lật thẻ" down={down} onClick={launch} />
+          <FlipButton label="Lật thẻ" down={down} onClick={launch} />
         )}
       </div>
     </Focus>

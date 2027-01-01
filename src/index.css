@@ -1594,7 +1594,7 @@ body { background: var(--page); }
   .gems-row b { font-size: 15px; }
 }
 
-/* ===== 33) Lật thẻ: viền bạch kim và vàng, nút phóng hạt nhân, siêu xe trên đường đua đêm ===== */
+/* ===== 33) Lật thẻ: viền bạch kim và vàng, nút lật sapphire, siêu xe trong làn gió xanh ===== */
 :root {
   --trim-gold: linear-gradient(135deg, #8a6a22, #f7e3a1 22%, #b98f38 42%, #fff4c8 58%, #9c7629 78%, #e9cd80);
   --trim-platinum: linear-gradient(160deg, #f8fafc, #aab2c0 24%, #eef1f6 46%, #7f8899 66%, #dfe4ec 84%, #959dac);
@@ -1606,26 +1606,31 @@ body { background: var(--page); }
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5), inset 0 0 0 6px var(--surface), inset 0 0 0 7px rgb(160 170 190 / 0.55), 0 22px 40px -26px rgb(40 28 0 / 0.55);
 }
 
-/* Nút phóng: vành vàng ôm vòng titan khía, mặt hồng ngọc, biển tên đá đen */
-.launch-btn { display: grid; justify-items: center; gap: 0; padding: 0; border: 0; background: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
-.launch-dial { position: relative; z-index: 1; width: 148px; height: 148px; border-radius: 50%; background: var(--trim-gold); box-shadow: 0 0 0 1px #6d5216, inset 0 1px 1px #fff8da, inset 0 -2px 3px rgb(60 40 0 / 0.6), 0 18px 30px -14px rgb(5 7 26 / 0.75), 0 0 0 7px rgb(255 196 107 / 0.1); }
-/* vòng titan đen khía răng, trong cùng là gờ vàng mảnh */
-.launch-dial::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: radial-gradient(circle, transparent 57px, rgb(0 0 0 / 0.5) 58px, transparent 66px), repeating-conic-gradient(#3a4160 0 2deg, #0a0f2a 2deg 6deg); box-shadow: inset 0 0 0 1px #05071a, inset 0 2px 5px rgb(0 0 0 / 0.8); }
-.launch-dial::after { content: ''; position: absolute; inset: 19px; border-radius: 50%; background: var(--trim-gold); box-shadow: 0 0 0 2px #05071a, inset 0 0 0 1px rgb(255 255 255 / 0.35); }
-.launch-cap { position: absolute; z-index: 1; inset: 23px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: radial-gradient(120% 90% at 50% 112%, rgb(255 98 84 / 0.75), transparent 55%), radial-gradient(circle at 50% 40%, #b1142b, #6e0618 55%, #37020c 100%); box-shadow: 0 6px 0 #24010a, 0 9px 12px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 190 180 / 0.35), inset 0 -10px 18px rgb(0 0 0 / 0.45); translate: 0 -4px; transition: translate 0.09s, box-shadow 0.09s, filter 0.2s; }
-/* mảng sáng cong của mặt đá, và vệt sáng lướt qua */
-.launch-cap::before { content: ''; position: absolute; inset: 3px 14px 52%; border-radius: 50%; background: linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.02)); }
-.launch-cap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.28) 50%, transparent 62%); translate: -110% 0; animation: launch-glint 4.5s ease-in-out infinite; }
-@keyframes launch-glint { 0%, 62% { translate: -110% 0; } 90%, 100% { translate: 110% 0; } }
-.launch-cap svg { width: 62px; height: 62px; fill: #ffd591; filter: drop-shadow(0 1px 0 #3a0008) drop-shadow(0 0 7px rgb(255 190 110 / 0.5)); }
-.launch-plate { margin-top: -10px; min-width: 196px; padding: 18px 28px 11px; border: 1.5px solid transparent; border-radius: 14px 14px 22px 22px; background: linear-gradient(180deg, #1a2350, #05071a) padding-box, var(--trim-gold) border-box; color: #ffe2b0; font: 800 21px/1.2 var(--display); letter-spacing: 0.34em; text-indent: 0.34em; text-transform: uppercase; box-shadow: 0 16px 26px -16px rgb(5 7 26 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.12); }
-.launch-btn:hover .launch-cap { filter: brightness(1.18); }
-.launch-btn:active .launch-cap, .launch-btn.down .launch-cap { translate: 0 2px; box-shadow: 0 0 0 #24010a, 0 2px 4px rgb(0 0 0 / 0.6), inset 0 3px 10px rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 190 180 / 0.35); filter: brightness(1.35); }
-.launch-btn:active .launch-dial, .launch-btn.down .launch-dial { box-shadow: 0 0 0 1px #6d5216, inset 0 1px 1px #fff8da, inset 0 -2px 3px rgb(60 40 0 / 0.6), 0 12px 22px -12px rgb(5 7 26 / 0.75), 0 0 0 9px rgb(255 120 80 / 0.22), 0 0 44px rgb(255 120 70 / 0.65); }
-.launch-btn:focus-visible { outline-offset: 6px; border-radius: 26px; }
-@media (max-height: 700px) {
-  .launch-dial { zoom: 0.84; }
+/* Nút lật: khung bạch kim, lòng xanh sapphire có gió chạy, lá bài nhỏ tự lật */
+.flip-btn { position: relative; display: flex; align-items: center; gap: 16px; width: min(320px, 100%); height: 84px; padding: 0 14px 0 20px; border: 2px solid transparent; border-radius: 26px 8px 26px 8px; background: linear-gradient(115deg, #04102e 0%, #0a2a78 52%, #0c3fae 100%) padding-box, var(--trim-platinum) border-box; color: #fff; box-shadow: 0 0 0 1px rgb(6 24 80 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -14px 22px rgb(0 6 30 / 0.5), 0 20px 34px -18px rgb(12 70 200 / 0.85); touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.16s, filter 0.2s; }
+/* viền chỉ mảnh bên trong */
+.flip-btn::before { content: ''; position: absolute; inset: 5px; border: 1px solid rgb(170 205 255 / 0.32); border-radius: 20px 4px 20px 4px; pointer-events: none; }
+.flip-wind { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; fill: none; stroke: #9cc8ff; stroke-linecap: round; pointer-events: none; }
+.flip-wind path { stroke-dasharray: 22 78; animation: flip-wind 2.6s linear infinite; }
+.flip-wind path:nth-child(2) { animation-duration: 3.4s; animation-delay: -1.2s; opacity: 0.55; }
+.flip-wind path:nth-child(3) { animation-duration: 2.1s; animation-delay: -0.6s; opacity: 0.75; }
+@keyframes flip-wind { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.flip-mini { position: relative; flex: none; width: 38px; height: 52px; transform-style: preserve-3d; animation: flip-mini 4.2s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+.flip-mini > i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 7px; backface-visibility: hidden; -webkit-backface-visibility: hidden; font: 800 24px/1 var(--display); font-style: normal; box-shadow: 0 6px 12px -4px rgb(0 0 0 / 0.6); }
+.flip-mini > i:first-child { border: 1.5px solid transparent; background: linear-gradient(160deg, #ffffff, #dce8ff) padding-box, var(--trim-platinum) border-box; color: #0a2a78; }
+.flip-mini > i:last-child { border: 1.5px solid transparent; background: linear-gradient(160deg, #123f9e, #061a52) padding-box, var(--trim-gold) border-box; color: #ffe2b0; transform: rotateY(180deg); }
+@keyframes flip-mini { 0%, 38% { transform: perspective(300px) rotateY(0) rotateZ(-7deg); } 50%, 88% { transform: perspective(300px) rotateY(180deg) rotateZ(-7deg); } 100% { transform: perspective(300px) rotateY(360deg) rotateZ(-7deg); } }
+.flip-word { position: relative; flex: 1; font: 800 25px/1.2 var(--display); letter-spacing: 0.2em; text-transform: uppercase; text-align: center; white-space: nowrap; text-shadow: 0 2px 8px rgb(0 6 30 / 0.8); }
+.flip-knob { position: relative; display: grid; flex: none; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--trim-platinum); color: #07215f; box-shadow: inset 0 1px 1px #fff, inset 0 -2px 4px rgb(20 40 80 / 0.45), 0 0 0 4px rgb(150 195 255 / 0.18), 0 8px 12px -6px rgb(0 0 0 / 0.7); }
+.flip-knob svg { transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .flip-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .flip-btn:hover .flip-knob svg { transform: rotate(180deg); }
 }
+.flip-btn:active, .flip-btn.down { transform: translateY(3px) scale(0.975); filter: brightness(1.28); box-shadow: 0 0 0 1px rgb(6 24 80 / 0.5), inset 0 3px 14px rgb(0 6 30 / 0.65), 0 0 0 6px rgb(90 160 255 / 0.25), 0 0 40px rgb(60 140 255 / 0.75); }
+.flip-btn.down .flip-knob svg { transform: rotate(180deg); }
+.flip-btn:focus-visible { outline-offset: 5px; }
+@media (max-width: 350px) { .flip-btn { gap: 10px; padding-left: 14px; } .flip-word { font-size: 21px; letter-spacing: 0.12em; } }
 
 .flyby { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; }
 .flyby-band { position: absolute; left: 0; right: 0; }
