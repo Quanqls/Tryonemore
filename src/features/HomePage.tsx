@@ -1,8 +1,8 @@
 import React from 'react'
 import { ArrowRight, Check, Lock, Mic, Target } from 'lucide-react'
-import { Biscuit } from '@/components/Biscuit'
 import { LinkButton } from '@/components/Button'
 import { InstallCard } from '@/components/Install'
+import { Soldier } from '@/components/Soldier'
 import { BADGE_ICONS, BADGE_TONES } from '@/components/badges'
 import { Bar, IconTile, Pill, Ring } from '@/components/ui'
 import { useBadges } from '@/hooks/useBadges'
@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
   const fresh = left.length === current?.words.length
   return (
     <section className="hero">
-      <span className="hero-aa" aria-hidden="true">Aa</span>
+      <span className="hero-aa" aria-hidden="true">Wan</span>
       <Ring value={done} max={shown.lessons.length} big={`${Math.round((done / shown.lessons.length) * 100)}%`} small={`${done}/${shown.lessons.length} bài`} className="on-blue" />
       <div className="hero-text">
         <p>{current ? `${shown.level} · ${current.unit}` : `Bạn đã xong mọi bài hiện có`}</p>
@@ -68,7 +68,7 @@ const Hero: React.FC = () => {
       </div>
       <div className="hero-dog">
         <p>{left[0] ? <>Mục tiêu tiếp theo: <b lang="en">{left[0].en}</b>. Chiến đấu thôi!</> : 'Xuất sắc! Mình tự hào về bạn.'}</p>
-        <Biscuit mood={current ? 'hello' : 'happy'} size={156} />
+        <Soldier />
       </div>
     </section>
   )
@@ -127,12 +127,9 @@ const DueCard: React.FC = () => {
   return (
     <section className="card due">
       <h2>Cần ôn</h2>
-      <div className="row nowrap">
-        <Biscuit mood={n ? 'think' : 'sleep'} size={84} />
-        <div>
-          <b className="huge-number">{n} từ</b>
-          <p>{n ? `sắp quên, ôn khoảng ${Math.ceil(n / 4)} phút` : 'Cam đang nghỉ, hôm nay chưa cần ôn'}</p>
-        </div>
+      <div>
+        <b className="huge-number">{n} từ</b>
+        <p>{n ? `sắp quên, ôn khoảng ${Math.ceil(n / 4)} phút` : 'Cam đang nghỉ, hôm nay chưa cần ôn'}</p>
       </div>
       {n > 0 && (
         <p className="chips">

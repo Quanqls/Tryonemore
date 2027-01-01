@@ -1,15 +1,18 @@
 import React from 'react'
+import warArt from '@/assets/war.webp'
 import { ArrowRight, BookOpen, FileText, Flame, GraduationCap, Headphones, Mic, PencilLine, Puzzle } from 'lucide-react'
 import { AccountButton, type ThemeProps } from '@/components/AccountMenu'
 import { Biscuit, Logo } from '@/components/Biscuit'
 import { LinkButton } from '@/components/Button'
 import { Credits } from '@/components/Credits'
+import { GunMascot } from '@/components/GunMascot'
+import { SnowScene } from '@/components/SnowScene'
 import { InstallButton } from '@/components/Install'
-import { IconTile, Pill, WordPicture } from '@/components/ui'
+import { IconTile, Pill } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
 import { SCENES } from '@/services/scenes'
-import { LESSONS, LEVELS, WORDS, nextLesson, wordById } from '@/services/lessons'
+import { LESSONS, LEVELS, WORDS, nextLesson } from '@/services/lessons'
 
 const PARTS = [
   { Icon: BookOpen, tone: 'sky', title: 'Học từ bằng hình', text: '10 đến 16 từ, có phiên âm, câu ví dụ và mẹo tránh lỗi người Việt hay mắc.' },
@@ -19,8 +22,6 @@ const PARTS = [
   { Icon: FileText, tone: 'purple', title: 'Đọc hội thoại', text: 'Bài đọc ngắn dùng lại từ vừa học, bấm vào câu là thấy nghĩa.' },
   { Icon: Headphones, tone: 'sky', title: 'Nghe và chép', text: 'Nghe từng câu, chép lại, được nghe chậm khi khó.' },
 ] as const
-
-const SAMPLE = wordById('a1-bread') ?? WORDS[0]
 
 /** Trang giới thiệu, cũng là trang đầu tiên người mới nhìn thấy */
 export const AboutPage: React.FC<ThemeProps> = (theme) => {
@@ -42,8 +43,11 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
         <AccountButton {...theme} text />
       </header>
       <main>
-        <section className="about-hero">
-          <div>
+        <section className="ak-scroll">
+          <div className="ak-stage">
+          <SnowScene />
+          <GunMascot />
+          <div className="about-hero">
             <Pill tone="green">Miễn phí, không cần đăng ký</Pill>
             <h1>Thêm một từ nữa, <em>mỗi ngày</em></h1>
             <p className="muted">Tiếng Anh {LEVELS.map((v) => v.level).join(', ')} cho người Việt. Học bằng hình, nghe giọng Mỹ, tập nói trong tình huống thật. Cam nhắc bạn ôn đúng lúc sắp quên.</p>
@@ -51,11 +55,11 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
               <LinkButton big href={cta.href}>{cta.label} <ArrowRight size={18} aria-hidden /></LinkButton>
               <LinkButton big variant="outline" href="#/lessons">Xem lộ trình</LinkButton>
             </div>
+            <div className="row about-extra">
+              <div className="about-card"><img src={warArt} width={120} height={90} alt="" /><span><b lang="en">war</b><span className="ipa">/wɔr/ · chiến tranh</span></span></div>
+              <span className="about-streak"><Flame size={20} aria-hidden /> Học đều mỗi ngày</span>
+            </div>
           </div>
-          <div className="about-dog">
-            <Biscuit size={320} label="Cam, chiến binh nhí áo cam, đang vẫy chào" />
-            <div className="about-card"><WordPicture word={SAMPLE} eager /><b lang="en">{SAMPLE.en}</b><span className="ipa">/{SAMPLE.ipa}/ · {SAMPLE.vi}</span></div>
-            <span className="about-streak"><Flame size={20} aria-hidden /> Học đều mỗi ngày</span>
           </div>
         </section>
         <section className="about-stats"><ul>{stats.map(([n, t]) => <li key={t}><b>{n}</b>{t}</li>)}</ul></section>

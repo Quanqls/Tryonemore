@@ -1,9 +1,11 @@
 import React, { useEffect } from 'react'
-import { BookOpen, Flame, Headphones, House, Languages, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
+import { BookOpen, Ellipsis, Headphones, House, Languages, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
 import { AccountButton } from '@/components/AccountMenu'
+import { Backdrop } from '@/components/Backdrop'
 import { Logo } from '@/components/Biscuit'
 import { Credits } from '@/components/Credits'
 import { InstallButton, UpdateToast } from '@/components/Install'
+import { StreakButton } from '@/components/StreakButton'
 import { Bar } from '@/components/ui'
 import { AboutPage } from '@/features/AboutPage'
 import { BadgesPage } from '@/features/BadgesPage'
@@ -20,6 +22,7 @@ import { VocabularyPage } from '@/features/VocabularyPage'
 import { useHashRoute } from '@/hooks/useHashRoute'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider, useProgress } from '@/hooks/useProgress'
+import { useTilt } from '@/hooks/useTilt'
 import { LESSONS } from '@/services/lessons'
 import { stopSpeaking } from '@/services/speech'
 import { levelFromXp } from '@/services/stats'
@@ -41,19 +44,27 @@ const MORE = [
   { id: 'about', label: 'Giới thiệu', Icon: Sparkles },
 ]
 
-export const App: React.FC = () => (
-  <ProgressProvider>
-    <Shell />
-    <UpdateToast />
-  </ProgressProvider>
-)
+/** Trên điện thoại thanh dưới chỉ giữ 4 mục này, còn lại nằm trong "Thêm" */
+const PHONE = ['', 'lessons', 'talk', 'review']
+
+export const App: React.FC = () => {
+  useTilt()
+  return (
+    <ProgressProvider>
+      <Backdrop />
+      <Shell />
+      <UpdateToast />
+    </ProgressProvider>
+  )
+}
 
 const Shell: React.FC = () => {
   const [page = '', lessonId, step] = useHashRoute()
-  const { dueIds, progress, streak, xp } = useProgress()
+  const { dueIds, progress, xp } = useProgress()
   const [theme, setTheme] = useLocalStorage<ThemeMode>(
-    'tom_theme',
-    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+    // Khoá mới để bảng màu sáng là mặc định, kể cả trên máy đã lưu nền tối của giao diện cũ
+    'tom_theme2',
+    'light',
   )
   // Người mới mở app thấy trang giới thiệu trước, đi đâu đó rồi thì trang chủ là Tổng quan
   const [seen, setSeen] = useLocalStorage('tom_seen', false)
@@ -62,7 +73,7 @@ const Shell: React.FC = () => {
   }, [page, setSeen])
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#12172B' : '#F4F7FE')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#121317' : '#edf3ff')
   }, [theme])
   // Rời trang thì ngừng đọc
   useEffect(() => stopSpeaking, [page, lessonId, step])
@@ -73,19 +84,27 @@ const Shell: React.FC = () => {
   const lesson = page === 'lessons' ? LESSONS.find((l) => l.id === lessonId) : undefined
   const level = levelFromXp(xp)
   const link = ({ id, label, Icon }: (typeof TABS)[number]) => (
-    <a key={id} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
+    <a key={id} className={PHONE.includes(id) ? undefined : 'far'} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
       <span className="nav-icon"><Icon size={21} aria-hidden /></span>
       <span>{label}</span>
       {id === 'review' && dueIds.length > 0 && <b className="count" aria-label={`${dueIds.length} từ đến hạn`}>{dueIds.length}</b>}
     </a>
   )
 
+  const rest = [...TABS.filter((t) => !PHONE.includes(t.id)), ...MORE]
+
   return (
     <div className="shell">
       <a className="skip" href="#main">Bỏ qua tới nội dung</a>
       <nav className="side" aria-label="Điều hướng chính">
         <a className="logo" href="#/about"><Logo /></a>
-        <div className="nav-main">{TABS.map(link)}</div>
+        <div className="nav-main">
+          {TABS.map(link)}
+          <button type="button" className="more-btn" popoverTarget="more-menu" aria-current={rest.some((t) => t.id === page) ? 'page' : undefined}>
+            <span className="nav-icon"><Ellipsis size={21} aria-hidden /></span>
+            <span>Thêm</span>
+          </button>
+        </div>
         <div className="nav-more">{MORE.map(link)}</div>
         <InstallButton look="side" />
         <a className="card side-level" href="#/badges">
@@ -93,11 +112,18 @@ const Shell: React.FC = () => {
           <Bar value={level.into} max={level.need} tone="yellow" label="XP tới cấp sau" />
         </a>
       </nav>
+      <div id="more-menu" popover="auto" className="more-menu" onClick={(e) => (e.target as Element).closest('a') && e.currentTarget.hidePopover()}>
+        {rest.map(({ id, label, Icon }) => (
+          <a key={id} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
+            <Icon size={22} aria-hidden /> {label}
+          </a>
+        ))}
+      </div>
       <div className="content">
         <header className="topbar">
           <a className="logo" href="#/about" aria-label="TryOneMore, giới thiệu"><Logo size={42} /></a>
           <a className="stat level" href="#/badges" aria-label={`Cấp ${level.level}`}><Star size={16} aria-hidden /> <span>Cấp </span>{level.level}</a>
-          <span className="stat streak" aria-label={`Chuỗi ${streak} ngày`}><Flame size={18} aria-hidden /> {streak}<span> ngày</span></span>
+          <StreakButton />
           <a className="round find" href="#/words" aria-label="Tra từ" aria-current={page === 'words' ? 'page' : undefined}><Search size={20} /></a>
           <button type="button" className="round theme" onClick={themeProps.onTheme} aria-label={theme === 'dark' ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'}>
             {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}

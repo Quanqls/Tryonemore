@@ -44,7 +44,38 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType = '
   osc.stop(t + dur + 0.02)
 }
 
+/** Một loạt nhiễu tắt dần, dùng cho tiếng nổ */
+function noise(dur: number, cutoff: number, gain: number) {
+  const a = audio()
+  if (!a) return
+  const buf = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate)
+  const data = buf.getChannelData(0)
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length) ** 3
+  const src = a.createBufferSource()
+  const filter = a.createBiquadFilter()
+  const g = a.createGain()
+  src.buffer = buf
+  filter.type = 'lowpass'
+  filter.frequency.value = cutoff
+  g.gain.value = gain
+  src.connect(filter).connect(g).connect(a.destination)
+  src.start()
+}
+
 export const sfx = {
+  /** Phát súng của linh vật AK-47 */
+  shot() {
+    if (!isSoundOn()) return
+    noise(0.16, 2600, 0.32)
+    tone(110, 0, 0.09, 'square', 0.12)
+  },
+  /** Thẻ chuỗi ngày lật sang số mới */
+  kill(n: number) {
+    if (!isSoundOn()) return
+    tone(270 + n * 68, 0, 0.22, 'triangle', 0.12)
+    tone(1500 + n * 85, 0, 0.05, 'square', 0.04)
+    if (n >= 5) [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.05 + i * 0.045, 0.5, 'triangle', 0.07))
+  },
   /** Đúng — càng combo cao càng lên tông */
   correct(combo = 1) {
     if (!isSoundOn()) return

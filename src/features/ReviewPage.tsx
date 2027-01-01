@@ -103,7 +103,7 @@ export const ReviewPage: React.FC = () => {
                 ))}
               </ol>
             </section>
-            <Tip mood="hello">Trả lời đúng thì lần sau mình hỏi thưa hơn: 1, 3, 7, 14, 30 rồi 60 ngày.</Tip>
+            <Tip>Trả lời đúng thì lần sau mình hỏi thưa hơn: 1, 3, 7, 14, 30 rồi 60 ngày.</Tip>
           </div>
         </div>
       )}

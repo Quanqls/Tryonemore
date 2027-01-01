@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, Check, ChevronRight, Headphones, Play, Turtle, Volume2, X } from 'lucide-react'
-import { Biscuit } from '@/components/Biscuit'
 import { Button, LinkButton } from '@/components/Button'
 import { Result } from '@/components/Result'
 import { Bar, PageTitle, Pill } from '@/components/ui'
@@ -27,7 +26,6 @@ const DictationList: React.FC = () => {
     <>
       <PageTitle kicker="Nghe chép">Luyện nghe và chép chính tả</PageTitle>
       <div className="says">
-        <Biscuit size={84} />
         <p>Nghe từng câu rồi chép lại <b>đúng chính tả</b>. Chép xong thì trả lời câu hỏi nghe hiểu. Có 2 bài cho mỗi cấp từ A1 đến C2.</p>
       </div>
       <div className="chips" role="group" aria-label="Chọn cấp">

@@ -1,13 +1,22 @@
 import React from 'react'
 import { Check, ChevronRight, Play } from 'lucide-react'
-import { Biscuit } from '@/components/Biscuit'
 import { Bar, PageTitle, WordPicture } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
 import { hasClearImage, wordImage } from '@/services/images'
 import { LEVELS, lessonNumber, lessonStats, levelWordCount, nextLesson } from '@/services/lessons'
 import type { Lesson } from '@/types'
+import a1 from '@/assets/weapons/a1.webp'
+import a2 from '@/assets/weapons/a2.webp'
+import b1 from '@/assets/weapons/b1.webp'
+import b2 from '@/assets/weapons/b2.webp'
+import c1 from '@/assets/weapons/c1.webp'
+import c2 from '@/assets/weapons/c2.webp'
 
+const WEAPONS: Record<string, { src: string; name: string }> = {
+  A1: { src: a1, name: 'Karambit' }, A2: { src: a2, name: 'USP-S' }, B1: { src: b1, name: 'Desert Eagle' },
+  B2: { src: b2, name: 'M4A4' }, C1: { src: c1, name: 'AK-47' }, C2: { src: c2, name: 'AWP' },
+}
 const NAMES: Record<string, string> = { A1: 'Bắt đầu', A2: 'Sơ cấp', B1: 'Trung cấp', B2: 'Trung cao cấp', C1: 'Cao cấp', C2: 'Thành thạo' }
 
 /** Hình đại diện của bài: ưu tiên hình rõ nghĩa */
@@ -26,6 +35,7 @@ export const LessonsPage: React.FC = () => {
       <div className="levels" role="group" aria-label="Chọn cấp">
         {LEVELS.map((v) => (
           <button key={v.level} type="button" aria-pressed={v.level === level} onClick={() => setLevel(v.level)}>
+            {WEAPONS[v.level] && <img className="weapon" src={WEAPONS[v.level].src} alt={WEAPONS[v.level].name} />}
             <b className="level-name">{v.level}</b>
             <span className="grow">
               <b>{NAMES[v.level] ?? v.level}</b>
@@ -36,7 +46,6 @@ export const LessonsPage: React.FC = () => {
         ))}
       </div>
       <div className="says">
-        <Biscuit size={72} />
         <p>Học lần lượt từ trên xuống nhé. Nhớ được <b>80% số từ trong bài</b> là xong bài. Từ mới còn lại của cấp nằm trong <a className="link" href={`#/words/${level}`}>kho từ vựng {level} ({levelWordCount(level)} từ)</a>.</p>
       </div>
       {units.map(({ unit, lessons }, i) => {

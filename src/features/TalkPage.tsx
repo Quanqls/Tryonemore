@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { BedDouble, BriefcaseBusiness, CalendarDays, Check, Coffee, Hand, HeartPulse, House, LifeBuoy, MapPin, MessagesSquare, Mic, Plane, Play, Shirt, Sun, Utensils, type LucideIcon } from 'lucide-react'
-import { Biscuit, Tip } from '@/components/Biscuit'
+import { Tip } from '@/components/Biscuit'
 import { Button } from '@/components/Button'
 import { Result } from '@/components/Result'
 import { RoleSession } from '@/components/TalkSession'
@@ -57,7 +57,6 @@ export const TalkPage: React.FC = () => {
     <>
       <PageTitle kicker="Giao tiếp">Nói được ngay khi cần</PageTitle>
       <section className="talk-hero">
-        <Biscuit size={150} />
         <div className="grow">
           <h2>Phản xạ nhanh</h2>
           <p>Cam hỏi {QUICK_COUNT} câu, bạn nghe và trả lời theo ý mình. Khoảng 3 phút.</p>
@@ -83,7 +82,7 @@ export const TalkPage: React.FC = () => {
           )
         })}
       </ul>
-      <Tip mood="hello">Nói sai vẫn hơn không nói. Nghe chưa kịp thì cứ nói “Can you say that again?”, đối phương sẽ nói lại chậm hơn.</Tip>
+      <Tip>Nói sai vẫn hơn không nói. Nghe chưa kịp thì cứ nói “Can you say that again?”, đối phương sẽ nói lại chậm hơn.</Tip>
       {talks.length > 0 && (
         <>
           <div className="card-head"><h2>Đóng vai hội thoại trong bài học</h2><b>{talks.length} hội thoại</b></div>

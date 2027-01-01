@@ -1,4 +1,5 @@
 import React from 'react'
+import { Lightbulb } from 'lucide-react'
 import mascot from '@/assets/mascot.jpg'
 import cs2Icon from '@/assets/cs2-icon.jpg'
 
@@ -9,9 +10,9 @@ export const Biscuit: React.FC<{ mood?: Mood; size?: number; label?: string; cla
   <img className={`biscuit mood-${mood} ${className}`} src={mascot} width={size} height={Math.round(size * 1.5)} style={{ width: size, height: 'auto' }} alt={label} />
 )
 
-export const Tip: React.FC<{ mood?: Mood; title?: string; children: React.ReactNode }> = ({ mood = 'think', title = 'Cam mách', children }) => (
+export const Tip: React.FC<{ title?: string; children: React.ReactNode }> = ({ title = 'Cam mách', children }) => (
   <aside className="tip-card">
-    <Biscuit mood={mood} size={72} />
+    <Lightbulb className="tip-icon" size={26} aria-hidden />
     <div>
       <b>{title}</b>
       <div>{children}</div>
@@ -19,7 +20,7 @@ export const Tip: React.FC<{ mood?: Mood; title?: string; children: React.ReactN
   </aside>
 )
 
-/** Biểu tượng CS2 là avatar/huy hiệu của app */
+/** Biểu tượng CS2 là logo của app */
 export const Logo: React.FC<{ size?: number }> = ({ size = 44 }) => (
   <>
     <img className="logo-mark" src={cs2Icon} width={size} height={size} alt="" />
