@@ -1639,6 +1639,15 @@ body { background: var(--page); }
 .flip-btn.down .flip-deck { transform: translateY(-16px) translateZ(40px) rotateY(180deg); }
 .flip-btn:focus-visible { outline-offset: 8px; border-radius: 10px; }
 
+/* Mặt thẻ màu cam hoàng hôn; chữ trắng, nghĩa tiếng Việt màu kem */
+.flash .flash-card.flash-card {
+  --surface: #c2530a; --soft: #9a3d04; --ink: #fff; --muted: #ffe9d6; --blue-t: #fff0c2;
+  color: var(--ink);
+  background: radial-gradient(120% 90% at 50% 0%, #e0700f, #c2530a 48%, #8f3703) padding-box, var(--trim-gold) border-box;
+  text-shadow: 0 1px 10px rgb(70 24 0 / 0.45);
+}
+.flash .flash-card .ipa, .flash .flash-card .muted { color: var(--muted); }
+
 /* Lật thẻ: bản chụp mặt trước nằm đè lên thẻ thật, loa ẩn trong lúc thẻ quay */
 .flash .flash-card.turn-front { position: absolute; z-index: 5; min-height: 0; margin: 0; pointer-events: none; }
 .flash.turning > .round { visibility: hidden; }
