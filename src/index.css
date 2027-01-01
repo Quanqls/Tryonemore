@@ -1619,7 +1619,7 @@ body { background: var(--page); }
   position: relative; align-self: center; width: min(100%, 420px); overflow: hidden; isolation: isolate;
   padding: calc(var(--d) * 0.097) 0 calc(var(--d) * 0.102);
   border-radius: calc(var(--d) * 0.24);
-  background: linear-gradient(#24222c, #0e0c12);
+  background: linear-gradient(#252225, #0f0d0f);
   box-shadow: 0 30px 44px -26px rgb(20 16 60 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.1);
 }
 @supports (corner-shape: squircle) {
