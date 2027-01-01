@@ -1718,3 +1718,25 @@ body { -webkit-tap-highlight-color: transparent; }
   .forecast li > span:last-child { font-size: 11px; }
   .col b { font-size: 13px; }
 }
+
+/* ===== 32) Viền kim loại: mọi thẻ viền bạch kim mảnh, mỗi màn hình chỉ thứ quan trọng nhất có viền vàng =====
+   Ánh sáng trên viền chạy theo con trỏ nhờ --mx, --my của useTilt */
+:root {
+  --platinum: linear-gradient(135deg, #fff 0%, #a9b6cf 20%, #eef2fa 36%, #bcc7dc 54%, #8795b4 72%, #e9eef8 87%, #aab6ce 100%);
+  --goldrim: linear-gradient(135deg, #fff3cf 0%, #d9a53f 20%, #fff8e2 36%, #c68d2c 54%, #b8842c 71%, #f8dc97 87%, #c8943a 100%);
+}
+[data-theme='dark'], .content:has(.dash) { --platinum: linear-gradient(135deg, rgb(255 255 255 / 0.62) 0%, rgb(190 203 232 / 0.2) 22%, rgb(255 255 255 / 0.4) 38%, rgb(190 203 232 / 0.14) 58%, rgb(190 203 232 / 0.1) 74%, rgb(255 255 255 / 0.42) 90%, rgb(190 203 232 / 0.2) 100%); }
+:is(.card:not(.due), .hero, .due-hero, .levels button, .side-streak button, .dash-strip, .dash-two > section) { --rim: var(--platinum); --rim-w: 1.25px; border: 0; }
+:is(.hero, .due-hero, .side-streak button, .dash-strip, .levels button[aria-pressed='true']) { --rim: var(--goldrim); --rim-w: 2px; }
+:is(.hero, .due-hero, .side-streak button, .dash-strip, .dash-two > section) { position: relative; }
+:is(.card:not(.due), .hero, .due-hero, .levels button, .side-streak button, .dash-strip, .dash-two > section)::before {
+  content: ''; position: absolute; z-index: 2; inset: 0; padding: var(--rim-w); border-radius: inherit; pointer-events: none;
+  background: radial-gradient(170px circle at var(--mx, 16%) var(--my, 0%), rgb(255 255 255 / 0.95), transparent 72%), var(--rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* Thẻ "Cần ôn" đã dùng hết hai lớp phụ cho chồng thẻ từ, nên viền vàng nằm ở nền */
+.card.due { border: 2px solid transparent; background: linear-gradient(165deg, #22305c, #161f3d) padding-box, var(--goldrim) border-box; }
+[data-theme='light'] .card.due { border-color: transparent; background: radial-gradient(90% 70% at 100% 100%, #ffd084, transparent 74%) padding-box, linear-gradient(160deg, #fff8e6, #ffe6b3) padding-box, var(--goldrim) border-box; }
+.levels button[aria-pressed='true'] { box-shadow: 0 22px 36px -22px rgb(176 122 32 / 0.75); }
+.about-parts li::after { border: 0; padding: 1.5px; background: var(--goldrim); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
