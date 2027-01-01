@@ -1,0 +1,1508 @@
+[
+ {
+  "n": 22,
+  "date": "2026-11-08",
+  "focus": "Câu điều kiện loại 1 & 2 — vòng 2",
+  "title": "Câu điều kiện loại 1 & 2 (vòng 2) — chọn đúng loại, unless, when/if và các lỗi dễ nhầm",
+  "level": "B1 → B1+",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 23,
+  "date": "2026-11-09",
+  "focus": "Mệnh đề quan hệ — vòng 2",
+  "title": "Mệnh đề quan hệ (vòng 2) — bỏ đại từ, whose, where/when, có dấu phẩy và “, which” nói về cả câu",
+  "level": "B1 → B1+",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 24,
+  "date": "2026-11-10",
+  "focus": "Mạo từ a/an/the & danh từ không đếm được — vòng 2",
+  "title": "Mạo từ a/an/the & danh từ không đếm được (vòng 2) — lần nhắc thứ hai, nói chung vs cụ thể, a/an theo âm, lượng từ",
+  "level": "B1 → B1+",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 25,
+  "date": "2026-11-11",
+  "focus": "Giới từ thời gian & nơi chốn — vòng 2",
+  "title": "Giới từ thời gian & nơi chốn (vòng 2) — khi nào KHÔNG dùng giới từ, on time/in time, by/until, for/since/during, phương tiện và giới từ cuối câu hỏi",
+  "level": "B1 → B1+",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 26,
+  "date": "2026-11-12",
+  "focus": "V-ing và to V — vòng 2",
+  "title": "V-ing và to V (vòng 2) — động từ đổi nghĩa (remember/forget/stop/try), khi \"to\" là giới từ, suggest, need V-ing và used to",
+  "level": "B1 → B1+",
+  "items": 29,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 6,
+   "questions": 4
+  }
+ },
+ {
+  "n": 27,
+  "date": "2026-11-13",
+  "focus": "So sánh hơn & so sánh nhất — vòng 2",
+  "title": "So sánh hơn & so sánh nhất (vòng 2) — much/a bit + so sánh hơn, not as…as, the same as, fewer/less, càng…càng và các dạng bất quy tắc",
+  "level": "B1 → B1+",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 28,
+  "date": "2026-11-14",
+  "focus": "Từ nối (because, so, although, however) — vòng 2",
+  "title": "Từ nối (vòng 2) — because vs because of, so vs so that, although vs despite, however vs but, while/whereas",
+  "level": "B1 → B1+",
+  "items": 26,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 29,
+  "date": "2026-11-15",
+  "focus": "Hiện tại đơn & trạng từ tần suất — vòng 3",
+  "title": "Hiện tại đơn & trạng từ tần suất (vòng 3) — lịch trình tương lai, mệnh đề thời gian, động từ trạng thái, cụm tần suất và mô tả quy trình",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 30,
+  "date": "2026-11-16",
+  "focus": "Quá khứ đơn — vòng 3",
+  "title": "Quá khứ đơn (vòng 3) — quá khứ đơn vs hiện tại hoàn thành trong báo cáo, kể sự cố theo trình tự, used to / didn't use to, câu hỏi gián tiếp và \"I wanted to…\" lịch sự",
+  "level": "B1 → B1+",
+  "items": 25,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 31,
+  "date": "2026-11-17",
+  "focus": "Hiện tại tiếp diễn — vòng 3",
+  "title": "Hiện tại tiếp diễn (vòng 3) — kế hoạch đã hẹn, xu hướng đang thay đổi, việc tạm thời, always + V-ing, \"I'm calling/writing to…\" và động từ trạng thái đổi nghĩa",
+  "level": "B1 → B1+",
+  "items": 26,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 32,
+  "date": "2026-11-18",
+  "focus": "Hiện tại hoàn thành — vòng 3",
+  "title": "Hiện tại hoàn thành (vòng 3) — hoàn thành tiếp diễn, \"lần đầu tiên\", It's been … since, has gone/has been và bị động \"has been done\" trong báo cáo",
+  "level": "B1 → B1+/B2",
+  "items": 25,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 33,
+  "date": "2026-11-19",
+  "focus": "Tương lai — will / be going to (vòng 3)",
+  "title": "Tương lai (vòng 3) — will be V-ing, will have V3, be about to / be due to, mệnh đề thời gian và cách hứa, đề nghị khi báo cáo",
+  "level": "B1+ → B2",
+  "items": 25,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 34,
+  "date": "2026-11-20",
+  "focus": "Động từ khuyết thiếu — vòng 3 (phỏng đoán, tiếc nuối, khuyên)",
+  "title": "Động từ khuyết thiếu (vòng 3) — must have / can't have / should have + V3, might/could, had better, be supposed to và needn't vs mustn't",
+  "level": "B1+ → B2",
+  "items": 25,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 6,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 35,
+  "date": "2026-11-21",
+  "focus": "Câu bị động — vòng 3 (đang được làm, đã được làm, bị động với modal, have something done, It is expected that…)",
+  "title": "Câu bị động (vòng 3) — đang được làm, đã được làm, bị động với modal & to be V3, have something done và It is expected that…",
+  "level": "B1 → B1+",
+  "items": 26,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 36,
+  "date": "2026-11-22",
+  "focus": "Câu điều kiện (vòng 3) — loại 3, hỗn hợp, as long as / in case / otherwise",
+  "title": "Câu điều kiện (vòng 3) — loại 3 để rút kinh nghiệm, câu hỗn hợp, as long as / in case / otherwise và cách nhờ vả lịch sự",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 7,
+   "questions": 4
+  }
+ },
+ {
+  "n": 37,
+  "date": "2026-11-23",
+  "focus": "Mệnh đề quan hệ (vòng 3) — rút gọn bằng V-ing/V3, giới từ + which/whom, what, of which/whom, the first to V",
+  "title": "Mệnh đề quan hệ (vòng 3) — rút gọn bằng V-ing/V3, giới từ + which/whom, what, of which/whom, the first to V",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 38,
+  "date": "2026-11-24",
+  "focus": "Mạo từ & danh từ không đếm được — vòng 3 (the + số thứ tự/only/tính từ, tên riêng, the number of / a number of, a piece of)",
+  "title": "Mạo từ & danh từ không đếm được (vòng 3) — the + số thứ tự/only/so sánh nhất, the + tính từ, tên riêng, the number of / a number of, cách \"đếm\" danh từ không đếm được",
+  "level": "B1+ → B2",
+  "items": 25,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 39,
+  "date": "2026-11-25",
+  "focus": "Giới từ thời gian & nơi chốn — vòng 3 (in/within + khoảng thời gian, at the end vs in the end, vị trí chính xác, giới từ chuyển động, giới từ khi gọi điện/email/màn hình)",
+  "title": "Giới từ thời gian & nơi chốn (vòng 3) — in/within + khoảng thời gian, at the end vs in the end, vị trí chính xác, giới từ chuyển động, giới từ khi gọi điện/email/màn hình",
+  "level": "B1+ → B2",
+  "items": 25,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 40,
+  "date": "2026-11-26",
+  "focus": "V-ing và to V — vòng 3 (V-ing làm chủ ngữ, giới từ + V-ing, make/let + V, too/enough + to V, have trouble + V-ing)",
+  "title": "V-ing và to V (vòng 3) — V-ing làm chủ ngữ, giới từ + V-ing, make/let + V, too/enough + to V, have trouble + V-ing",
+  "level": "B1+ → B2",
+  "items": 25,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 41,
+  "date": "2026-11-27",
+  "focus": "So sánh hơn & so sánh nhất — vòng 3 (gấp đôi/gấp ba, càng sớm càng tốt, ngày càng, one of the + so sánh nhất, thứ hai/thứ ba, so sánh kém với less)",
+  "title": "So sánh hơn & so sánh nhất (vòng 3) — gấp đôi/gấp ba, as … as possible, ngày càng, one of the …, thứ hai/thứ ba, so sánh kém với less",
+  "level": "B1+ → B2",
+  "items": 23,
+  "parts": {
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 42,
+  "date": "2026-11-28",
+  "focus": "Từ nối (because, so, although, however) — vòng 3",
+  "title": "Từ nối (vòng 3) — nối ý khi báo cáo: due to, therefore / as a result, otherwise, even if vs even though, as long as, meanwhile / in addition",
+  "level": "B1+ → B2",
+  "items": 25,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 43,
+  "date": "2026-11-29",
+  "focus": "Hiện tại đơn & trạng từ tần suất (vòng 4)",
+  "title": "Hiện tại đơn (vòng 4) — câu hỏi chủ ngữ (Who checks…?), does nhấn mạnh, says/shows khi dẫn dữ liệu, If/whenever cho cách hệ thống chạy, tend to và each/every + V-s",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 44,
+  "date": "2026-11-30",
+  "focus": "Quá khứ đơn (vòng 4)",
+  "title": "Quá khứ đơn (vòng 4) — was/were hay did, việc đang làm bị cắt ngang, had already + V3, It took … to V, When did you last…? / … ago",
+  "level": "B1 → B1+/B2",
+  "items": 26,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 45,
+  "date": "2026-12-01",
+  "focus": "Hiện tại tiếp diễn (vòng 4)",
+  "title": "Hiện tại tiếp diễn (vòng 4) — nói lịch sự (I'm wondering / I'm hoping), báo cáo trạng thái, be getting + so sánh hơn, bị động is being done, be being + tính từ và so sánh với have been V-ing",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "N": 3,
+   "A": 4,
+   "B": 6,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 46,
+  "date": "2026-12-02",
+  "focus": "Hiện tại hoàn thành (vòng 4)",
+  "title": "Hiện tại hoàn thành (vòng 4) — báo tin mới rồi kể chi tiết, kết quả vs quá trình, as soon as + hiện tại hoàn thành, so sánh nhất + ever, lately/recently",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 47,
+  "date": "2026-12-03",
+  "focus": "Tương lai — will / be going to (vòng 4)",
+  "title": "Tương lai (vòng 4) — kế hoạch bị đổi (was going to), would khi thuật lại lời hứa, mức độ chắc chắn (probably / be likely to), will be V-ing để hỏi lịch sự và câu hẹn báo lại có mốc giờ",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 0,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 48,
+  "date": "2026-12-04",
+  "focus": "Động từ khuyết thiếu (vòng 4) — nhờ vả lịch sự, 'should' để dự kiến, could vs was able to, modal + bị động, would rather",
+  "title": "Động từ khuyết thiếu (vòng 4) — nhờ vả & đề xuất lịch sự, 'should' để dự kiến, could vs was able to, modal + bị động, would rather",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 69,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 49,
+  "date": "2026-12-05",
+  "focus": "Câu bị động (vòng 4)",
+  "title": "Câu bị động (vòng 4) — động từ không có bị động, get + V3, be told/asked/given, bị động với cụm động từ, was being / had been + V3, by hay with",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 93,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 50,
+  "date": "2026-12-06",
+  "focus": "Câu điều kiện loại 1 & 2 (vòng 4): loại 0, even if, only if, what if, if not",
+  "title": "Câu điều kiện (vòng 4) — loại 0 cho quy tắc máy, even if / only if, what if / suppose, if + hiện tại hoàn thành, if so / if not",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 79,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 51,
+  "date": "2026-12-07",
+  "focus": "Mệnh đề quan hệ (vòng 4) — câu chẻ, all/everything that, those/anyone who, whoever, the reason why, the way",
+  "title": "Mệnh đề quan hệ (vòng 4) — câu chẻ It is/was … that/who, all/everything that, those/anyone who, whoever/whatever, the reason why, the way, so sánh nhất + that",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 92,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 52,
+  "date": "2026-12-08",
+  "focus": "Mạo từ & danh từ không đếm được (vòng 4) — danh từ đổi nghĩa khi đếm được, nói chung (Ø / a / the), cụm cố định không mạo từ, little / a little, less / fewer",
+  "title": "Mạo từ & danh từ không đếm được (vòng 4) — danh từ đổi nghĩa khi đếm được, nói chung (Ø / a / the), cụm cố định không mạo từ, little / a little, less / fewer, amount / number",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 103,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 53,
+  "date": "2026-12-09",
+  "focus": "Giới từ đi kèm (vòng 4)",
+  "title": "Giới từ (vòng 4) — giới từ đi kèm: động từ / tính từ / danh từ + giới từ, giới từ + V-ing, cụm giới từ (due to, instead of, according to), và động từ KHÔNG cần giới từ",
+  "level": "B1+ → B2",
+  "items": 25,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 90,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 54,
+  "date": "2026-12-10",
+  "focus": "Danh động từ (V-ing) và động từ nguyên mẫu (to V) — vòng 4",
+  "title": "V-ing và to V (vòng 4) — see/hear + O + V/V-ing, từ để hỏi + to V, worth / no point + V-ing, dạng bị động (being + V3, to be + V3), regret / mean đổi nghĩa",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 89,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 55,
+  "date": "2026-12-11",
+  "focus": "So sánh hơn & so sánh nhất (vòng 4)",
+  "title": "So sánh hơn & so sánh nhất (vòng 4) — so sánh trong báo cáo số liệu: than planned/expected/usual, compared with, by far + so sánh nhất, not nearly as…as, the + so sánh hơn of the two, prefer A to B và giới hạn no later than / no more than / at least",
+  "level": "B1+ → B2",
+  "items": 25,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 84,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 56,
+  "date": "2026-12-12",
+  "focus": "Từ nối (vòng 4): since/as, unless, in case, once, which is why, on the other hand",
+  "title": "Từ nối (vòng 4) — since/as, unless, in case vs if, once, which is why, on the other hand",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 83,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 57,
+  "date": "2026-12-13",
+  "focus": "Hiện tại đơn & trạng từ tần suất (vòng 5) — I suggest/I promise, câu hỏi làm rõ, câu hỏi đuôi, So do I / Neither do I, hướng dẫn thao tác, cụm tần suất nâng cao",
+  "title": "Hiện tại đơn & trạng từ tần suất (vòng 5) — động từ 'nói là làm' (I suggest / I promise / I agree), câu hỏi làm rõ (What does … mean?), câu hỏi đuôi & câu hỏi phủ định, So do I / Neither do I, hướng dẫn thao tác bằng 'you' + hiện tại đơn, cụm tần suất nâng cao",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 82,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 58,
+  "date": "2026-12-14",
+  "focus": "Quá khứ đơn (vòng 5): câu hỏi chủ ngữ/tân ngữ, was going to, was supposed to, not … until, I thought",
+  "title": "Quá khứ đơn (vòng 5) — câu hỏi chủ ngữ vs tân ngữ (Who called…? / Who did you call?), was going to / was supposed to, not … until, I thought…, động từ bất quy tắc dễ nhầm và phát âm -ed",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 88,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 59,
+  "date": "2026-12-15",
+  "focus": "Hiện tại tiếp diễn (vòng 5)",
+  "title": "Hiện tại tiếp diễn (vòng 5) — mô tả cái đang thấy (ảnh, màn hình, chuyền), câu hỏi chủ ngữ Who is…?, keep + V-ing vs is V-ing, while + đang làm, phủ định để mô tả triệu chứng và cụm 'đang xử lý' khi bàn giao ca",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 83,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 60,
+  "date": "2026-12-16",
+  "focus": "Hiện tại hoàn thành (vòng 5)",
+  "title": "Hiện tại hoàn thành (vòng 5) — hỏi han & nhắc việc lịch sự (Have you had a chance…?), yet/already/still, How long have you…? vs When did you…?, today/this morning còn hay hết, I've been asked to…, và have got trong văn nói",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 88,
+  "listen": {
+   "lines": 7,
+   "questions": 4
+  }
+ },
+ {
+  "n": 61,
+  "date": "2026-12-17",
+  "focus": "Tương lai — will / be going to (vòng 5)",
+  "title": "Tương lai (vòng 5) — won't khi máy “không chịu” chạy, in + thời gian, bị động tương lai, be supposed to và câu hỏi đuôi để xác nhận",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 85,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 62,
+  "date": "2026-12-18",
+  "focus": "Động từ khuyết thiếu (vòng 5)",
+  "title": "Động từ khuyết thiếu (vòng 5) — đoán ở hiện tại, be able to ở các thì, didn't need to vs needn't have, Shall I/we, would để nói mềm và be allowed to",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 92,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 63,
+  "date": "2026-12-19",
+  "focus": "Câu bị động (vòng 5)",
+  "title": "Câu bị động (vòng 5) — hỏi bằng bị động, lẽ ra đã được (should/could/must have been + V3), need + V-ing, be supposed to, be thought to, rút gọn mệnh đề bị động",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 90,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 64,
+  "date": "2026-12-20",
+  "focus": "Câu điều kiện (vòng 5)",
+  "title": "Câu điều kiện (vòng 5) — Should you…, were to, without / if it weren't for, wish / if only, if possible / if necessary, If you would…",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 83,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 65,
+  "date": "2026-12-21",
+  "focus": "Mệnh đề quan hệ (vòng 5)",
+  "title": "Mệnh đề quan hệ (vòng 5) — There is/are + N + that, one of the + N số nhiều + who, the one(s) that, anyone/someone who, động từ chính chia theo danh từ chính",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 88,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 66,
+  "date": "2026-12-22",
+  "focus": "Mạo từ & danh từ không đếm được (vòng 5)",
+  "title": "Mạo từ & danh từ không đếm được (vòng 5) — a = 'mỗi', a + số-danh từ ghép (a 15-minute stop), such a / what a, most vs most of the, the radio / TV / the internet, danh từ không đếm được khi báo cáo",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 92,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 67,
+  "date": "2026-12-23",
+  "focus": "Giới từ (vòng 5)",
+  "title": "Giới từ (vòng 5) — by vs with, giới từ với con số (out of, per, at, up to), among vs between, besides vs except, in + ngôn ngữ/màu, on + trạng thái và cụm giới từ khi báo cáo",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 86,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 68,
+  "date": "2026-12-24",
+  "focus": "V-ing và to V (vòng 5)",
+  "title": "V-ing và to V (vòng 5) — nhờ vả & đề nghị giúp (Would you mind + V-ing, help + O + V), offer/agree/refuse + to V, want/tell + O + (not) to V, vị trí của 'not', like V-ing vs would like to V và seem + to have V3",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 89,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 69,
+  "date": "2026-12-25",
+  "focus": "So sánh hơn & so sánh nhất (vòng 5)",
+  "title": "So sánh hơn & so sánh nhất (vòng 5) — so sánh trạng từ (faster, more carefully, better), even/slightly/far + so sánh hơn, than + trợ động từ, as many as + số, the + so sánh nhất + possible, no + so sánh hơn",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 86,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 70,
+  "date": "2026-12-26",
+  "focus": "Từ nối (vòng 5) — not only…but also, both/either/neither, so/such…that, thanks to, instead of, besides",
+  "title": "Từ nối (vòng 5) — not only…but also, both/either/neither, so/such…that, thanks to, instead of, besides / as well as",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 81,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 71,
+  "date": "2026-12-27",
+  "focus": "Hiện tại đơn & trạng từ tần suất (vòng 6)",
+  "title": "Hiện tại đơn & trạng từ tần suất (vòng 6) — email & tin nhắn công việc (I attach, I look forward to…), tiêu đề báo cáo/Jira, unless / as long as / in case + hiện tại đơn, It takes…, kể chuyện bằng hiện tại đơn, cụm tần suất nâng cao",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 90,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 72,
+  "date": "2026-12-28",
+  "focus": "Quá khứ đơn (vòng 6) — managed to / couldn't, câu hỏi phủ định & câu hỏi đuôi, So did I / Neither did I, said / told + lùi thì, It's time / would rather + quá khứ",
+  "title": "Quá khứ đơn (vòng 6) — managed to / couldn't, câu hỏi phủ định & câu hỏi đuôi, So did I / Neither did I, said / told + lùi thì, It's time / would rather + quá khứ",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 87,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 73,
+  "date": "2026-12-29",
+  "focus": "Hiện tại tiếp diễn (vòng 6) — cụm báo cáo tiến độ, running behind/low/out, hỏi tiến độ & câu hỏi đuôi, is stopping vs is stopped",
+  "title": "Hiện tại tiếp diễn (vòng 6) — cụm báo cáo tiến độ (working on, looking into, following up), running behind / low on / out of, hỏi tiến độ How is … going? & câu hỏi đuôi, is stopping vs is stopped, still và be planning/expecting",
+  "level": "B1+ → B2",
+  "items": 25,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 90,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 74,
+  "date": "2026-12-30",
+  "focus": "Hiện tại hoàn thành (vòng 6) — xu hướng by / from…to, We've decided / I've noticed, has been + V-ing cho dấu hiệu, I've been meaning to, động từ trạng thái, Has anyone seen…?",
+  "title": "Hiện tại hoàn thành (vòng 6) — báo xu hướng bằng số (has risen by / from … to), thông báo phát hiện & quyết định (We've decided / I've noticed), dấu hiệu còn thấy (has been + V-ing), I've been meaning to…, động từ trạng thái (have known), Has anyone seen…?",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 91,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 75,
+  "date": "2026-12-31",
+  "focus": "Tương lai (vòng 6) — will để đoán việc hiện tại, be bound to, will have been V-ing, expect / plan / aim to khi báo cáo, once / in case / unless + hiện tại, I hope + hiện tại",
+  "title": "Tương lai (vòng 6) — will để đoán việc hiện tại, be bound to, will have been V-ing, expect / plan / aim to khi báo cáo, once / in case / unless + hiện tại, I hope + hiện tại",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 82,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 76,
+  "date": "2027-01-01",
+  "focus": "Động từ khuyết thiếu (vòng 6) — might as well, can always, should = lẽ ra đang, could have V3 để trách nhẹ, will / might have to, ought to",
+  "title": "Động từ khuyết thiếu (vòng 6) — might as well, can always, should = lẽ ra đang, could have V3 để trách nhẹ, will / might have to, ought to",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 72,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 77,
+  "date": "2027-01-02",
+  "focus": "Câu bị động (vòng 6) — be located / equipped / connected, It has been decided that, be made of / from / in, mô tả quy trình, be made to V và chọn chủ động hay bị động",
+  "title": "Câu bị động (vòng 6) — be located / equipped / connected, It has been decided that, be made of / from / in, mô tả quy trình, be made to V và chọn chủ động hay bị động",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 68,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 78,
+  "date": "2027-01-03",
+  "focus": "Câu điều kiện (vòng 6) — kết quả với might / could / should, in that case, if I'm not mistaken, Would it be OK if I + quá khứ, I'd appreciate it if, assuming",
+  "title": "Câu điều kiện (vòng 6) — kết quả với might / could / should, in that case, if I'm not mistaken, Would it be OK if I + quá khứ, I'd appreciate it if, assuming",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 64,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 79,
+  "date": "2027-01-04",
+  "focus": "Mệnh đề quan hệ (vòng 6) — giới từ để cuối mệnh đề, in which case / by which time, tính từ sau danh từ (responsible for, available), danh từ + to V, the day (that), phân biệt that và what",
+  "title": "Mệnh đề quan hệ (vòng 6) — giới từ để cuối mệnh đề, in which case / by which time, tính từ sau danh từ (responsible for, available), danh từ + to V, the day (that), phân biệt that và what",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 61,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 80,
+  "date": "2027-01-05",
+  "focus": "Mạo từ & danh từ không đếm được (vòng 6) — nghề nghiệp và as a…, bệnh & bữa ăn, the khi cả hai cùng biết, Station 5 / Line 2 không mạo từ, another / the other / other",
+  "title": "Mạo từ & danh từ không đếm được (vòng 6) — nghề nghiệp và as a…, bệnh & bữa ăn, the khi cả hai cùng biết, Station 5 / Line 2 không mạo từ, another / the other / other",
+  "level": "B1+ → B2",
+  "items": 25,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 5
+  },
+  "vocab": 64,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 81,
+  "date": "2027-01-06",
+  "focus": "Giới từ (vòng 6) — in / on / at với góc, bên trái, phía trên; into / onto / off / out of; ahead of / behind schedule; in use / out of order / under repair; as of / throughout / from … onwards",
+  "title": "Giới từ (vòng 6) — in / on / at với góc, bên trái, phía trên; into / onto / off / out of; ahead of / behind schedule; in use / out of order / under repair; as of / throughout / from … onwards",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 64,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 82,
+  "date": "2027-01-07",
+  "focus": "V-ing và to V (vòng 6) — avoid / consider / risk / delay + V-ing, manage / fail / afford + to V, prevent … from + V-ing, in order (not) to, be used for + V-ing và can't help + V-ing",
+  "title": "V-ing và to V (vòng 6) — avoid / consider / risk / delay + V-ing, manage / fail / afford + to V, prevent … from + V-ing, in order (not) to, be used for + V-ing và can't help + V-ing",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 64,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 83,
+  "date": "2027-01-08",
+  "focus": "So sánh (vòng 6) — rather than, at least / at most, like vs as, similar to / differ from, more of a … than, a most + tính từ và so sánh với kỳ vọng",
+  "title": "So sánh (vòng 6) — rather than, at least / at most, like vs as, similar to / differ from, more of a … than, a most + tính từ và so sánh với kỳ vọng",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 60,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 84,
+  "date": "2027-01-09",
+  "focus": "Từ nối (vòng 6) — now that / given that, even so / still, for example / such as / in particular, in other words, actually / in fact và trình tự first – then – finally",
+  "title": "Từ nối (vòng 6) — now that / given that, even so / still, for example / such as / in particular, in other words, actually / in fact và trình tự first – then – finally",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 64,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 85,
+  "date": "2027-01-10",
+  "focus": "Hiện tại đơn & tần suất (vòng 7) — động từ thông số (weigh, last, hold), consist of / belong to / depend on, What happens if…?, How come…?, câu hỏi gián tiếp Do you know…? và I hear / I see",
+  "title": "Hiện tại đơn & tần suất (vòng 7) — động từ thông số (weigh, last, hold), consist of / belong to / depend on, What happens if…?, How come…?, câu hỏi gián tiếp Do you know…? và I hear / I see",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 57,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 86,
+  "date": "2027-01-11",
+  "focus": "Quá khứ đơn (vòng 7) — did nhấn mạnh, would cho thói quen cũ, turn out, end up + V-ing, the moment / by the time, How did it go? và What was … like?",
+  "title": "Quá khứ đơn (vòng 7) — did nhấn mạnh, would cho thói quen cũ, turn out, end up + V-ing, the moment / by the time, How did it go? và What was … like?",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 59,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 87,
+  "date": "2027-01-12",
+  "focus": "Hiện tại tiếp diễn (vòng 7) — be thinking of / about + V-ing, be having trouble / a meeting, tả triệu chứng máy (making a noise, acting up), is causing / affecting / slowing down, When you're + V-ing và hỏi thăm sức khỏe",
+  "title": "Hiện tại tiếp diễn (vòng 7) — be thinking of / about + V-ing, be having trouble / a meeting, tả triệu chứng máy (making a noise, acting up), is causing / affecting / slowing down, When you're + V-ing và hỏi thăm sức khỏe",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 55,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 88,
+  "date": "2027-01-13",
+  "focus": "Hiện tại hoàn thành (vòng 7) — There has / have been, have yet to, have had to / have been able to, It has taken us … to, have never … before và has become / gone + tính từ",
+  "title": "Hiện tại hoàn thành (vòng 7) — There has / have been, have yet to, have had to / have been able to, It has taken us … to, have never … before và has become / gone + tính từ",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 55,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 89,
+  "date": "2027-01-14",
+  "focus": "Tương lai (vòng 7) — There will be / There's going to be, will be able to / won't have to, I'll see if… / I'll make sure…, It won't take long / It won't be long before, from now on và next time + hiện tại",
+  "title": "Tương lai (vòng 7) — There will be / There's going to be, will be able to / won't have to, I'll see if… / I'll make sure…, It won't take long / It won't be long before, from now on và next time + hiện tại",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 52,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 90,
+  "date": "2027-01-15",
+  "focus": "Động từ khuyết thiếu (vòng 7) — can be + tính từ (đôi khi có thể), may / could well, may not have + V3, couldn't agree more, couldn't have … without và can hardly",
+  "title": "Động từ khuyết thiếu (vòng 7) — can be + tính từ (đôi khi có thể), may / could well, may not have + V3, couldn't agree more, couldn't have … without và can hardly",
+  "level": "B1+ → B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 51,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 91,
+  "date": "2027-01-16",
+  "focus": "Câu bị động (vòng 7) — be to be + V3 trên biển báo và tài liệu, as shown / as required / unless otherwise stated, tính từ V3 trước danh từ, be left + V3, be in the process of being + V3, by whom / who … by",
+  "title": "Câu bị động (vòng 7) — be to be + V3 trên biển báo và tài liệu, as shown / as required / unless otherwise stated, tính từ V3 trước danh từ, be left + V3, be in the process of being + V3, by whom / who … by",
+  "level": "B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 51,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 92,
+  "date": "2027-01-17",
+  "focus": "Câu điều kiện (vòng 7) — If it hadn't been for, whether or not, mệnh lệnh + and / or, as if, in the event of, if any và on condition that",
+  "title": "Câu điều kiện (vòng 7) — If it hadn't been for, whether or not, mệnh lệnh + and / or, as if, in the event of, if any và on condition that",
+  "level": "B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 51,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 93,
+  "date": "2027-01-18",
+  "focus": "Mệnh đề quan hệ (vòng 7) — What I need is…, All (that) I know is…, đồng vị ngữ (Tuan, an engineer in…), with + N + V-ing / V3, , which is + tính từ và Is there anyone who…?",
+  "title": "Mệnh đề quan hệ (vòng 7) — What I need is…, All (that) I know is…, đồng vị ngữ (Tuan, an engineer in…), with + N + V-ing / V3, , which is + tính từ và Is there anyone who…?",
+  "level": "B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 48,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 94,
+  "date": "2027-01-19",
+  "focus": "Mạo từ & danh từ không đếm được (vòng 7) — the + N + of, a kind / type of + N, vị trí của both / all / half, đồ vật có đôi (a pair of), a good knowledge of và zero article trong ghi chú",
+  "title": "Mạo từ & danh từ không đếm được (vòng 7) — the + N + of, a kind / type of + N, vị trí của both / all / half, đồ vật có đôi (a pair of), a good knowledge of và zero article trong ghi chú",
+  "level": "B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 55,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 95,
+  "date": "2027-01-20",
+  "focus": "Giới từ (vòng 7) — over / above / below / under với số và vị trí, along / across / through / past, at + tốc độ – nhiệt độ – giá, on behalf of / in terms of / in line with, prior to / following",
+  "title": "Giới từ (vòng 7) — over / above / below / under với số và vị trí, along / across / through / past, at + tốc độ – nhiệt độ – giá, on behalf of / in terms of / in line with, prior to / following",
+  "level": "B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 56,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 96,
+  "date": "2027-01-21",
+  "focus": "V-ing và to V (vòng 7) — tính từ + to V, danh từ + to V (a way to, a chance to), get + O + to V / have + O + V, While / When / After + V-ing rút gọn, The first step is to và go on / keep / give up + V-ing",
+  "title": "V-ing và to V (vòng 7) — tính từ + to V, danh từ + to V (a way to, a chance to), get + O + to V / have + O + V, While / When / After + V-ing rút gọn, The first step is to và go on / keep / give up + V-ing",
+  "level": "B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 54,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 97,
+  "date": "2027-01-22",
+  "focus": "So sánh (vòng 7) — the sooner the better, phần trăm more / less than, half / twice as much as, make + O + so sánh hơn, It's better to…, exceed / be ahead of và so với tuần trước (up / down on)",
+  "title": "So sánh (vòng 7) — the sooner the better, phần trăm more / less than, half / twice as much as, make + O + so sánh hơn, It's better to…, exceed / be ahead of và so với tuần trước (up / down on)",
+  "level": "B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 53,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 98,
+  "date": "2027-01-23",
+  "focus": "Từ nối (vòng 7) — when it comes to / as for, by the way / anyway, above all, no matter what / how, That's because / The reason is that, too / either",
+  "title": "Từ nối (vòng 7) — when it comes to / as for, by the way / anyway, above all, no matter what / how, That's because / The reason is that, too / either",
+  "level": "B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 54,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ },
+ {
+  "n": 99,
+  "date": "2027-01-24",
+  "focus": "Hiện tại đơn (vòng 8) — I don't think…, look / sound / feel + tính từ, make sure / check that + hiện tại, The problem is that, There seems to be / There needs to be và sự hòa hợp chủ ngữ – động từ khó",
+  "title": "Hiện tại đơn (vòng 8) — I don't think…, look / sound / feel + tính từ, make sure / check that + hiện tại, The problem is that, There seems to be / There needs to be và sự hòa hợp chủ ngữ – động từ khó",
+  "level": "B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 51,
+  "listen": {
+   "lines": 7,
+   "questions": 4
+  }
+ },
+ {
+  "n": 100,
+  "date": "2027-01-25",
+  "focus": "Quá khứ đơn (vòng 8) — At first… but then…, I found it + tính từ + to V, asked if / wondered if, for + khoảng thời gian đã kết thúc, It wasn't until… that… và nhìn lại 100 ngày",
+  "title": "Quá khứ đơn (vòng 8) — At first… but then…, I found it + tính từ + to V, asked if / wondered if, for + khoảng thời gian đã kết thúc, It wasn't until… that… và nhìn lại 100 ngày",
+  "level": "B2",
+  "items": 26,
+  "parts": {
+   "A": 6,
+   "B": 7,
+   "C": 7,
+   "D": 6
+  },
+  "vocab": 53,
+  "listen": {
+   "lines": 8,
+   "questions": 4
+  }
+ }
+]

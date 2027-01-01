@@ -9,6 +9,7 @@ import type { Lesson, Word } from '@/types'
 
 /** Tô đậm từ đang học trong câu ví dụ (kể cả dạng thêm s, ed, ing) */
 const Example: React.FC<{ word: Word }> = ({ word }) => {
+  if (!word.example) return null
   const at = word.example.en.toLowerCase().search(new RegExp(`\\b${word.en.toLowerCase().replace(/[^a-z ]/g, '.')}`))
   if (at < 0) return word.example.en
   const end = at + word.en.length + (/^[a-z]*/.exec(word.example.en.slice(at + word.en.length))?.[0].length ?? 0)
@@ -36,11 +37,14 @@ export const WordsStep: React.FC<{ lesson: Lesson; done: React.ReactNode }> = ({
               <h2 className="word-en" lang="en" style={{ fontSize: `clamp(30px, ${Math.min(72, 520 / word.en.length)}px, 72px)` }}>{word.en}</h2>
               <div className="row"><span className="ipa big">/{word.ipa}/</span><SpeakButton text={word.en} solid /><StarButton word={word} /></div>
               <p className="word-vi">{word.vi}</p>
-              <div className="example">
-                <p lang="en"><Example word={word} /></p>
-                <p className="muted">{word.example.vi}</p>
-                <SpeakButton text={word.example.en} />
-              </div>
+              {word.example && (
+  <div className="example">
+                  <p lang="en"><Example word={word} /></p>
+                  <p className="muted">{word.example.vi}</p>
+                  <SpeakButton text={word.example.en} />
+                </div>
+
+              )}
             </div>
           </div>
           <div className="row spread">

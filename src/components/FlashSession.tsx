@@ -67,8 +67,12 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
           {open && (
             <>
               <b className="flash-vi">{word.vi}</b>
-              <span lang="en">{word.example.en}</span>
-              <span className="muted">{word.example.vi}</span>
+              {word.example && (
+                <>
+                  <span lang="en">{word.example.en}</span>
+                  <span className="muted">{word.example.vi}</span>
+                </>
+              )}
             </>
           )}
         </button>

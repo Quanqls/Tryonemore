@@ -5,7 +5,7 @@ import { Button } from '@/components/Button'
 import { SpeakButton } from '@/components/SpeakButton'
 import { Chips, PageTitle, StarButton, WordPicture } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
-import { LEVELS, WORDS, placeOf } from '@/services/lessons'
+import { LEVELS, WORDS, levelWordCount, placeOf } from '@/services/lessons'
 import { isLearned, srsLabel } from '@/services/srs'
 
 /** Bỏ dấu tiếng Việt để gõ "gia dinh" cũng ra "gia đình" */
@@ -14,10 +14,10 @@ const fold = (s: string) =>
 
 const PAGE = 24
 
-export const VocabularyPage: React.FC = () => {
+export const VocabularyPage: React.FC<{ level?: string }> = ({ level }) => {
   const { get } = useProgress()
   const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState('all')
+  const [filter, setFilter] = useState(level && LEVELS.some((v) => v.level === level) ? level : 'all')
   const [shown, setShown] = useState(PAGE)
   const q = fold(query.trim())
   const inFilter = (id: string) => {
@@ -55,7 +55,7 @@ export const VocabularyPage: React.FC = () => {
         }}
         items={[
           { id: 'all', label: 'Tất cả', count: WORDS.length },
-          ...LEVELS.map((v) => ({ id: v.level, label: v.level, count: v.lessons.reduce((n, l) => n + l.words.length, 0) })),
+          ...LEVELS.map((v) => ({ id: v.level, label: v.level, count: levelWordCount(v.level) })),
           { id: 'learned', label: 'Đã học', count: WORDS.filter((w) => isLearned(get(w.id))).length },
           { id: 'starred', label: 'Gắn sao', count: WORDS.filter((w) => get(w.id).starred).length },
         ]}
@@ -63,7 +63,7 @@ export const VocabularyPage: React.FC = () => {
       {list.length ? (
         <ul className="vocab">
           {list.slice(0, shown).map((w) => {
-            const { level, number } = placeOf(w.id)
+            const { level: lv, number } = placeOf(w.id)
             return (
               <li key={w.id}>
                 <WordPicture word={w} />
@@ -73,7 +73,7 @@ export const VocabularyPage: React.FC = () => {
                   <SpeakButton text={w.en} />
                 </div>
                 <p>{w.vi}</p>
-                <small className="muted">{level} · Bài {number} · {srsLabel(get(w.id))}</small>
+                <small className="muted">{lv} · {number ? `Bài ${number}` : 'Kho từ vựng'} · {srsLabel(get(w.id))}</small>
               </li>
             )
           })}

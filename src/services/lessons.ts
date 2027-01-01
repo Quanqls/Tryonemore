@@ -8,7 +8,12 @@ export const LESSONS: Lesson[] = Object.keys(files)
   .sort()
   .map((k) => files[k])
 
-export const WORDS: Word[] = LESSONS.flatMap((l) => l.words)
+// Kho từ vựng bổ sung cho các cấp A1–C2 (src/data/banks): từ chọn theo CEFR-J, Octanove C1/C2 và bộ Oxford 5000 (venglish.org).
+const bankFiles = import.meta.glob<{ level: string; words: Word[] }>('../data/banks/*.json', { eager: true, import: 'default' })
+export const BANKS: { level: string; words: Word[] }[] = Object.keys(bankFiles).sort().map((k) => bankFiles[k])
+export const bankWordsOf = (level: string) => BANKS.find((b) => b.level === level)?.words ?? []
+
+export const WORDS: Word[] = [...LESSONS.flatMap((l) => l.words), ...BANKS.flatMap((b) => b.words)]
 
 const BY_ID = new Map(WORDS.map((w) => [w.id, w]))
 export const wordById = (id: string) => BY_ID.get(id)
@@ -23,6 +28,10 @@ export const LEVELS = [...new Set(Object.keys(files).sort().map(levelOfKey))].ma
 })
 
 export const levelOf = (lesson: Lesson) => LEVELS.find((v) => v.lessons.includes(lesson))!.level
+
+/** Tổng số từ của một cấp: từ trong bài học cộng kho từ vựng của cấp */
+export const levelWordCount = (level: string) =>
+  LESSONS.filter((l) => levelOf(l) === level).reduce((n, l) => n + l.words.length, 0) + bankWordsOf(level).length
 
 /** Bài nên học tiếp: bài chưa xong đầu tiên của cấp đang chọn, hết cấp đó thì tới các cấp còn lại */
 export function nextLesson(level: string, get: (id: string) => WordProgress): Lesson | undefined {
@@ -39,8 +48,10 @@ export function lessonStats(lesson: Lesson, get: (id: string) => WordProgress) {
   return { learned, total, done: learned / total >= LESSON_PASS }
 }
 
-/** Từ thuộc bài nào: cấp và số thứ tự bài trong cấp */
-const PLACE = new Map(LEVELS.flatMap((v) => v.lessons.flatMap((l, i) => l.words.map((w) => [w.id, { level: v.level, number: i + 1 }] as const))))
+/** Từ thuộc bài nào: cấp và số thứ tự bài trong cấp (number = 0: từ trong kho từ vựng, không thuộc bài nào) */
+const PLACE = new Map<string, { level: string; number: number }>()
+for (const v of LEVELS) v.lessons.forEach((l, i) => l.words.forEach((w) => PLACE.set(w.id, { level: v.level, number: i + 1 })))
+for (const b of BANKS) for (const w of b.words) PLACE.set(w.id, { level: b.level, number: 0 })
 export const placeOf = (wordId: string) => PLACE.get(wordId)!
 
 export function lessonNumber(lesson: Lesson) {

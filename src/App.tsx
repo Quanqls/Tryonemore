@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { BookOpen, Flame, Headphones, House, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
+import { BookOpen, Flame, Headphones, House, Languages, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
 import { AccountButton } from '@/components/AccountMenu'
 import { Logo } from '@/components/Biscuit'
 import { Credits } from '@/components/Credits'
@@ -8,6 +8,7 @@ import { Bar } from '@/components/ui'
 import { AboutPage } from '@/features/AboutPage'
 import { BadgesPage } from '@/features/BadgesPage'
 import { DictationPage } from '@/features/DictationPage'
+import { DichPage } from '@/features/DichPage'
 import { HomePage } from '@/features/HomePage'
 import { LessonPage } from '@/features/LessonPage'
 import { LessonsPage } from '@/features/LessonsPage'
@@ -29,6 +30,7 @@ const TABS = [
   { id: 'lessons', label: 'Giáo trình', Icon: BookOpen },
   { id: 'talk', label: 'Giao tiếp', Icon: MessagesSquare },
   { id: 'dictation', label: 'Nghe chép', Icon: Headphones },
+  { id: 'dich', label: 'Dịch câu', Icon: Languages },
   { id: 'review', label: 'Ôn tập', Icon: RotateCcw },
   { id: 'practice', label: 'Tự luyện', Icon: Puzzle },
   { id: 'words', label: 'Tra từ', Icon: Search },
@@ -80,6 +82,7 @@ const Shell: React.FC = () => {
 
   return (
     <div className="shell">
+      <a className="skip" href="#main">Bỏ qua tới nội dung</a>
       <nav className="side" aria-label="Điều hướng chính">
         <a className="logo" href="#/about"><Logo /></a>
         <div className="nav-main">{TABS.map(link)}</div>
@@ -101,7 +104,7 @@ const Shell: React.FC = () => {
           </button>
           <AccountButton {...themeProps} />
         </header>
-        <main className="page">
+        <main className="page" id="main">
           {lesson ? (
             <LessonPage key={lesson.id} lesson={lesson} step={step} />
           ) : page === 'lessons' ? (
@@ -112,10 +115,12 @@ const Shell: React.FC = () => {
             lessonId ? <ScenePage key={lessonId} id={lessonId} /> : <TalkPage />
           ) : page === 'dictation' ? (
             <DictationPage id={lessonId} />
+          ) : page === 'dich' ? (
+            <DichPage id={lessonId} />
           ) : page === 'practice' ? (
             <PracticePage />
           ) : page === 'words' ? (
-            <VocabularyPage />
+            <VocabularyPage key={lessonId ?? 'all'} level={lessonId} />
           ) : page === 'badges' ? (
             <BadgesPage />
           ) : (

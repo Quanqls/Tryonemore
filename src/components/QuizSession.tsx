@@ -106,7 +106,7 @@ export const QuizSession: React.FC<Props> = ({ questions, onFinish, onExit }) =>
               <b lang="en">{word.en}</b> <span className="ipa">/{word.ipa}/</span> là <b>{word.vi}</b>.
               {result.ok ? ` +${XP_ANSWER} XP` : ' Lát nữa mình hỏi lại nhé.'}
             </p>
-            <p className="verdict-ex"><span lang="en">{word.example.en}</span> {word.example.vi}</p>
+            {word.example && <p className="verdict-ex"><span lang="en">{word.example.en}</span> {word.example.vi}</p>}
           </Feedback>
         )
       }

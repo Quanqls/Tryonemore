@@ -33,10 +33,11 @@ xem đầu file `src/services/sync.ts`.
 
 ## Có gì
 
-- **Bài học**: 61 bài A1 (892 từ), 20 bài A2 (300 từ) và 6 bài mỗi cấp cho B1, B2, C1, C2 (72 từ mỗi cấp), chọn cấp ở trang Giáo trình. Mỗi bài 6 bước: Học từ → Ngữ pháp → Luyện tập → Viết câu → Bài đọc → Nghe chép.
+- **Bài học**: 61 bài A1 (892 từ), 20 bài A2 (300 từ) và 6 bài mỗi cấp cho B1, B2, C1, C2 và kho từ vựng bổ sung cho A1–C2 (B1–C2 mỗi cấp hơn 600 từ; phần lớn từ kho lấy từ bộ Oxford 5000 – venglish.org), chọn cấp ở trang Giáo trình. Mỗi bài 6 bước: Học từ → Ngữ pháp → Luyện tập → Viết câu → Bài đọc → Nghe chép.
 - **Giao tiếp**: 13 tình huống thật (gọi đồ, hỏi đường, khám bệnh, phỏng vấn…), mỗi tình huống 4 chặng: nói theo mẫu → đóng vai nhìn chữ → đóng vai tự nhớ → nói như thật (chỉ nghe). Có Phản xạ nhanh và đóng vai 40 hội thoại trong bài học.
   Chấm bằng nhận giọng nói của trình duyệt (Chrome, Edge, Safari), không tốn phí; trình duyệt không có thì thu âm rồi tự so. Cách chấm: đầu file `src/services/talk.ts`.
 - **Nghe chép chính tả**: 12 bài nghe (2 bài mỗi cấp A1–C2), nghe từng câu rồi chép lại, chấm từng từ và trả lời câu hỏi nghe hiểu (`src/data/dictation.json`, `src/features/DictationPage.tsx`).
+- **Dịch câu mỗi ngày**: 79 ngày (đánh số 022–100), mỗi ngày một chủ đề ngữ pháp với ~26 câu dịch Việt → Anh kèm hình minh họa SVG, từ vựng cần biết, bài nghe và phần ngữ pháp (`src/data/dich/`, `src/features/DichPage.tsx`). Đánh dấu câu đã dịch xong để nhận XP.
 - **Cài như app (PWA)**: mở được khi mất mạng, tự cập nhật bản mới (`scripts/sw.js`, `src/services/update.ts`). Service worker chỉ có ở bản build, thử bằng `npm run build && npm run preview`.
 - **Ôn tập ngắt quãng**: trả lời đúng thì hẹn lại sau 1, 3, 7, 14, 30, 60 ngày; sai thì ôn lại trong ngày.
 - **Tự luyện**: chọn nhóm từ (đã học, hay sai, gắn sao, chưa học) rồi luyện kiểu lật thẻ, trắc nghiệm, nghe, gõ từ, ghép cặp hoặc trộn lẫn.
@@ -59,6 +60,8 @@ xem đầu file `src/services/sync.ts`.
 ```
 src/data/courses/      a1/, a2/: nội dung, mỗi bài một file JSON (quy cách: docs/CONTENT.md)
 src/data/talk.json     tình huống giao tiếp và câu hỏi phản xạ
+src/data/banks/        Kho từ vựng A1–C2: a1.json…c2.json (có phiên âm, nghĩa, từ loại; bổ sung từ bộ Oxford 5000 – venglish.org)
+src/data/dich/         Dịch câu mỗi ngày: index.json (79 ngày) + mỗi ngày một tệp JSON (câu dịch, SVG, từ vựng, nghe, ngữ pháp)
 src/services/          logic thuần: talk (chấm câu nói), textCheck (chấm câu), srs, progress, quiz, speech, stats (XP, cấp, huy hiệu),
                        images, sync (gộp tiến độ), firebase
 src/hooks/             useProgress (tiến độ), useCloud (đăng nhập, đồng bộ), useHashRoute (chuyển trang bằng #/...)

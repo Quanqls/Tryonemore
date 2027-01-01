@@ -5,7 +5,7 @@ import { Bar, PageTitle, WordPicture } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
 import { hasClearImage, wordImage } from '@/services/images'
-import { LEVELS, lessonNumber, lessonStats, nextLesson } from '@/services/lessons'
+import { LEVELS, lessonNumber, lessonStats, levelWordCount, nextLesson } from '@/services/lessons'
 import type { Lesson } from '@/types'
 
 const NAMES: Record<string, string> = { A1: 'Bắt đầu', A2: 'Sơ cấp', B1: 'Trung cấp', B2: 'Trung cao cấp', C1: 'Cao cấp', C2: 'Thành thạo' }
@@ -29,7 +29,7 @@ export const LessonsPage: React.FC = () => {
             <b className="level-name">{v.level}</b>
             <span className="grow">
               <b>{NAMES[v.level] ?? v.level}</b>
-              <span>{doneIn(v.lessons)}/{v.lessons.length} bài · {v.lessons.reduce((n, l) => n + l.words.length, 0)} từ</span>
+              <span>{doneIn(v.lessons)}/{v.lessons.length} bài · {levelWordCount(v.level)} từ</span>
               <Bar value={doneIn(v.lessons)} max={v.lessons.length} tone="yellow" label={`Tiến độ ${v.level}`} />
             </span>
           </button>
@@ -37,7 +37,7 @@ export const LessonsPage: React.FC = () => {
       </div>
       <div className="says">
         <Biscuit size={72} />
-        <p>Học lần lượt từ trên xuống nhé. Nhớ được <b>80% số từ</b> là xong bài.</p>
+        <p>Học lần lượt từ trên xuống nhé. Nhớ được <b>80% số từ trong bài</b> là xong bài. Từ mới còn lại của cấp nằm trong <a className="link" href={`#/words/${level}`}>kho từ vựng {level} ({levelWordCount(level)} từ)</a>.</p>
       </div>
       {units.map(({ unit, lessons }, i) => {
         const done = doneIn(lessons)

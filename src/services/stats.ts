@@ -1,5 +1,5 @@
 import { addDays, dayKey } from './srs.ts'
-import type { Lesson, ProgressState, StepId, TalkId } from '@/types'
+import type { Lesson, ProgressState, ScoreId, StepId, TalkId } from '@/types'
 
 /**
  * XP, cấp và huy hiệu đều tính lại từ tiến độ, không lưu riêng:
@@ -8,6 +8,8 @@ import type { Lesson, ProgressState, StepId, TalkId } from '@/types'
 const STEP_IDS: StepId[] = ['words', 'grammar', 'practice', 'writing', 'reading', 'dictation']
 
 const TALK_IDS: TalkId[] = ['say', 'read', 'recall', 'real']
+/** "Dịch câu mỗi ngày": điểm lưu ở scores['dich-022'].translation */
+const TRANSLATION_IDS: ScoreId[] = ['translation']
 /** Nói như thật đạt từ mức này là coi như nói được tình huống đó */
 export const TALK_PASS = 0.6
 
@@ -18,7 +20,7 @@ export const XP_STEP = 20
 export function computeXp(p: ProgressState): number {
   let xp = 0
   for (const w of Object.values(p.words)) xp += (w.correct ?? 0) * XP_ANSWER
-  for (const s of Object.values(p.scores)) for (const id of [...STEP_IDS, ...TALK_IDS]) xp += Math.round((s[id] ?? 0) * XP_STEP)
+  for (const s of Object.values(p.scores)) for (const id of [...STEP_IDS, ...TALK_IDS, ...TRANSLATION_IDS]) xp += Math.round((s[id] ?? 0) * XP_STEP)
   return xp
 }
 
