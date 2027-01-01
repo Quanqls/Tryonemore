@@ -51,15 +51,16 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
     else sfx.flip()
     setOpen(!open)
   }
-  // Nút lún xuống, cả khi lật bằng phím cách, rồi mới đổi mặt thẻ
+  // Lá bài lật sang át bích, cả khi lật bằng phím cách, rồi mới đổi mặt thẻ từ
   const launch = () => {
     if (down) return
     setDown(true)
-    sfx.tap()
+    sfx.flip()
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     pressing.current = window.setTimeout(() => {
       setDown(false)
       flip()
-    }, 110)
+    }, calm ? 110 : 680)
   }
   const rate = (known: boolean) => {
     touch()
