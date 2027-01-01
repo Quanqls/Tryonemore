@@ -1866,3 +1866,42 @@ body { background: var(--page); }
   :root:not([data-theme='dark']) .shell .sky .search { background: #fff; border-color: #c3c8d4; color: #17181d; }
   :root:not([data-theme='dark']) .shell .sky .search :is(svg, input::placeholder) { color: #5d6270; }
 }
+
+/* ===== 35. Điện thoại: bo góc kiểu iOS =====
+   Thẻ bo lớn, vật nằm trong thẻ bo nhỏ dần cho đồng tâm, nút và tab là viên thuốc, thanh dưới nổi tách khỏi mép.
+   Trình duyệt nào có corner-shape thì góc cong mượt liên tục như iOS, chưa có thì vẫn là góc tròn lớn. */
+@media (max-width: 860px) {
+  :root { --r-card: 30px; --r-item: 24px; --r-pic: 17px; --r-tile: 16px; }
+  :is(.card, .tip, .toast, .dialog, .more-menu, .side-streak button, .dash-two > section, .sky-strip, .levels, .gems, .empty, .flash-card, .verdict, .chat, .note) { border-radius: var(--r-card); }
+  :is(.unit, .unit summary, .lesson-list a, .dict-list a, .talks a, .scenes a, .dich-day-card, .due-list li, .vocab > li, .badges li, .ways button, .word-grid button, .subtabs button, .stats li, .option, .choice, .dich-form, .dich-line, .dich-vocab li, .levels button, .gems-row > button, textarea, .modes > li, .say) { border-radius: var(--r-item); }
+  :is(.pic, .word-main > .pic, .example, .dich-pic) { border-radius: var(--r-pic); }
+  :is(.dict-level, .dich-no, .unit-no, .dich-hint) { border-radius: var(--r-tile); }
+  :is(.btn, .chip, .round, .stat, .pill, .steps, .steps a, .goal button, .search, .gems-say .chip, input[type='text']) { border-radius: 99px; }
+  .sky::after { height: 37px; border-radius: 36px 36px 0 0; }
+
+  /* Thanh dưới là viên thuốc kính nổi, mục đang mở nằm trong viên thuốc riêng có chữ */
+  .shell { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .shell::after { content: ''; position: fixed; z-index: 4; inset: auto 0 0; height: calc(84px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--page) 66%); pointer-events: none; }
+  .shell .side { inset: auto 14px calc(12px + env(safe-area-inset-bottom)); max-width: 430px; margin-inline: auto; padding: 6px; border: 0; border-radius: 99px; background: linear-gradient(165deg, rgb(64 78 172 / 0.62), rgb(20 27 80 / 0.72)); -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7); box-shadow: inset 0 0 0 1px rgb(190 206 255 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.18), 0 18px 36px -14px rgb(2 4 22 / 0.95); }
+  :root:not([data-theme='dark']) .shell .side { background: linear-gradient(165deg, rgb(46 58 146 / 0.93), rgb(16 22 66 / 0.95)); }
+  .side .nav-main { gap: 2px; align-items: center; }
+  .side .nav-main :is(a, a:hover, .more-btn) { flex: 1 1 0; flex-direction: row; justify-content: center; gap: 0; min-height: 52px; padding: 0; border-radius: 99px; color: #c9d3f2; font-size: 0; -webkit-tap-highlight-color: transparent; transition: flex-grow 0.32s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.2s ease; }
+  .side .nav-main :is(a, .more-btn)[aria-current], .side .nav-main a[aria-current]:hover { flex-grow: 2.1; gap: 7px; background: var(--gold-fill); color: #2a1600; font-size: 14px; letter-spacing: -0.01em; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 8px 18px -8px rgb(255 184 92 / 0.7); }
+  .side .nav-main a[aria-current]:has(.count) { flex-grow: 3; }
+  .side .nav-main :is(a, .more-btn):active { scale: 0.96; }
+  .side .nav-icon, .side [aria-current] > .nav-icon { padding: 0; background: none; }
+  .side .count { left: 50%; top: 2px; margin-left: -1px; padding-inline: 5px; font-size: 11px; }
+  .side [aria-current] .count { position: static; margin: 0; padding-inline: 7px; background: #2a1600; color: #ffe2b0; }
+  .more-menu { inset-block-end: calc(84px + env(safe-area-inset-bottom)); inset-inline-end: 14px; }
+  .more-menu a { border-radius: 22px; }
+  .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .word-card > .word-nav { bottom: calc(82px + env(safe-area-inset-bottom)); border-radius: 99px; }
+
+  /* Góc cong liên tục: bán kính phải lớn hơn mới trông bằng góc tròn thường */
+  @supports (corner-shape: superellipse(1.4)) {
+    :root { --r-card: 38px; --r-item: 30px; --r-pic: 21px; --r-tile: 20px; }
+    :is(.card, .tip, .toast, .dialog, .more-menu, .side-streak button, .dash-two > section, .sky-strip, .levels, .gems, .empty, .flash-card, .verdict, .chat, .note), :is(.card, .side-streak button, .dash-two > section)::before,
+    :is(.unit, .unit summary, .lesson-list a, .dict-list a, .talks a, .scenes a, .dich-day-card, .due-list li, .vocab > li, .badges li, .ways button, .word-grid button, .subtabs button, .stats li, .option, .choice, .dich-form, .dich-line, .dich-vocab li, .levels button, .gems-row > button, textarea, .modes > li, .say),
+    .pic, .example, .dich-pic, .dict-level, .dich-no, .unit-no, .icon-tile { corner-shape: superellipse(1.4); }
+  }
+}
