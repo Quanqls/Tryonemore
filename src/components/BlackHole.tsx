@@ -156,7 +156,7 @@ const makeFall = (sky: HTMLElement, disc: HTMLElement) => {
         if (f.trail.length > 54) f.trail.splice(0, f.trail.length - 54)
         const near = Math.max(0, Math.min(1, 1.5 - f.r / 6))
         const n = f.trail.length / 2
-        pen.strokeStyle = f.gold ? `rgb(255 ${196 + 40 * near} ${120 + 90 * near})` : `rgb(${150 + 80 * near} ${178 + 50 * near} 255)`
+        pen.strokeStyle = f.gold ? `rgb(255 ${196 + 40 * near} ${120 + 90 * near})` : `rgb(${196 + 50 * near} ${188 + 50 * near} ${192 + 44 * near})`
         for (let i = 3; i < n; i += 3) {
           pen.globalAlpha = (i / n) ** 2 * (0.3 + 0.65 * near)
           pen.lineWidth = f.wide * (0.5 + 0.9 * (i / n)) * (0.8 + 0.7 * near)

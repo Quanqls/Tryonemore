@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Check, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/Button'
 import { FlipButton } from '@/components/FlipButton'
-import { reveal } from '@/components/reveal'
+import { deck, reveal } from '@/components/reveal'
 import { SpeakButton } from '@/components/SpeakButton'
 import { Focus, WordPicture } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
@@ -30,8 +30,11 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
   const pressing = useRef(0)
   const [down, setDown] = useState(false)
 
+  const frame = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => deck(frame.current!, card.current!), [index])
+
   // Sang thẻ khác hay thoát thì hiệu ứng dọn ngay
-  useEffect(() => () => {
+  useLayoutEffect(() => () => {
     window.clearTimeout(pressing.current)
     opening.current?.()
   }, [index])
@@ -42,8 +45,8 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
     // Bấm thẳng vào thẻ trong lúc nút đang lún thì không lật hai lần
     window.clearTimeout(pressing.current)
     setDown(false)
-    if (!open && card.current) opening.current = reveal(card.current)
-    if (opening.current) sfx.reveal()
+    if (card.current) opening.current = reveal(card.current, open ? -1 : 1)
+    if (!open && opening.current) sfx.reveal()
     else sfx.flip()
     setOpen(!open)
   }
@@ -91,7 +94,9 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
   return (
     <Focus value={index} max={queue.length} label={`${index + 1}/${queue.length}`} onExit={onExit}>
       <p className="ask">{open ? 'Bạn có nhớ đúng không?' : 'Đoán nghĩa rồi bấm vào thẻ để lật'}</p>
-      <div className="flash">
+      <div ref={frame} className="flash">
+        <i className="peek-up" aria-hidden="true" />
+        <i className="peek-down" aria-hidden="true" />
         <button ref={card} type="button" className="flash-card" onClick={flip} aria-label={open ? 'Lật về mặt trước' : 'Lật thẻ xem nghĩa'}>
           {open && wordImage(word.id) && <WordPicture word={word} eager />}
           <b className="prompt" lang="en">{word.en}</b>
