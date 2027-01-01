@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import idleArt from '@/assets/soldier.webp'
 import aimArt from '@/assets/soldier-aim.webp'
-import { sfx } from '@/services/sound'
+import { loadShot, sfx } from '@/services/sound'
 
 /** Nhịp bắn: khoảng 600 viên mỗi phút, giống AK-47 ở trang giới thiệu */
 const FIRE_EVERY = 100
@@ -29,7 +29,10 @@ export const Soldier: React.FC = () => {
   const loudRef = useRef(loud)
   useEffect(() => { loudRef.current = loud }, [loud])
 
-  useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(() => {
+    loadShot()
+    return () => clearTimeout(timer.current)
+  }, [])
 
   useEffect(() => {
     if (!aiming) return

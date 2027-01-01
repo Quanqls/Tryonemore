@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Biscuit } from '@/components/Biscuit'
 import { PARTS, apart } from '@/components/ak47/parts'
 import type { GunView, Place, Shown } from '@/components/ak47/renderer'
-import { sfx } from '@/services/sound'
+import { loadShot, sfx } from '@/services/sound'
 
 /** Nhịp bắn của AK-47: khoảng 600 viên mỗi phút */
 const FIRE_EVERY = 100
@@ -113,6 +113,7 @@ export const GunMascot: React.FC = () => {
   const opened = useRef(0)
 
   useEffect(() => {
+    loadShot()
     const canvas = glRef.current!
     const fx = fxRef.current!
     const ctx = fx.getContext('2d')!

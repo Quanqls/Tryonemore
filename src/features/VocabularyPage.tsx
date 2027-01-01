@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import { Search } from 'lucide-react'
-import { Biscuit } from '@/components/Biscuit'
 import { Button } from '@/components/Button'
 import { SpeakButton } from '@/components/SpeakButton'
 import { Chips, PageTitle, StarButton, WordPicture } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
+import { wordImage } from '@/services/images'
 import { LEVELS, WORDS, levelWordCount, placeOf } from '@/services/lessons'
 import { isLearned, srsLabel } from '@/services/srs'
 
@@ -80,8 +80,9 @@ export const VocabularyPage: React.FC<{ level?: string }> = ({ level }) => {
         </ul>
       ) : (
         <div className="empty">
-          <Biscuit mood="think" size={130} />
-          <p>{filter === 'starred' && !q ? 'Chưa có từ nào gắn sao. Bấm ngôi sao ở góc hình để lưu từ vào đây.' : filter === 'learned' && !q ? 'Chưa có từ nào đã học. Vào Giáo trình học bài đầu tiên nhé.' : 'Không tìm thấy từ nào khớp.'}</p>
+          <span className="fan" aria-hidden="true">{WORDS.filter((w) => wordImage(w.id)).slice(4, 7).map((w) => <WordPicture key={w.id} word={w} />)}</span>
+          <p>{filter === 'starred' && !q ? 'Chưa có từ nào gắn sao. Bấm ngôi sao ở góc hình để lưu từ vào đây.' : filter === 'learned' && !q ? 'Chưa có từ nào đã học. Vào Giáo trình học bài đầu tiên nhé.' : `Không có từ nào khớp với “${query.trim()}”. Thử gõ ngắn hơn hoặc tìm bằng tiếng Việt.`}</p>
+          <Button variant="outline" onClick={() => { setQuery(''); setFilter('all') }}>Xem tất cả từ</Button>
         </div>
       )}
       {list.length > shown && <div className="row center"><Button variant="outline" onClick={() => setShown(shown + PAGE)}>Xem thêm từ</Button></div>}

@@ -1,4 +1,6 @@
-// Hiệu ứng âm thanh tổng hợp bằng Web Audio — không cần file âm thanh.
+// Hiệu ứng âm thanh tổng hợp bằng Web Audio; riêng tiếng AK-47 là bản thu thật.
+import akUrl from '@/assets/sounds/ak47.wav'
+
 const KEY = 'tom_sound'
 
 let ctx: AudioContext | null = null
@@ -62,10 +64,61 @@ function noise(dur: number, cutoff: number, gain: number) {
   src.start()
 }
 
+/** Lúc nổ của 9 phát trong bản thu, tính bằng giây; sau phát cuối là tiếng vang */
+const BEATS = [0.03, 0.122, 0.212, 0.305, 0.397, 0.487, 0.576, 0.668, 0.758].map((t) => t - 0.004)
+const ECHO = BEATS[BEATS.length - 1]
+/** Mỗi phát lấy chừng này của bản thu, ngắn hơn khoảng cách hai phát để không dính phát sau */
+const CUT = 0.086
+const FADE = 0.008
+let ak: AudioBuffer | null = null
+let loading = false
+let beat = 0
+let lastShot = -1
+let echo: GainNode | null = null
+
+/** Tải sẵn tiếng AK để phát đầu tiên không bị trễ. Chưa tải xong thì dùng tiếng tổng hợp. */
+export const loadShot = () => {
+  if (loading || ak || typeof OfflineAudioContext === 'undefined') return
+  loading = true
+  fetch(akUrl)
+    .then((r) => r.arrayBuffer())
+    .then((data) => new OfflineAudioContext(1, 1, 44100).decodeAudioData(data))
+    .then((buf) => { ak = buf })
+    .catch(() => { loading = false })
+}
+
+/** Phát một đoạn của bản thu, vào và ra êm để không nghe tiếng tách */
+function clip(a: AudioContext, buf: AudioBuffer, at: number, from: number, dur: number, rise: number) {
+  const src = a.createBufferSource()
+  const g = a.createGain()
+  src.buffer = buf
+  g.gain.setValueAtTime(rise ? 0 : AK_GAIN, at)
+  if (rise) g.gain.linearRampToValueAtTime(AK_GAIN, at + rise)
+  g.gain.setValueAtTime(AK_GAIN, at + dur - FADE)
+  g.gain.linearRampToValueAtTime(0, at + dur)
+  src.connect(g).connect(a.destination)
+  src.start(at, from, dur)
+  return g
+}
+const AK_GAIN = 0.5
+
 export const sfx = {
-  /** Phát súng của linh vật AK-47 */
+  /** Một phát AK-47. Bắn liên tiếp thì nối các phát trong bản thu, ngừng bắn thì nghe tiếng vang. */
   shot() {
     if (!isSoundOn()) return
+    const a = audio()
+    if (ak && a) {
+      const now = a.currentTime + 0.005
+      // Còn bắn tiếp nên bỏ tiếng vang của phát trước
+      echo?.gain.cancelScheduledValues(now)
+      echo?.gain.setTargetAtTime(0, now, 0.006)
+      beat = now - lastShot < 0.25 ? (beat + 1) % BEATS.length : 0
+      lastShot = now
+      clip(a, ak, now, BEATS[beat], CUT, 0)
+      echo = clip(a, ak, now + CUT - FADE, ECHO + CUT - FADE, ak.duration - ECHO - CUT, FADE)
+      return
+    }
+    loadShot()
     noise(0.16, 2600, 0.32)
     tone(110, 0, 0.09, 'square', 0.12)
   },

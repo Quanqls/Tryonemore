@@ -1,15 +1,20 @@
 import React, { useState } from 'react'
-import { Play } from 'lucide-react'
+import { Headphones, Mic, Play } from 'lucide-react'
 import { Biscuit, Tip } from '@/components/Biscuit'
 import { Button, LinkButton } from '@/components/Button'
+import { MemoryRounds } from '@/components/MemoryRounds'
 import { QuizSession } from '@/components/QuizSession'
 import { Result } from '@/components/Result'
-import { Focus, PageTitle, Pill, WordPicture } from '@/components/ui'
+import { Focus, IconTile, PageTitle, Pill, WordPicture } from '@/components/ui'
+import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
-import { WORDS, wordById } from '@/services/lessons'
+import { WORDS, levelOf, lessonNumber, nextLesson, wordById } from '@/services/lessons'
+import { wordImage } from '@/services/images'
 import { reviewQuestions, type Question } from '@/services/quiz'
+import { SCENES } from '@/services/scenes'
 import { canSpeak } from '@/services/speech'
-import { daysUntil } from '@/services/stats'
+import { SRS_MAX_BOX } from '@/services/srs'
+import { TALK_PASS, daysUntil } from '@/services/stats'
 import type { Word } from '@/types'
 
 /** Mỗi lượt ôn tối đa 20 từ cho vừa sức */
@@ -23,6 +28,38 @@ const BUCKETS: { label: string; max: number }[] = [
   { label: '8–14', max: 14 },
   { label: '15+', max: Infinity },
 ]
+
+/** Không có gì để ôn thì gợi ý việc làm được ngay, thay vì để trang trống */
+const Meanwhile: React.FC = () => {
+  const { get, progress } = useProgress()
+  const [level] = useLevel()
+  const lesson = nextLesson(level, get)
+  const scene = SCENES.find((s) => (progress.scores[s.id]?.real ?? 0) < TALK_PASS) ?? SCENES[0]
+  return (
+    <>
+      <h2>Trong lúc chờ</h2>
+      <div className="meanwhile">
+        {lesson && (
+          <a className="card next-lesson" href={`#/lessons/${lesson.id}`}>
+            <span className="fan" aria-hidden="true">{lesson.words.filter((w) => wordImage(w.id)).slice(0, 3).map((w) => <WordPicture key={w.id} word={w} />)}</span>
+            <span>
+              <span className="muted">Cấp {levelOf(lesson)}, {lesson.words.length} từ mới</span>
+              <b>Bài {lessonNumber(lesson)}: {lesson.title}</b>
+            </span>
+          </a>
+        )}
+        <a className="card" href={`#/talk/${scene.id}`}>
+          <IconTile tone="coral" size={56}><Mic size={28} aria-hidden /></IconTile>
+          <span><b>Tập nói: {scene.title}</b><span className="muted">{scene.scene}</span></span>
+        </a>
+        <a className="card" href="#/dictation">
+          <IconTile tone="purple" size={56}><Headphones size={28} aria-hidden /></IconTile>
+          <span><b>Nghe và chép chính tả</b><span className="muted">Nghe từng câu rồi gõ lại, sai chỗ nào tô chỗ đó.</span></span>
+        </a>
+      </div>
+    </>
+  )
+}
 
 export const ReviewPage: React.FC = () => {
   const { dueIds, get, xp } = useProgress()
@@ -59,6 +96,11 @@ export const ReviewPage: React.FC = () => {
 
   const due = dueIds.map(wordById).filter((w): w is Word => !!w)
   const waits = WORDS.flatMap((w) => get(w.id).srs ?? []).map((s) => daysUntil(s.due))
+  const boxes = Array<number>(SRS_MAX_BOX).fill(0)
+  for (const w of WORDS) {
+    const box = get(w.id).srs?.box
+    if (box) boxes[box - 1]++
+  }
   const counts = BUCKETS.map((b, i) => waits.filter((d) => d <= b.max && (i === 0 || d > BUCKETS[i - 1].max)).length)
   const top = Math.max(...counts, 1)
 
@@ -70,9 +112,11 @@ export const ReviewPage: React.FC = () => {
         <div className="grow">
           <h2>{due.length ? `${due.length} từ` : 'Chưa cần ôn'}</h2>
           <p>{due.length ? `đến hạn hôm nay${due.length > BATCH ? `, mỗi lượt ${BATCH} từ` : `, khoảng ${Math.ceil(due.length / 4)} phút`}` : waits.length ? 'Cam đang nghỉ. Từ bạn đã học sẽ quay lại đây khi sắp quên.' : 'Học bài đầu tiên, hôm sau từ sẽ quay lại đây.'}</p>
+          {due.length ? <Button big onClick={start}><Play size={18} aria-hidden /> Bắt đầu ôn</Button> : <LinkButton big href="#/lessons">Học bài mới</LinkButton>}
         </div>
-        {due.length ? <Button big onClick={start}><Play size={18} aria-hidden /> Bắt đầu ôn</Button> : <LinkButton big href="#/lessons">Học bài mới</LinkButton>}
+        <MemoryRounds counts={boxes} />
       </section>
+      {!due.length && <Meanwhile />}
       {waits.length > 0 && (
         <div className="split">
           <div className="stack">

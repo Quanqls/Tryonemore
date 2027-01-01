@@ -10,6 +10,7 @@ import { XP_ANSWER, XP_STEP, levelFromXp } from '@/services/stats'
 export const BadgesPage: React.FC = () => {
   const { xp } = useProgress()
   const badges = useBadges()
+  const near = badges.filter((b) => b.value < b.goal).sort((a, b) => b.value / b.goal - a.value / a.goal || a.goal - b.goal).slice(0, 3)
   const { level, into, need } = levelFromXp(xp)
   return (
     <>
@@ -23,6 +24,14 @@ export const BadgesPage: React.FC = () => {
         <div className="band-bar">
           <p><b>{into} XP</b><b>{need} XP</b></p>
           <Bar value={into} max={need} tone="yellow" label="XP tới cấp sau" />
+          {near.length > 0 && (
+            <ul className="near">
+              {near.map((b) => {
+                const Icon = BADGE_ICONS[b.icon]
+                return <li key={b.id}><Icon size={22} aria-hidden /><span><b>{b.title}</b>{b.goal - b.value === 1 && b.goal === 1 ? b.how : `Còn ${b.goal - b.value} ${b.unit}`}</span></li>
+              })}
+            </ul>
+          )}
         </div>
       </section>
       <p className="muted">Mỗi câu trả lời đúng được {XP_ANSWER} XP, mỗi bước của bài được tới {XP_STEP} XP.</p>

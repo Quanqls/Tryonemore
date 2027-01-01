@@ -60,8 +60,13 @@ export const TalkPage: React.FC = () => {
         <div className="grow">
           <h2>Phản xạ nhanh</h2>
           <p>Cam hỏi {QUICK_COUNT} câu, bạn nghe và trả lời theo ý mình. Khoảng 3 phút.</p>
+          <Button variant="yellow" big onClick={start}><Mic size={20} aria-hidden /> Bắt đầu nói</Button>
         </div>
-        <Button variant="yellow" big onClick={start}><Mic size={20} aria-hidden /> Bắt đầu nói</Button>
+        <div className="talk-demo" aria-hidden="true">
+          <p lang="en">What do you do on weekends?</p>
+          <span className="voice">{Array.from({ length: 26 }, (_, i) => <i key={i} style={{ '--i': i, '--h': 0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)) } as React.CSSProperties} />)}</span>
+          <p lang="en">I usually play football.</p>
+        </div>
       </section>
       <div className="card-head"><h2>Tình huống thật</h2><b>Nói được {spoken}/{SCENES.length}</b></div>
       <Chips label="Cấp" value={level} onChange={setLevel} items={[{ id: 'all', label: 'Tất cả' }, ...LEVELS.map((v) => ({ id: v.level, label: v.level }))]} />

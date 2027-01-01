@@ -9,7 +9,11 @@ const place = (hash: string) => {
   return page === 'words' ? [page] : [page, id].filter(Boolean)
 }
 
+// App luôn về đầu trang khi đổi trang, nên đừng để trình duyệt tự nhảy chỗ cuộn trước lúc chuyển
+window.history.scrollRestoration = 'manual'
+
 let shown = window.location.hash
+let latest: ViewTransition | null = null
 
 const subscribe = (cb: () => void) => {
   const onHash = () => {
@@ -21,12 +25,17 @@ const subscribe = (cb: () => void) => {
     const root = document.documentElement
     // Từ bài quay ra danh sách: tờ giấy rơi xuống lại, lộ trang cũ bên dưới
     root.dataset.nav = from.length > to.length && from[0] === to[0] ? 'back' : 'go'
+    root.style.setProperty('--was', `${window.scrollY}px`)
     const move = document.startViewTransition(() => {
       flushSync(cb)
       window.scrollTo({ top: 0, behavior: 'instant' })
     })
     // Bấm liên tiếp thì lượt trước bị bỏ ngang, trang vẫn đổi bình thường
     move.ready.catch(() => {})
+    latest = move
+    void move.finished.finally(() => {
+      if (latest === move) delete root.dataset.nav
+    })
   }
   window.addEventListener('hashchange', onHash)
   return () => window.removeEventListener('hashchange', onHash)
