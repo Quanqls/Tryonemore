@@ -1,9 +1,10 @@
-// Vẽ khẩu AK-47 bằng WebGL thuần, chuyển từ bản dựng ak47_real_3d_skin.html
+// Vẽ khẩu AK-47 bằng WebGL thuần, tách được thành từng bộ phận
 import meshUrl from '@/assets/ak47/mesh.bin?url'
 import baseUrl from '@/assets/ak47/base.jpg?url'
 import metalUrl from '@/assets/ak47/metal.jpg?url'
 import normalUrl from '@/assets/ak47/normal.jpg?url'
 import roughUrl from '@/assets/ak47/rough.jpg?url'
+import { PARTS, apart, buildInside } from './parts.ts'
 import { VERTEX_SHADER, fragmentShader } from './shaders.ts'
 
 /** Đầu nòng trong toạ độ mô hình (nòng hướng -X, báng +X) */
@@ -19,9 +20,26 @@ export interface Pose {
   climb: number
 }
 
+/** Chỗ đặt súng trong khung, theo pixel CSS */
+export interface Place {
+  x: number
+  y: number
+  /** Số pixel cho một đơn vị mô hình (cả khẩu dài 3,1) */
+  unit: number
+  /** Xoay cả khẩu trong mặt phẳng màn hình (radian) */
+  roll: number
+  /** Đoạn cuộn 0 đến 1: súng nguyên đến tháo rời hết */
+  progress: number
+}
+
+export interface Shown {
+  muzzle: { x: number; y: number; dx: number; dy: number }
+  /** Vị trí từng bộ phận trên màn hình, cùng thứ tự với PARTS */
+  spots: { x: number; y: number }[]
+}
+
 export interface GunView {
-  /** Vẽ một khung hình, trả về vị trí đầu nòng và hướng đạn bay theo pixel CSS của canvas */
-  draw: (pose: Pose, time: number) => { x: number; y: number; dx: number; dy: number }
+  draw: (pose: Pose, place: Place, time: number) => Shown
   dispose: () => void
 }
 
@@ -93,18 +111,34 @@ export async function createGunView(canvas: HTMLCanvasElement): Promise<GunView>
   const u = (name: string) => gl.getUniformLocation(prog, name)
 
   const mesh = decodeMesh(buf)
-  const buffers = ([['aPos', mesh.pos, 3], ['aNorm', mesh.norm, 3], ['aUV', mesh.uv, 2]] as const).map(([name, data, size]) => {
+  // Ghép các chi tiết bên trong vào sau mô hình gốc
+  const inside = buildInside()
+  const first = mesh.pos.length / 3
+  const firstIndex = mesh.idx.length
+  const join = (a: Float32Array, b: number[]) => {
+    const o = new Float32Array(a.length + b.length)
+    o.set(a)
+    o.set(b, a.length)
+    return o
+  }
+  const data = {
+    pos: join(mesh.pos, inside.pos),
+    norm: join(mesh.norm, inside.norm),
+    uv: join(mesh.uv, new Array((inside.pos.length / 3) * 2).fill(0.5)),
+    idx: new Uint16Array([...mesh.idx, ...inside.idx.map((i) => i + first)]),
+  }
+  const buffers = ([['aPos', data.pos, 3], ['aNorm', data.norm, 3], ['aUV', data.uv, 2]] as const).map(([name, values, size]) => {
     const b = gl.createBuffer()
     const at = gl.getAttribLocation(prog, name)
     gl.bindBuffer(gl.ARRAY_BUFFER, b)
-    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW)
+    gl.bufferData(gl.ARRAY_BUFFER, values, gl.STATIC_DRAW)
     gl.enableVertexAttribArray(at)
     gl.vertexAttribPointer(at, size, gl.FLOAT, false, 0, 0)
     return b
   })
   const indices = gl.createBuffer()
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indices)
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.idx, gl.STATIC_DRAW)
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, data.idx, gl.STATIC_DRAW)
 
   const textures = images.map((img, i) => {
     const t = gl.createTexture()
@@ -121,21 +155,17 @@ export async function createGunView(canvas: HTMLCanvasElement): Promise<GunView>
     return t
   })
   ;['uBase', 'uMetal', 'uNormal', 'uRough'].forEach((name, i) => gl.uniform1i(u(name), i))
-  // Skin Blue Gem #661, Factory New, nền Dust 2 như bản mẫu
-  gl.uniform1f(u('uWear'), 0.03)
-  gl.uniform1f(u('uMetalBoost'), 0.95)
-  gl.uniform1f(u('uSharp'), 0.42)
-  gl.uniform1f(u('uPattern'), 0)
-  gl.uniform1f(u('uIsDust2'), 1)
   gl.enable(gl.DEPTH_TEST)
 
   const uMVP = u('uMVP')
   const uModel = u('uModel')
   const uCamPos = u('uCamPos')
   const uTime = u('uTime')
+  const uKind = u('uKind')
+  const uGlow = u('uGlow')
 
   return {
-    draw({ yaw, pitch, kick, climb }, time) {
+    draw({ yaw, pitch, kick, climb }, { x, y, unit, roll, progress }, time) {
       const w = canvas.clientWidth || 1
       const h = canvas.clientHeight || 1
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -147,25 +177,47 @@ export async function createGunView(canvas: HTMLCanvasElement): Promise<GunView>
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
 
-      // Lùi máy đủ xa để cả khẩu súng (dài 3,1) vừa bề ngang khung
-      const zoom = Math.max(3.4, 1.8 / (Math.tan(FOV / 2) * (w / h)))
-      const model = mul(mul(rotX(pitch), rotY(yaw)), mul(trans(kick, 0, 0), rotZ(-climb)))
-      // Hạ súng xuống một chút để thẻ từ vựng ở góc trên không che nòng
-      const mvp = mul(persp(w / h), mul(trans(0, -0.42, -zoom), model))
-      gl.uniformMatrix4fv(uMVP, false, mvp)
-      gl.uniformMatrix4fv(uModel, false, model)
+      const zoom = h / 2 / Math.tan(FOV / 2) / unit
+      // Tháo rời thì khối hình dài và cao hơn, nên dời tâm theo
+      const open = Math.min(1, progress / 0.8)
+      const turn = mul(rotZ(roll), mul(rotX(pitch), rotY(yaw)))
+      const gun = mul(turn, mul(trans(kick + 0.14 * open, -0.1 - 0.12 * open, 0), rotZ(-climb)))
+      const camera = mul(mul(trans((x / w) * 2 - 1, 1 - (y / h) * 2, 0), persp(w / h)), trans(0, 0, -zoom))
       gl.uniform3f(uCamPos, 0, 0, zoom)
       gl.uniform1f(uTime, time)
-      gl.drawElements(gl.TRIANGLES, mesh.idx.length, gl.UNSIGNED_SHORT, 0)
 
-      const project = ([x, y, z]: readonly number[]) => {
-        const c = [0, 1, 3].map((r) => mvp[r] * x + mvp[4 + r] * y + mvp[8 + r] * z + mvp[12 + r])
+      const project = (m: Float32Array, [px, py, pz]: readonly number[]) => {
+        const c = [0, 1, 3].map((r) => m[r] * px + m[4 + r] * py + m[8 + r] * pz + m[12 + r])
         return { x: (c[0] / c[2] / 2 + 0.5) * w, y: (0.5 - c[1] / c[2] / 2) * h }
       }
-      const a = project(MUZZLE)
-      const b = project([MUZZLE[0] - 0.3, MUZZLE[1], MUZZLE[2]])
+
+      let muzzle = camera
+      const spots = PARTS.map((part, i) => {
+        const e = apart(part, progress)
+        const mid = Math.sin(Math.PI * e)
+        // Vừa rời ra vừa lắc nhẹ quanh tâm mình, rời hẳn rồi thì lơ lửng
+        const float = e * 0.012 * Math.sin(time * 1.3 + i * 1.7)
+        const [cx, cy, cz] = part.at
+        const spin = mul(trans(cx, cy, cz), mul(rotX(mid * (i % 2 ? 0.55 : -0.55)), mul(rotZ(mid * 0.1), trans(-cx, -cy, -cz))))
+        const model = mul(gun, mul(trans(part.move[0] * e, part.move[1] * e + float, part.move[2] * e), spin))
+        const mvp = mul(camera, model)
+        if (part.id === 'muzzle') muzzle = mvp
+        gl.uniformMatrix4fv(uModel, false, model)
+        gl.uniformMatrix4fv(uMVP, false, mvp)
+        gl.uniform1f(uGlow, mid * 0.9)
+        gl.uniform1f(uKind, part.kind)
+        if (part.range) gl.drawElements(gl.TRIANGLES, part.range[1], gl.UNSIGNED_SHORT, part.range[0] * 2)
+        // Súng còn nguyên thì các chi tiết bên trong bị che hết, khỏi vẽ
+        if (progress > 0) {
+          for (const [start, count] of inside.ranges[part.id] ?? []) gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, (firstIndex + start) * 2)
+        }
+        return project(mvp, part.at)
+      })
+
+      const a = project(muzzle, MUZZLE)
+      const b = project(muzzle, [MUZZLE[0] - 0.3, MUZZLE[1], MUZZLE[2]])
       const len = Math.hypot(b.x - a.x, b.y - a.y) || 1
-      return { x: a.x, y: a.y, dx: (b.x - a.x) / len, dy: (b.y - a.y) / len }
+      return { muzzle: { x: a.x, y: a.y, dx: (b.x - a.x) / len, dy: (b.y - a.y) / len }, spots }
     },
     dispose() {
       textures.forEach((t) => gl.deleteTexture(t))

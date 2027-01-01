@@ -1,4 +1,4 @@
-// Shader lấy nguyên từ bản dựng AK-47 Case Hardened (WebGL thuần, vật liệu kim loại GGX)
+// Vật liệu của khẩu AK-47 (WebGL thuần, ánh sáng GGX): gỗ óc chó có vân và thép nhuộm đen
 
 export const VERTEX_SHADER = `
       attribute vec3 aPos;
@@ -36,11 +36,8 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
       uniform sampler2D uNormal;
       uniform sampler2D uRough;
       uniform vec3 uCamPos;
-      uniform float uWear;
-      uniform float uMetalBoost;
-      uniform float uSharp;
-      uniform float uPattern;
-      uniform float uIsDust2;
+      uniform float uKind;
+      uniform float uGlow;
       uniform float uTime;
 
       const float PI = 3.14159265359;
@@ -55,7 +52,7 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
           f.y
         );
       }
-      // 7-octave high-definition turbulence for razor-crisp heat-treated titanium marbling
+      // Nhiễu nhiều tầng cho vân gỗ và vết xước
       float fbm(vec2 p) {
         float s = 0.0; float a = 0.5;
         mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
@@ -63,19 +60,6 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
           s += a * vnoise(p);
           p = rot * p * 2.16;
           a *= 0.48;
-        }
-        return s;
-      }
-
-      // Ridged noise for crisp crystalline titanium vein edges
-      float ridged(vec2 p) {
-        float s = 0.0; float a = 0.5;
-        mat2 rot = mat2(0.76, -0.65, 0.65, 0.76);
-        for (int i = 0; i < 5; i++) {
-          float n = 1.0 - abs(vnoise(p) * 2.0 - 1.0);
-          s += a * n * n;
-          p = rot * p * 2.24;
-          a *= 0.46;
         }
         return s;
       }
@@ -95,80 +79,30 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
         return F0 + (1.0 - F0) * pow(clamp(1.0 - cosT, 0.0, 1.0), 5.0);
       }
 
-      vec3 caseHardenedColor(vec3 op, float pat) {
-        float seed = pat < 0.5 ? 1.4 : (pat < 1.5 ? 5.2 : (pat < 2.5 ? 11.7 : 21.3));
-        vec2 p = vec2(op.x * 1.48 + op.z * 0.78, op.y * 1.78 + abs(op.z) * 0.82) + vec2(seed, seed * 0.5);
-
-        // Natural organic oil-slick warp (previous version) blended gently with crisp 7-octave micro-detail
-        vec2 w1 = vec2(fbm(p * 1.75), fbm(p * 1.75 + vec2(4.3, 1.9)));
-        float baseN = fbm(p * 2.30 + w1 * 1.48);
-        float vein = ridged(p * 3.9 + w1 * 1.15);
-        float micro = (vnoise(p * 38.0) - 0.5) * (0.022 + uSharp * 0.022);
-        float n = mix(baseN, vein, 0.05 + uSharp * 0.14) + micro;
-
-        if (pat < 0.5) {
-          float topCrown = smoothstep(0.18, 0.34, op.y) * (1.0 - smoothstep(0.46, 0.74, abs(op.x - 0.18)));
-          float muzzleBlue = (1.0 - smoothstep(-0.98, -0.52, op.x)) * smoothstep(0.14, 0.30, op.y);
-          float magTipBlue = smoothstep(-0.26, -0.43, op.y) * (1.0 - smoothstep(0.22, 0.45, abs(op.x + 0.16)));
-          float goldBelly = smoothstep(0.16, -0.14, op.y) * smoothstep(-0.36, -0.18, op.y);
-          n += topCrown * 0.34 + muzzleBlue * 0.28 + magTipBlue * 0.34 - goldBelly * 0.22;
-        } else if (pat < 1.5) {
-          float topCrown = smoothstep(0.18, 0.34, op.y) * (1.0 - smoothstep(0.48, 0.76, abs(op.x - 0.14)));
-          float scar = exp(-pow((op.x - 0.14) * 17.0, 2.0)) * smoothstep(0.22, 0.34, op.y);
-          n += topCrown * 0.34 - scar * 0.38;
-        } else if (pat < 2.5) {
-          n += smoothstep(0.12, 0.38, op.y) * 0.10 - 0.04;
-        } else {
-          n = n * 0.54 - 0.16;
-        }
-
-        // Balanced blend: smooth authentic CS2 Case Hardened ramp + subtle crisp titanium contrast
-        vec3 chrome = vec3(0.76, 0.74, 0.70);
-        vec3 gold   = vec3(0.98, 0.76, 0.24);
-        vec3 purple = vec3(0.68, 0.30, 0.74);
-        vec3 cobalt = vec3(0.09, 0.43, 0.96);
-        vec3 bluegm = vec3(0.05, 0.72, 1.00);
-
-        vec3 smoothCol;
-        if (n < 0.40)      smoothCol = mix(chrome, gold, clamp(n / 0.40, 0.0, 1.0));
-        else if (n < 0.53) smoothCol = mix(gold, vec3(1.0, 0.84, 0.34), (n - 0.40) / 0.13);
-        else if (n < 0.61) smoothCol = mix(vec3(0.94, 0.68, 0.32), purple, (n - 0.53) / 0.08);
-        else if (n < 0.71) smoothCol = mix(purple, cobalt, (n - 0.61) / 0.10);
-        else               smoothCol = mix(cobalt, bluegm, clamp((n - 0.71) / 0.24, 0.0, 1.0));
-
-        float edge = mix(0.095, 0.028, uSharp);
-        vec3 crispCol = chrome;
-        crispCol = mix(crispCol, gold,    smoothstep(0.37 - edge, 0.37 + edge, n));
-        crispCol = mix(crispCol, vec3(0.96, 0.54, 0.18), smoothstep(0.51 - edge, 0.51 + edge, n));
-        crispCol = mix(crispCol, vec3(0.74, 0.22, 0.88), smoothstep(0.555 - edge, 0.555 + edge, n));
-        crispCol = mix(crispCol, cobalt,  smoothstep(0.605 - edge, 0.605 + edge, n));
-        crispCol = mix(crispCol, bluegm,  smoothstep(0.71 - edge, 0.71 + edge, n));
-
-        vec3 col = mix(smoothCol, crispCol, 0.28 + uSharp * 0.52);
-
-        // Very gentle natural heat-temper halo around purple transition
-        float halo = exp(-pow((n - 0.555) / 0.028, 2.0));
-        col *= 1.0 - halo * (0.06 + uSharp * 0.10);
-
-        float l = dot(col, vec3(0.299, 0.587, 0.114));
-        col = mix(vec3(l), col, 1.04 + uSharp * 0.18);
-        col = clamp(col, 0.0, 1.0);
-
-        // Fine patina wear tarnishing (FN -> BS)
-        float patNoise = fbm(p * 8.5 + vec2(9.1, 2.7));
-        float darkAmt = uWear * (0.45 + 0.55 * patNoise);
-        col = mix(col, vec3(0.18, 0.15, 0.12), darkAmt * 0.60);
-        return col;
+      // Gỗ óc chó: vân vòng năm uốn theo thớ, thớ sợi mảnh và lỗ gỗ sẫm chạy dọc.
+      // p.x là hướng thớ. Trả về màu (rgb) và độ nhám (a).
+      vec4 wood(vec3 p) {
+        float bend = fbm(vec2(p.x * 1.7, p.y * 5.0 + p.z * 4.0)) * 1.5;
+        float across = p.y * 15.0 + p.z * 11.0 + bend * 4.2 + p.x * 0.9;
+        float ring = fract(across);
+        ring = smoothstep(0.0, 0.72, ring) * (1.0 - smoothstep(0.86, 1.0, ring));
+        float fibre = vnoise(vec2(p.x * 9.0, p.y * 330.0 + p.z * 290.0 + bend * 14.0));
+        float pore = smoothstep(0.70, 0.90, vnoise(vec2(p.x * 26.0, p.y * 210.0 + p.z * 190.0 + bend * 9.0)));
+        float cloud = fbm(vec2(p.x * 3.1 + 7.0, p.y * 3.4 + p.z * 2.0));
+        vec3 c = mix(vec3(0.085, 0.026, 0.009), vec3(0.40, 0.165, 0.050), ring * 0.62 + cloud * 0.42);
+        c *= 0.80 + fibre * 0.40;
+        c = mix(c, vec3(0.030, 0.010, 0.004), pore * 0.62);
+        return vec4(c, 0.52 + pore * 0.28 + (1.0 - fibre) * 0.10);
       }
 
       // High-contrast HDR-like studio reflection map — key secret to liquid-chrome metal!
       vec3 sampleEnv(vec3 R, float rough) {
         float y = R.y;
         float blur = rough * 0.35;
-        vec3 skyTop = uIsDust2 > 0.5 ? vec3(0.86, 0.94, 1.12) : vec3(0.58, 0.74, 1.10);
-        vec3 horCol = uIsDust2 > 0.5 ? vec3(1.05, 0.96, 0.82) : vec3(0.32, 0.37, 0.46);
-        vec3 darkBand = uIsDust2 > 0.5 ? vec3(0.18, 0.15, 0.12) : vec3(0.05, 0.06, 0.08);
-        vec3 gndCol = uIsDust2 > 0.5 ? vec3(0.42, 0.36, 0.28) : vec3(0.10, 0.12, 0.15);
+        vec3 skyTop = vec3(0.86, 0.94, 1.12);
+        vec3 horCol = vec3(1.05, 0.96, 0.82);
+        vec3 darkBand = vec3(0.18, 0.15, 0.12);
+        vec3 gndCol = vec3(0.42, 0.36, 0.28);
 
         vec3 env = y > 0.0 ? mix(horCol, skyTop, pow(y, 0.45)) : mix(darkBand, gndCol, smoothstep(0.0, -0.75, y));
 
@@ -217,27 +151,32 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
         float metalMask = texture2D(uMetal, vUV).r;
         float roughMap = texture2D(uRough, vUV).r;
 
-        // Warm reddish walnut enhancement for wood parts
-        vec3 richWood = origBase * vec3(1.30, 0.94, 0.74);
-        richWood = pow(max(richWood, vec3(0.0)), vec3(0.92));
+        float lum = dot(origBase, vec3(0.299, 0.587, 0.114));
+        float steel = (uKind > 0.5 && uKind < 2.5) ? smoothstep(0.35, 0.65, metalMask) : 1.0;
 
-        vec3 albedo = mix(richWood, origBase * 1.18, metalMask);
-        float metal = metalMask * uMetalBoost;
-        float rough = mix(clamp(roughMap, 0.36, 0.74), clamp(mix(0.11, 0.42, roughMap) + uWear * 0.38, 0.08, 0.65), metalMask);
-
-        bool isBrass = origBase.r > 0.68 && origBase.g > 0.48 && origBase.b < 0.34 && metalMask > 0.35;
-        if (uPattern < 3.5 && metalMask > 0.38 && !isBrass) {
-          vec3 ch = caseHardenedColor(vObjPos, uPattern);
-          float lum = dot(origBase, vec3(0.299, 0.587, 0.114));
-          float ao = clamp(lum * 2.0 + 0.54, 0.52, 1.16);
-          float edgeWear = smoothstep(0.44, 0.74, lum);
-          // Gleaming raw chrome along stamped edges & rivets!
-          vec3 chFinal = mix(ch * ao, vec3(0.94, 0.95, 0.98), edgeWear * (0.30 + uWear * 0.22));
-          float mBlend = smoothstep(0.38, 0.66, metalMask);
-          albedo = mix(richWood, chFinal, mBlend);
-          metal = mix(0.04, mix(0.98, 0.68, uWear) * uMetalBoost, mBlend);
-          rough = mix(0.50, clamp(mix(0.06, 0.28, roughMap) + uWear * 0.36 + (1.0 - uMetalBoost) * 0.22, 0.06, 0.60), mBlend);
+        // Thép nhuộm đen: bề mặt phay mịn, mép và đinh tán mòn lộ thép sáng
+        float brush = vnoise(vec2(vObjPos.x * 14.0, vObjPos.y * 420.0 + vObjPos.z * 260.0));
+        float speck = fbm(vObjPos.xy * 26.0 + vObjPos.z * 31.0);
+        float wear = smoothstep(0.30, 0.62, lum + (speck - 0.5) * 0.14);
+        vec3 metalCol = vec3(0.070, 0.078, 0.096) * (0.55 + lum * 2.3) * (0.84 + brush * 0.32);
+        metalCol = mix(metalCol, vec3(0.50, 0.51, 0.53), wear * 0.55);
+        float metalRough = clamp(0.40 + roughMap * 0.18 + (speck - 0.5) * 0.20 + brush * 0.05, 0.34, 0.7);
+        if (uKind > 2.5) {
+          metalCol = vec3(0.235, 0.245, 0.265) * (0.74 + brush * 0.42);
+          metalRough = 0.40 + brush * 0.10;
         }
+
+        vec3 albedo = metalCol;
+        float rough = metalRough;
+        if (steel < 1.0) {
+          // Tay cầm thì thớ gỗ chạy dọc theo tay cầm
+          vec3 g = uKind > 1.5 ? vec3(vObjPos.y + vObjPos.x * 0.28, vObjPos.x - vObjPos.y * 0.28, vObjPos.z) : vObjPos;
+          vec4 w = wood(g);
+          // Ảnh gốc chỉ còn giữ phần tối ở khe và mép
+          albedo = mix(w.rgb * clamp(0.45 + lum * 2.5, 0.45, 1.25), metalCol, steel);
+          rough = mix(w.a, metalRough, steel);
+        }
+        float metal = steel * 0.94;
 
         // Colored metallic Fresnel F0
         vec3 F0 = mix(vec3(0.04), albedo, metal);
@@ -266,19 +205,19 @@ export const fragmentShader = (hasDeriv: boolean) => (hasDeriv ? `#extension GL_
           float G = G_Schlick(NdotV, rough) * G_Schlick(max(NdotL, 0.001), rough);
           vec3 Fs = F_Schlick(max(dot(H, V), 0.0), F0);
           vec3 spec = (D * G * Fs) / (4.0 * NdotV * max(NdotL, 0.001) + 1e-4);
-          // Clearcoat extra tight highlight on shiny Case Hardened metal
-          float cc = D_GGX(NdotH, max(0.07, rough * 0.52)) * 0.14 * metal;
+          // Lớp dầu bóng trên gỗ và thép
+          float cc = D_GGX(NdotH, max(0.34, rough * 0.7)) * 0.012;
           Lo += (kD * albedo / PI + spec + vec3(cc)) * lCols[i] * NdotL;
         }
 
         // Image-based HDR reflection
         vec3 envCol = sampleEnv(R, rough);
-        vec3 envIrr = uIsDust2 > 0.5 ? mix(vec3(0.32, 0.27, 0.21), vec3(0.62, 0.68, 0.78), 0.5 + 0.5 * N.y)
-                                     : mix(vec3(0.10, 0.12, 0.16), vec3(0.38, 0.46, 0.62), 0.5 + 0.5 * N.y);
-        vec3 ambient = kD * albedo * envIrr * 0.95 + envCol * F * mix(0.28, 1.25, metal);
+        vec3 envIrr = mix(vec3(0.34, 0.36, 0.42), vec3(0.74, 0.80, 0.92), 0.5 + 0.5 * N.y);
+        vec3 ambient = kD * albedo * envIrr * 0.95 + envCol * F * mix(0.22, 0.82, metal);
 
+        // Viền sáng lạnh khi bộ phận đang rời ra
         // ACES-like filmic tone mapping for dazzling metallic sheen without washed-out white clipping
-        vec3 col = ambient + Lo;
+        vec3 col = ambient + Lo + vec3(0.45, 0.72, 1.25) * pow(1.0 - NdotV, 1.6) * uGlow;
         col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
         col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
         gl_FragColor = vec4(col, 1.0);

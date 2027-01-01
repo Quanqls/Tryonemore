@@ -546,12 +546,6 @@ mark { background: none; color: var(--blue-t); font-weight: 800; }
 .about-hero em { font-style: normal; color: var(--blue-t); }
 .about-hero .muted { max-width: 46ch; font-size: clamp(17px, 1.6vw, 19px); }
 .about-hero .row { margin-top: 26px; }
-.about-dog { position: relative; justify-self: center; width: min(100%, 430px); aspect-ratio: 1; border-radius: 99%; background: var(--sky); }
-.about-dog > .biscuit { position: absolute; left: 23%; top: 17%; width: 74%; height: auto; }
-.about-card { position: absolute; left: -6%; top: -3%; width: 35%; padding: 12px; border-radius: 22px; background: var(--surface); box-shadow: 0 6px 0 var(--strong); }
-.about-card b { display: block; margin-top: 6px; font: 800 clamp(20px, 2vw, 25px)/1.2 var(--display); }
-.about-card .ipa { font-size: 14px; }
-.about-streak { position: absolute; right: -2%; bottom: -3%; display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 99px; background: var(--yel); color: var(--yel-i); font-weight: 800; box-shadow: 0 5px 0 var(--yel-d); }
 .about-stats { padding: 40px 28px; background: var(--band); color: #fff; }
 .about-stats ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1120px; margin: 0 auto; }
 .about-stats b { display: block; font: 800 clamp(38px, 4vw, 50px)/1.1 var(--display); color: var(--yel); }
@@ -653,7 +647,6 @@ mark { background: none; color: var(--blue-t); font-weight: 800; }
 }
 @media (max-width: 860px) {
   .about-hero { grid-template-columns: minmax(0, 1fr); }
-  .about-dog { width: min(84vw, 380px); }
   .about-stats ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 350px) {
@@ -704,8 +697,6 @@ h1, h2, h3 { letter-spacing: 0.005em; }
   -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 58%, transparent 100%);
   mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 58%, transparent 100%);
 }
-.about-dog { border-radius: 28px; }
-.about-dog > .biscuit { left: 6%; top: 5%; width: 88% !important; height: auto !important; border-radius: 0; }
 
 /* Nghe chép chính tả */
 .dict-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
@@ -965,7 +956,6 @@ button.round:not(.solid):not(.speak):not(.star):active { transform: translateY(1
 /* ===== Linh vật AK-47 ở trang giới thiệu ===== */
 .gun-mascot { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; border-radius: inherit; background: none; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .gun-mascot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.gun-hint { position: absolute; left: 12px; right: 40%; bottom: 14px; color: #fff; font-weight: 700; font-size: 13.5px; line-height: 1.3; text-align: left; text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); pointer-events: none; }
 
 /* ===== Thẻ chuỗi ngày 3D (kill card CS2) ===== */
 button.stat.streak { font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
@@ -1084,7 +1074,6 @@ body {
   .btn:active:not(:disabled), .levels button:active, .lesson-list a:active, .dich-day-card:active, .scenes a:active, .dict-list a:active { filter: brightness(1.08); }
 }
 @media (max-width: 620px) { .hero:has(.soldier) > .ring { display: none; } }
-@media (max-width: 620px) { .gun-hint { left: 42%; right: 12px; top: 14px; bottom: auto; text-align: right; } }
 
 /* ===== 20) Người lính quay ra bắn; thẻ từ War nằm dưới khung AK ===== */
 .soldier, .hero .soldier { position: relative; flex: none; padding: 0; border: 0; background: none; filter: none; -webkit-mask-image: none; mask-image: none; cursor: crosshair; perspective: 700px; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -1095,14 +1084,8 @@ body {
 .soldier canvas { position: absolute; left: -60px; top: -40px; width: calc(100% + 100px); height: calc(100% + 40px); pointer-events: none; }
 .content { overflow-x: clip; }
 
-.about-dog { margin-bottom: 92px; }
-.about-card { left: 0; top: calc(100% + 18px); width: auto; display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; }
-.about-card img { width: 84px; height: 63px; border-radius: 12px; object-fit: cover; }
-.about-card b { margin: 0; }
-.about-card .ipa { display: block; }
 @media (max-width: 620px) {
   .soldier canvas { left: -40px; width: calc(100% + 54px); }
-  .gun-hint { top: 14px; }
 }
 /* Điện thoại: lùi người lính vào trong để lửa đầu nòng không bị mép màn hình cắt */
 @media (max-width: 620px) { .hero-dog:has(.soldier) { right: 16px; } .hero:has(.soldier) { padding-right: 140px; } .soldier canvas { width: calc(100% + 70px); } }
@@ -1162,7 +1145,6 @@ body {
 .about-talk .chat { background: var(--surface); }
 .about-talk .chat .me .bubble { background: var(--blue); border-color: var(--blue); color: #fff; }
 .about-hero em { color: var(--blue-t); }
-.about-streak { background: var(--cta); color: var(--cta-fg); box-shadow: 0 10px 22px -14px rgb(10 20 50 / 0.7); }
 
 /* Cấp độ: thẻ trắng, mỗi cấp một khẩu */
 .levels button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 4px 16px; min-height: 178px; padding: 14px 20px 18px; border: 1.5px solid var(--line); border-radius: 24px; color: var(--ink); background: linear-gradient(160deg, var(--surface) 40%, var(--sky)); box-shadow: 0 14px 30px -24px rgb(20 40 90 / 0.5); }
@@ -1176,8 +1158,38 @@ body {
 .levels button[aria-pressed='true'] .bar { background: var(--sunken); }
 .levels button:hover:not([aria-pressed='true']) { border-color: var(--blue); }
 
-/* ===== 22) Cảnh tuyết sau khẩu AK-47 ===== */
-.about-dog { box-shadow: 0 30px 60px -36px rgb(30 60 120 / 0.6); }
-.snow { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
-.gun-hint { color: #121317; text-shadow: 0 1px 2px rgb(255 255 255 / 0.9); }
-@media (max-width: 620px) { .gun-hint { left: 16px; right: 14px; font-size: 12.5px; } }
+/* ===== 22) Khung AK-47: cuộn xuống thì súng rời ra từng bộ phận ===== */
+.ak-scroll { height: 360vh; height: 360svh; }
+.ak-stage { position: sticky; top: 71px; height: calc(100vh - 71px); height: calc(100svh - 71px); min-height: 480px; overflow: hidden; }
+.ak-scroll[data-flat] { height: auto; }
+.ak-stage > .biscuit { position: absolute; right: 8%; top: 20%; }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ak-stage { color: #121317; --ink: #121317; --muted: #454a55; --surface: #fff; --strong: #b4bed2; --line: #dfe5f0; --blue-t: #1a55c2; --cta: #121317; --cta-fg: #fff; }
+.ak-stage .about-hero { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; max-width: 1176px; height: 100%; padding-block: 0 24px; pointer-events: none; opacity: calc(1 - var(--open, 0) * 9); transform: translateX(calc(var(--open, 0) * -160px)); }
+.ak-stage .about-hero > * { max-width: min(46%, 520px); }
+.ak-stage .about-hero h1 { font-size: clamp(40px, 5.2vw, 68px); }
+.ak-stage .about-hero :is(a, button) { pointer-events: auto; }
+.ak-scroll[data-open] .about-hero { visibility: hidden; }
+.about-extra { gap: 12px 18px; }
+.about-card { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 20px; background: var(--surface); box-shadow: 0 12px 26px -18px rgb(20 40 90 / 0.6); }
+.about-card img { width: 72px; height: 54px; border-radius: 12px; object-fit: cover; }
+.about-card b { display: block; font: 800 22px/1.2 var(--display); }
+.about-card .ipa { display: block; font-size: 14px; }
+.about-streak { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.about-streak svg { color: var(--cor); }
+.gun-hint { position: absolute; right: 28px; bottom: 22px; color: #121317; font-weight: 700; font-size: 14px; line-height: 1.3; pointer-events: none; opacity: calc(1 - var(--open, 0) * 9); }
+@media (max-width: 860px) {
+  .ak-stage { top: 66px; height: calc(100vh - 66px); height: calc(100svh - 66px); }
+  .ak-stage .about-hero { justify-content: flex-start; padding: 16px 16px 0; transform: translateY(calc(var(--open, 0) * -120px)); }
+  .ak-stage .about-hero > * { max-width: 100%; }
+  .ak-stage .about-hero h1 { margin: 10px 0 8px; font-size: clamp(34px, 10vw, 54px); }
+  .ak-stage .about-hero .muted { font-size: 16px; }
+  .ak-stage .about-hero .row { margin-top: 14px; }
+  .ak-stage .about-hero .row:not(.about-extra) { flex-wrap: nowrap; }
+  .ak-stage .about-hero .btn { flex: 1 1 auto; padding-inline: 14px; font-size: 15.5px; }
+  .ak-stage .about-extra { position: absolute; left: 16px; bottom: 44px; }
+  .about-streak { display: none; }
+  .gun-hint { left: 16px; right: 16px; bottom: 14px; text-align: center; font-size: 13.5px; }
+}
+@media (max-width: 860px) and (max-height: 720px) { .ak-stage .about-extra { display: none; } }
+@media (max-width: 860px) and (max-height: 620px) { .ak-stage .about-hero .muted { display: none; } }

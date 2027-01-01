@@ -43,8 +43,11 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
         <AccountButton {...theme} text />
       </header>
       <main>
-        <section className="about-hero">
-          <div>
+        <section className="ak-scroll">
+          <div className="ak-stage">
+          <SnowScene />
+          <GunMascot />
+          <div className="about-hero">
             <Pill tone="green">Miễn phí, không cần đăng ký</Pill>
             <h1>Thêm một từ nữa, <em>mỗi ngày</em></h1>
             <p className="muted">Tiếng Anh {LEVELS.map((v) => v.level).join(', ')} cho người Việt. Học bằng hình, nghe giọng Mỹ, tập nói trong tình huống thật. Cam nhắc bạn ôn đúng lúc sắp quên.</p>
@@ -52,12 +55,11 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
               <LinkButton big href={cta.href}>{cta.label} <ArrowRight size={18} aria-hidden /></LinkButton>
               <LinkButton big variant="outline" href="#/lessons">Xem lộ trình</LinkButton>
             </div>
+            <div className="row about-extra">
+              <div className="about-card"><img src={warArt} width={120} height={90} alt="" /><span><b lang="en">war</b><span className="ipa">/wɔr/ · chiến tranh</span></span></div>
+              <span className="about-streak"><Flame size={20} aria-hidden /> Học đều mỗi ngày</span>
+            </div>
           </div>
-          <div className="about-dog">
-            <SnowScene />
-            <GunMascot />
-            <div className="about-card"><img src={warArt} width={120} height={90} alt="" /><span><b lang="en">war</b><span className="ipa">/wɔr/ · chiến tranh</span></span></div>
-            <span className="about-streak"><Flame size={20} aria-hidden /> Học đều mỗi ngày</span>
           </div>
         </section>
         <section className="about-stats"><ul>{stats.map(([n, t]) => <li key={t}><b>{n}</b>{t}</li>)}</ul></section>
