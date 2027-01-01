@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { BookOpen, Ellipsis, Headphones, House, Languages, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
 import { AccountButton } from '@/components/AccountMenu'
+import { Backdrop } from '@/components/Backdrop'
 import { Logo } from '@/components/Biscuit'
 import { Credits } from '@/components/Credits'
 import { InstallButton, UpdateToast } from '@/components/Install'
@@ -21,6 +22,7 @@ import { VocabularyPage } from '@/features/VocabularyPage'
 import { useHashRoute } from '@/hooks/useHashRoute'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider, useProgress } from '@/hooks/useProgress'
+import { useTilt } from '@/hooks/useTilt'
 import { LESSONS } from '@/services/lessons'
 import { stopSpeaking } from '@/services/speech'
 import { levelFromXp } from '@/services/stats'
@@ -45,12 +47,16 @@ const MORE = [
 /** Trên điện thoại thanh dưới chỉ giữ 4 mục này, còn lại nằm trong "Thêm" */
 const PHONE = ['', 'lessons', 'talk', 'review']
 
-export const App: React.FC = () => (
-  <ProgressProvider>
-    <Shell />
-    <UpdateToast />
-  </ProgressProvider>
-)
+export const App: React.FC = () => {
+  useTilt()
+  return (
+    <ProgressProvider>
+      <Backdrop />
+      <Shell />
+      <UpdateToast />
+    </ProgressProvider>
+  )
+}
 
 const Shell: React.FC = () => {
   const [page = '', lessonId, step] = useHashRoute()
