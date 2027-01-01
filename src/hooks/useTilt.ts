@@ -18,7 +18,8 @@ export function useTilt() {
       on = null
     }
     const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || calm.matches) return leave()
+      // Cảm ứng: thẻ nghiêng về phía ngón tay đang chạm, nhấc tay thì trả lại
+      if (calm.matches) return leave()
       const el = (e.target as Element).closest<HTMLElement>(GLOW)
       if (el !== on) leave()
       if (!el) return
@@ -36,10 +37,17 @@ export function useTilt() {
       el.style.setProperty('--ry', `${(x - 0.5) * max}deg`)
       el.setAttribute('data-tilt', '')
     }
+    const lift = (e: PointerEvent) => { if (e.pointerType !== 'mouse') leave() }
+    window.addEventListener('pointerdown', move, { passive: true })
+    window.addEventListener('pointerup', lift, { passive: true })
+    window.addEventListener('pointercancel', lift, { passive: true })
     window.addEventListener('pointermove', move, { passive: true })
     document.documentElement.addEventListener('pointerleave', leave)
     return () => {
       leave()
+      window.removeEventListener('pointerdown', move)
+      window.removeEventListener('pointerup', lift)
+      window.removeEventListener('pointercancel', lift)
       window.removeEventListener('pointermove', move)
       document.documentElement.removeEventListener('pointerleave', leave)
     }

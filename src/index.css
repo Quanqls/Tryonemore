@@ -1189,3 +1189,28 @@ body, [data-theme='light'] body, [data-theme='dark'] body {
   .hero .soldier { width: 190px; height: 250px; margin: 0; }
 }
 @media (max-width: 1240px) { .hero:has(.soldier) .hero-aa { display: none; } }
+
+/* ===== 19) Điện thoại: người lính đứng bên phải thẻ bài học, vòng tiến độ thành huy hiệu ở góc ===== */
+@media (max-width: 620px) {
+  .hero:has(.soldier) { overflow: visible; margin-top: 18px; min-height: 218px; padding-right: 128px; align-content: center; }
+  .hero-dog:has(.soldier) { display: block; position: absolute; right: -2px; bottom: 0; margin: 0; }
+  .hero-dog:has(.soldier) p { display: none; }
+  .hero .soldier { width: 148px; height: 244px; margin: 0; transform: translateX(calc(var(--gx, 0) * 14px)); }
+  .hero[data-tilt] .soldier { transform: translateX(calc((var(--mx, 50%) - 50%) * 0.1)) scale(1.05); }
+  .hero:has(.soldier) > .ring { top: auto; bottom: 8px; right: 8px; z-index: 1; width: 58px !important; height: 58px !important; border-radius: 99px; background: rgb(15 25 35 / 0.82); }
+  .hero:has(.soldier) .ring b { font-size: 15px; }
+  .hero:has(.soldier) .ring small { display: none; }
+  .hero:has(.soldier) .hero-text > p:first-child { max-width: 100%; }
+  .hero:has(.soldier) .hero-text h2 { padding-right: 0; font-size: 26px; }
+  .hero:has(.soldier) .hero-text .row { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+@media (max-width: 350px) {
+  .hero:has(.soldier) { padding-right: 96px; }
+  .hero .soldier { width: 112px; height: 200px; }
+}
+/* Chạm vào thẻ thì lún xuống như bấm thật */
+@media (hover: none) {
+  .btn:active:not(:disabled), .levels button:active, .lesson-list a:active, .dich-day-card:active, .scenes a:active, .dict-list a:active { filter: brightness(1.08); }
+}
+@media (max-width: 620px) { .hero:has(.soldier) > .ring { display: none; } }
+@media (max-width: 620px) { .gun-hint { left: 42%; right: 12px; top: 14px; bottom: auto; text-align: right; } }

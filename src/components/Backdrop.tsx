@@ -88,10 +88,28 @@ export const Backdrop: React.FC = () => {
       aim.x = e.clientX / window.innerWidth - 0.5
       aim.y = e.clientY / window.innerHeight - 0.5
     }
+    // Điện thoại không có chuột: nghiêng máy hoặc cuộn trang thì nền lệch theo.
+    // Máy nào chặn cảm biến (iPhone chưa cấp quyền) thì chỉ còn hiệu ứng cuộn.
+    const clamp = (n: number) => Math.max(-0.5, Math.min(0.5, n))
+    const shift = (x: number, y: number) => {
+      aim.x = x
+      aim.y = y
+      // Nhân vật trên thẻ bài học nhích cùng nhịp với nền
+      document.documentElement.style.setProperty('--gx', x.toFixed(3))
+    }
+    const tilt = (e: DeviceOrientationEvent) => {
+      if (calm.matches || e.gamma === null || e.beta === null) return
+      shift(clamp(e.gamma / 50), clamp((e.beta - 45) / 60))
+    }
+    const scroll = () => {
+      if (!calm.matches && window.matchMedia('(hover: none)').matches) aim.y = clamp(window.scrollY / 900 - 0.3)
+    }
     const theme = new MutationObserver(start)
     theme.observe(document.documentElement, { attributeFilter: ['data-theme'] })
     window.addEventListener('pointermove', move, { passive: true })
     window.addEventListener('resize', start)
+    window.addEventListener('deviceorientation', tilt)
+    window.addEventListener('scroll', scroll, { passive: true })
     calm.addEventListener('change', start)
     start()
     return () => {
@@ -99,6 +117,8 @@ export const Backdrop: React.FC = () => {
       theme.disconnect()
       window.removeEventListener('pointermove', move)
       window.removeEventListener('resize', start)
+      window.removeEventListener('deviceorientation', tilt)
+      window.removeEventListener('scroll', scroll)
       calm.removeEventListener('change', start)
     }
   }, [])
