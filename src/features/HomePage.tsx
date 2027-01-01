@@ -1,5 +1,6 @@
 import React from 'react'
-import { ArrowRight, Check, Lock, Mic, Target } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, ClipboardList, Layers, Lock, Mic, Target } from 'lucide-react'
+import { Blast } from '@/components/Blast'
 import { LinkButton } from '@/components/Button'
 import { InstallCard } from '@/components/Install'
 import { Soldier } from '@/components/Soldier'
@@ -44,7 +45,7 @@ export const HomePage: React.FC = () => {
 }
 
 const Hero: React.FC = () => {
-  const { get } = useProgress()
+  const { get, streak } = useProgress()
   const [level] = useLevel()
   const current = nextLesson(level, get)
   const shown = LEVELS.find((v) => v.level === (current ? levelOf(current) : level))!
@@ -53,6 +54,14 @@ const Hero: React.FC = () => {
   const fresh = left.length === current?.words.length
   return (
     <section className="hero">
+      <span className="hero-sky" aria-hidden="true">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none">
+          <path d="M470 300C620 268 700 214 822 196s140 10 178 4" />
+          <path d="M540 300c96-22 168-76 262-84s150 22 198 14" />
+          <path d="M430 300c150-12 250-60 372-66s150 30 198 26v40z" />
+        </svg>
+      </span>
+      <span className="hero-sky"><Blast streak={streak} /></span>
       <span className="hero-aa" aria-hidden="true">Wan</span>
       <Ring value={done} max={shown.lessons.length} big={`${Math.round((done / shown.lessons.length) * 100)}%`} small={`${done}/${shown.lessons.length} bài`} className="on-blue" />
       <div className="hero-text">
@@ -87,6 +96,14 @@ const TalkCard: React.FC = () => {
   )
 }
 
+/** Sóng lượn ở đáy thẻ và đáy khung bài học, màu lấy từ CSS */
+const Waves: React.FC = () => (
+  <svg className="waves" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 34C60 8 112 8 176 30s124 30 224-10v50H0z" />
+    <path d="M0 52c70-26 130-18 196-4s126 12 204-20v42H0z" />
+  </svg>
+)
+
 const Missions: React.FC = () => {
   const { progress, streak, todayCount, dueIds } = useProgress()
   const [goal, setGoal] = useLocalStorage('tom_goal', 30)
@@ -100,8 +117,8 @@ const Missions: React.FC = () => {
       : []),
   ]
   return (
-    <section className="card">
-      <div className="card-head"><h2>Nhiệm vụ hôm nay</h2><b>{list.filter((x) => x.done).length}/{list.length}</b></div>
+    <section className="card missions">
+      <div className="card-head"><h2><ClipboardList size={22} aria-hidden /> Nhiệm vụ hôm nay</h2><b>{list.filter((x) => x.done).length}/{list.length}</b></div>
       <ul className="tasks">
         {list.map((x) => (
           <li key={x.label} className={x.done ? 'done' : ''}>
@@ -117,6 +134,7 @@ const Missions: React.FC = () => {
           <button key={n} type="button" aria-pressed={n === goal} aria-label={`${n} lượt mỗi ngày`} onClick={() => setGoal(n)}>{n}</button>
         ))}
       </div>
+      <Waves />
     </section>
   )
 }
@@ -126,7 +144,7 @@ const DueCard: React.FC = () => {
   const n = dueIds.length
   return (
     <section className="card due">
-      <h2>Cần ôn</h2>
+      <h2><Layers size={22} aria-hidden /> Cần ôn</h2>
       <div>
         <b className="huge-number">{n} từ</b>
         <p>{n ? `sắp quên, ôn khoảng ${Math.ceil(n / 4)} phút` : 'Cam đang nghỉ, hôm nay chưa cần ôn'}</p>
@@ -150,7 +168,7 @@ const Heatmap: React.FC = () => {
   const count = days.filter((d) => set.has(d)).length
   return (
     <section className="card">
-      <div className="card-head"><h2>{DAYS} ngày qua</h2><b>{count} ngày học</b></div>
+      <div className="card-head"><h2><CalendarDays size={22} aria-hidden /> {DAYS} ngày qua</h2><b>{count} ngày học</b></div>
       <div className="heat" role="img" aria-label={`${count} ngày có học trong ${DAYS} ngày qua`}>
         {days.map((d) => <span key={d} className={set.has(d) ? 'on' : ''} title={d.split('-').reverse().join('/')} />)}
       </div>

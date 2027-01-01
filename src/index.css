@@ -1164,8 +1164,8 @@ body {
 .ak-stage { position: sticky; top: 71px; height: calc(100vh - 71px); height: calc(100svh - 71px); min-height: 480px; overflow: hidden; }
 .ak-scroll[data-flat] { height: auto; }
 .ak-stage > .biscuit { position: absolute; right: 8%; top: 20%; }
-.snow { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ak-stage { color: #121317; --ink: #121317; --muted: #454a55; --surface: #fff; --strong: #b4bed2; --line: #dfe5f0; --blue-t: #1a55c2; --cta: #121317; --cta-fg: #fff; }
+.night { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ak-stage { color: #fff; --ink: #fff; --muted: #c3cbe6; --strong: rgb(255 255 255 / 0.34); --line: rgb(255 255 255 / 0.18); --blue-t: #ffd08a; --cta: #fff; --cta-fg: #0b1030; background: radial-gradient(60% 60% at 72% 45%, #2b3a8f, transparent), linear-gradient(#04050f, #0d1334); }
 .ak-stage .about-hero { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; max-width: 1176px; height: 100%; padding-block: 0 24px; pointer-events: none; opacity: calc(1 - var(--open, 0) * 9); transform: translateX(calc(var(--open, 0) * -160px)); }
 .ak-stage .about-hero > * { max-width: min(46%, 520px); }
 .ak-stage .about-hero h1 { font-size: clamp(40px, 5.2vw, 68px); }
@@ -1178,7 +1178,7 @@ body {
 .about-card .ipa { display: block; font-size: 14px; }
 .about-streak { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
 .about-streak svg { color: var(--cor); }
-.gun-hint { position: absolute; right: 28px; bottom: 22px; color: #121317; font-weight: 700; font-size: 14px; line-height: 1.3; pointer-events: none; opacity: calc(1 - var(--open, 0) * 9); }
+.gun-hint { position: absolute; right: 28px; bottom: 22px; color: #dfe5fb; font-weight: 600; font-size: 14px; line-height: 1.3; pointer-events: none; opacity: calc(1 - var(--open, 0) * 9); }
 @media (max-width: 860px) {
   .ak-stage { top: 66px; height: calc(100vh - 66px); height: calc(100svh - 66px); }
   .ak-stage .about-hero { justify-content: flex-start; padding: 16px 16px 0; transform: translateY(calc(var(--open, 0) * -120px)); }
@@ -1386,7 +1386,7 @@ a:hover > .fan .pic:nth-child(3) { transform: translate(-4%, 3%) rotate(10deg); 
 [data-theme='light'] .levels button:nth-child(6) { --lv: #6b6bff; }
 [data-theme='light'] .levels .level-name { color: color-mix(in srgb, var(--lv) 52%, #121317); }
 [data-theme='light'] .levels button[aria-pressed='true'] { background: radial-gradient(85% 62% at 50% 20%, color-mix(in srgb, var(--lv) 62%, #fff), #fff 100%); }
-[data-theme='light'] :is(.side, .topbar, .about > header) { background: rgb(255 255 255 / 0.84); }
+[data-theme='light'] :is(.side, .topbar) { background: rgb(255 255 255 / 0.84); }
 @media (min-width: 861px) {
   [data-theme='light'] .side :is(.nav-main, .nav-more) a[aria-current] { background: #1f5ae6; color: #fff; box-shadow: 0 12px 20px -14px rgb(31 90 230 / 0.9); }
 }
@@ -1424,3 +1424,75 @@ a:hover > .fan .pic:nth-child(3) { transform: translate(-4%, 3%) rotate(10deg); 
   .side .logo { padding-bottom: 8px; }
   .side-level, .side-streak { margin-top: 10px; }
 }
+
+/* ===== 27) Trang giới thiệu: cảnh nhật thực trong đêm, thanh trên thành kính tối cho liền khung ===== */
+.about > header { background: rgb(7 9 24 / 0.9); border-bottom-color: rgb(255 255 255 / 0.1); }
+.about > header > :is(.logo, .btn, .round) { --ink: #fff; --blue-t: #8fb4ff; --strong: rgb(255 255 255 / 0.34); --line: rgb(255 255 255 / 0.2); color: #fff; }
+.about > header > :is(.btn, .round) { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.22); }
+.ak-stage .pill { background: rgb(255 255 255 / 0.08); color: #ffe2b4; border: 1px solid rgb(255 208 138 / 0.4); }
+.ak-stage .btn-outline { background: rgb(255 255 255 / 0.06); color: #fff; }
+.ak-stage .about-card { background: rgb(14 19 46 / 0.72); border: 1px solid rgb(255 255 255 / 0.16); box-shadow: none; }
+.ak-stage .about-card .ipa { color: #c3cbe6; }
+.ak-stage .about-streak svg { color: #ffb45a; }
+
+.about-stats { background: #070918; color: #c3cbe6; }
+.about-stats b { color: #ffd08a; }
+
+/* ===== 28) Trang trong sang hơn: chữ xanh đêm, nền có vệt sáng và sóng, thẻ có biểu tượng ===== */
+[data-theme='light'] { --ink: #0c1740; --muted: #4c5778; --cta: #0a1130; --chip: #0a1130; --ember: #8fb0f5; }
+[data-theme='light'] body {
+  background-image:
+    radial-gradient(1000px 640px at 92% -120px, #8db8ff, transparent 72%),
+    radial-gradient(820px 620px at 22% -180px, #cbbcff, transparent 72%),
+    linear-gradient(180deg, #dfe9ff 0%, #f4f7ff 64%);
+  background-size: auto;
+}
+/* Vệt sáng chéo và sóng nằm cố định sau trang, dưới lớp vạch trôi */
+[data-theme='light'] .backdrop { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 620' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='1' y1='0' x2='.25' y2='1'%3E%3Cstop stop-color='%23fff' stop-opacity='.34'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M760 0h170C800 170 640 330 420 620H250C470 340 620 190 760 0z' fill='url(%23a)'/%3E%3Cpath d='M1180 0h120c-90 160-250 330-460 620H700C920 320 1060 180 1180 0z' fill='url(%23a)' fill-opacity='.8'/%3E%3C/svg%3E") 0 0 / 100% 78% no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cpath d='M0 120C200 40 380 50 620 110s460 70 820-50v160H0z' fill='%238fb6ff' fill-opacity='.26'/%3E%3Cpath d='M0 170c240-70 420-50 680-14s480 30 760-56v120H0z' fill='%236d9dff' fill-opacity='.22'/%3E%3C/svg%3E") 0 100% / 100% 24vh no-repeat; }
+.card-head h2, .due > h2 { display: flex; align-items: center; gap: 9px; }
+.card-head h2 svg, .due > h2 svg { flex: none; color: var(--blue-t); }
+[data-theme='light'] .due > h2 svg { color: #c27a00; }
+
+/* Khung bài học: vệt sáng uốn lượn phía sau người lính */
+.hero > .hero-sky { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.hero-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-sky path { fill: none; stroke: #9cc8ff; stroke-opacity: 0.5; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.hero-sky path:nth-child(2) { stroke-opacity: 0.25; }
+.hero-sky path:nth-child(3) { stroke: none; fill: #7fb4ff; fill-opacity: 0.13; }
+[data-theme='light'] :is(.hero, .due-hero, .talk-hero, .band) {
+  background: radial-gradient(var(--sun, 46% 118%) at 99% 112%, #ffc078 0%, #ff8d6b 22%, rgb(142 92 255 / 0.78) 50%, transparent 78%), radial-gradient(48% 90% at 74% -18%, #4f93ff, transparent 74%), linear-gradient(105deg, #06289b 0%, #0b43cf 46%, #2a72ff 100%);
+  box-shadow: 0 34px 60px -34px rgb(6 40 155 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+
+/* Thẻ: bo to, viền mảnh, bóng êm */
+[data-theme='light'] .card { border-color: rgb(196 210 242 / 0.7); border-radius: 28px; box-shadow: 0 1px 1px rgb(20 44 120 / 0.05), 0 24px 44px -30px rgb(20 56 170 / 0.5); }
+.missions { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; padding-bottom: 64px; }
+.waves { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 58px; }
+.waves path { fill: var(--blue); fill-opacity: 0.16; }
+.waves path + path { fill-opacity: 0.24; }
+[data-theme='light'] .card.due { background: radial-gradient(90% 70% at 100% 100%, #ffd084, transparent 74%), linear-gradient(160deg, #fff8e6, #ffe6b3); border-color: #f4cf86; }
+.card.due { position: relative; overflow: hidden; isolation: isolate; }
+/* Chồng thẻ từ mờ ở góc thẻ "Cần ôn" */
+.card.due::before, .card.due::after { content: ''; position: absolute; z-index: -1; right: 26px; top: 66px; width: 62px; height: 84px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--blue) 50%, transparent); background: color-mix(in srgb, var(--blue) 14%, transparent); transform: rotate(16deg); }
+.card.due::after { right: 52px; transform: rotate(-6deg); }
+[data-theme='light'] .card.due:is(*)::before, [data-theme='light'] .card.due:is(*)::after { border-color: rgb(226 156 38 / 0.5); background: linear-gradient(160deg, rgb(255 255 255 / 0.75), rgb(255 202 110 / 0.4)); }
+.due > div { padding-right: 104px; }
+[data-theme='light'] .due .btn-outline { background: #fff; border-color: #eebc62; color: #5a3900; }
+.heat span { border-radius: 7px; }
+[data-theme='light'] .heat span:not(.on) { background: #e3eafa; }
+[data-theme='light'] .heat .on { background: linear-gradient(150deg, #4b8bff, #0b43cf); }
+
+@media (min-width: 861px) {
+  .side .nav-main a, .side .nav-more a { border-radius: 18px; }
+  [data-theme='light'] .side { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cpath d='M0 120C200 40 380 50 620 110s460 70 820-50v160H0z' fill='%238fb6ff' fill-opacity='.26'/%3E%3Cpath d='M0 170c240-70 420-50 680-14s480 30 760-56v120H0z' fill='%236d9dff' fill-opacity='.22'/%3E%3C/svg%3E") 30% 100% / 300% 130px no-repeat, rgb(255 255 255 / 0.84); }
+  [data-theme='light'] .side :is(.nav-main, .nav-more) a[aria-current] { background: linear-gradient(100deg, #0b43cf, #2468ff); box-shadow: 0 16px 24px -14px rgb(11 67 207 / 0.85); }
+}
+@media (max-width: 620px) { .missions { padding-bottom: 54px; } .waves { height: 46px; } }
+/* Màn hình hẹp: giữ vệt sáng chéo như trên máy tính, khỏi bị bóp thành sọc đứng */
+@media (max-width: 860px) { [data-theme='light'] .backdrop { background-size: 1200px 62%, 900px 20vh; background-position: 78% 0, 30% 100%; } }
+
+/* Vụ nổ sau lưng người lính, nằm gọn trong khung và mờ dần về phía chữ */
+.blast { position: absolute; right: 0; top: 0; width: min(100%, 720px); height: 100%; }
+@media (max-width: 860px) { .blast { width: min(100%, 420px); } }
+@media (max-width: 620px) { .blast { width: 86%; } }
+.hero:has(.blast) .hero-text > :is(h2, p:not(:first-child)) { text-shadow: 0 1px 12px rgb(6 24 90 / 0.65); }

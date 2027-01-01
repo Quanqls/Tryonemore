@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Biscuit } from '@/components/Biscuit'
 import { PARTS, apart } from '@/components/ak47/parts'
-import type { GunView, Place, Shown } from '@/components/ak47/renderer'
+import { WIDE, clamp, lerp, placeFor } from '@/components/ak47/place'
+import type { GunView, Shown } from '@/components/ak47/renderer'
 import { loadShot, sfx } from '@/services/sound'
 
 /** Nhịp bắn của AK-47: khoảng 600 viên mỗi phút */
@@ -15,19 +16,6 @@ interface Particle { x: number; y: number; vx: number; vy: number; life: number;
 const DONE = 0.82
 /** Còn chưa tháo tới đây thì vẫn bắn được */
 const SHOOTABLE = 0.05
-
-const clamp = (n: number) => Math.max(0, Math.min(1, n))
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t
-
-/** Súng nằm cạnh lời giới thiệu, cuộn xuống thì ra giữa khung; màn hình dọc thì dựng đứng cho đủ chỗ */
-const placeFor = (w: number, h: number, progress: number): Place => {
-  const t = clamp(progress / 0.45)
-  const k = t * t * (3 - 2 * t)
-  return w >= WIDE
-    ? { x: lerp(w * 0.72, w * 0.5, k), y: lerp(h * 0.47, h * 0.51, k), unit: lerp(Math.min(w * 0.48, 780) / 3.3, Math.min((w * 0.9) / 4.5, (h * 0.7) / 2.05), k), roll: 0, progress }
-    : { x: w * 0.5, y: lerp(h * 0.7, h * 0.45, k), unit: lerp((w * 0.94) / 3.3, Math.min((h * 0.78) / 4.5, (w * 0.82) / 2.2), k), roll: (-Math.PI / 2) * k, progress }
-}
-const WIDE = 860
 
 /** Máy tính: tên mọi bộ phận thành hai hàng trên dưới, nối bằng đường mảnh */
 const drawLabels = (ctx: CanvasRenderingContext2D, spots: Shown['spots'], w: number, h: number, alpha: number) => {
@@ -56,7 +44,7 @@ const drawLabels = (ctx: CanvasRenderingContext2D, spots: Shown['spots'], w: num
     const ty = top ? 32 : h - 42
     for (const l of row) {
       ctx.globalAlpha = alpha * 0.5
-      ctx.strokeStyle = '#121317'
+      ctx.strokeStyle = '#ffd08a'
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.moveTo(l.tx, top ? ty + 24 : ty - 18)
@@ -68,10 +56,10 @@ const drawLabels = (ctx: CanvasRenderingContext2D, spots: Shown['spots'], w: num
       ctx.arc(l.x, l.y, 3.5, 0, Math.PI * 2)
       ctx.fill()
       ctx.stroke()
-      ctx.fillStyle = '#121317'
+      ctx.fillStyle = '#fff'
       ctx.font = bold
       ctx.fillText(l.part.vi!, l.tx, ty)
-      ctx.fillStyle = '#1a55c2'
+      ctx.fillStyle = '#9fbdff'
       ctx.font = `600 ${size - 0.5}px 'Tom Body', sans-serif`
       ctx.fillText(l.part.en!, l.tx, ty + 17)
       ctx.font = bold
@@ -86,18 +74,18 @@ const drawCaption = (ctx: CanvasRenderingContext2D, spots: Shown['spots'], w: nu
   PARTS.forEach((part, i) => { if (part.vi && i && progress > part.from + 0.06) now = i })
   if (now < 0) return
   const { x, y } = spots[now]
-  ctx.strokeStyle = '#2f6fed'
+  ctx.strokeStyle = '#ffd08a'
   ctx.lineWidth = 2
-  ctx.fillStyle = 'rgba(255,255,255,0.9)'
+  ctx.fillStyle = 'rgba(10,14,34,0.9)'
   ctx.beginPath()
   ctx.arc(x, y, 6, 0, Math.PI * 2)
   ctx.fill()
   ctx.stroke()
   ctx.textAlign = 'center'
-  ctx.fillStyle = '#121317'
+  ctx.fillStyle = '#fff'
   ctx.font = "800 21px 'Tom Body', sans-serif"
   ctx.fillText(PARTS[now].vi!, w / 2, h - 62)
-  ctx.fillStyle = '#1a55c2'
+  ctx.fillStyle = '#9fbdff'
   ctx.font = "600 16px 'Tom Body', sans-serif"
   ctx.fillText(PARTS[now].en!, w / 2, h - 38)
 }
@@ -109,7 +97,7 @@ export const GunMascot: React.FC = () => {
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
   const shots = useRef(0)
   const press = useRef<{ x: number; y: number; moved: boolean; fired: boolean; timer: number } | null>(null)
-  const turn = useRef({ yaw: 0, pitch: 0 })
+  const turn = useRef({ yaw: 0, pitch: 0, at: 0 })
   const opened = useRef(0)
 
   useEffect(() => {
@@ -164,6 +152,12 @@ export const GunMascot: React.FC = () => {
       section?.style.setProperty('--open', progress.toFixed(3))
       section?.toggleAttribute('data-open', progress > SHOOTABLE)
 
+      // Xoay xong để yên một lúc thì súng từ từ về góc đẹp, khỏi kẹt ở góc chỉ thấy sống súng
+      if (!press.current && now - turn.current.at > 1600) {
+        const back = calm ? 0 : Math.pow(0.955, step)
+        turn.current.yaw = Math.atan2(Math.sin(turn.current.yaw), Math.cos(turn.current.yaw)) * back
+        turn.current.pitch *= back
+      }
       const sway = calm || press.current ? 0 : Math.sin(now / 1700) * lerp(0.3, 0.12, progress / DONE)
       const place = placeFor(w, h, progress)
       const { muzzle, spots } = view.draw(
@@ -322,7 +316,8 @@ export const GunMascot: React.FC = () => {
         p.x = e.clientX
         p.y = e.clientY
         turn.current.yaw += dx * 0.011
-        turn.current.pitch = Math.max(-1, Math.min(1, turn.current.pitch + dy * 0.008))
+        turn.current.pitch = Math.max(-0.7, Math.min(0.7, turn.current.pitch + dy * 0.008))
+        turn.current.at = performance.now()
       }}
       onPointerUp={() => release(true)}
       onPointerCancel={() => release(false)}

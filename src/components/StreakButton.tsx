@@ -25,6 +25,7 @@ export const StreakButton: React.FC = () => {
           <p className="muted">
             {!streak ? 'Học một bài hôm nay để bắt đầu chuỗi.' : studied ? `Hôm nay đã học. ${streak < 5 ? `Còn ${5 - streak} ngày nữa là Ace.` : 'Giữ vững phong độ!'}` : 'Hôm nay chưa học. Làm một bài để giữ chuỗi.'}
           </p>
+          <p className="muted">Còn {10 - (streak % 10)} ngày nữa thì vụ nổ sau lưng đặc vụ ở trang chủ rực thêm một bậc.</p>
         </div>
       </dialog>
     </>

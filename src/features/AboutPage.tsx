@@ -6,7 +6,7 @@ import { Biscuit, Logo } from '@/components/Biscuit'
 import { LinkButton } from '@/components/Button'
 import { Credits } from '@/components/Credits'
 import { GunMascot } from '@/components/GunMascot'
-import { SnowScene } from '@/components/SnowScene'
+import { NightScene } from '@/components/NightScene'
 import { InstallButton } from '@/components/Install'
 import { IconTile, Pill } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
@@ -46,7 +46,7 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
   const isNew = !progress.studyDays.length
   const cta = { href: isNew ? `#/lessons/${lesson.id}` : '#/', label: isNew ? 'Học bài đầu tiên' : 'Vào học tiếp' }
   const stats: [string, string][] = [
-    [WORDS.length.toLocaleString('vi-VN'), `từ ${LEVELS.map((v) => v.level).join(' và ')}, có phiên âm`],
+    [WORDS.length.toLocaleString('vi-VN'), `từ ${LEVELS[0].level} đến ${LEVELS[LEVELS.length - 1].level}, có phiên âm`],
     [`${LESSONS.length}`, 'bài học theo chủ đề'],
     ['6', 'bước trong mỗi bài'],
     ['0 đ', 'và không có quảng cáo'],
@@ -60,7 +60,7 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
       <main onFocus={showPanel}>
         <section className="ak-scroll">
           <div className="ak-stage">
-          <SnowScene />
+          <NightScene />
           <GunMascot />
           <div className="about-hero">
             <Pill tone="green">Miễn phí, không cần đăng ký</Pill>
