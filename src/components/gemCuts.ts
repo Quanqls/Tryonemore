@@ -75,7 +75,7 @@ export const GEMS: Gem[] = [
   cut('đá thô', 'rough stone', rough, [0.5, 0.52, 0.66], [1.4, 0, 1], [20, 8], 1.08),
   cut('thạch anh', 'quartz', crystal, [0.86, 0.9, 1], [1.55, 0.01, 0.12], [14, -24], 1.24),
   cut('thạch anh tím', 'amethyst', cushion, [0.6, 0.24, 0.92], [1.75, 0.015, 0], [48, -6], 1.12),
-  cut('lam ngọc', 'sapphire', step, [0.1, 0.3, 0.98], [1.85, 0.015, 0], [52, -8], 1.4),
+  cut('ngọc lục bảo', 'emerald', step, [0.04, 0.82, 0.42], [1.75, 0.012, 0], [52, 72], 1.4),
   cut('hoàng ngọc', 'topaz', widen(brilliant, 1.26), [1, 0.62, 0.14], [1.9, 0.02, 0], [50, 6], 1.34),
   cut('kim cương', 'diamond', brilliant, [0.96, 0.98, 1], [2.3, 0.05, 0], [50, -5], 1.1),
 ]
