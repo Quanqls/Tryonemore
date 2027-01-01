@@ -1168,3 +1168,10 @@ body, [data-theme='light'] body, [data-theme='dark'] body {
 .levels button, .dict-list a, .ways button, .vocab > li, .badges li, .word-grid button { position: relative; }
 [data-tilt][data-tilt][data-tilt] { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px); transition: transform 0.08s linear; box-shadow: 0 22px 36px -22px rgb(0 0 0 / 0.65), 0 2px 0 var(--line); }
 .hero[data-tilt] { box-shadow: 0 8px 0 #a8560a, 0 40px 60px -30px rgb(240 140 20 / 0.6); }
+.levels button, .levels button[aria-pressed='true'] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='140' fill='none' stroke='%23ffc56b' stroke-opacity='.13'%3E%3Cpath d='M-10 30C40 0 90 60 140 30s80-30 130-5M-10 60c55-35 95 40 150 10s80-35 130-5M-10 95c60-25 100 40 165 10s70-30 115-10'/%3E%3Cellipse cx='205' cy='90' rx='24' ry='13'/%3E%3Cellipse cx='205' cy='90' rx='42' ry='24'/%3E%3C/svg%3E"), linear-gradient(150deg, transparent 55%, rgb(240 162 50 / 0.22)); }
+
+/* ===== 18) Nhân vật lính trên thẻ bài học (máy tính) ===== */
+.soldier { width: 270px; height: 332px; margin: -60px 0 -46px -8px; object-fit: contain; object-position: bottom; filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.45)); transform: translate(calc((var(--mx, 50%) - 50%) * 0.05), 0) scale(1); transform-origin: bottom; transition: transform 0.2s ease-out; }
+.hero:has(.soldier) { overflow: visible; min-height: 300px; margin-top: 12px; }
+.hero:has(.soldier) .hero-aa { clip-path: inset(70px 0 0 0); }
+.hero[data-tilt] .soldier { transform: translate(calc((var(--mx, 50%) - 50%) * 0.08), calc((var(--my, 50%) - 50%) * 0.04)) scale(1.05); }

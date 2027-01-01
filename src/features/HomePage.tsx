@@ -1,8 +1,8 @@
 import React from 'react'
 import { ArrowRight, Check, Lock, Mic, Target } from 'lucide-react'
-import { Biscuit } from '@/components/Biscuit'
 import { LinkButton } from '@/components/Button'
 import { InstallCard } from '@/components/Install'
+import { Soldier } from '@/components/Soldier'
 import { BADGE_ICONS, BADGE_TONES } from '@/components/badges'
 import { Bar, IconTile, Pill, Ring } from '@/components/ui'
 import { useBadges } from '@/hooks/useBadges'
@@ -68,7 +68,7 @@ const Hero: React.FC = () => {
       </div>
       <div className="hero-dog">
         <p>{left[0] ? <>Mục tiêu tiếp theo: <b lang="en">{left[0].en}</b>. Chiến đấu thôi!</> : 'Xuất sắc! Mình tự hào về bạn.'}</p>
-        <Biscuit mood={current ? 'hello' : 'happy'} size={156} />
+        <Soldier mood={current ? 'hello' : 'happy'} />
       </div>
     </section>
   )
