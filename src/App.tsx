@@ -5,6 +5,7 @@ import { Backdrop } from '@/components/Backdrop'
 import { Logo } from '@/components/Biscuit'
 import { Credits } from '@/components/Credits'
 import { InstallButton, UpdateToast } from '@/components/Install'
+import { SideStreak } from '@/components/SideStreak'
 import { StreakButton } from '@/components/StreakButton'
 import { Bar } from '@/components/ui'
 import { AboutPage } from '@/features/AboutPage'
@@ -111,6 +112,7 @@ const Shell: React.FC = () => {
           <p><b>Cấp {level.level}</b><span className="muted">{level.into}/{level.need} XP</span></p>
           <Bar value={level.into} max={level.need} tone="yellow" label="XP tới cấp sau" />
         </a>
+        <SideStreak />
       </nav>
       <div id="more-menu" popover="auto" className="more-menu" onClick={(e) => (e.target as Element).closest('a') && e.currentTarget.hidePopover()}>
         {rest.map(({ id, label, Icon }) => (
