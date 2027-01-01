@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { BookOpen, Ellipsis, Headphones, House, Languages, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
+import { BookOpen, ChartNoAxesColumn, Ellipsis, Headphones, House, Languages, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
 import { AccountButton } from '@/components/AccountMenu'
 import { Backdrop } from '@/components/Backdrop'
 import { Logo } from '@/components/Biscuit'
@@ -11,6 +11,7 @@ import { Bar } from '@/components/ui'
 import { AboutPage } from '@/features/AboutPage'
 import { BadgesPage } from '@/features/BadgesPage'
 import { DictationPage } from '@/features/DictationPage'
+import { DashboardPage } from '@/features/DashboardPage'
 import { DichPage } from '@/features/DichPage'
 import { HomePage } from '@/features/HomePage'
 import { LessonPage } from '@/features/LessonPage'
@@ -74,25 +75,32 @@ const Shell: React.FC = () => {
   }, [page, setSeen])
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#121317' : '#edf3ff')
   }, [theme])
+  const intro = page === 'about' || (!page && !seen && !progress.studyDays.length)
+  // Thanh trạng thái của điện thoại theo màu đầu trang: hai trang nhật thực luôn là trời đêm
+  const night = intro || page === 'progress'
+  useEffect(() => {
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', night ? '#05071a' : theme === 'dark' ? '#121317' : '#edf3ff')
+  }, [theme, night])
   // Rời trang thì ngừng đọc
   useEffect(() => stopSpeaking, [page, lessonId, step])
 
   const themeProps = { theme, onTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark') }
-  if (page === 'about' || (!page && !seen && !progress.studyDays.length)) return <AboutPage {...themeProps} />
+  if (intro) return <AboutPage {...themeProps} />
 
   const lesson = page === 'lessons' ? LESSONS.find((l) => l.id === lessonId) : undefined
   const level = levelFromXp(xp)
+  // Bảng tiến trình mở ra từ trang chủ nên vẫn tính là đang ở Tổng quan
+  const at = page === 'progress' ? '' : page
   const link = ({ id, label, Icon }: (typeof TABS)[number]) => (
-    <a key={id} className={PHONE.includes(id) ? undefined : 'far'} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
+    <a key={id} className={PHONE.includes(id) ? undefined : 'far'} href={`#/${id}`} aria-current={at === id ? 'page' : undefined}>
       <span className="nav-icon"><Icon size={21} aria-hidden /></span>
       <span>{label}</span>
       {id === 'review' && dueIds.length > 0 && <b className="count" aria-label={`${dueIds.length} từ đến hạn`}>{dueIds.length}</b>}
     </a>
   )
 
-  const rest = [...TABS.filter((t) => !PHONE.includes(t.id)), ...MORE]
+  const rest = [...TABS.filter((t) => !PHONE.includes(t.id)), { id: 'progress', label: 'Tiến trình học', Icon: ChartNoAxesColumn }, ...MORE]
 
   return (
     <div className="shell">
@@ -101,7 +109,7 @@ const Shell: React.FC = () => {
         <a className="logo" href="#/about"><Logo /></a>
         <div className="nav-main">
           {TABS.map(link)}
-          <button type="button" className="more-btn" popoverTarget="more-menu" aria-current={rest.some((t) => t.id === page) ? 'page' : undefined}>
+          <button type="button" className="more-btn" popoverTarget="more-menu" aria-current={rest.some((t) => t.id === at) ? 'page' : undefined}>
             <span className="nav-icon"><Ellipsis size={21} aria-hidden /></span>
             <span>Thêm</span>
           </button>
@@ -151,6 +159,8 @@ const Shell: React.FC = () => {
             <VocabularyPage key={lessonId ?? 'all'} level={lessonId} />
           ) : page === 'badges' ? (
             <BadgesPage />
+          ) : page === 'progress' ? (
+            <DashboardPage />
           ) : (
             <HomePage />
           )}
