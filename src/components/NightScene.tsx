@@ -14,6 +14,7 @@ uniform vec2 uEye;   // con trỏ lệch khỏi giữa khung
 uniform float uTime;
 uniform float uLake; // đường chân trời
 uniform float uPull; // 1: đĩa tối là hố đen, hút và bẻ cong ánh sáng quanh nó
+uniform float uNoir; // 1: trời khói đen của các trang trong app, chỉ quầng sáng giữ màu vàng
 
 float ridge(float x, float seed) {
   float v = 0.0, a = 0.5, s = 1.0;
@@ -125,6 +126,14 @@ void main() {
     col += GOLD * smoothstep(0.032 + n * 0.012, 0.0, dust) * step(0.62, k) * (0.3 + 0.3 * sin(uTime * (0.5 + k) + k * 50.0)) * (1.0 - n * 0.45);
   }
 
+  // Ánh xanh tím lắng thành khói mận, gần nhật thực ngả đồng, sắc vàng của nhật thực giữ nguyên
+  if (uNoir > 0.5) {
+    float warm = clamp((col.r - col.b) / max(col.r, 0.001) * 1.7, 0.0, 1.0);
+    float by = exp(-max(length(gl_FragCoord.xy / uTall - uSun.xy) - uSun.z, 0.0) * 2.6);
+    vec3 smoke = dot(col, vec3(0.34, 0.42, 0.24)) * mix(vec3(1.03, 0.9, 0.98), vec3(1.2, 0.94, 0.74), by);
+    col = mix(mix(smoke, col, 0.1) * 0.78, col, warm);
+  }
+
   // Tối dần về mép để chữ dễ đọc, thêm hạt mịn cho khỏi sọc màu
   vec2 v = gl_FragCoord.xy / uSize - 0.5;
   col *= 1.0 - dot(v, v) * 0.75;
@@ -193,6 +202,7 @@ export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>
       screen.set('uEye', eye.x, -eye.y)
       screen.set('uTime', calm ? 20 : 20 + now / 1000)
       screen.set('uPull', +pull)
+      screen.set('uNoir', around ? 1 : 0)
       screen.set('uLake', w >= WIDE ? 0.17 : 0.12)
       screen.draw()
     })
