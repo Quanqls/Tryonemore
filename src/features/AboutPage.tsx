@@ -4,6 +4,7 @@ import { AccountButton, type ThemeProps } from '@/components/AccountMenu'
 import { Biscuit, Logo } from '@/components/Biscuit'
 import { LinkButton } from '@/components/Button'
 import { Credits } from '@/components/Credits'
+import { GunMascot } from '@/components/GunMascot'
 import { InstallButton } from '@/components/Install'
 import { IconTile, Pill, WordPicture } from '@/components/ui'
 import { useLevel } from '@/hooks/useLevel'
@@ -53,7 +54,7 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
             </div>
           </div>
           <div className="about-dog">
-            <Biscuit size={320} label="Cam, chiến binh nhí áo cam, đang vẫy chào" />
+            <GunMascot />
             <div className="about-card"><WordPicture word={SAMPLE} eager /><b lang="en">{SAMPLE.en}</b><span className="ipa">/{SAMPLE.ipa}/ · {SAMPLE.vi}</span></div>
             <span className="about-streak"><Flame size={20} aria-hidden /> Học đều mỗi ngày</span>
           </div>

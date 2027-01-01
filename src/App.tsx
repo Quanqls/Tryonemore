@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react'
-import { BookOpen, Ellipsis, Flame, Headphones, House, Languages, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
+import { BookOpen, Ellipsis, Headphones, House, Languages, MessagesSquare, Moon, Puzzle, RotateCcw, Search, Sparkles, Star, Sun, Trophy } from 'lucide-react'
 import { AccountButton } from '@/components/AccountMenu'
 import { Logo } from '@/components/Biscuit'
 import { Credits } from '@/components/Credits'
 import { InstallButton, UpdateToast } from '@/components/Install'
+import { StreakButton } from '@/components/StreakButton'
 import { Bar } from '@/components/ui'
 import { AboutPage } from '@/features/AboutPage'
 import { BadgesPage } from '@/features/BadgesPage'
@@ -53,7 +54,7 @@ export const App: React.FC = () => (
 
 const Shell: React.FC = () => {
   const [page = '', lessonId, step] = useHashRoute()
-  const { dueIds, progress, streak, xp } = useProgress()
+  const { dueIds, progress, xp } = useProgress()
   const [theme, setTheme] = useLocalStorage<ThemeMode>(
     'tom_theme',
     window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
@@ -115,7 +116,7 @@ const Shell: React.FC = () => {
         <header className="topbar">
           <a className="logo" href="#/about" aria-label="TryOneMore, giới thiệu"><Logo size={42} /></a>
           <a className="stat level" href="#/badges" aria-label={`Cấp ${level.level}`}><Star size={16} aria-hidden /> <span>Cấp </span>{level.level}</a>
-          <span className="stat streak" aria-label={`Chuỗi ${streak} ngày`}><Flame size={18} aria-hidden /> {streak}<span> ngày</span></span>
+          <StreakButton />
           <a className="round find" href="#/words" aria-label="Tra từ" aria-current={page === 'words' ? 'page' : undefined}><Search size={20} /></a>
           <button type="button" className="round theme" onClick={themeProps.onTheme} aria-label={theme === 'dark' ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'}>
             {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
