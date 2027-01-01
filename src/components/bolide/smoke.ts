@@ -22,7 +22,7 @@ const MIST = [0.72, 0.86, 1.0] as const
 const GUST = [0.45, 0.72, 1.0] as const
 
 /**
- * `at(ms, i)` trả về chỗ bánh xe thứ i chạm đất lúc ms (hai bánh sau trước, hai bánh trước sau).
+ * `at(ms, i)` trả về chỗ bánh thứ i chạm đất lúc ms (hai điểm bánh sau trước, hai điểm bánh trước sau).
  * Trả về hai lớp: hạt nằm sau xe và hạt bay trước xe.
  */
 export const trail = (now: number, drive: number, length: number, at: (ms: number, wheel: number) => { x: number; y: number }) => {
