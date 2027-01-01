@@ -15,6 +15,7 @@ export const BadgesPage: React.FC = () => {
   return (
     <>
       <Sky
+        planet="neptune"
         title="Huy hiệu của bạn"
         ring={{ value: into, max: need, label: `XP tới cấp ${level + 1}` }}
         sun={<SunNumber top="Cấp" bottom={`${into.toLocaleString('vi-VN')}/${need.toLocaleString('vi-VN')} XP`}>{level}</SunNumber>}

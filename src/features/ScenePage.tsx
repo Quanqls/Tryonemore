@@ -69,6 +69,7 @@ export const ScenePage: React.FC<{ id: string }> = ({ id }) => {
   return (
     <>
       <Sky
+        planet="venus"
         slim
         back={{ href: '#/talk', label: 'Về Giao tiếp' }}
         note={<>{scene.level}, <span lang="en">{scene.titleEn}</span></>}

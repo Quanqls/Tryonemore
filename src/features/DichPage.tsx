@@ -46,6 +46,7 @@ const DichList: React.FC = () => {
   return (
     <>
       <Sky
+        planet="mars"
         title="Việt → Anh mỗi ngày"
         ring={{ value: full, max: byDate.length, label: 'Số ngày đã dịch xong' }}
         sun={next ? <SunNumber top="Ngày" bottom={`trong ${byDate.length} ngày`}>{next.n}</SunNumber> : <SunNumber bottom="ngày đã xong">{full}</SunNumber>}
@@ -128,6 +129,7 @@ const DichDayPage: React.FC<{ id: string }> = ({ id }) => {
   return (
     <>
       <Sky
+        planet="mars"
         slim
         back={{ href: '#/dich', label: 'Về danh sách ngày' }}
         note={`${formatDichDate(day.date)}${day.level ? `, ${day.level}` : ''}`}

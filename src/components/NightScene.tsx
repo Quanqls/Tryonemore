@@ -140,7 +140,10 @@ const take = () => {
   return screen && { canvas, screen }
 }
 
-export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null> }> = ({ around }) => {
+/** Lần trước đứng ở hành tinh thứ mấy, để đổi trang thì trời sao lướt theo đúng chiều bay */
+let stood = 0
+
+export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>; stop?: number; size?: number }> = ({ around, stop: at = 0, size = 1 }) => {
   const ref = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
@@ -153,7 +156,8 @@ export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>
     frame.append(canvas)
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const aim = { x: 0, y: 0 }
-    const eye = { x: 0, y: 0 }
+    const eye = { x: calm ? 0 : Math.sign(at - stood) * 1.5, y: 0 }
+    stood = at
     let drawn = ''
     const stop = runScreen(canvas, screen, 0.8, (now, w, h) => {
       const open = Number(section?.style.getPropertyValue('--open')) || 0
@@ -167,7 +171,7 @@ export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>
       const sway = around ? 0 : 1
       const tall = around ? Math.max(h, TALL) : h
       screen.set('uTall', (canvas.height * tall) / h)
-      screen.set('uSun', (sun.x - eye.x * 14 * sway) / tall, (h - sun.y + eye.y * 10 * sway) / tall, sun.r / tall)
+      screen.set('uSun', (sun.x - eye.x * 14 * sway) / tall, (h - sun.y + eye.y * 10 * sway) / tall, (sun.r * size) / tall)
       screen.set('uEye', eye.x, -eye.y)
       screen.set('uTime', calm ? 20 : 20 + now / 1000)
       screen.set('uLake', w >= WIDE ? 0.17 : 0.12)
@@ -189,7 +193,7 @@ export const NightScene: React.FC<{ around?: React.RefObject<HTMLElement | null>
       host.removeEventListener('pointermove', move)
       host.removeEventListener('pointerleave', leave)
     }
-  }, [around])
+  }, [around, at, size])
 
   return <div ref={ref} className="night" aria-hidden="true" />
 }

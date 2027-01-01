@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Headphones, Mic, Play } from 'lucide-react'
 import { Tip } from '@/components/Biscuit'
 import { Button, LinkButton } from '@/components/Button'
-import { MemoryRounds } from '@/components/MemoryRounds'
+import { MemoryGems } from '@/components/MemoryGems'
 import { QuizSession } from '@/components/QuizSession'
 import { Result } from '@/components/Result'
 import { Sky, SunNumber } from '@/components/Sky'
@@ -97,19 +97,20 @@ export const ReviewPage: React.FC = () => {
 
   const due = dueIds.map(wordById).filter((w): w is Word => !!w)
   const waits = WORDS.flatMap((w) => get(w.id).srs ?? []).map((s) => daysUntil(s.due))
-  const boxes = Array<number>(SRS_MAX_BOX).fill(0)
+  const stages: Word[][] = Array.from({ length: SRS_MAX_BOX }, () => [])
   for (const w of WORDS) {
     const box = get(w.id).srs?.box
-    if (box) boxes[box - 1]++
+    if (box) stages[box - 1].push(w)
   }
+  for (const s of stages) s.sort((a, b) => get(a.id).srs!.due.localeCompare(get(b.id).srs!.due))
   const counts = BUCKETS.map((b, i) => waits.filter((d) => d <= b.max && (i === 0 || d > BUCKETS[i - 1].max)).length)
   const top = Math.max(...counts, 1)
 
   return (
     <>
-      <Sky title="Ôn đúng lúc sắp quên" sun={<SunNumber bottom="từ đến hạn">{due.length}</SunNumber>} foot={<MemoryRounds counts={boxes} />}>
+      <Sky planet="jupiter" title="Ôn đúng lúc sắp quên" sun={<SunNumber bottom="từ đến hạn">{due.length}</SunNumber>} foot={<MemoryGems stages={stages} />}>
         <p className="lead">{due.length ? `${due.length} từ đến hạn hôm nay${due.length > BATCH ? `, mỗi lượt ${BATCH} từ.` : `, khoảng ${Math.ceil(due.length / 4)} phút.`}` : waits.length ? 'Hôm nay chưa cần ôn. Từ bạn đã học sẽ quay lại đây khi sắp quên.' : 'Học bài đầu tiên, hôm sau từ sẽ quay lại đây.'}</p>
-        <p>Mỗi lần nhớ đúng, từ lên một viên đạn và được hẹn xa hơn.</p>
+        <p>Từ mới là viên đá thô. Mỗi lần nhớ đúng là một lần mài, và mình hẹn xa hơn.</p>
         <div className="row">{due.length ? <Button variant="yellow" onClick={start}><Play size={18} aria-hidden /> Bắt đầu ôn</Button> : <LinkButton variant="yellow" href="#/lessons">Học bài mới</LinkButton>}</div>
       </Sky>
       {!due.length && <Meanwhile />}

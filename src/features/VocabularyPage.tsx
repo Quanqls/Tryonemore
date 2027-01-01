@@ -35,6 +35,7 @@ export const VocabularyPage: React.FC<{ level?: string }> = ({ level }) => {
   return (
     <>
       <Sky
+        planet="uranus"
         className="sky-words"
         title="Kho từ vựng"
         ring={{ value: learned, max: WORDS.length, label: 'Số từ đã học' }}

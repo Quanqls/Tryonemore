@@ -23,8 +23,7 @@ export interface Screen {
   draw: () => void
 }
 
-/** Trả về null khi máy không có WebGL, lúc đó nền chuyển sắc trong CSS lo phần còn lại */
-export const openScreen = (canvas: HTMLCanvasElement, fragment: string, alpha: boolean): Screen | null => {
+const build = (canvas: HTMLCanvasElement, fragment: string, alpha: boolean) => {
   const gl = canvas.getContext('webgl', { antialias: false, alpha, powerPreference: 'low-power' })
   const prog = gl?.createProgram()
   if (!gl || !prog) return null
@@ -35,6 +34,26 @@ export const openScreen = (canvas: HTMLCanvasElement, fragment: string, alpha: b
     gl.attachShader(prog, shader)
   }
   gl.linkProgram(prog)
+  return { gl, prog }
+}
+
+/** Trả về null khi máy không có WebGL, lúc đó nền chuyển sắc trong CSS lo phần còn lại */
+export const openScreen = (canvas: HTMLCanvasElement, fragment: string, alpha: boolean): Screen | null => {
+  const made = build(canvas, fragment, alpha)
+  return made && ready(made.gl, made.prog)
+}
+
+/** Như trên, cho shader nặng: để máy biên dịch ngầm, trang không khựng lại chờ */
+export const openScreenLater = async (canvas: HTMLCanvasElement, fragment: string, alpha: boolean): Promise<Screen | null> => {
+  const made = build(canvas, fragment, alpha)
+  if (!made) return null
+  const { gl, prog } = made
+  const ext = gl.getExtension('KHR_parallel_shader_compile')
+  for (let i = 0; ext && i < 200 && !gl.isContextLost() && !gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR); i++) await new Promise((r) => setTimeout(r, 25))
+  return ready(gl, prog)
+}
+
+const ready = (gl: WebGLRenderingContext, prog: WebGLProgram): Screen | null => {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null
   gl.useProgram(prog)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())

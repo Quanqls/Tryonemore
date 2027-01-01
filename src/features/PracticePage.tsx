@@ -77,7 +77,7 @@ export const PracticePage: React.FC = () => {
   const NAMES: Record<Group, string> = { learned: 'Đã học', hard: 'Hay sai', starred: 'Gắn sao', new: 'Chưa học' }
   return (
     <>
-      <Sky title="Luyện theo ý bạn" sun={<span key={way} className="sun-icon"><Way.Icon size={92} strokeWidth={1.25} aria-hidden /></span>}>
+      <Sky planet="saturn" title="Luyện theo ý bạn" sun={<span key={way} className="sun-icon"><Way.Icon size={92} strokeWidth={1.25} aria-hidden /></span>}>
         <p className="lead">Chọn nhóm từ, chọn cách luyện, rồi bắt đầu.</p>
         <p>Bạn đã học {WORDS.filter((w) => isLearned(get(w.id))).length.toLocaleString('vi-VN')} từ. Từ hay sai và từ gắn sao có nhóm riêng để luyện lại.</p>
       </Sky>

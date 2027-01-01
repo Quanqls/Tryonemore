@@ -26,6 +26,7 @@ const DictationList: React.FC = () => {
   return (
     <>
       <Sky
+        planet="earth"
         title="Luyện nghe và chép chính tả"
         ring={{ value: PASSAGES.length - left.length, max: PASSAGES.length, label: 'Số bài đã nghe' }}
         sun={<span className="sun-icon"><Headphones size={92} strokeWidth={1.25} aria-hidden /></span>}
@@ -123,6 +124,7 @@ const DictationSession: React.FC<{ passage: DictationPassage }> = ({ passage }) 
     return (
       <>
       <Sky
+        planet="earth"
         slim
         back={{ href: '#/dictation', label: 'Về danh sách bài nghe' }}
         note={`${passage.level}, nghe chép chính tả`}
@@ -207,7 +209,7 @@ const DictationSession: React.FC<{ passage: DictationPassage }> = ({ passage }) 
     }
     return (
       <>
-      <Sky slim back={{ href: '#/dictation', label: 'Về danh sách bài nghe' }} note={`${passage.level}, ${passage.title}`} title="Nghe hiểu" sun={<SunNumber bottom="câu hỏi">{questions.length}</SunNumber>}>
+      <Sky planet="earth" slim back={{ href: '#/dictation', label: 'Về danh sách bài nghe' }} note={`${passage.level}, ${passage.title}`} title="Nghe hiểu" sun={<SunNumber bottom="câu hỏi">{questions.length}</SunNumber>}>
         <Button variant="yellow" onClick={() => speak(all)}><Play size={18} aria-hidden /> Nghe cả bài</Button>
       </Sky>
       <div className="drill">

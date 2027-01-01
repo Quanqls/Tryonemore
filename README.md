@@ -53,6 +53,7 @@ xem đầu file `src/services/sync.ts`.
   Dùng miễn phí kể cả thương mại, bắt buộc ghi nguồn (đang ghi ở chân trang, đừng xoá).
 - **Phiên âm**: [CMUdict](https://github.com/cmusphinx/cmudict), giấy phép ở `docs/licenses/cmudict.txt`, đổi sang IPA bằng `scripts/ipa.mjs`.
 - **Hình minh hoạ từ**: ảnh AI của project NihonGo, đã chọn tay cho khớp nghĩa tiếng Anh.
+- **Bề mặt hành tinh**: [Solar System Scope](https://www.solarsystemscope.com/textures/), CC BY 4.0, đã thu nhỏ; Trái Đất ghép thêm lớp mây. Bắt buộc ghi nguồn (đang ghi ở chân trang, đừng xoá).
 - Nghĩa tiếng Việt, ví dụ, mẹo, ngữ pháp, bài đọc và câu hỏi: tự soạn.
 
 ## Cấu trúc

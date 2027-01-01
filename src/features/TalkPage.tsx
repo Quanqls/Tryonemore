@@ -56,6 +56,7 @@ export const TalkPage: React.FC = () => {
   return (
     <>
       <Sky
+        planet="venus"
         className="sky-talk"
         title="Nói được ngay khi cần"
         ring={{ value: spoken, max: SCENES.length, label: 'Số tình huống đã nói được' }}

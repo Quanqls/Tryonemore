@@ -67,6 +67,7 @@ const Top: React.FC<{ data: Data; started: boolean }> = ({ data, started }) => {
   const daysLeft = data.pace && target ? Math.ceil((target.total - target.learned) / data.pace) : 0
   return (
     <Sky
+      planet="sun"
       className="sky-big"
       title="Tiến trình học"
       back={{ href: '#/', label: 'Về Tổng quan' }}
