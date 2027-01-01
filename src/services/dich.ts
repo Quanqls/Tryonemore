@@ -1,7 +1,7 @@
 import index from '@/data/dich/index.json'
 import type { DichDay, DichDayMeta, DichPart } from '@/types'
 
-/** Mục lục 79 ngày "Dịch câu mỗi ngày" (ngày 022–100) */
+/** Mục lục 100 ngày "Dịch câu mỗi ngày" (ngày 001–100) */
 export const DICH_DAYS = index as DichDayMeta[]
 
 /** Các phần của một ngày, theo thứ tự hiển thị */
