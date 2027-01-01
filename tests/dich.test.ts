@@ -7,9 +7,9 @@ import { XP_STEP, computeXp } from '../src/services/stats.ts'
 
 const dir = path.resolve(import.meta.dirname, '../src/data/dich')
 
-test('dịch câu: mục lục khớp 79 tệp ngày, mỗi câu có hình SVG', () => {
+test('dịch câu: mục lục khớp 100 tệp ngày, mỗi câu có hình SVG', () => {
   const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')) as { n: number; items: number; months?: unknown }[]
-  assert.equal(index.length, 79)
+  assert.deepEqual(index.map((m) => m.n), Array.from({ length: 100 }, (_, i) => i + 1))
   for (const m of index) {
     const d = JSON.parse(fs.readFileSync(path.join(dir, `${String(m.n).padStart(3, '0')}.json`), 'utf8'))
     assert.equal(d.n, m.n)
