@@ -21,7 +21,9 @@ export const WordsStep: React.FC<{ lesson: Lesson; done: React.ReactNode }> = ({
   const [index, setIndex] = useState(0)
   const [seen, setSeen] = useState(() => new Set([0]))
   const word = words[index]
+  const [dir, setDir] = useState(0)
   const go = (i: number) => {
+    setDir(Math.sign(i - index))
     setIndex(i)
     setSeen(new Set(seen).add(i))
     speak(words[i].en)
@@ -30,8 +32,8 @@ export const WordsStep: React.FC<{ lesson: Lesson; done: React.ReactNode }> = ({
     <>
       <div className="split">
         <section className="card word-card" aria-live="polite">
-          <div className="word-main">
-            <WordPicture key={word.id} word={word} eager />
+          <div className="word-main" key={word.id} data-dir={dir || undefined} style={{ '--dir': dir } as React.CSSProperties}>
+            <WordPicture word={word} eager />
             <div>
               <p className="row"><Pill>{index + 1} / {words.length}</Pill><Pill tone="plain">{word.pos}</Pill></p>
               <h2 className="word-en" lang="en" style={{ '--en-size': `clamp(30px, ${Math.min(72, 520 / word.en.length)}px, 72px)` } as React.CSSProperties}>{word.en}</h2>

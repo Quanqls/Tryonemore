@@ -23,6 +23,21 @@ const PARTS = [
   { Icon: Headphones, tone: 'sky', title: 'Nghe và chép', text: 'Nghe từng câu, chép lại, được nghe chậm khi khó.' },
 ] as const
 
+/** Tách câu thành từng chữ để CSS cho bật lên lần lượt */
+const PopWords: React.FC<{ text: string; from?: number }> = ({ text, from = 0 }) =>
+  text.split(' ').map((w, i) => (
+    <React.Fragment key={i}>{i > 0 && ' '}<span className="pop-word" style={{ '--i': from + i } as React.CSSProperties}>{w}</span></React.Fragment>
+  ))
+
+/** Bàn phím nhảy tới nút nằm trong tấm đang bị tấm khác đè: cuộn về đúng tấm đó */
+const showPanel = (e: React.FocusEvent<HTMLElement>) => {
+  const panel = (e.target as Element).closest<HTMLElement>('main > section')
+  if (!panel || !e.target.matches(':focus-visible') || getComputedStyle(panel).position !== 'sticky') return
+  const all = [...e.currentTarget.children] as HTMLElement[]
+  const top = all.slice(0, all.indexOf(panel)).reduce((sum, s) => sum + s.offsetHeight, 0)
+  if (Math.abs(window.scrollY - top) > 40) window.scrollTo({ top })
+}
+
 /** Trang giới thiệu, cũng là trang đầu tiên người mới nhìn thấy */
 export const AboutPage: React.FC<ThemeProps> = (theme) => {
   const { get, progress } = useProgress()
@@ -42,14 +57,14 @@ export const AboutPage: React.FC<ThemeProps> = (theme) => {
         <a className="logo" href="#/"><Logo size={46} /></a>
         <AccountButton {...theme} text />
       </header>
-      <main>
+      <main onFocus={showPanel}>
         <section className="ak-scroll">
           <div className="ak-stage">
           <SnowScene />
           <GunMascot />
           <div className="about-hero">
             <Pill tone="green">Miễn phí, không cần đăng ký</Pill>
-            <h1>Thêm một từ nữa, <em>mỗi ngày</em></h1>
+            <h1><PopWords text="Thêm một từ nữa," /> <em><PopWords text="mỗi ngày" from={4} /></em></h1>
             <p className="muted">Tiếng Anh {LEVELS.map((v) => v.level).join(', ')} cho người Việt. Học bằng hình, nghe giọng Mỹ, tập nói trong tình huống thật. Cam nhắc bạn ôn đúng lúc sắp quên.</p>
             <div className="row">
               <LinkButton big href={cta.href}>{cta.label} <ArrowRight size={18} aria-hidden /></LinkButton>

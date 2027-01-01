@@ -34,7 +34,7 @@ const drawLabels = (ctx: CanvasRenderingContext2D, spots: Shown['spots'], w: num
   const all = PARTS.map((part, i) => ({ part, ...spots[i] })).filter((l) => l.part.vi)
   ctx.textAlign = 'center'
   const size = Math.min(13.5, w / 82)
-  const bold = `700 ${size}px 'Be Vietnam Pro', sans-serif`
+  const bold = `700 ${size}px 'Tom Body', sans-serif`
   ctx.font = bold
   for (const top of [true, false]) {
     const row = all
@@ -72,7 +72,7 @@ const drawLabels = (ctx: CanvasRenderingContext2D, spots: Shown['spots'], w: num
       ctx.font = bold
       ctx.fillText(l.part.vi!, l.tx, ty)
       ctx.fillStyle = '#1a55c2'
-      ctx.font = `600 ${size - 0.5}px 'Be Vietnam Pro', sans-serif`
+      ctx.font = `600 ${size - 0.5}px 'Tom Body', sans-serif`
       ctx.fillText(l.part.en!, l.tx, ty + 17)
       ctx.font = bold
     }
@@ -95,10 +95,10 @@ const drawCaption = (ctx: CanvasRenderingContext2D, spots: Shown['spots'], w: nu
   ctx.stroke()
   ctx.textAlign = 'center'
   ctx.fillStyle = '#121317'
-  ctx.font = "800 21px 'Be Vietnam Pro', sans-serif"
+  ctx.font = "800 21px 'Tom Body', sans-serif"
   ctx.fillText(PARTS[now].vi!, w / 2, h - 62)
   ctx.fillStyle = '#1a55c2'
-  ctx.font = "600 16px 'Be Vietnam Pro', sans-serif"
+  ctx.font = "600 16px 'Tom Body', sans-serif"
   ctx.fillText(PARTS[now].en!, w / 2, h - 38)
 }
 
