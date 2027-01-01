@@ -1214,3 +1214,25 @@ body, [data-theme='light'] body, [data-theme='dark'] body {
 }
 @media (max-width: 620px) { .hero:has(.soldier) > .ring { display: none; } }
 @media (max-width: 620px) { .gun-hint { left: 42%; right: 12px; top: 14px; bottom: auto; text-align: right; } }
+
+/* ===== 20) Người lính quay ra bắn; thẻ từ War nằm dưới khung AK ===== */
+.soldier, .hero .soldier { position: relative; flex: none; padding: 0; border: 0; background: none; filter: none; -webkit-mask-image: none; mask-image: none; cursor: crosshair; perspective: 700px; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.soldier img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; translate: 0 0; transform: translateX(-50%) rotateY(0); filter: drop-shadow(0 16px 18px rgb(0 0 0 / 0.45)); -webkit-mask-image: linear-gradient(#000 82%, transparent 99%); mask-image: linear-gradient(#000 82%, transparent 99%); transition: opacity 0.16s ease, transform 0.24s ease; pointer-events: none; }
+.soldier .aim { opacity: 0; transform: translateX(-50%) rotateY(-50deg); }
+.soldier.aiming .idle { opacity: 0; transform: translateX(-50%) rotateY(50deg); }
+.soldier.aiming .aim { opacity: 1; transform: translateX(-50%) rotateY(0); }
+.soldier canvas { position: absolute; left: -60px; top: -40px; width: calc(100% + 100px); height: calc(100% + 40px); pointer-events: none; }
+.content { overflow-x: clip; }
+
+.about-dog { margin-bottom: 92px; }
+.about-card { left: 0; top: calc(100% + 18px); width: auto; display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; }
+.about-card img { width: 84px; height: 63px; border-radius: 12px; object-fit: cover; }
+.about-card b { margin: 0; }
+.about-card .ipa { display: block; }
+@media (max-width: 620px) {
+  .soldier canvas { left: -40px; width: calc(100% + 54px); }
+  .gun-hint { top: 14px; }
+}
+/* Điện thoại: lùi người lính vào trong để lửa đầu nòng không bị mép màn hình cắt */
+@media (max-width: 620px) { .hero-dog:has(.soldier) { right: 16px; } .hero:has(.soldier) { padding-right: 140px; } .soldier canvas { width: calc(100% + 70px); } }
+@media (max-width: 350px) { .hero:has(.soldier) { padding-right: 104px; } .hero-dog:has(.soldier) { right: 10px; } }

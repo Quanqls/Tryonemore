@@ -68,7 +68,7 @@ const Hero: React.FC = () => {
       </div>
       <div className="hero-dog">
         <p>{left[0] ? <>Mục tiêu tiếp theo: <b lang="en">{left[0].en}</b>. Chiến đấu thôi!</> : 'Xuất sắc! Mình tự hào về bạn.'}</p>
-        <Soldier mood={current ? 'hello' : 'happy'} />
+        <Soldier />
       </div>
     </section>
   )
