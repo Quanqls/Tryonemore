@@ -1,5 +1,341 @@
 [
  {
+  "n": 1,
+  "date": "2026-10-18",
+  "focus": "Hiện tại đơn & trạng từ tần suất — vòng 1",
+  "title": "Hiện tại đơn & trạng từ tần suất (vòng 1) — thói quen, sự thật, always/usually/sometimes/never",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 2,
+  "date": "2026-10-19",
+  "focus": "Quá khứ đơn — vòng 1",
+  "title": "Quá khứ đơn (vòng 1) — việc đã xong, V-ed và động từ bất quy tắc, did trong câu hỏi và phủ định",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 3,
+  "date": "2026-10-20",
+  "focus": "Hiện tại tiếp diễn — vòng 1",
+  "title": "Hiện tại tiếp diễn (vòng 1) — việc đang xảy ra, việc tạm thời, phân biệt với hiện tại đơn",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 4,
+  "date": "2026-10-21",
+  "focus": "Hiện tại hoàn thành — vòng 1",
+  "title": "Hiện tại hoàn thành (vòng 1) — have/has + V3, kết quả còn đến hiện tại, ever/never/just/already/yet, for/since",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 5,
+  "date": "2026-10-22",
+  "focus": "Tương lai — will / be going to — vòng 1",
+  "title": "Tương lai (vòng 1) — will cho quyết định tại chỗ, lời hứa, dự đoán; be going to cho kế hoạch và dấu hiệu rõ",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 6,
+  "date": "2026-10-23",
+  "focus": "Động từ khuyết thiếu — vòng 1",
+  "title": "Động từ khuyết thiếu (vòng 1) — can, could, may, should, must, have to và sự khác nhau giữa mustn't với don't have to",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 7,
+  "date": "2026-10-24",
+  "focus": "Câu bị động — vòng 1",
+  "title": "Câu bị động (vòng 1) — be + V3 ở hiện tại và quá khứ, by + người làm, khi nào nên dùng bị động",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 8,
+  "date": "2026-10-25",
+  "focus": "Câu điều kiện loại 1 & 2 — vòng 1",
+  "title": "Câu điều kiện loại 1 & 2 (vòng 1) — công thức, khả năng thật và giả định không có thật",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 9,
+  "date": "2026-10-26",
+  "focus": "Mệnh đề quan hệ — vòng 1",
+  "title": "Mệnh đề quan hệ (vòng 1) — who, which, that, where để nói rõ người và vật",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 10,
+  "date": "2026-10-27",
+  "focus": "Mạo từ a/an/the & danh từ không đếm được — vòng 1",
+  "title": "Mạo từ a/an/the & danh từ không đếm được (vòng 1) — một cái bất kỳ, cái đã biết, và những từ không thêm s",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 11,
+  "date": "2026-10-28",
+  "focus": "Giới từ thời gian & nơi chốn — vòng 1",
+  "title": "Giới từ thời gian & nơi chốn (vòng 1) — at / on / in, vị trí của đồ vật và mốc thời gian",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 12,
+  "date": "2026-10-29",
+  "focus": "V-ing và to V — vòng 1",
+  "title": "V-ing và to V (vòng 1) — động từ nào đi với to V, động từ nào đi với V-ing",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 13,
+  "date": "2026-10-30",
+  "focus": "So sánh hơn & so sánh nhất — vòng 1",
+  "title": "So sánh hơn & so sánh nhất (vòng 1) — -er/-est, more/most, as … as và dạng bất quy tắc",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 14,
+  "date": "2026-10-31",
+  "focus": "Từ nối (because, so, although, however) — vòng 1",
+  "title": "Từ nối (vòng 1) — because, so, but, although, however: nối nguyên nhân, kết quả và ý trái ngược",
+  "level": "A2 → B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 15,
+  "date": "2026-11-01",
+  "focus": "Hiện tại đơn & trạng từ tần suất — vòng 2",
+  "title": "Hiện tại đơn (vòng 2) — câu hỏi Wh-, lịch trình, trạng từ tần suất với be và trợ động từ",
+  "level": "B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 16,
+  "date": "2026-11-02",
+  "focus": "Quá khứ đơn — vòng 2",
+  "title": "Quá khứ đơn (vòng 2) — when/after/before, used to, và kể chuyện có trình tự",
+  "level": "B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 17,
+  "date": "2026-11-03",
+  "focus": "Hiện tại tiếp diễn — vòng 2",
+  "title": "Hiện tại tiếp diễn (vòng 2) — kế hoạch đã hẹn, thay đổi dần, always + V-ing để phàn nàn",
+  "level": "B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 18,
+  "date": "2026-11-04",
+  "focus": "Hiện tại hoàn thành — vòng 2",
+  "title": "Hiện tại hoàn thành (vòng 2) — been/gone, It's the first time, so far, How long…? và phân biệt với quá khứ đơn",
+  "level": "B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 19,
+  "date": "2026-11-05",
+  "focus": "Tương lai — will / be going to — vòng 2",
+  "title": "Tương lai (vòng 2) — tiếp diễn cho lịch hẹn, will be V-ing, by + mốc với will have V3",
+  "level": "B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 20,
+  "date": "2026-11-06",
+  "focus": "Động từ khuyết thiếu — vòng 2",
+  "title": "Động từ khuyết thiếu (vòng 2) — đoán chắc (must/can't), be able to, had to, should have bắt đầu làm quen",
+  "level": "B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
+  "n": 21,
+  "date": "2026-11-07",
+  "focus": "Câu bị động — vòng 2",
+  "title": "Câu bị động (vòng 2) — bị động với modal, tiếp diễn, hoàn thành và get + V3",
+  "level": "B1",
+  "items": 30,
+  "parts": {
+   "A": 7,
+   "B": 8,
+   "C": 8,
+   "D": 7
+  },
+  "vocab": 0,
+  "listen": null
+ },
+ {
   "n": 22,
   "date": "2026-11-08",
   "focus": "Câu điều kiện loại 1 & 2 — vòng 2",
