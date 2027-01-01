@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Check, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/Button'
-import { flyby, warmUp } from '@/components/bolide/flyby'
 import { FlipButton } from '@/components/FlipButton'
+import { reveal } from '@/components/reveal'
 import { SpeakButton } from '@/components/SpeakButton'
 import { Focus, WordPicture } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
@@ -26,28 +26,24 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
   useEffect(() => speak(word.en), [index, word])
 
   const card = useRef<HTMLButtonElement>(null)
-  const drive = useRef<(() => void) | null>(null)
+  const opening = useRef<(() => void) | null>(null)
   const pressing = useRef(0)
   const [down, setDown] = useState(false)
 
-  useEffect(() => {
-    const idle = window.setTimeout(warmUp, 300)
-    return () => window.clearTimeout(idle)
-  }, [])
-  // Sang thẻ khác hay thoát thì xe biến mất ngay
+  // Sang thẻ khác hay thoát thì hiệu ứng dọn ngay
   useEffect(() => () => {
     window.clearTimeout(pressing.current)
-    drive.current?.()
+    opening.current?.()
   }, [index])
 
   const flip = () => {
-    drive.current?.()
-    drive.current = null
+    opening.current?.()
+    opening.current = null
     // Bấm thẳng vào thẻ trong lúc nút đang lún thì không lật hai lần
     window.clearTimeout(pressing.current)
     setDown(false)
-    if (!open && card.current) drive.current = flyby(card.current)
-    if (drive.current) sfx.car()
+    if (!open && card.current) opening.current = reveal(card.current)
+    if (opening.current) sfx.reveal()
     else sfx.flip()
     setOpen(!open)
   }
@@ -60,7 +56,7 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
     pressing.current = window.setTimeout(() => {
       setDown(false)
       flip()
-    }, calm ? 110 : 680)
+    }, calm ? 110 : 420)
   }
   const rate = (known: boolean) => {
     touch()

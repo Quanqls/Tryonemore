@@ -145,36 +145,11 @@ export const sfx = {
     if (!isSoundOn()) return
     tone(520, 0, 0.05, 'sine', 0.08)
   },
-  /** Siêu xe vút qua: tiếng máy rồ lên rồi tụt cao độ khi đã qua mặt, kèm tiếng gió */
-  car() {
+  /** Mở đáp án: hai nốt chuông nhỏ chồng nhau, nghe nhiều lần không mệt */
+  reveal() {
     if (!isSoundOn()) return
-    const a = audio()
-    if (!a) return
-    const t = a.currentTime
-    const filter = a.createBiquadFilter()
-    const g = a.createGain()
-    filter.type = 'lowpass'
-    filter.frequency.setValueAtTime(500, t)
-    filter.frequency.exponentialRampToValueAtTime(2800, t + 0.45)
-    filter.frequency.exponentialRampToValueAtTime(350, t + 1.05)
-    g.gain.setValueAtTime(0.001, t)
-    g.gain.exponentialRampToValueAtTime(0.16, t + 0.42)
-    g.gain.exponentialRampToValueAtTime(0.001, t + 1.05)
-    filter.connect(g).connect(a.destination)
-    // Hai dao động lệch nhau nửa quãng tám cho tiếng máy dày
-    for (const ratio of [1, 1.51]) {
-      const o = a.createOscillator()
-      o.type = 'sawtooth'
-      o.frequency.setValueAtTime(72 * ratio, t)
-      o.frequency.exponentialRampToValueAtTime(215 * ratio, t + 0.46)
-      o.frequency.exponentialRampToValueAtTime(96 * ratio, t + 0.72)
-      o.connect(filter)
-      o.start(t)
-      o.stop(t + 1.1)
-    }
-    window.setTimeout(() => noise(0.45, 1800, 0.14), 330)
-    // Luồng gió cuốn theo sau
-    window.setTimeout(() => noise(0.9, 700, 0.12), 560)
+    tone(880, 0, 0.18, 'sine', 0.07)
+    tone(1318, 0.07, 0.34, 'sine', 0.055)
   },
   tap() {
     if (!isSoundOn()) return
