@@ -1638,7 +1638,7 @@ body { background: var(--page); }
 .deck-rotor { display: grid; aspect-ratio: 5 / 7; transform-style: preserve-3d; will-change: transform; }
 .deck.open .deck-rotor { transform: rotateY(180deg); }
 .deck-face, .deck-edge { grid-area: 1 / 1; border-radius: var(--r); }
-.deck-face { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; min-width: 0; padding: 15cqw 11cqw; overflow: hidden; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.deck-face { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; min-width: 0; padding: 15cqw 11cqw max(23cqw, 74px); overflow: hidden; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .deck-face.front { color: #f7f4ee; background: radial-gradient(90% 60% at 50% 46%, #2b232a, transparent 70%), linear-gradient(160deg, #1d181e, #0b090c 70%); transform: translateZ(3px); box-shadow: inset 0 0 0 1px #b8934f, 0 24px 40px -24px rgb(0 0 0 / 0.75); }
 .deck-face.back { color: #1c161a; background: radial-gradient(100% 70% at 50% 0%, #fffdf6, transparent 70%), #f1e9d8; transform: rotateY(180deg) translateZ(3px); box-shadow: inset 0 0 0 1px #b8934f, 0 24px 40px -24px rgb(0 0 0 / 0.75); }
 /* bề dày lá bài: vài lớp vàng xếp giữa hai mặt */
@@ -1687,8 +1687,21 @@ body { background: var(--page); }
 
 .deck-hit { position: absolute; inset: 0; border: 0; border-radius: var(--r); background: none; cursor: pointer; transform: translateZ(8px); -webkit-tap-highlight-color: transparent; }
 .deck-hit:focus-visible { outline: 3px solid #ecc887; outline-offset: 5px; }
-.deck > .round { position: absolute; z-index: 3; right: 9cqw; top: 10cqw; transition: opacity 0.18s ease; }
-.deck.flipping > .round { opacity: 0; pointer-events: none; }
+/* Nút loa: huy hiệu khắc cùng bộ với lá bài, viền vàng kép, nằm giữa chân lá */
+.deck > .round.solid { position: absolute; z-index: 3; left: 50%; bottom: 7.5cqw; width: 48px; height: 48px; margin-left: -24px; border: 1.5px solid transparent; border-radius: 50%; color: #ecc887; background: radial-gradient(circle at 50% 30%, #332a31, #0f0c10 72%) padding-box, linear-gradient(150deg, #fbe8c2, #b88c40 45%, #6f5322 62%, #f0d49a) border-box; box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.8); -webkit-tap-highlight-color: transparent; transition: opacity 0.18s ease, transform 0.14s cubic-bezier(0.23, 1, 0.32, 1), color 0.2s ease; }
+.deck > .round.solid::before { content: ''; position: absolute; inset: 3px; border: 1px solid rgb(236 200 135 / 0.38); border-radius: 50%; }
+/* chạm vào thì một vòng vàng lan ra */
+.deck > .round.solid::after { content: ''; position: absolute; inset: -2px; border: 1.5px solid #ecc887; border-radius: 50%; opacity: 0; transform: scale(1.45); pointer-events: none; transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.5s ease; }
+.deck > .round.solid:active { transform: scale(0.93); }
+.deck > .round.solid:active::after { opacity: 0.9; transform: scale(1); transition: none; }
+.deck > .round.solid svg { width: 20px; height: 20px; stroke-width: 1.8; }
+.deck.open > .round.solid { color: #7a541a; background: radial-gradient(circle at 50% 30%, #fffdf6, #efe4cc 75%) padding-box, linear-gradient(150deg, #f7dfae, #a47f3d 45%, #7a5c26 62%, #e7c57d) border-box; box-shadow: 0 6px 14px -8px rgb(90 64 20 / 0.6); }
+.deck.open > .round.solid::before { border-color: rgb(164 127 61 / 0.45); }
+@media (hover: hover) and (pointer: fine) {
+  .deck > .round.solid:hover { box-shadow: 0 0 0 3px rgb(236 200 135 / 0.22), 0 6px 14px -6px rgb(0 0 0 / 0.8); }
+}
+.deck > .round.solid:focus-visible { outline: 2px solid #ecc887; outline-offset: 4px; }
+.deck.flipping > .round.solid { opacity: 0; pointer-events: none; }
 /* Lá bài nhấc cao thì bay qua trước thanh tiến độ, không bị thanh che mất góc */
 .focus:has(.deck.flipping) > header { z-index: 0; }
 @media (prefers-reduced-motion: reduce) {
