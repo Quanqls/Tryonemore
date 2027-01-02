@@ -1164,9 +1164,9 @@ a:hover > .fan .pic:nth-child(3) { transform: translate(-4%, 3%) rotate(10deg); 
 .star-sky[data-lit] line { animation: star-line 0.4s cubic-bezier(0.23, 1, 0.32, 1) backwards; }
 @keyframes star-on { from { opacity: 0; transform: scale(2.6); } }
 @keyframes star-line { from { stroke-dashoffset: 1; } }
-.dash .tip, .forecast li::after { padding: 7px 12px; border: 1px solid rgb(212 207 198 / 0.3); border-radius: 12px; background: #1a151b; color: #dbd8d3; font-size: 14px; line-height: 1.35; text-align: center; white-space: nowrap; box-shadow: 0 14px 26px -12px #000; pointer-events: none; }
+.dash .tip, .forecast li::after { padding: 7px 12px; border: 1px solid transparent; border-radius: 14px; background: var(--hint-bg); color: #cfcac2; font-size: 14px; line-height: 1.35; text-align: center; white-space: nowrap; box-shadow: 0 14px 26px -12px #000; pointer-events: none; }
 .dash .tip { position: absolute; z-index: 2; margin: 0; transform: translate(-50%, -100%); }
-.dash .tip b { display: block; color: #fff; }
+.dash .tip b { display: block; color: #f7f4ee; }
 
 /* Cột: trí nhớ (trăng non tới trăng tròn) và lịch ôn */
 .memory, .forecast { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); flex: 1; min-height: 250px; margin-top: 20px; }
@@ -1843,7 +1843,7 @@ body { background: var(--page); }
   /* Dải số liệu dưới đầu trang thành ô tối đặc như ô sóng trong video */
   :root:not([data-theme='dark']) .shell .sky :is(.sky-strip, .levels, .gems, .steps), :root:not([data-theme='dark']) .shell .stage .talk-dark { background: linear-gradient(165deg, #332e34, #1b171c 60%, #151015); color: #fff; --ink: #f6f5f3; --muted: #c7c3bc; }
 }
-@media (min-width: 861px) and (max-width: 1559px) {
+@media (min-width: 861px) and (max-width: 1779px) {
   /* Màn hình vừa: chỉ mục đang mở hiện chữ, mục khác còn biểu tượng */
   .shell .side :is(.nav-main, .nav-more) a:not([aria-current]) { gap: 0; width: 42px; padding: 0; justify-content: center; font-size: 0; }
   .shell .side :is(.nav-main, .nav-more) a:not([aria-current]) .count { position: absolute; top: -3px; right: -5px; font-size: 11px; padding: 0 5px; }
@@ -1913,4 +1913,47 @@ body { background: var(--page); }
     :is(.unit, .unit summary, .lesson-list a, .dict-list a, .talks a, .scenes a, .dich-day-card, .due-list li, .vocab > li, .badges li, .ways button, .word-grid button, .subtabs button, .stats li, .option, .choice, .dich-form, .dich-line, .dich-vocab li, .levels button, .gems-row > button, textarea, .modes > li, .say),
     .pic, .example, .dich-pic, .dict-level, .dich-no, .unit-no, .icon-tile { corner-shape: superellipse(1.4); }
   }
+}
+
+/* ===== 36) Ô chú thích khi di chuột (Hint.tsx) ===== */
+/* Viền sáng nhất ở chỗ gần nút (--from), như vành nhật thực; nền tối ở cả hai bảng màu */
+:root {
+  --hint-bg: linear-gradient(165deg, #2a242a, #141014 62%) padding-box, radial-gradient(90px 46px at var(--from, 50%) var(--lit, 0%), #fbe8c2, #d9ab5c 42%, rgb(212 207 198 / 0.34) 100%) border-box;
+}
+.hint {
+  position: fixed; inset: 0 auto auto 0; margin: 0; width: max-content; max-width: min(320px, calc(100vw - 20px)); overflow: visible;
+  align-items: center; gap: 11px; padding: 9px 15px 10px 14px; border: 1px solid transparent; border-radius: 16px;
+  background: var(--hint-bg); color: #f7f4ee; text-align: left; pointer-events: none;
+  box-shadow: 0 18px 34px -14px rgb(0 0 0 / 0.85), 0 0 26px -10px rgb(236 200 135 / 0.45);
+  opacity: 0; visibility: hidden; transform: translateY(-5px) scale(0.97); transform-origin: var(--from, 50%) 0;
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s, translate 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.hint:popover-open { display: flex; }
+.hint[data-side='above'] { --lit: 100%; transform: translateY(5px) scale(0.97); transform-origin: var(--from, 50%) 100%; }
+.hint.still { transition: none; }
+.hint.on { opacity: 1; visibility: visible; transform: none; transition-duration: 0.16s, 0.18s, 0s, 0.18s; transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+:root:not([data-theme='dark']) .hint { box-shadow: 0 16px 30px -16px rgb(60 44 24 / 0.6); }
+.hint b { display: block; font: 600 18px/1.2 var(--display); letter-spacing: 0.01em; }
+.hint small { display: block; margin-top: 1px; color: #b9b3aa; font-size: 13px; line-height: 1.35; }
+/* Hành tinh của trang, tự quay chậm */
+.hint-orb { position: relative; flex: none; width: 28px; height: 28px; overflow: hidden; border-radius: 50%; background: #6d5a48; }
+.hint-orb > i { position: absolute; inset: 0 auto 0 0; width: 112px; background: 0 0 / 56px 100% repeat-x; animation: hint-spin 9s linear infinite; }
+.hint-orb::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 68% 26%, rgb(255 246 226 / 0.5), transparent 34%), radial-gradient(circle at 70% 28%, transparent 42%, rgb(6 4 6 / 0.82) 92%); }
+.hint-orb.sun::after { background: radial-gradient(circle, rgb(255 214 130 / 0.35), transparent 70%); }
+.hint-orb:is(.hole, .eclipse) { background: #060406; }
+.hint-orb.hole { box-shadow: 0 0 0 1.5px #f6d596, 0 0 9px 1px rgb(236 190 110 / 0.65); scale: 0.82; }
+.hint-orb.hole::after { inset: 46% -4px auto; height: 2.5px; border-radius: 2px; background: linear-gradient(90deg, #fff4d6, #e9bf74 60%, #a8702c); rotate: -14deg; }
+.hint-orb.eclipse { box-shadow: 0 0 10px 1px rgb(120 112 236 / 0.75); scale: 0.86; }
+.hint-orb.eclipse::after { background: none; box-shadow: inset -1.5px 1.5px 1px #ffe9b8, inset 0 0 0 0.75px rgb(190 186 255 / 0.75); }
+@keyframes hint-spin { to { transform: translateX(-56px); } }
+
+/* Nút tròn đang chỉ vào ngả vàng sâm banh, cùng tông với ô chú thích */
+@media (hover: hover) and (pointer: fine) and (min-width: 861px) {
+  .shell .side :is(.nav-main, .nav-more) a:not([aria-current]):hover, .shell .topbar > :is(.round, .stat):hover { background: rgb(236 200 135 / 0.13); border-color: rgb(236 200 135 / 0.5); color: #fbe2b4; }
+  .shell .side :is(.nav-main, .nav-more) a:not([aria-current]):hover { box-shadow: inset 0 0 0 1px rgb(236 200 135 / 0.5); }
+  :root:not([data-theme='dark']) .shell .side :is(.nav-main, .nav-more) a:not([aria-current]):hover, :root:not([data-theme='dark']) .shell .topbar > :is(.round, .stat):hover { background: #fffaf0; color: #87591b; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint, .hint.on { transform: none; transition-property: opacity, visibility; transition-duration: 0.12s, 0s; }
+  .hint-orb > i { animation: none; }
 }

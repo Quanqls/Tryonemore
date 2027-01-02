@@ -180,7 +180,7 @@ const Heatmap: React.FC = () => {
     <a className="card heat-card" href="#/progress">
       <div className="card-head"><h2><CalendarDays size={22} aria-hidden /> {DAYS} ngày qua</h2><b>{count} ngày học</b></div>
       <div className="heat" role="img" aria-label={`${count} ngày có học trong ${DAYS} ngày qua`}>
-        {days.map((d) => <span key={d} className={set.has(d) ? 'on' : ''} title={d.split('-').reverse().join('/')} />)}
+        {days.map((d) => <span key={d} className={set.has(d) ? 'on' : ''} data-hint={d.split('-').reverse().join('/')} data-hint-note={set.has(d) ? 'Có học' : 'Chưa học'} />)}
       </div>
       <p className="legend right"><span>Chưa học</span><span className="now-day">Có học</span></p>
       <p className="heat-go">Xem tiến trình học <ArrowRight size={18} aria-hidden /></p>

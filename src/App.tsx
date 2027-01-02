@@ -4,6 +4,7 @@ import { AccountButton } from '@/components/AccountMenu'
 import { Backdrop } from '@/components/Backdrop'
 import { Logo } from '@/components/Biscuit'
 import { Credits } from '@/components/Credits'
+import { Hint } from '@/components/Hint'
 import { InstallButton, UpdateToast } from '@/components/Install'
 import { StreakButton } from '@/components/StreakButton'
 import { Bar } from '@/components/ui'
@@ -31,20 +32,21 @@ import { stopSpeaking } from '@/services/speech'
 import { levelFromXp } from '@/services/stats'
 import type { ThemeMode } from '@/types'
 
+/** `note` và `orb` (hành tinh của trang) hiện trong ô chú thích khi di chuột */
 const TABS = [
-  { id: '', label: 'Tổng quan', Icon: House },
-  { id: 'lessons', label: 'Giáo trình', Icon: BookOpen },
-  { id: 'talk', label: 'Giao tiếp', Icon: MessagesSquare },
-  { id: 'dictation', label: 'Nghe chép', Icon: Headphones },
-  { id: 'dich', label: 'Dịch câu', Icon: Languages },
-  { id: 'review', label: 'Ôn tập', Icon: RotateCcw },
-  { id: 'practice', label: 'Tự luyện', Icon: Puzzle },
-  { id: 'words', label: 'Tra từ', Icon: Search },
+  { id: '', label: 'Tổng quan', Icon: House, note: 'Hôm nay học gì', orb: 'sun' },
+  { id: 'lessons', label: 'Giáo trình', Icon: BookOpen, note: 'Học từng bài từ A1 đến C2', orb: 'hole' },
+  { id: 'talk', label: 'Giao tiếp', Icon: MessagesSquare, note: 'Tập nói tình huống thật', orb: 'venus' },
+  { id: 'dictation', label: 'Nghe chép', Icon: Headphones, note: 'Nghe rồi chép lại', orb: 'earth' },
+  { id: 'dich', label: 'Dịch câu', Icon: Languages, note: 'Viết câu Việt sang Anh', orb: 'mars' },
+  { id: 'review', label: 'Ôn tập', Icon: RotateCcw, note: 'Ôn đúng lúc sắp quên', orb: 'jupiter' },
+  { id: 'practice', label: 'Tự luyện', Icon: Puzzle, note: 'Tự chọn từ và cách luyện', orb: 'saturn' },
+  { id: 'words', label: 'Tra từ', Icon: Search, note: 'Tìm tiếng Anh hoặc tiếng Việt', orb: 'uranus' },
 ]
 /** Chỉ hiện ở thanh bên; trên điện thoại vào qua ô Cấp và logo */
 const MORE = [
-  { id: 'badges', label: 'Thành tích', Icon: Trophy },
-  { id: 'about', label: 'Giới thiệu', Icon: Sparkles },
+  { id: 'badges', label: 'Thành tích', Icon: Trophy, note: 'Huy hiệu và cấp của bạn', orb: 'neptune' },
+  { id: 'about', label: 'Giới thiệu', Icon: Sparkles, note: 'Ứng dụng này có gì', orb: 'eclipse' },
 ]
 
 /** Trên điện thoại thanh dưới chỉ giữ 4 mục này, còn lại nằm trong "Thêm" */
@@ -57,6 +59,7 @@ export const App: React.FC = () => {
       <Backdrop />
       <Shell />
       <UpdateToast />
+      <Hint />
     </ProgressProvider>
   )
 }
@@ -92,8 +95,8 @@ const Shell: React.FC = () => {
   const level = levelFromXp(xp)
   // Bảng tiến trình mở ra từ trang chủ nên vẫn tính là đang ở Tổng quan
   const at = page === 'progress' ? '' : page
-  const link = ({ id, label, Icon }: (typeof TABS)[number]) => (
-    <a key={id} className={PHONE.includes(id) ? undefined : 'far'} title={label} href={`#/${id}`} aria-current={at === id ? 'page' : undefined}>
+  const link = ({ id, label, Icon, note, orb }: (typeof TABS)[number]) => (
+    <a key={id} className={PHONE.includes(id) ? undefined : 'far'} data-hint={label} data-hint-note={id === 'review' && dueIds.length ? `${dueIds.length} từ đến hạn` : note} data-hint-orb={orb} href={`#/${id}`} aria-current={at === id ? 'page' : undefined}>
       <span className="nav-icon"><Icon size={21} aria-hidden /></span>
       <span>{label}</span>
       {id === 'review' && dueIds.length > 0 && <b className="count" aria-label={`${dueIds.length} từ đến hạn`}>{dueIds.length}</b>}

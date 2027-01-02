@@ -236,7 +236,7 @@ export const MemoryGems: React.FC<{ stages: Word[][] }> = ({ stages }) => {
         </p>
         {counts[at] > 0 && (
           <ul aria-label={`Từ ở nấc ${days[at]} ngày`}>
-            {stages[at].slice(0, 4).map((w) => <li key={w.id}><button type="button" className="chip" lang="en" title={w.vi} disabled={!canSpeak} onClick={() => speak(w.en)}>{w.en}</button></li>)}
+            {stages[at].slice(0, 4).map((w) => <li key={w.id}><button type="button" className="chip" lang="en" data-hint={w.vi} disabled={!canSpeak} onClick={() => speak(w.en)}>{w.en}</button></li>)}
           </ul>
         )}
       </div>

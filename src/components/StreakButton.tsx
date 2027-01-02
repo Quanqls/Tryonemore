@@ -15,7 +15,7 @@ export const StreakButton: React.FC = () => {
       <button type="button" className="stat streak" aria-label={`Chuỗi ${streak} ngày, xem thẻ`} onClick={() => { setOpen(true); ref.current?.showModal() }}>
         <Flame size={18} aria-hidden /> {streak}<span> ngày</span>
       </button>
-      <dialog ref={ref} className="dialog" aria-label="Chuỗi ngày học" onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
+      <dialog ref={ref} className="dialog" data-theme="dark" aria-label="Chuỗi ngày học" onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
         <div className="dialog-in">
           <div className="dialog-head">
             <h2>Chuỗi ngày học</h2>
