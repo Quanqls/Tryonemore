@@ -45,6 +45,12 @@ const Index: React.FC<{ word: Word }> = ({ word }) => (
   </>
 )
 
+/** Cỡ chữ của từ tiếng Anh (cqw): từ dài thì thu nhỏ vừa bề ngang lá bài, không để gãy giữa từ */
+const wordSize = (en: string) => {
+  const widest = Math.max(...(en.match(/[^\s-]+-?/g) ?? [en]).map((part) => [...part].reduce((w, c) => w + (/[mwMW]/.test(c) ? 0.76 : /[iljI.,'’!]/.test(c) ? 0.25 : /[tfr]/.test(c) ? 0.35 : /[A-Z]/.test(c) ? 0.53 : 0.48), 0)))
+  return Math.min(19, 75 / widest)
+}
+
 /**
  * Lá bài từ vựng: mặt trước đen khắc vàng có từ tiếng Anh, mặt sau trắng ngà có nghĩa.
  * Cả hai mặt luôn nằm sẵn trên một lá có bề dày, nên lật là xoay thật, không đổi nội dung giữa chừng.
@@ -93,7 +99,7 @@ export const FlipCard: React.FC<{ word: Word; open: boolean; left: number; onFli
             <Seal />
             <Engraving />
             <Index word={word} />
-            <b className="deck-word" lang="en">{word.en}</b>
+            <b className="deck-word" lang="en" style={{ fontSize: `${wordSize(word.en).toFixed(1)}cqw` }}>{word.en}</b>
             <span className="deck-ipa">/{word.ipa}/</span>
             <i className="deck-glare" aria-hidden="true" />
             <i className="deck-sweep" aria-hidden="true" />

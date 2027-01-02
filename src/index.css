@@ -1661,7 +1661,7 @@ body { background: var(--page); }
 .deck-seal { position: absolute; left: 50%; top: 50%; width: 112%; translate: -50% -50%; fill: none; stroke: #d9b671; stroke-width: 0.45; opacity: 0.2; transform: rotate(calc(var(--x, 0) * 24deg)); transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
 
 /* chữ vàng ép nhũ ở mặt trước */
-.deck-word { position: relative; max-width: 100%; overflow-wrap: anywhere; font: 800 19cqw/1.08 var(--display); background: linear-gradient(176deg, #fff6dc 18%, #ecc887 48%, #b88c40 64%, #f8e2ae 86%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.7)); padding-bottom: 0.04em; }
+.deck-word { position: relative; max-width: 100%; overflow-wrap: anywhere; font: 800 19cqw/1.08 var(--display); background: linear-gradient(176deg, #fff6dc 18%, #ecc887 48%, #b88c40 64%, #f8e2ae 86%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.7)); padding-bottom: 0.18em; margin-bottom: -0.14em; }
 .deck-ipa { position: relative; font-size: 6cqw; color: #cfc6bb; }
 .deck-face .pic { width: 44cqw; margin: 0; flex: none; border-radius: 99px 99px 12px 12px; box-shadow: 0 0 0 1px #b8934f, 0 0 0 4px #f1e9d8, 0 0 0 5px rgb(184 147 79 / 0.6); }
 .deck-term { font-size: 4.8cqw; color: #6d5f55; }
