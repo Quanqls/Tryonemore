@@ -1,10 +1,16 @@
 import React from 'react'
-import { ArrowRight, Check, Lock, Mic, Target } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, ClipboardList, Layers, Lock, Mic, Target } from 'lucide-react'
+import { Blast } from '@/components/Blast'
 import { LinkButton } from '@/components/Button'
 import { InstallCard } from '@/components/Install'
+import { SideStreak } from '@/components/SideStreak'
+import { Modes, StageBottom, StageLeft, StageRight } from '@/components/Stage'
+import { useLight } from '@/hooks/useTheme'
+import { useWide } from '@/hooks/useWide'
 import { Soldier } from '@/components/Soldier'
-import { BADGE_ICONS, BADGE_TONES } from '@/components/badges'
-import { Bar, IconTile, Pill, Ring } from '@/components/ui'
+import { BADGE_ICONS } from '@/components/badges'
+import { Sky } from '@/components/Sky'
+import { Bar, IconTile, Pill } from '@/components/ui'
 import { useBadges } from '@/hooks/useBadges'
 import { useLevel } from '@/hooks/useLevel'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
@@ -21,14 +27,34 @@ const greeting = (h = new Date().getHours()) => (h < 11 ? 'Chào buổi sáng!' 
 const todayName = () => new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' })
 
 export const HomePage: React.FC = () => {
+  // Máy tính: người lính đứng giữa, các ô vây quanh. Điện thoại giữ nguyên như cũ
+  if (useWide()) {
+    return (
+      <>
+        <div className="stage">
+          <Hero />
+          <StageLeft />
+          <StageRight />
+          <StageBottom />
+        </div>
+        <InstallCard />
+        <div className="grid-3">
+          <Missions />
+          <SideStreak />
+          <RecentBadges />
+        </div>
+        <div className="split">
+          <Path />
+          <Heatmap />
+        </div>
+      </>
+    )
+  }
   return (
     <>
-      <div>
-        <p className="kicker cap">{todayName()}</p>
-        <h1>{greeting()}</h1>
-      </div>
-      <InstallCard />
       <Hero />
+      <InstallCard />
+      <SideStreak />
       <TalkCard />
       <div className="grid-3">
         <Missions />
@@ -44,33 +70,40 @@ export const HomePage: React.FC = () => {
 }
 
 const Hero: React.FC = () => {
-  const { get } = useProgress()
+  const { get, streak } = useProgress()
   const [level] = useLevel()
+  // Nền trắng trên điện thoại: người lính to, bốn nút tròn đứng quanh
+  const light = useLight()
+  const wide = useWide()
+  const big = light && !wide
   const current = nextLesson(level, get)
   const shown = LEVELS.find((v) => v.level === (current ? levelOf(current) : level))!
   const done = shown.lessons.filter((l) => lessonStats(l, get).done).length
   const left = current?.words.filter((w) => !isLearned(get(w.id))) ?? []
   const fresh = left.length === current?.words.length
   return (
-    <section className="hero">
-      <span className="hero-aa" aria-hidden="true">Wan</span>
-      <Ring value={done} max={shown.lessons.length} big={`${Math.round((done / shown.lessons.length) * 100)}%`} small={`${done}/${shown.lessons.length} bài`} className="on-blue" />
-      <div className="hero-text">
-        <p>{current ? `${shown.level} · ${current.unit}` : `Bạn đã xong mọi bài hiện có`}</p>
-        <h2>{current ? `Bài ${lessonNumber(current)}: ${current.title}` : 'Giỏi quá!'}</h2>
-        <p>{current ? (fresh ? `${left.length} từ mới` : `Còn ${left.length} từ chưa nhớ`) : 'Ôn lại mỗi ngày để nhớ lâu.'}</p>
-        <div className="row">
-          <LinkButton variant="yellow" href={current ? `#/lessons/${current.id}` : '#/practice'}>
-            {current ? (fresh ? 'Vào bài' : 'Học tiếp') : 'Tự luyện'} <ArrowRight size={18} aria-hidden />
-          </LinkButton>
-          <LinkButton variant="ghost" href="#/lessons">Đổi cấp</LinkButton>
-        </div>
+    <Sky
+      className="sky-home"
+      note={<span className="cap">{todayName()}</span>}
+      title={greeting()}
+      scene={<Blast streak={streak} />}
+      sun={
+        <>
+          <Soldier />
+          <p className="hero-say">{left[0] ? <>Mục tiêu tiếp theo: <b lang="en">{left[0].en}</b>. Chiến đấu thôi!</> : 'Xuất sắc! Mình tự hào về bạn.'}</p>
+          {big && <Modes />}
+        </>
+      }
+    >
+      <h2>{current ? `Bài ${lessonNumber(current)}: ${current.title}` : 'Bạn đã xong mọi bài hiện có'}</h2>
+      <p>{current ? `${fresh ? `${left.length} từ mới.` : `Còn ${left.length} từ chưa nhớ.`} Cấp ${shown.level} đã xong ${done}/${shown.lessons.length} bài.` : 'Ôn lại mỗi ngày để nhớ lâu.'}</p>
+      <div className="row">
+        <LinkButton variant="yellow" href={current ? `#/lessons/${current.id}` : '#/practice'}>
+          {current ? (fresh ? 'Vào bài' : 'Học tiếp') : 'Tự luyện'} <ArrowRight size={18} aria-hidden />
+        </LinkButton>
+        <LinkButton variant="ghost" href="#/lessons">Đổi cấp</LinkButton>
       </div>
-      <div className="hero-dog">
-        <p>{left[0] ? <>Mục tiêu tiếp theo: <b lang="en">{left[0].en}</b>. Chiến đấu thôi!</> : 'Xuất sắc! Mình tự hào về bạn.'}</p>
-        <Soldier />
-      </div>
-    </section>
+    </Sky>
   )
 }
 
@@ -80,7 +113,7 @@ const TalkCard: React.FC = () => {
   const scene = SCENES.find((s) => (progress.scores[s.id]?.real ?? 0) < TALK_PASS)
   return (
     <section className="card talk-card">
-      <IconTile tone="coral" size={56}><Mic size={28} aria-hidden /></IconTile>
+      <IconTile size={56}><Mic size={28} aria-hidden /></IconTile>
       <p className="grow"><b>{scene ? `Tập nói: ${scene.title}` : 'Bạn nói được mọi tình huống rồi'}</b><span className="muted">{scene ? scene.scene : 'Thử Phản xạ nhanh để giữ nhịp nhé.'}</span></p>
       <LinkButton href={scene ? `#/talk/${scene.id}` : '#/talk'}>Nói ngay <ArrowRight size={18} aria-hidden /></LinkButton>
     </section>
@@ -101,7 +134,7 @@ const Missions: React.FC = () => {
   ]
   return (
     <section className="card">
-      <div className="card-head"><h2>Nhiệm vụ hôm nay</h2><b>{list.filter((x) => x.done).length}/{list.length}</b></div>
+      <div className="card-head"><h2><ClipboardList size={22} aria-hidden /> Nhiệm vụ hôm nay</h2><b>{list.filter((x) => x.done).length}/{list.length}</b></div>
       <ul className="tasks">
         {list.map((x) => (
           <li key={x.label} className={x.done ? 'done' : ''}>
@@ -126,7 +159,7 @@ const DueCard: React.FC = () => {
   const n = dueIds.length
   return (
     <section className="card due">
-      <h2>Cần ôn</h2>
+      <h2><Layers size={22} aria-hidden /> Cần ôn</h2>
       <div>
         <b className="huge-number">{n} từ</b>
         <p>{n ? `sắp quên, ôn khoảng ${Math.ceil(n / 4)} phút` : 'Cam đang nghỉ, hôm nay chưa cần ôn'}</p>
@@ -137,25 +170,27 @@ const DueCard: React.FC = () => {
           {n > 4 && <Pill tone="plain">+{n - 4}</Pill>}
         </p>
       )}
-      <LinkButton variant={n ? 'yellow' : 'outline'} full href={n ? '#/review' : '#/practice'}>{n ? 'Ôn ngay' : 'Tự luyện thêm'}</LinkButton>
+      <LinkButton variant={n ? 'primary' : 'outline'} full href={n ? '#/review' : '#/practice'}>{n ? 'Ôn ngay' : 'Tự luyện thêm'}</LinkButton>
     </section>
   )
 }
 
 const DAYS = 91
+/** Cả thẻ là lối vào bảng tiến trình học */
 const Heatmap: React.FC = () => {
   const { progress } = useProgress()
   const set = new Set(progress.studyDays)
   const days = recentDays(DAYS)
   const count = days.filter((d) => set.has(d)).length
   return (
-    <section className="card">
-      <div className="card-head"><h2>{DAYS} ngày qua</h2><b>{count} ngày học</b></div>
+    <a className="card heat-card" href="#/progress">
+      <div className="card-head"><h2><CalendarDays size={22} aria-hidden /> {DAYS} ngày qua</h2><b>{count} ngày học</b></div>
       <div className="heat" role="img" aria-label={`${count} ngày có học trong ${DAYS} ngày qua`}>
-        {days.map((d) => <span key={d} className={set.has(d) ? 'on' : ''} title={d.split('-').reverse().join('/')} />)}
+        {days.map((d) => <span key={d} className={set.has(d) ? 'on' : ''} data-hint={d.split('-').reverse().join('/')} data-hint-note={set.has(d) ? 'Có học' : 'Chưa học'} />)}
       </div>
       <p className="legend right"><span>Chưa học</span><span className="now-day">Có học</span></p>
-    </section>
+      <p className="heat-go">Xem tiến trình học <ArrowRight size={18} aria-hidden /></p>
+    </a>
   )
 }
 
@@ -201,7 +236,7 @@ const RecentBadges: React.FC = () => {
           const on = b.value >= b.goal
           return (
             <li key={b.id}>
-              <IconTile tone={on ? BADGE_TONES[b.icon] : 'plain'} size={62}>{on ? <Icon size={28} /> : <Lock size={26} />}</IconTile>
+              <IconTile tone={on ? 'night' : 'plain'} size={62}>{on ? <Icon size={28} /> : <Lock size={26} />}</IconTile>
               <b>{b.title}</b>
             </li>
           )

@@ -69,6 +69,7 @@ const AccountDialog: React.FC<ThemeProps & { onClose: () => void }> = ({ theme, 
 
   return (
     <dialog
+      data-theme={theme}
       ref={ref}
       className="dialog"
       aria-labelledby="account-title"

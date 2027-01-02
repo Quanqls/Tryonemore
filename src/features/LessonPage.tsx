@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
-import { ArrowLeft, BookOpen, Check, FileText, GraduationCap, Headphones, PencilLine, Puzzle } from 'lucide-react'
+import React, { useLayoutEffect, useRef, useState } from 'react'
+import { BookOpen, Check, FileText, GraduationCap, Headphones, PencilLine, Puzzle } from 'lucide-react'
 import { LinkButton } from '@/components/Button'
 import { Result } from '@/components/Result'
 import { SentenceDrill } from '@/components/SentenceDrill'
-import { Bar, Focus } from '@/components/ui'
+import { Sky, SunNumber } from '@/components/Sky'
+import { Focus } from '@/components/ui'
 import { DrillStep } from '@/features/DrillStep'
 import { GrammarStep } from '@/features/GrammarStep'
 import { ReadingStep } from '@/features/ReadingStep'
@@ -36,6 +37,15 @@ export const LessonPage: React.FC<{ lesson: Lesson; step?: string }> = ({ lesson
   const scores = progress.scores[lesson.id] ?? {}
   const stats = lessonStats(lesson, get)
 
+  // Điện thoại: hàng bước dài hơn màn hình thì kéo bước đang học vào giữa
+  const steps = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const row = steps.current!
+    const on = row.querySelector('[aria-current]')!.getBoundingClientRect()
+    const box = row.getBoundingClientRect()
+    row.scrollLeft += on.left + on.width / 2 - box.left - box.width / 2
+  }, [current])
+
   const level = levelOf(lesson)
   const siblings = LEVELS.find((v) => v.level === level)!.lessons
   const follow = siblings[siblings.indexOf(lesson) + 1]
@@ -55,28 +65,28 @@ export const LessonPage: React.FC<{ lesson: Lesson; step?: string }> = ({ lesson
 
   return (
     <>
-      <div className="crumb">
-        <a className="round" href="#/lessons" aria-label="Về Giáo trình"><ArrowLeft size={20} /></a>
-        <div>
-          <p className="kicker">{level} · {lesson.unit}</p>
-          <h1>Bài {lessonNumber(lesson)} · {lesson.title}</h1>
-        </div>
-      </div>
-      <div className="step-line">
-        <Bar value={STEPS.filter((s) => scores[s.id] !== undefined).length} max={STEPS.length} tone="green" label="Số bước đã làm" />
-        <b>Bước {index + 1}/{STEPS.length}</b>
-      </div>
-      <nav className="steps" aria-label="Các bước của bài">
-        {STEPS.map(({ id, label, Icon }) => {
-          const done = scores[id] !== undefined
-          return (
-            <a key={id} className={done ? 'done' : ''} href={`#/lessons/${lesson.id}/${id}`} aria-current={id === current ? 'step' : undefined}>
-              {done ? <Check size={18} aria-label="Đã làm" /> : <Icon size={18} aria-hidden />}
-              {label}
-            </a>
-          )
-        })}
-      </nav>
+      <Sky
+        planet="hole"
+        slim
+        back={{ href: '#/lessons', label: 'Về Giáo trình' }}
+        note={`${level}, ${lesson.unit}`}
+        title={`Bài ${lessonNumber(lesson)}: ${lesson.title}`}
+        ring={{ value: STEPS.filter((s) => scores[s.id] !== undefined).length, max: STEPS.length, label: 'Số bước đã làm' }}
+        sun={<SunNumber top="Bước">{index + 1}/{STEPS.length}</SunNumber>}
+        foot={
+          <nav ref={steps} className="steps" aria-label="Các bước của bài">
+            {STEPS.map(({ id, label, Icon }) => {
+              const done = scores[id] !== undefined
+              return (
+                <a key={id} className={done ? 'done' : ''} href={`#/lessons/${lesson.id}/${id}`} aria-current={id === current ? 'step' : undefined}>
+                  {done ? <Check size={18} aria-label="Đã làm" /> : <Icon size={18} aria-hidden />}
+                  {label}
+                </a>
+              )
+            })}
+          </nav>
+        }
+      />
 
       {current === 'words' && <WordsStep lesson={lesson} done={doneButton} />}
       {current === 'grammar' && <GrammarStep grammar={lesson.grammar} done={doneButton} />}

@@ -69,11 +69,11 @@ export const DrillStep: React.FC<{ lesson: Lesson; next: NextLink }> = ({ lesson
   return (
     <>
       <section className="card remembered">
-        <Ring value={learned} max={total} big={`${learned}`} small={`/${total} từ`} size={120} className="green" />
+        <Ring value={learned} max={total} big={`${learned}`} small={`/${total} từ`} size={120} />
         <div className="grow">
           <div className="row spread">
             <h2>Đã nhớ {learned}/{total} từ</h2>
-            <Pill tone={done ? 'green' : 'yellow'}>{done ? 'Đã đủ để xong bài' : `Còn ${need - learned} từ nữa là xong bài`}</Pill>
+            <Pill tone={done ? 'gold' : 'night'}>{done ? 'Đã đủ để xong bài' : `Còn ${need - learned} từ nữa là xong bài`}</Pill>
           </div>
           <div className="goal-bar">
             <div style={{ width: `${(learned / total) * 100}%` }} />
@@ -88,9 +88,9 @@ export const DrillStep: React.FC<{ lesson: Lesson; next: NextLink }> = ({ lesson
             const on = id === suggested
             return (
               <li key={id} className={`card ${on ? 'on' : ''}`}>
-                <IconTile tone={s !== undefined ? 'green' : on ? 'sky' : 'plain'} size={56}><Icon size={26} /></IconTile>
+                <IconTile tone={s !== undefined ? 'done' : on ? 'night' : 'plain'} size={56}><Icon size={26} /></IconTile>
                 <span className="grow"><b>{i + 1}. {label}</b><span className="muted">{text}</span></span>
-                {s !== undefined && <Pill tone="green"><Check size={16} aria-hidden /> {id === 'flash' ? 'Đã làm' : `Tốt nhất ${Math.round(s * 100)}%`}</Pill>}
+                {s !== undefined && <Pill tone="gold"><Check size={16} aria-hidden /> {id === 'flash' ? 'Đã làm' : `Tốt nhất ${Math.round(s * 100)}%`}</Pill>}
                 <Button variant={on ? 'primary' : 'outline'} onClick={() => start(id)} aria-label={`${s !== undefined ? 'Làm lại' : 'Bắt đầu'} ${label}`}>{s !== undefined ? 'Làm lại' : 'Bắt đầu'}</Button>
               </li>
             )

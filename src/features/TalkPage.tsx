@@ -2,9 +2,11 @@ import React, { useState } from 'react'
 import { BedDouble, BriefcaseBusiness, CalendarDays, Check, Coffee, Hand, HeartPulse, House, LifeBuoy, MapPin, MessagesSquare, Mic, Plane, Play, Shirt, Sun, Utensils, type LucideIcon } from 'lucide-react'
 import { Tip } from '@/components/Biscuit'
 import { Button } from '@/components/Button'
+import { Dots, Panel, Pulse } from '@/components/Panel'
 import { Result } from '@/components/Result'
+import { Sky } from '@/components/Sky'
 import { RoleSession } from '@/components/TalkSession'
-import { Bar, Chips, Focus, IconTile, PageTitle } from '@/components/ui'
+import { Bar, Chips, Focus, IconTile } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
 import { LEVELS, levelOf, lessonNumber } from '@/services/lessons'
 import { LESSON_TALKS, QUICK_ID, SCENES, quickLines, type TalkLine } from '@/services/scenes'
@@ -16,7 +18,6 @@ export const SCENE_ICONS: Record<string, LucideIcon> = {
   life: LifeBuoy, wave: Hand, coffee: Coffee, map: MapPin, shirt: Shirt, home: House, calendar: CalendarDays, food: Utensils,
   bed: BedDouble, plane: Plane, health: HeartPulse, sun: Sun, work: BriefcaseBusiness, chat: MessagesSquare,
 }
-const TONES = ['sky', 'yellow', 'coral', 'green', 'purple'] as const
 const STAGES: TalkId[] = ['say', 'read', 'recall', 'real']
 const QUICK_COUNT = 6
 
@@ -53,20 +54,45 @@ export const TalkPage: React.FC = () => {
   const inLevel = (v: string) => level === 'all' || v === level
   const talks = LESSON_TALKS.filter((l) => inLevel(levelOf(l)))
   const spoken = SCENES.filter((s) => (scores(s.id).real ?? 0) >= TALK_PASS).length
+  const nextScene = SCENES.find((s) => (scores(s.id).real ?? 0) < TALK_PASS)
+  const quick = scores(QUICK_ID).real
+  const talked = LESSON_TALKS.filter((l) => scores(l.id).real !== undefined).length
   return (
     <>
-      <PageTitle kicker="Giao tiếp">Nói được ngay khi cần</PageTitle>
-      <section className="talk-hero">
-        <div className="grow">
-          <h2>Phản xạ nhanh</h2>
-          <p>Cam hỏi {QUICK_COUNT} câu, bạn nghe và trả lời theo ý mình. Khoảng 3 phút.</p>
-        </div>
-        <Button variant="yellow" big onClick={start}><Mic size={20} aria-hidden /> Bắt đầu nói</Button>
-      </section>
-      <div className="card-head"><h2>Tình huống thật</h2><b>Nói được {spoken}/{SCENES.length}</b></div>
+      <Sky
+        planet="venus"
+        className="sky-talk"
+        title="Nói được ngay khi cần"
+        ring={{ value: spoken, max: SCENES.length, label: 'Số tình huống đã nói được' }}
+        aside={
+          <Panel
+            title="Tập nói"
+            tiles={[
+              { label: 'Nói được thật', value: spoken, unit: `/${SCENES.length}`, chart: <Dots on={SCENES.map((s) => (scores(s.id).real ?? 0) >= TALK_PASS)} /> },
+              nextScene
+                ? { label: 'Tập tiếp', tone: 'ember', text: true, value: nextScene.title, note: `Cấp ${nextScene.level}`, href: `#/talk/${nextScene.id}` }
+                : { label: 'Tập tiếp', tone: 'ember', text: true, value: 'Phản xạ nhanh', note: 'Giữ nhịp mỗi ngày', onClick: start },
+              { label: 'Phản xạ nhanh', value: quick === undefined ? '–' : Math.round(quick * 100), unit: '%', chart: <Pulse live={quick !== undefined} />, onClick: start },
+              { label: 'Hội thoại bài học', tone: 'ocean', value: talked, unit: `/${LESSON_TALKS.length}`, note: 'đã đóng vai' },
+            ]}
+          />
+        }
+        sun={
+          <span className="sun-voice" aria-hidden="true">
+            <q lang="en">What do you do on weekends?</q>
+            <span className="voice">{Array.from({ length: 26 }, (_, i) => <i key={i} style={{ '--i': i, '--h': 0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)) } as React.CSSProperties} />)}</span>
+            <q lang="en">I usually play football.</q>
+          </span>
+        }
+      >
+        <p className="lead">Phản xạ nhanh: Cam hỏi {QUICK_COUNT} câu, bạn nghe rồi trả lời theo ý mình, khoảng 3 phút.</p>
+        <p>Bạn đã nói được {spoken}/{SCENES.length} tình huống thật bên dưới.</p>
+        <div className="row"><Button variant="yellow" onClick={start}><Mic size={20} aria-hidden /> Bắt đầu nói</Button></div>
+      </Sky>
+      <div className="card-head"><h2>Tình huống thật</h2><b>{SCENES.length} tình huống</b></div>
       <Chips label="Cấp" value={level} onChange={setLevel} items={[{ id: 'all', label: 'Tất cả' }, ...LEVELS.map((v) => ({ id: v.level, label: v.level }))]} />
       <ul className="scenes">
-        {SCENES.map((s, i) => {
+        {SCENES.map((s) => {
           if (!inLevel(s.level)) return null
           const Icon = SCENE_ICONS[s.icon]
           const done = STAGES.filter((x) => scores(s.id)[x] !== undefined).length
@@ -74,9 +100,9 @@ export const TalkPage: React.FC = () => {
           return (
             <li key={s.id}>
               <a className="card" href={`#/talk/${s.id}`}>
-                <IconTile tone={ok ? 'green' : TONES[i % TONES.length]} size={56}>{ok ? <Check size={28} aria-label="Đã nói được" /> : <Icon size={28} aria-hidden />}</IconTile>
+                <IconTile tone={ok ? 'done' : 'night'} size={56}>{ok ? <Check size={28} aria-label="Đã nói được" /> : <Icon size={28} aria-hidden />}</IconTile>
                 <span className="grow"><b>{s.title}</b><span className="muted" lang="en">{s.titleEn}</span></span>
-                <span className="scene-foot"><small>{s.level}</small><Bar value={done} max={STAGES.length} label={`Đã làm ${done}/${STAGES.length} chặng`} tone="green" /></span>
+                <span className="scene-foot"><small>{s.level}</small><Bar value={done} max={STAGES.length} label={`Đã làm ${done}/${STAGES.length} chặng`} /></span>
               </a>
             </li>
           )

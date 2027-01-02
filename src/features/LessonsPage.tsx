@@ -1,23 +1,16 @@
 import React from 'react'
-import { Check, ChevronRight, Play } from 'lucide-react'
-import { Bar, PageTitle, WordPicture } from '@/components/ui'
+import { ArrowRight, Check, ChevronRight, Play } from 'lucide-react'
+import { LinkButton } from '@/components/Button'
+import { Dots, Panel, Share } from '@/components/Panel'
+import { Sky } from '@/components/Sky'
+import { Bar, WordPicture } from '@/components/ui'
+import { LEVEL_NAMES, WEAPONS } from '@/components/weapons'
 import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
 import { hasClearImage, wordImage } from '@/services/images'
-import { LEVELS, lessonNumber, lessonStats, levelWordCount, nextLesson } from '@/services/lessons'
+import { LESSONS, LEVELS, WORDS, lessonNumber, lessonStats, levelWordCount, nextLesson, placeOf } from '@/services/lessons'
+import { isLearned } from '@/services/srs'
 import type { Lesson } from '@/types'
-import a1 from '@/assets/weapons/a1.webp'
-import a2 from '@/assets/weapons/a2.webp'
-import b1 from '@/assets/weapons/b1.webp'
-import b2 from '@/assets/weapons/b2.webp'
-import c1 from '@/assets/weapons/c1.webp'
-import c2 from '@/assets/weapons/c2.webp'
-
-const WEAPONS: Record<string, { src: string; name: string }> = {
-  A1: { src: a1, name: 'Karambit' }, A2: { src: a2, name: 'USP-S' }, B1: { src: b1, name: 'Desert Eagle' },
-  B2: { src: b2, name: 'M4A4' }, C1: { src: c1, name: 'AK-47' }, C2: { src: c2, name: 'AWP' },
-}
-const NAMES: Record<string, string> = { A1: 'Bắt đầu', A2: 'Sơ cấp', B1: 'Trung cấp', B2: 'Trung cao cấp', C1: 'Cao cấp', C2: 'Thành thạo' }
 
 /** Hình đại diện của bài: ưu tiên hình rõ nghĩa */
 const cover = (l: Lesson) => l.words.find((w) => hasClearImage(w.id)) ?? l.words.find((w) => wordImage(w.id)) ?? l.words[0]
@@ -25,29 +18,52 @@ const cover = (l: Lesson) => l.words.find((w) => hasClearImage(w.id)) ?? l.words
 export const LessonsPage: React.FC = () => {
   const { get } = useProgress()
   const [level, setLevel] = useLevel()
-  const { units } = LEVELS.find((v) => v.level === level)!
+  const { units, lessons } = LEVELS.find((v) => v.level === level)!
   const current = nextLesson(level, get)
   const openUnit = units.find((u) => u.unit === current?.unit) ?? units[0]
   const doneIn = (list: Lesson[]) => list.filter((l) => lessonStats(l, get).done).length
+  const known = WORDS.filter((w) => placeOf(w.id).level === level && isLearned(get(w.id))).length
+  const all = doneIn(LESSONS)
   return (
     <>
-      <PageTitle kicker="Giáo trình">Học theo lộ trình</PageTitle>
-      <div className="levels" role="group" aria-label="Chọn cấp">
-        {LEVELS.map((v) => (
-          <button key={v.level} type="button" aria-pressed={v.level === level} onClick={() => setLevel(v.level)}>
-            {WEAPONS[v.level] && <img className="weapon" src={WEAPONS[v.level].src} alt={WEAPONS[v.level].name} />}
-            <b className="level-name">{v.level}</b>
-            <span className="grow">
-              <b>{NAMES[v.level] ?? v.level}</b>
-              <span>{doneIn(v.lessons)}/{v.lessons.length} bài · {levelWordCount(v.level)} từ</span>
-              <Bar value={doneIn(v.lessons)} max={v.lessons.length} tone="yellow" label={`Tiến độ ${v.level}`} />
-            </span>
-          </button>
-        ))}
-      </div>
-      <div className="says">
-        <p>Học lần lượt từ trên xuống nhé. Nhớ được <b>80% số từ trong bài</b> là xong bài. Từ mới còn lại của cấp nằm trong <a className="link" href={`#/words/${level}`}>kho từ vựng {level} ({levelWordCount(level)} từ)</a>.</p>
-      </div>
+      <Sky
+        planet="hole"
+        className="sky-levels"
+        title="Học theo lộ trình"
+        ring={{ value: doneIn(lessons), max: lessons.length, label: `Tiến độ ${level}` }}
+        sun={WEAPONS[level] && <img key={level} className="sun-weapon" src={WEAPONS[level].src} alt={WEAPONS[level].name} />}
+        aside={
+          <Panel
+            title={`Lộ trình ${level}`}
+            go={{ href: '#/progress', label: 'Xem tiến trình học' }}
+            tiles={[
+              { label: 'Bài đã xong', value: doneIn(lessons), unit: `/${lessons.length} bài`, chart: <Dots on={lessons.map((l) => lessonStats(l, get).done)} /> },
+              current
+                ? { label: 'Bài kế tiếp', tone: 'ember', text: true, value: current.title, note: `Bài ${lessonNumber(current)}, ${current.words.length} từ`, href: `#/lessons/${current.id}` }
+                : { label: 'Bài kế tiếp', tone: 'ember', text: true, value: 'Đã xong mọi bài', note: 'Ôn lại để nhớ lâu', href: '#/review' },
+              { label: 'Từ đã nhớ', value: known.toLocaleString('vi-VN'), unit: 'từ', chart: <Share value={known} max={levelWordCount(level)} />, href: `#/words/${level}` },
+              { label: 'Cả sáu cấp', tone: 'aurora', value: Math.round((all / LESSONS.length) * 100), unit: '%', note: `${all}/${LESSONS.length} bài`, href: '#/progress' },
+            ]}
+          />
+        }
+        foot={
+          <div className="levels" role="group" aria-label="Chọn cấp">
+            {LEVELS.map((v) => (
+              <button key={v.level} type="button" aria-pressed={v.level === level} onClick={() => setLevel(v.level)}>
+                {WEAPONS[v.level] && <img className="weapon" src={WEAPONS[v.level].src} alt="" />}
+                <b>{v.level}</b>
+                <span>{LEVEL_NAMES[v.level] ?? v.level}</span>
+                <small>{doneIn(v.lessons)}/{v.lessons.length} bài</small>
+                <Bar value={doneIn(v.lessons)} max={v.lessons.length} label={`Tiến độ ${v.level}`} />
+              </button>
+            ))}
+          </div>
+        }
+      >
+        <p className="lead">Cấp {level} {(LEVEL_NAMES[level] ?? '').toLowerCase()}: xong {doneIn(lessons)}/{lessons.length} bài.</p>
+        <p>Học lần lượt từ trên xuống, nhớ được 80% số từ là xong một bài. Từ còn lại nằm trong <a href={`#/words/${level}`}>kho {levelWordCount(level)} từ {level}</a>.</p>
+        {current && <div className="row"><LinkButton variant="yellow" href={`#/lessons/${current.id}`}>Vào bài {lessonNumber(current)} <ArrowRight size={18} aria-hidden /></LinkButton></div>}
+      </Sky>
       {units.map(({ unit, lessons }, i) => {
         const done = doneIn(lessons)
         return (

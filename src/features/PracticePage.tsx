@@ -1,12 +1,13 @@
 import React, { useState } from 'react'
 import { Headphones, Keyboard, Layers, ListChecks, Play, Puzzle, Shuffle } from 'lucide-react'
-import { Biscuit } from '@/components/Biscuit'
 import { Button } from '@/components/Button'
 import { FlashSession } from '@/components/FlashSession'
 import { MatchSession } from '@/components/MatchSession'
+import { Panel, Share } from '@/components/Panel'
 import { QuizSession } from '@/components/QuizSession'
 import { Result } from '@/components/Result'
-import { Chips, Focus, IconTile, PageTitle } from '@/components/ui'
+import { Sky } from '@/components/Sky'
+import { Chips, Focus, IconTile } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
 import { hasClearImage } from '@/services/images'
 import { LEVELS, WORDS, placeOf } from '@/services/lessons'
@@ -16,13 +17,13 @@ import { canSpeak } from '@/services/speech'
 import type { Word } from '@/types'
 
 type WayId = 'flash' | 'pick' | 'listen' | 'type' | 'match' | 'mix'
-const WAYS: { id: WayId; label: string; text: string; tone: 'sky' | 'green' | 'purple' | 'coral' | 'yellow' | 'plain'; Icon: typeof Layers }[] = [
-  { id: 'flash', label: 'Lật thẻ', text: 'Tự kiểm tra nhớ hay chưa', tone: 'sky', Icon: Layers },
-  { id: 'pick', label: 'Trắc nghiệm', text: 'Chọn 1 trong 4 đáp án', tone: 'green', Icon: ListChecks },
-  ...(canSpeak ? [{ id: 'listen' as const, label: 'Nghe', text: 'Nghe rồi chọn từ', tone: 'purple' as const, Icon: Headphones }] : []),
-  { id: 'type', label: 'Gõ từ', text: 'Nhìn nghĩa, gõ tiếng Anh', tone: 'coral', Icon: Keyboard },
-  { id: 'match', label: 'Ghép cặp', text: 'Nối từ với nghĩa và hình', tone: 'yellow', Icon: Puzzle },
-  { id: 'mix', label: 'Trộn lẫn', text: 'Mỗi câu một kiểu', tone: 'plain', Icon: Shuffle },
+const WAYS: { id: WayId; label: string; text: string; Icon: typeof Layers }[] = [
+  { id: 'flash', label: 'Lật thẻ', text: 'Tự kiểm tra nhớ hay chưa', Icon: Layers },
+  { id: 'pick', label: 'Trắc nghiệm', text: 'Chọn 1 trong 4 đáp án', Icon: ListChecks },
+  ...(canSpeak ? [{ id: 'listen' as const, label: 'Nghe', text: 'Nghe rồi chọn từ', Icon: Headphones }] : []),
+  { id: 'type', label: 'Gõ từ', text: 'Nhìn nghĩa, gõ tiếng Anh', Icon: Keyboard },
+  { id: 'match', label: 'Ghép cặp', text: 'Nối từ với nghĩa và hình', Icon: Puzzle },
+  { id: 'mix', label: 'Trộn lẫn', text: 'Mỗi câu một kiểu', Icon: Shuffle },
 ]
 
 type Group = 'learned' | 'hard' | 'starred' | 'new'
@@ -73,10 +74,30 @@ export const PracticePage: React.FC = () => {
     return <QuizSession questions={run.questions} onFinish={finish} onExit={exit} />
   }
 
+  const Way = WAYS.find((w) => w.id === way)!
   const NAMES: Record<Group, string> = { learned: 'Đã học', hard: 'Hay sai', starred: 'Gắn sao', new: 'Chưa học' }
+  const pick = (id: Group) => ({ value: groups[id].length.toLocaleString('vi-VN'), unit: 'từ', onClick: () => setGroup(id), pressed: group === id })
   return (
     <>
-      <PageTitle kicker="Tự luyện">Luyện theo ý bạn</PageTitle>
+      <Sky
+        planet="saturn"
+        title="Luyện theo ý bạn"
+        sun={<span key={way} className="sun-icon"><Way.Icon size={92} strokeWidth={1.25} aria-hidden /></span>}
+        aside={
+          <Panel
+            title={level === 'all' ? 'Chọn nhóm từ' : `Chọn nhóm từ ${level}`}
+            tiles={[
+              { label: NAMES.learned, chart: <Share value={groups.learned.length} max={inLevel.length} />, ...pick('learned') },
+              { label: NAMES.hard, tone: 'ember', note: 'Sai từ 2 lần trở lên', ...pick('hard') },
+              { label: NAMES.new, chart: <Share value={groups.new.length} max={inLevel.length} />, ...pick('new') },
+              { label: NAMES.starred, tone: 'nebula', note: 'Từ bạn tự đánh dấu', ...pick('starred') },
+            ]}
+          />
+        }
+      >
+        <p className="lead">Chọn nhóm từ, chọn cách luyện, rồi bắt đầu.</p>
+        <p>Bạn đã học {WORDS.filter((w) => isLearned(get(w.id))).length.toLocaleString('vi-VN')} từ. Từ hay sai và từ gắn sao có nhóm riêng để luyện lại.</p>
+      </Sky>
       <div className="split">
         <div className="stack">
           <section className="card stack">
@@ -88,9 +109,9 @@ export const PracticePage: React.FC = () => {
           </section>
           <h2>2. Chọn cách luyện</h2>
           <div className="ways" role="group" aria-label="Cách luyện">
-            {WAYS.map(({ id, label, text, tone, Icon }) => (
+            {WAYS.map(({ id, label, text, Icon }) => (
               <button key={id} type="button" className="card" aria-pressed={id === way} onClick={() => setWay(id)}>
-                <IconTile tone={tone}><Icon size={26} /></IconTile>
+                <IconTile><Icon size={26} /></IconTile>
                 <b>{label}</b>
                 <span className="muted">{text}</span>
               </button>
@@ -98,13 +119,13 @@ export const PracticePage: React.FC = () => {
           </div>
         </div>
         <section className="card stack start-card">
-          <Biscuit mood={size ? 'think' : 'sleep'} size={150} />
+          <h2>3. Bắt đầu</h2>
           <p className="say">
             {size ? <>Mình sẽ lấy <b>{size} trong {pool.length.toLocaleString('vi-VN')} từ</b> thuộc nhóm {NAMES[group].toLowerCase()}.</> : <>Chưa có từ nào trong nhóm {NAMES[group].toLowerCase()}. Chọn nhóm khác nhé.</>}
           </p>
           <p className="label muted">Số từ</p>
           <Chips label="Số từ" value={count} onChange={setCount} items={[10, 20, 50].map((n) => ({ id: n, label: `${n}` }))} />
-          <Button variant="yellow" big full disabled={!size} onClick={start}><Play size={18} aria-hidden /> Bắt đầu {WAYS.find((w) => w.id === way)!.label.toLowerCase()}</Button>
+          <Button variant="yellow" big full disabled={!size} onClick={start}><Play size={18} aria-hidden /> Bắt đầu {Way.label.toLowerCase()}</Button>
         </section>
       </div>
     </>

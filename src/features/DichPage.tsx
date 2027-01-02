@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, Check, ChevronRight, Play, Star, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Play, Star, Volume2 } from 'lucide-react'
 import { Biscuit } from '@/components/Biscuit'
 import { Button, LinkButton } from '@/components/Button'
-import { Bar, PageTitle } from '@/components/ui'
+import { Dots, Panel, Share } from '@/components/Panel'
+import { Sky, SunNumber } from '@/components/Sky'
+import { Bar } from '@/components/ui'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useProgress } from '@/hooks/useProgress'
 import { DICH_DAYS, DICH_PARTS, DICH_PART_TITLE, dichMeta, dichScoreKey, formatDichDate, loadDichDay } from '@/services/dich'
@@ -40,22 +42,36 @@ const DichList: React.FC = () => {
     }
     return [...map.values()]
   }, [byDate])
+  const full = byDate.filter(isFull).length
   const started = byDate.some((d) => (store[String(d.n)]?.done.length ?? 0) > 0)
+  const doneItems = (d: (typeof DICH_DAYS)[number]) => (isFull(d) ? d.items : store[String(d.n)]?.done.length ?? 0)
+  const sentences = byDate.reduce((n, d) => n + doneItems(d), 0)
+  const half = byDate.filter((d) => doneItems(d) > 0 && !isFull(d)).length
   return (
     <>
-      <PageTitle kicker="Dịch câu mỗi ngày">Việt → Anh mỗi ngày</PageTitle>
-      <div className="says">
-        <p>Mỗi ngày một chủ đề ngữ pháp: <b>dịch câu Việt sang Anh</b>, học từ vựng cần biết, nghe và chép chính tả. Có {byDate.length} ngày, đánh số {byDate[0]?.n}–{byDate[byDate.length - 1]?.n}. Đánh dấu từng câu đã dịch xong để nhận XP.</p>
-      </div>
-      {next && (
-        <section className="card dich-next">
-          <p className="grow">
-            <b>Ngày {next.n}: {next.focus}</b>
-            <span className="muted">{store[String(next.n)]?.done.length ?? 0}/{next.items} câu đã dịch</span>
-          </p>
-          <LinkButton href={`#/dich/${String(next.n).padStart(3, '0')}`}>{started ? 'Học tiếp' : 'Bắt đầu'}</LinkButton>
-        </section>
-      )}
+      <Sky
+        planet="mars"
+        title="Việt → Anh mỗi ngày"
+        ring={{ value: full, max: byDate.length, label: 'Số ngày đã dịch xong' }}
+        aside={
+          <Panel
+            title="Dịch mỗi ngày"
+            tiles={[
+              { label: 'Ngày đã xong', value: full, unit: `/${byDate.length}`, chart: <Dots on={byDate.map(isFull)} /> },
+              next
+                ? { label: `Ngữ pháp ngày ${next.n}`, tone: 'ember', text: true, value: next.focus.split(/\s+[—–-]\s+vòng/)[0], note: `${next.items} câu`, href: `#/dich/${String(next.n).padStart(3, '0')}` }
+                : { label: 'Ngữ pháp', tone: 'ember', text: true, value: 'Đã xong mọi ngày', note: 'Quay lại ngày khó nhé' },
+              { label: 'Câu đã dịch', value: sentences.toLocaleString('vi-VN'), unit: 'câu', chart: <Share value={sentences} max={byDate.reduce((n, d) => n + d.items, 0)} /> },
+              { label: 'Đang dịch dở', tone: 'ocean', value: half, unit: 'ngày', note: half ? 'Bản nháp vẫn còn đó' : 'Không có ngày nào dở' },
+            ]}
+          />
+        }
+        sun={next ? <SunNumber top="Ngày" bottom={`trong ${byDate.length} ngày`}>{next.n}</SunNumber> : <SunNumber bottom="ngày đã xong">{full}</SunNumber>}
+      >
+        {next && <p className="lead">{next.focus}: đã dịch {store[String(next.n)]?.done.length ?? 0}/{next.items} câu.</p>}
+        <p>Mỗi ngày một chủ đề ngữ pháp: dịch câu, học từ vựng cần biết, nghe và chép chính tả. Đánh dấu từng câu đã dịch xong để nhận XP.</p>
+        {next && <div className="row"><LinkButton variant="yellow" href={`#/dich/${String(next.n).padStart(3, '0')}`}>{started ? 'Học tiếp' : 'Bắt đầu'} ngày {next.n} <ArrowRight size={18} aria-hidden /></LinkButton></div>}
+      </Sky>
       {groups.map((days) => {
         const finished = days.filter(isFull).length
         const open = next ? days.includes(next) : days === groups[0]
@@ -86,7 +102,7 @@ const DichList: React.FC = () => {
                     {d.vocab > 0 && <span>{d.vocab} từ mới</span>}
                     {d.listen && <span>Nghe {d.listen.lines} câu</span>}
                   </span>
-                  {done > 0 && <Bar value={done} max={d.items} tone="green" label={`Đã dịch ${done}/${d.items} câu`} />}
+                  {done > 0 && <Bar value={done} max={d.items} label={`Đã dịch ${done}/${d.items} câu`} />}
                 </span>
                 <span className="lesson-go">
                   {full ? <Check size={18} aria-hidden /> : <ChevronRight size={18} aria-hidden />}
@@ -129,13 +145,14 @@ const DichDayPage: React.FC<{ id: string }> = ({ id }) => {
   ]
   return (
     <>
-      <div className="crumb">
-        <a className="round" href="#/dich" aria-label="Về danh sách ngày"><ArrowLeft size={20} /></a>
-        <div className="grow">
-          <p className="kicker">Dịch câu mỗi ngày · Ngày {day.n} · {formatDichDate(day.date)}{day.level ? ` · ${day.level}` : ''}</p>
-          <h1>{day.focus}</h1>
-        </div>
-      </div>
+      <Sky
+        planet="mars"
+        slim
+        back={{ href: '#/dich', label: 'Về danh sách ngày' }}
+        note={`${formatDichDate(day.date)}${day.level ? `, ${day.level}` : ''}`}
+        title={day.focus}
+        sun={<SunNumber top="Ngày">{day.n}</SunNumber>}
+      />
       <div className="chips" role="group" aria-label="Phần của ngày">
         {tabs.map((t) => (
           <button key={t.id} type="button" className="chip" aria-pressed={tab === t.id} onClick={() => { stopSpeaking(); setTab(t.id) }}>
@@ -192,7 +209,7 @@ const DichItems: React.FC<{ day: DichDay }> = ({ day }) => {
   return (
     <>
       <div className="step-line">
-        <Bar value={st.done.length} max={day.items.length} tone="green" label="Số câu đã dịch xong" />
+        <Bar value={st.done.length} max={day.items.length} label="Số câu đã dịch xong" />
         <b>{st.done.length}/{day.items.length} câu</b>
       </div>
       <p className="muted">Tự dịch trước, bí quá mới mở <b>Gợi ý ngữ pháp</b>. Bản nháp được lưu ngay trên máy này.</p>
@@ -391,7 +408,7 @@ const DichGrammar: React.FC<{ day: DichDay }> = ({ day }) => {
   const right = quiz.filter((q, i) => picked[i] === q.answer).length
   return (
     <>
-      {day.title && day.title !== day.focus && <p className="kicker">{day.title}</p>}
+      {day.title && day.title !== day.focus && <p className="muted">{day.title}</p>}
       {day.intro && (
         <section className="card dich-intro">
           {day.intro.split('\n').filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}

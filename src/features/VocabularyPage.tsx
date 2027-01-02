@@ -1,12 +1,15 @@
 import React, { useState } from 'react'
 import { Search } from 'lucide-react'
-import { Biscuit } from '@/components/Biscuit'
 import { Button } from '@/components/Button'
+import { Bars, Panel, Share } from '@/components/Panel'
 import { SpeakButton } from '@/components/SpeakButton'
-import { Chips, PageTitle, StarButton, WordPicture } from '@/components/ui'
+import { Sky, SunNumber } from '@/components/Sky'
+import { Chips, StarButton, WordPicture } from '@/components/ui'
+import { useLevel } from '@/hooks/useLevel'
 import { useProgress } from '@/hooks/useProgress'
+import { wordImage } from '@/services/images'
 import { LEVELS, WORDS, levelWordCount, placeOf } from '@/services/lessons'
-import { isLearned, srsLabel } from '@/services/srs'
+import { MASTER_BOX, isLearned, srsLabel } from '@/services/srs'
 
 /** Bỏ dấu tiếng Việt để gõ "gia dinh" cũng ra "gia đình" */
 const fold = (s: string) =>
@@ -20,6 +23,12 @@ export const VocabularyPage: React.FC<{ level?: string }> = ({ level }) => {
   const [filter, setFilter] = useState(level && LEVELS.some((v) => v.level === level) ? level : 'all')
   const [shown, setShown] = useState(PAGE)
   const q = fold(query.trim())
+  const learned = WORDS.filter((w) => isLearned(get(w.id))).length
+  const starred = WORDS.filter((w) => get(w.id).starred).length
+  const byLevel = LEVELS.map((v) => WORDS.filter((w) => placeOf(w.id).level === v.level && isLearned(get(w.id))).length)
+  const mastered = WORDS.filter((w) => (get(w.id).srs?.box ?? 0) >= MASTER_BOX).length
+  const [mine] = useLevel()
+  const pick = (id: string) => ({ onClick: () => { setFilter(id); setShown(PAGE) }, pressed: filter === id })
   const inFilter = (id: string) => {
     if (filter === 'all') return true
     if (filter === 'learned') return isLearned(get(id))
@@ -32,20 +41,38 @@ export const VocabularyPage: React.FC<{ level?: string }> = ({ level }) => {
 
   return (
     <>
-      <PageTitle kicker="Tra từ">Kho từ vựng</PageTitle>
-      <label className="search">
-        <Search size={22} aria-hidden />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value)
-            setShown(PAGE)
-          }}
-          placeholder="Tìm tiếng Anh hoặc tiếng Việt"
-          aria-label="Tìm từ"
-        />
-      </label>
+      <Sky
+        planet="uranus"
+        className="sky-words"
+        title="Kho từ vựng"
+        ring={{ value: learned, max: WORDS.length, label: 'Số từ đã học' }}
+        sun={<SunNumber top="Đã học" bottom={`trong ${WORDS.length.toLocaleString('vi-VN')} từ`}>{learned.toLocaleString('vi-VN')}</SunNumber>}
+        aside={
+          <Panel
+            title="Từ của bạn"
+            tiles={[
+              { label: 'Đã học mọi cấp', value: learned.toLocaleString('vi-VN'), unit: 'từ', chart: <Bars values={byLevel} />, ...pick('learned') },
+              { label: 'Gắn sao', tone: 'ember', value: starred, unit: 'từ', note: starred ? 'Bấm để xem lại' : 'Bấm sao ở góc hình', ...pick('starred') },
+              { label: `Cấp ${mine} của bạn`, value: levelWordCount(mine).toLocaleString('vi-VN'), unit: 'từ', chart: <Share value={byLevel[LEVELS.findIndex((v) => v.level === mine)]} max={levelWordCount(mine)} />, ...pick(mine) },
+              { label: 'Đã thuộc', tone: 'aurora', value: mastered.toLocaleString('vi-VN'), unit: 'từ', note: `đúng ${MASTER_BOX} lần liền trở lên` },
+            ]}
+          />
+        }
+      >
+        <label className="search">
+          <Search size={22} aria-hidden />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setShown(PAGE)
+            }}
+            placeholder="Tìm tiếng Anh hoặc tiếng Việt"
+            aria-label="Tìm từ"
+          />
+        </label>
+      </Sky>
       <Chips
         label="Lọc từ"
         value={filter}
@@ -56,8 +83,8 @@ export const VocabularyPage: React.FC<{ level?: string }> = ({ level }) => {
         items={[
           { id: 'all', label: 'Tất cả', count: WORDS.length },
           ...LEVELS.map((v) => ({ id: v.level, label: v.level, count: levelWordCount(v.level) })),
-          { id: 'learned', label: 'Đã học', count: WORDS.filter((w) => isLearned(get(w.id))).length },
-          { id: 'starred', label: 'Gắn sao', count: WORDS.filter((w) => get(w.id).starred).length },
+          { id: 'learned', label: 'Đã học', count: learned },
+          { id: 'starred', label: 'Gắn sao', count: starred },
         ]}
       />
       {list.length ? (
@@ -80,8 +107,9 @@ export const VocabularyPage: React.FC<{ level?: string }> = ({ level }) => {
         </ul>
       ) : (
         <div className="empty">
-          <Biscuit mood="think" size={130} />
-          <p>{filter === 'starred' && !q ? 'Chưa có từ nào gắn sao. Bấm ngôi sao ở góc hình để lưu từ vào đây.' : filter === 'learned' && !q ? 'Chưa có từ nào đã học. Vào Giáo trình học bài đầu tiên nhé.' : 'Không tìm thấy từ nào khớp.'}</p>
+          <span className="fan" aria-hidden="true">{WORDS.filter((w) => wordImage(w.id)).slice(4, 7).map((w) => <WordPicture key={w.id} word={w} />)}</span>
+          <p>{filter === 'starred' && !q ? 'Chưa có từ nào gắn sao. Bấm ngôi sao ở góc hình để lưu từ vào đây.' : filter === 'learned' && !q ? 'Chưa có từ nào đã học. Vào Giáo trình học bài đầu tiên nhé.' : `Không có từ nào khớp với “${query.trim()}”. Thử gõ ngắn hơn hoặc tìm bằng tiếng Việt.`}</p>
+          <Button variant="outline" onClick={() => { setQuery(''); setFilter('all') }}>Xem tất cả từ</Button>
         </div>
       )}
       {list.length > shown && <div className="row center"><Button variant="outline" onClick={() => setShown(shown + PAGE)}>Xem thêm từ</Button></div>}

@@ -18,12 +18,12 @@ export const Backdrop: React.FC = () => {
     const eye = { x: 0, y: 0 }
     const dots = Array.from({ length: DASHES }, () => ({ x: Math.random(), y: Math.random(), z: 0.3 + Math.random() * 0.7, s: Math.random() * 6 }))
     const pointer = { x: -1, y: -1 }
-    let spark = ''
+    let sparks = ['']
     let frame = 0
     let last = 0
 
     const paint = () => {
-      spark = getComputedStyle(document.documentElement).getPropertyValue('--ember').trim()
+      sparks = getComputedStyle(document.documentElement).getPropertyValue('--ember').split(',')
     }
     const draw = (now: number) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
@@ -38,9 +38,10 @@ export const Backdrop: React.FC = () => {
       eye.x += (aim.x - eye.x) * 0.06
       eye.y += (aim.y - eye.y) * 0.06
 
-      ctx.strokeStyle = spark
       ctx.lineCap = 'round'
       for (const d of dots) {
+        // Màu đầu dùng nhiều nhất, các màu sau điểm xuyết
+        ctx.strokeStyle = sparks[Math.max(0, Math.floor((d.s / 6) * sparks.length * 1.7 - sparks.length * 0.7))].trim()
         const drift = calm.matches ? 0 : now / 30000
         const x = d.x * w + Math.sin(now / 1900 + d.s) * (calm.matches ? 0 : 12) - eye.x * 50 * d.z
         const y = ((((d.y - drift * d.z) % 1) + 1) % 1) * h - eye.y * 24 * d.z

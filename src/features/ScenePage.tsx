@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
-import { ArrowLeft, Check, Ear, Eye, Mic, PencilLine } from 'lucide-react'
+import { Check, Ear, Eye, Mic, PencilLine } from 'lucide-react'
 import { Tip } from '@/components/Biscuit'
 import { Button } from '@/components/Button'
 import { Result } from '@/components/Result'
 import { RoleSession, SaySession } from '@/components/TalkSession'
 import { SpeakButton } from '@/components/SpeakButton'
+import { Sky, SunNumber } from '@/components/Sky'
 import { Chips, Focus, IconTile, Pill } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
 import { canRecognize } from '@/hooks/useMic'
@@ -63,14 +64,21 @@ export const ScenePage: React.FC<{ id: string }> = ({ id }) => {
     )
   }
 
+  const finished = MODES.filter((m) => scores[m.id] !== undefined).length
   const suggested = MODES.find((m) => scores[m.id] === undefined)?.id
   return (
     <>
-      <div className="crumb">
-        <a className="round" href="#/talk" aria-label="Về Giao tiếp"><ArrowLeft size={20} /></a>
-        <div><p className="kicker">{scene.level} · <span lang="en">{scene.titleEn}</span></p><h1>{scene.title}</h1></div>
-      </div>
-      <p className="scene-text">{scene.scene}</p>
+      <Sky
+        planet="venus"
+        slim
+        back={{ href: '#/talk', label: 'Về Giao tiếp' }}
+        note={<>{scene.level}, <span lang="en">{scene.titleEn}</span></>}
+        title={scene.title}
+        ring={{ value: finished, max: MODES.length, label: 'Số chặng đã làm' }}
+        sun={<SunNumber top="Chặng">{finished}/{MODES.length}</SunNumber>}
+      >
+        <p className="lead">{scene.scene}</p>
+      </Sky>
       {own && (
         <div className="row"><span className="label">Bạn đóng vai</span><Chips label="Vai của bạn" value={own.role} onChange={setRole} items={own.roles.map((r) => ({ id: r, label: r }))} /></div>
       )}
@@ -82,9 +90,9 @@ export const ScenePage: React.FC<{ id: string }> = ({ id }) => {
             const on = m === suggested
             return (
               <li key={m} className={`card ${on ? 'on' : ''}`}>
-                <IconTile tone={s !== undefined ? 'green' : on ? 'sky' : 'plain'} size={56}><Icon size={26} /></IconTile>
+                <IconTile tone={s !== undefined ? 'done' : on ? 'night' : 'plain'} size={56}><Icon size={26} /></IconTile>
                 <span className="grow"><b>{i + 1}. {label}</b><span className="muted">{text}</span></span>
-                {s !== undefined && <Pill tone="green"><Check size={16} aria-hidden /> Tốt nhất {Math.round(s * 100)}%</Pill>}
+                {s !== undefined && <Pill tone="gold"><Check size={16} aria-hidden /> Tốt nhất {Math.round(s * 100)}%</Pill>}
                 <Button variant={on ? 'primary' : 'outline'} onClick={() => start(m)} aria-label={`${s !== undefined ? 'Làm lại' : 'Bắt đầu'} ${label}`}>{s !== undefined ? 'Làm lại' : 'Bắt đầu'}</Button>
               </li>
             )

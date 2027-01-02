@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, Check, ChevronRight, Headphones, Play, Turtle, Volume2, X } from 'lucide-react'
+import { Check, ChevronRight, Headphones, Play, Turtle, Volume2, X } from 'lucide-react'
 import { Button, LinkButton } from '@/components/Button'
+import { Bars, Dots, Panel } from '@/components/Panel'
 import { Result } from '@/components/Result'
-import { Bar, PageTitle, Pill } from '@/components/ui'
+import { Sky, SunNumber } from '@/components/Sky'
 import { useProgress } from '@/hooks/useProgress'
 import { PASSAGES, PASSAGE_LEVELS, passageById } from '@/services/dictation'
 import { shuffle } from '@/services/quiz'
@@ -22,12 +23,33 @@ const DictationList: React.FC = () => {
   const [level, setLevel] = useState('all')
   const list = level === 'all' ? PASSAGES : PASSAGES.filter((p) => p.level === level)
   const best = (p: DictationPassage) => progress.scores[p.id]?.dictation
+  const left = PASSAGES.filter((p) => best(p) === undefined)
+  const heard = PASSAGES.flatMap((p) => best(p) ?? [])
   return (
     <>
-      <PageTitle kicker="Nghe chép">Luyện nghe và chép chính tả</PageTitle>
-      <div className="says">
-        <p>Nghe từng câu rồi chép lại <b>đúng chính tả</b>. Chép xong thì trả lời câu hỏi nghe hiểu. Có 2 bài cho mỗi cấp từ A1 đến C2.</p>
-      </div>
+      <Sky
+        planet="earth"
+        title="Luyện nghe và chép chính tả"
+        ring={{ value: PASSAGES.length - left.length, max: PASSAGES.length, label: 'Số bài đã nghe' }}
+        aside={
+          <Panel
+            title="Luyện nghe"
+            tiles={[
+              { label: 'Bài đã nghe', value: heard.length, unit: `/${PASSAGES.length} bài`, chart: <Dots on={PASSAGES.map((p) => best(p) !== undefined)} /> },
+              left[0]
+                ? { label: 'Nghe tiếp', tone: 'ember', text: true, value: <span lang="en">{left[0].title}</span>, note: `Cấp ${left[0].level}, ${left[0].lines.length} câu`, href: `#/dictation/${left[0].id}` }
+                : { label: 'Nghe tiếp', tone: 'ember', text: true, value: 'Đã nghe hết', note: 'Nghe lại bài điểm thấp nhé' },
+              { label: 'Điểm trung bình', value: heard.length ? Math.round((heard.reduce((a, b) => a + b, 0) / heard.length) * 100) : '–', unit: '%', chart: <Bars values={PASSAGES.map((p) => best(p) ?? 0)} /> },
+              { label: 'Đúng từ 80%', tone: 'aurora', value: heard.filter((s) => s >= 0.8).length, unit: 'bài', note: `trong ${heard.length} bài đã nghe` },
+            ]}
+          />
+        }
+        sun={<span className="sun-icon"><Headphones size={92} strokeWidth={1.25} aria-hidden /></span>}
+      >
+        <p className="lead">Nghe từng câu, chép lại đúng chính tả, rồi trả lời câu hỏi nghe hiểu.</p>
+        <p>Mỗi cấp từ A1 đến C2 có 2 bài, bạn đã nghe {PASSAGES.length - left.length}/{PASSAGES.length} bài.</p>
+        {left[0] && <div className="row"><LinkButton variant="yellow" href={`#/dictation/${left[0].id}`}><Play size={18} aria-hidden /> Nghe <span lang="en">{left[0].title}</span></LinkButton></div>}
+      </Sky>
       <div className="chips" role="group" aria-label="Chọn cấp">
         <button type="button" className="chip" aria-pressed={level === 'all'} onClick={() => setLevel('all')}>
           Tất cả <span>{PASSAGES.length}</span>
@@ -115,20 +137,17 @@ const DictationSession: React.FC<{ passage: DictationPassage }> = ({ passage }) 
       }
     }
     return (
+      <>
+      <Sky
+        planet="earth"
+        slim
+        back={{ href: '#/dictation', label: 'Về danh sách bài nghe' }}
+        note={`${passage.level}, nghe chép chính tả`}
+        title={passage.title}
+        ring={{ value: results.filter(Boolean).length, max: passage.lines.length, label: 'Số câu chép đúng' }}
+        sun={<SunNumber top="Câu">{index + 1}/{passage.lines.length}</SunNumber>}
+      />
       <div className="drill">
-        <div className="crumb">
-          <a className="round" href="#/dictation" aria-label="Về danh sách bài nghe"><ArrowLeft size={20} /></a>
-          <div className="grow">
-            <p className="kicker">{passage.level} · Nghe chép chính tả</p>
-            <h1>{passage.title}</h1>
-          </div>
-          <Pill><Headphones size={16} aria-hidden /> {index + 1}/{passage.lines.length}</Pill>
-        </div>
-        <div className="step-line">
-          <Bar value={results.filter(Boolean).length} max={passage.lines.length} tone="green" label="Số câu chép đúng" />
-          <b>Đúng {results.filter(Boolean).length}</b>
-        </div>
-
         {!canSpeak && <p className="note">Trình duyệt này không có giọng đọc tiếng Anh. Bạn vẫn có thể xem câu mẫu và gõ lại để luyện chính tả.</p>}
 
         <section className="card player dict-player">
@@ -192,6 +211,7 @@ const DictationSession: React.FC<{ passage: DictationPassage }> = ({ passage }) 
           )}
         </div>
       </div>
+      </>
     )
   }
 
@@ -203,15 +223,11 @@ const DictationSession: React.FC<{ passage: DictationPassage }> = ({ passage }) 
       setPhase('done')
     }
     return (
+      <>
+      <Sky planet="earth" slim back={{ href: '#/dictation', label: 'Về danh sách bài nghe' }} note={`${passage.level}, ${passage.title}`} title="Nghe hiểu" sun={<SunNumber bottom="câu hỏi">{questions.length}</SunNumber>}>
+        <Button variant="yellow" onClick={() => speak(all)}><Play size={18} aria-hidden /> Nghe cả bài</Button>
+      </Sky>
       <div className="drill">
-        <div className="crumb">
-          <a className="round" href="#/dictation" aria-label="Về danh sách bài nghe"><ArrowLeft size={20} /></a>
-          <div className="grow">
-            <p className="kicker">{passage.level} · {passage.title}</p>
-            <h1>Nghe hiểu</h1>
-          </div>
-          <Button onClick={() => speak(all)}><Play size={18} aria-hidden /> Nghe cả bài</Button>
-        </div>
         <section className="card questions">
           {questions.map((q, i) => (
             <fieldset key={q.q} disabled={qChecked}>
@@ -248,6 +264,7 @@ const DictationSession: React.FC<{ passage: DictationPassage }> = ({ passage }) 
           )}
         </section>
       </div>
+      </>
     )
   }
 

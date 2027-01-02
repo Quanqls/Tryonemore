@@ -1,5 +1,5 @@
 // Thẻ hạ gục 3D kiểu CS2 cho chuỗi ngày học, chuyển từ bản dựng cs2_kill_card_3d.html
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { sfx } from '@/services/sound'
 
 const GOLD = '#facc15'
@@ -32,11 +32,14 @@ const Wings = () => (
 
 const range = (from: number, to: number, step: number) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step)
 
+export interface KillCardHandle { play: () => void }
+
 /**
  * Đếm lên tới số ngày của chuỗi (tối đa 5 nhịp như một cú Ace), mỗi nhịp thẻ xoay một vòng.
  * Từ 5 ngày là ACE. Di chuột hoặc kéo để nghiêng thẻ.
+ * mini: bản nhỏ nằm cố định ở thanh bên, tự đếm trong im lặng và đung đưa nhẹ, gọi play() mới có tiếng.
  */
-export const KillCard: React.FC<{ streak: number }> = ({ streak }) => {
+export const KillCard: React.FC<{ streak: number; mini?: boolean; ref?: React.Ref<KillCardHandle> }> = ({ streak, mini = false, ref }) => {
   const beats = Math.min(streak, 5)
   const [beat, setBeat] = useState(0)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -46,24 +49,35 @@ export const KillCard: React.FC<{ streak: number }> = ({ streak }) => {
   const tilt = useRef({ x: 8, y: -14, dragX: 0, dragY: 0, spin: 0 })
   const drag = useRef<{ x: number; y: number } | null>(null)
 
-  useEffect(() => {
-    if (!beats) return
-    const timers = range(1, beats, 1).map((n) =>
+  const [round, setRound] = useState(0)
+  const timers = useRef<number[]>([])
+
+  const play = useCallback((loud: boolean, wait = 0) => {
+    timers.current.forEach(clearTimeout)
+    // Chưa có chuỗi thì vẫn xoay một vòng cho có phản hồi
+    timers.current = range(1, Math.max(beats, 1), 1).map((n) =>
       window.setTimeout(() => {
-        setBeat(n)
+        setBeat(Math.min(n, beats))
+        setRound((r) => r + 1)
         tilt.current.spin += 360
         burst.current = n
-        sfx.kill(n)
-      }, 250 + (n - 1) * STEP),
+        if (loud) sfx.kill(n)
+      }, wait + (n - 1) * STEP),
     )
-    return () => timers.forEach(clearTimeout)
   }, [beats])
+
+  useEffect(() => {
+    if (beats) play(!mini, 250)
+    return () => timers.current.forEach(clearTimeout)
+  }, [beats, mini, play])
+  useImperativeHandle(ref, () => ({ play: () => play(true) }), [play])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const canvas = canvasRef.current!
     const ctx = canvas.getContext('2d')!
     let parts: { x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; decay: number; size: number; color: string }[] = []
+    const sway = mini ? 15 : 26
     let rx = 8, ry = -14, phase = 0, frame = 0, last = performance.now()
 
     const tick = (now: number) => {
@@ -74,7 +88,7 @@ export const KillCard: React.FC<{ streak: number }> = ({ streak }) => {
       if (!drag.current) phase += 0.012 * step
       const ease = 1 - Math.pow(0.9, step)
       rx += (t.x + t.dragX + Math.cos(phase * 0.8) * 6 - rx) * ease
-      ry += (t.y + t.dragY + Math.sin(phase) * 26 + t.spin - ry) * ease
+      ry += (t.y + t.dragY + Math.sin(phase) * sway + t.spin - ry) * ease
       const world = worldRef.current
       if (world) world.style.transform = `translateY(${Math.sin(phase * 2) * 5}px) rotateX(${rx}deg) rotateY(${ry}deg)`
 
@@ -119,7 +133,7 @@ export const KillCard: React.FC<{ streak: number }> = ({ streak }) => {
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [])
+  }, [mini])
 
   const ace = beat >= 5
   // Nhịp cuối hiện đúng số ngày thật, kể cả khi chuỗi dài hơn 5
@@ -157,12 +171,14 @@ export const KillCard: React.FC<{ streak: number }> = ({ streak }) => {
       }}
     >
       <canvas ref={canvasRef} />
-      <span className="kc-badge">
-        {!streak ? 'CHƯA CÓ CHUỖI' : ace ? `ACE! CHUỖI ${streak} NGÀY` : `CHUỖI ${number} NGÀY`}
-      </span>
+      {!mini && (
+        <span className="kc-badge">
+          {!streak ? 'CHƯA CÓ CHUỖI' : ace ? `ACE! CHUỖI ${streak} NGÀY` : `CHUỖI ${number} NGÀY`}
+        </span>
+      )}
       <div ref={worldRef} className="kc-world">
         <div className="kc-orbit" />
-        {beat > 0 && <div key={beat} className="kc-shock" />}
+        {round > 0 && <div key={round} className="kc-shock" />}
         {range(1, beat - 1, 1).slice(0, 4).map((i) => {
           const dir = i % 2 === 1 ? -1 : 1
           const spread = Math.ceil(i / 2)

@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Check, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/Button'
-import { SpeakButton } from '@/components/SpeakButton'
-import { Focus, WordPicture } from '@/components/ui'
+import { FlipButton } from '@/components/FlipButton'
+import { FlipCard } from '@/components/FlipCard'
+import { Focus } from '@/components/ui'
 import { useProgress } from '@/hooks/useProgress'
-import { wordImage } from '@/services/images'
 import { sfx } from '@/services/sound'
 import { speak } from '@/services/speech'
 import type { Word } from '@/types'
@@ -23,9 +23,29 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
 
   useEffect(() => speak(word.en), [index, word])
 
+  const pressing = useRef(0)
+  const [down, setDown] = useState(false)
+
+  useEffect(() => () => window.clearTimeout(pressing.current), [index])
+
   const flip = () => {
-    sfx.flip()
+    // Bấm thẳng vào thẻ trong lúc nút đang lún thì không lật hai lần
+    window.clearTimeout(pressing.current)
+    setDown(false)
+    if (open) sfx.flip()
+    else sfx.reveal()
     setOpen(!open)
+  }
+  // Lá bài lật sang át bích, cả khi lật bằng phím cách, rồi mới đổi mặt thẻ từ
+  const launch = () => {
+    if (down) return
+    setDown(true)
+    sfx.flip()
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    pressing.current = window.setTimeout(() => {
+      setDown(false)
+      flip()
+    }, calm ? 110 : 360)
   }
   const rate = (known: boolean) => {
     touch()
@@ -48,7 +68,8 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
       if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return
       if (e.key === ' ' && !(e.target instanceof HTMLButtonElement)) {
         e.preventDefault()
-        flip()
+        if (open) flip()
+        else launch()
       } else if (open && e.key === '1') rate(false)
       else if (open && e.key === '2') rate(true)
     }
@@ -59,25 +80,7 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
   return (
     <Focus value={index} max={queue.length} label={`${index + 1}/${queue.length}`} onExit={onExit}>
       <p className="ask">{open ? 'Bạn có nhớ đúng không?' : 'Đoán nghĩa rồi bấm vào thẻ để lật'}</p>
-      <div className="flash">
-        <button type="button" className="flash-card" onClick={flip} aria-label={open ? 'Lật về mặt trước' : 'Lật thẻ xem nghĩa'}>
-          {open && wordImage(word.id) && <WordPicture word={word} eager />}
-          <b className="prompt" lang="en">{word.en}</b>
-          <span className="ipa big">/{word.ipa}/</span>
-          {open && (
-            <>
-              <b className="flash-vi">{word.vi}</b>
-              {word.example && (
-                <>
-                  <span lang="en">{word.example.en}</span>
-                  <span className="muted">{word.example.vi}</span>
-                </>
-              )}
-            </>
-          )}
-        </button>
-        <SpeakButton text={word.en} solid />
-      </div>
+      <FlipCard key={index} word={word} open={open} left={queue.length - index - 1} onFlip={flip} />
       <div className="row center">
         {open ? (
           <>
@@ -85,7 +88,7 @@ export const FlashSession: React.FC<{ words: Word[]; onFinish: (score: number) =
             <Button variant="green" big onClick={() => rate(true)}><Check size={18} aria-hidden /> Nhớ rồi</Button>
           </>
         ) : (
-          <Button big onClick={flip}>Lật thẻ</Button>
+          <FlipButton label="Lật thẻ" down={down} onClick={launch} />
         )}
       </div>
     </Focus>
