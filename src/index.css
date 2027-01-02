@@ -347,11 +347,6 @@ mark { background: none; color: var(--blue-t); font-weight: 800; }
 .verdict strong { font: 800 24px/1.2 var(--display); color: var(--tone); }
 .verdict .ipa, .verdict-ex { color: inherit; }
 .verdict-ex { font-size: 15px; opacity: 0.85; }
-.flash { position: relative; }
-.flash > .round { position: absolute; right: 16px; top: 16px; }
-.flash-card { width: 100%; min-height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 28px 20px; border: 2px solid var(--line); border-radius: 28px; background: var(--surface); box-shadow: 0 7px 0 var(--strong); text-align: center; }
-.flash-card .pic { width: min(260px, 70%); margin-bottom: 6px; }
-.flash-vi { font: 800 28px/1.2 var(--display); color: var(--blue-t); }
 .match { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .match > div { display: flex; flex-direction: column; gap: 14px; }
 .match .option { flex: 1; min-height: 78px; padding: 8px 14px; }
@@ -1694,6 +1689,8 @@ body { background: var(--page); }
 .deck-hit:focus-visible { outline: 3px solid #ecc887; outline-offset: 5px; }
 .deck > .round { position: absolute; z-index: 3; right: 9cqw; top: 10cqw; transition: opacity 0.18s ease; }
 .deck.flipping > .round { opacity: 0; pointer-events: none; }
+/* Lá bài nhấc cao thì bay qua trước thanh tiến độ, không bị thanh che mất góc */
+.focus:has(.deck.flipping) > header { z-index: 0; }
 @media (prefers-reduced-motion: reduce) {
   .deck-tilt { transform: none; }
   .deck-face.front, .deck-face.back { backface-visibility: visible; transition: opacity 0.2s ease; }
@@ -1920,7 +1917,7 @@ body { background: var(--page); }
    Trình duyệt nào có corner-shape thì góc cong mượt liên tục như iOS, chưa có thì vẫn là góc tròn lớn. */
 @media (max-width: 860px) {
   :root { --r-card: 30px; --r-item: 24px; --r-pic: 17px; --r-tile: 16px; }
-  :is(.card, .tip, .toast, .dialog, .more-menu, .side-streak button, .dash-two > section, .sky-strip, .levels, .gems, .empty, .flash-card, .verdict, .chat, .note) { border-radius: var(--r-card); }
+  :is(.card, .tip, .toast, .dialog, .more-menu, .side-streak button, .dash-two > section, .sky-strip, .levels, .gems, .empty, .verdict, .chat, .note) { border-radius: var(--r-card); }
   :is(.unit, .unit summary, .lesson-list a, .dict-list a, .talks a, .scenes a, .dich-day-card, .due-list li, .vocab > li, .badges li, .ways button, .word-grid button, .subtabs button, .stats li, .option, .choice, .dich-form, .dich-line, .dich-vocab li, .levels button, .gems-row > button, textarea, .modes > li, .say) { border-radius: var(--r-item); }
   :is(.pic, .word-main > .pic, .example, .dich-pic) { border-radius: var(--r-pic); }
   :is(.dict-level, .dich-no, .unit-no, .dich-hint) { border-radius: var(--r-tile); }
@@ -1948,7 +1945,7 @@ body { background: var(--page); }
   /* Góc cong liên tục: bán kính phải lớn hơn mới trông bằng góc tròn thường */
   @supports (corner-shape: superellipse(1.4)) {
     :root { --r-card: 38px; --r-item: 30px; --r-pic: 21px; --r-tile: 20px; }
-    :is(.card, .tip, .toast, .dialog, .more-menu, .side-streak button, .dash-two > section, .sky-strip, .levels, .gems, .empty, .flash-card, .verdict, .chat, .note), :is(.card, .side-streak button, .dash-two > section)::before,
+    :is(.card, .tip, .toast, .dialog, .more-menu, .side-streak button, .dash-two > section, .sky-strip, .levels, .gems, .empty, .verdict, .chat, .note), :is(.card, .side-streak button, .dash-two > section)::before,
     :is(.unit, .unit summary, .lesson-list a, .dict-list a, .talks a, .scenes a, .dich-day-card, .due-list li, .vocab > li, .badges li, .ways button, .word-grid button, .subtabs button, .stats li, .option, .choice, .dich-form, .dich-line, .dich-vocab li, .levels button, .gems-row > button, textarea, .modes > li, .say),
     .pic, .example, .dich-pic, .dict-level, .dich-no, .unit-no, .icon-tile { corner-shape: superellipse(1.4); }
   }
