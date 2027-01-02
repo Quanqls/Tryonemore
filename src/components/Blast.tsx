@@ -1,5 +1,6 @@
 // Vụ nổ sau lưng người lính ở trang chủ: cứ 10 ngày chuỗi thì lên một bậc, màu rực hơn và to hơn
 import React, { useEffect, useRef } from 'react'
+import { useLight } from '@/hooks/useTheme'
 import { openScreen, runScreen } from '@/services/gl'
 
 type Color = [number, number, number]
@@ -22,6 +23,7 @@ uniform float uAge;   // giây kể từ lúc nổ
 uniform float uPower; // 0 đến 1
 uniform float uPrism;
 uniform float uWide;
+uniform float uPaper; // 1: nền trắng, khói thành làn màu chứ không đen
 uniform vec3 uDeep;
 uniform vec3 uMid;
 uniform vec3 uHot;
@@ -47,6 +49,8 @@ vec3 rainbow(float h) { return 0.5 + 0.5 * cos(6.2832 * (h + vec3(0.0, 0.33, 0.6
 void main() {
   vec2 p = gl_FragCoord.xy / uSize.y - uCenter;
   p.x /= uWide;
+  // Nền trắng: thu đám khói lại cho vừa bề ngang, không bị cắt vuông ở mép điện thoại
+  p *= mix(1.0, max(1.0, uSize.y * 1.25 / uSize.x), uPaper);
   float grow = 1.0 - exp(-uAge * 3.2);
   float radius = (0.43 + 0.04 * smoothstep(0.0, 0.2, uPower) + 0.15 * uPower) * grow * (1.0 + 0.025 * sin(uTime * 1.3));
   float r = length(p);
@@ -73,6 +77,14 @@ void main() {
   col = mix(col, uHot, smoothstep(0.55, 0.9, heat));
   col = mix(col, vec3(1.0, 0.99, 0.94), smoothstep(0.9, 1.3, heat) * (0.5 + 0.5 * uPower));
   float alpha = smoke * mix(0.78, 0.96, max(uPower, smoothstep(0.1, 0.4, heat)));
+  // Trên giấy trắng: bột màu tung lên, rìa tan vào nền, khe giữa các cụm đậm màu hơn
+  float body = smoothstep(-0.05, 0.5, heat);
+  float fold = smoothstep(0.1, 0.85, n + lit * 0.35);
+  vec3 dye = mix(mix(mid, vec3(1.0), 0.5), mix(mix(deep, mid, 0.6), mix(mid, vec3(1.0), 0.18), fold), smoothstep(0.05, 0.55, heat));
+  dye = mix(dye, mix(uHot, mid, 0.18 * (1.0 - fold)), smoothstep(0.42, 0.95, heat));
+  dye = mix(dye, vec3(1.0, 0.97, 0.88), smoothstep(1.0, 1.45, heat) * 0.7);
+  col = mix(col, dye, uPaper);
+  alpha = mix(alpha, smoke * body * (0.8 + 0.2 * lit), uPaper);
 
   // Phần sáng cộng thêm, không che nền
   vec3 glow = mid * exp(-max(r - radius * 0.55, 0.0) * 4.6) * (0.16 + 0.5 * uPower) * grow;
@@ -102,9 +114,13 @@ void main() {
   float flash = exp(-uAge * 7.0);
   glow += mix(uHot, vec3(1.0), 0.6) * flash * exp(-r * 2.4) * 1.3;
 
+  glow *= 1.0 - 0.72 * uPaper;
   vec3 light = col * alpha + glow * (1.0 - alpha * 0.5);
   // Mờ dần về phía chữ
   float side = smoothstep(uWide < 1.0 ? 0.14 : 0.0, uWide < 1.0 ? 0.56 : 0.42, gl_FragCoord.x / uSize.x);
+  // Nền trắng: tan đều ở hai mép, chữ nằm ngoài vùng khói
+  float x = gl_FragCoord.x / uSize.x;
+  side = mix(side, smoothstep(0.0, 0.12, x) * smoothstep(1.0, 0.88, x), uPaper);
   float a_ = clamp(alpha + max(glow.r, max(glow.g, glow.b)) * 0.55, 0.0, 1.0);
   gl_FragColor = vec4(min(light, 1.0), a_) * side;
 }`
@@ -112,6 +128,7 @@ void main() {
 export const Blast: React.FC<{ streak: number }> = ({ streak }) => {
   const ref = useRef<HTMLCanvasElement>(null)
   const level = Math.floor(streak / 10)
+  const light = useLight()
 
   useEffect(() => {
     const canvas = ref.current!
@@ -125,6 +142,7 @@ export const Blast: React.FC<{ streak: number }> = ({ streak }) => {
     // Từ bậc 5 đủ màu rồi thì tiếp tục to và sáng thêm tới bậc 10
     screen.set('uPower', level < 5 ? (level ? 0.08 + level * 0.14 : 0) : Math.min(1, 0.75 + (level - 5) * 0.05))
     screen.set('uPrism', level >= 5 ? 1 : 0)
+    screen.set('uPaper', light ? 1 : 0)
     let start = 0
     let drawn = ''
     return runScreen(canvas, screen, 0.9, (now, w, h) => {
@@ -136,12 +154,12 @@ export const Blast: React.FC<{ streak: number }> = ({ streak }) => {
       const man = canvas.closest('.sky')?.querySelector('.soldier')?.getBoundingClientRect()
       const box = canvas.getBoundingClientRect()
       screen.set('uCenter', man ? (man.left + man.width / 2 - box.left) / h : w / h / 2, man ? 1 - (man.top + man.height * 0.46 - box.top) / h : 0.5)
-      screen.set('uWide', w < 620 ? 1 : 1.28)
+      screen.set('uWide', w < 620 || (light && innerWidth <= 860) ? 1 : 1.28)
       screen.set('uTime', calm ? 8 : 8 + now / 1000)
       screen.set('uAge', calm ? 3 : (now - start) / 1000)
       screen.draw()
     })
-  }, [level])
+  }, [level, light])
 
-  return <canvas ref={ref} className="blast" data-level={Math.min(level, 10)} aria-hidden="true" />
+  return <canvas key={light ? 'day' : 'night'} ref={ref} className="blast" data-level={Math.min(level, 10)} aria-hidden="true" />
 }

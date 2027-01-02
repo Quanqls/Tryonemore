@@ -26,6 +26,7 @@ import { useHashRoute } from '@/hooks/useHashRoute'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider, useProgress } from '@/hooks/useProgress'
 import { useWide } from '@/hooks/useWide'
+import { ShownTheme } from '@/hooks/useTheme'
 import { useTilt } from '@/hooks/useTilt'
 import { LESSONS } from '@/services/lessons'
 import { stopSpeaking } from '@/services/speech'
@@ -106,69 +107,74 @@ const Shell: React.FC = () => {
   const rest = [...TABS.filter((t) => !PHONE.includes(t.id)), { id: 'progress', label: 'Tiến trình học', Icon: ChartNoAxesColumn }, ...MORE]
 
   return (
-    <div className="shell">
-      <a className="skip" href="#main">Bỏ qua tới nội dung</a>
-      <nav className="side" data-theme="dark" aria-label="Điều hướng chính">
-        <a className="logo" href="#/about"><Logo /></a>
-        <div className="nav-main">
-          {TABS.map(link)}
-          <button type="button" className="more-btn" popoverTarget="more-menu" aria-current={rest.some((t) => t.id === at) ? 'page' : undefined}>
-            <span className="nav-icon"><Ellipsis size={21} aria-hidden /></span>
-            <span>Thêm</span>
+    <ShownTheme value={shownTheme}>
+      <div className="shell">
+        <a className="skip" href="#main">Bỏ qua tới nội dung</a>
+        <nav className="side" data-theme={shownTheme} aria-label="Điều hướng chính">
+          <a className="logo" href="#/about"><Logo /></a>
+          <div className="nav-main">
+            {TABS.map(link)}
+            <button type="button" className="more-btn" popoverTarget="more-menu" aria-current={rest.some((t) => t.id === at) ? 'page' : undefined}>
+              <span className="nav-icon"><Ellipsis size={21} aria-hidden /></span>
+              <span>Thêm</span>
+            </button>
+          </div>
+          <div className="nav-more">{MORE.map(link)}</div>
+          <InstallButton look="side" />
+          <a className="card side-level" href="#/badges">
+            <p><b>Cấp {level.level}</b><span className="muted">{level.into}/{level.need} XP</span></p>
+            <Bar value={level.into} max={level.need} label="XP tới cấp sau" />
+          </a>
+        </nav>
+        <div id="more-menu" popover="auto" className="more-menu" data-theme={shownTheme} onClick={(e) => (e.target as Element).closest('a') && e.currentTarget.hidePopover()}>
+          {rest.map(({ id, label, Icon }) => (
+            <a key={id} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
+              <Icon size={22} aria-hidden /> {label}
+            </a>
+          ))}
+          <button type="button" onClick={themeProps.onTheme}>
+            {theme === 'dark' ? <Sun size={22} aria-hidden /> : <Moon size={22} aria-hidden />} {theme === 'dark' ? 'Nền trắng' : 'Nền tối'}
           </button>
         </div>
-        <div className="nav-more">{MORE.map(link)}</div>
-        <InstallButton look="side" />
-        <a className="card side-level" href="#/badges">
-          <p><b>Cấp {level.level}</b><span className="muted">{level.into}/{level.need} XP</span></p>
-          <Bar value={level.into} max={level.need} label="XP tới cấp sau" />
-        </a>
-      </nav>
-      <div id="more-menu" popover="auto" className="more-menu" data-theme="dark" onClick={(e) => (e.target as Element).closest('a') && e.currentTarget.hidePopover()}>
-        {rest.map(({ id, label, Icon }) => (
-          <a key={id} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
-            <Icon size={22} aria-hidden /> {label}
-          </a>
-        ))}
+        <div className="content" data-theme={page === 'progress' ? 'dark' : undefined}>
+          <header className="topbar" data-theme={shownTheme}>
+            <a className="logo" href="#/about" aria-label="TryOneMore, giới thiệu"><Logo size={42} /></a>
+            <a className="stat level" href="#/badges" aria-label={`Cấp ${level.level}`}><Star size={16} aria-hidden /> <span>Cấp </span>{level.level}</a>
+            <StreakButton />
+            <a className="round find" href="#/words" aria-label="Tra từ" aria-current={page === 'words' ? 'page' : undefined}><Search size={20} /></a>
+            <button type="button" className="round theme" onClick={themeProps.onTheme} aria-label={theme === 'dark' ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'}>
+              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+            <AccountButton {...themeProps} />
+          </header>
+          <main className="page" id="main">
+            {lesson ? (
+              <LessonPage key={lesson.id} lesson={lesson} step={step} />
+            ) : page === 'lessons' ? (
+              <LessonsPage />
+            ) : page === 'review' ? (
+              <ReviewPage />
+            ) : page === 'talk' ? (
+              lessonId ? <ScenePage key={lessonId} id={lessonId} /> : <TalkPage />
+            ) : page === 'dictation' ? (
+              <DictationPage id={lessonId} />
+            ) : page === 'dich' ? (
+              <DichPage id={lessonId} />
+            ) : page === 'practice' ? (
+              <PracticePage />
+            ) : page === 'words' ? (
+              <VocabularyPage key={lessonId ?? 'all'} level={lessonId} />
+            ) : page === 'badges' ? (
+              <BadgesPage />
+            ) : page === 'progress' ? (
+              <DashboardPage />
+            ) : (
+              <HomePage />
+            )}
+          </main>
+          <Credits />
+        </div>
       </div>
-      <div className="content" data-theme={page === 'progress' ? 'dark' : undefined}>
-        <header className="topbar" data-theme="dark">
-          <a className="logo" href="#/about" aria-label="TryOneMore, giới thiệu"><Logo size={42} /></a>
-          <a className="stat level" href="#/badges" aria-label={`Cấp ${level.level}`}><Star size={16} aria-hidden /> <span>Cấp </span>{level.level}</a>
-          <StreakButton />
-          <a className="round find" href="#/words" aria-label="Tra từ" aria-current={page === 'words' ? 'page' : undefined}><Search size={20} /></a>
-          <button type="button" className="round theme" onClick={themeProps.onTheme} aria-label={theme === 'dark' ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'}>
-            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          <AccountButton {...themeProps} />
-        </header>
-        <main className="page" id="main">
-          {lesson ? (
-            <LessonPage key={lesson.id} lesson={lesson} step={step} />
-          ) : page === 'lessons' ? (
-            <LessonsPage />
-          ) : page === 'review' ? (
-            <ReviewPage />
-          ) : page === 'talk' ? (
-            lessonId ? <ScenePage key={lessonId} id={lessonId} /> : <TalkPage />
-          ) : page === 'dictation' ? (
-            <DictationPage id={lessonId} />
-          ) : page === 'dich' ? (
-            <DichPage id={lessonId} />
-          ) : page === 'practice' ? (
-            <PracticePage />
-          ) : page === 'words' ? (
-            <VocabularyPage key={lessonId ?? 'all'} level={lessonId} />
-          ) : page === 'badges' ? (
-            <BadgesPage />
-          ) : page === 'progress' ? (
-            <DashboardPage />
-          ) : (
-            <HomePage />
-          )}
-        </main>
-        <Credits />
-      </div>
-    </div>
+    </ShownTheme>
   )
 }

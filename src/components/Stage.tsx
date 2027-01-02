@@ -31,9 +31,9 @@ const Gauge: React.FC<{ done: number; goal: number }> = ({ done, goal }) => {
   )
 }
 
-export const StageLeft: React.FC = () => {
-  const { get, todayCount, dueIds } = useProgress()
-  const [goal] = useLocalStorage('tom_goal', 30)
+/** Bốn lối vào học nhanh: nút tròn quanh người lính */
+export const Modes: React.FC = () => {
+  const { get, dueIds } = useProgress()
   const [level] = useLevel()
   const current = nextLesson(level, get)
   const modes = [
@@ -43,11 +43,19 @@ export const StageLeft: React.FC = () => {
     { href: '#/dictation', label: 'Nghe', Icon: Headphones },
   ]
   return (
+    <nav className="modes-round" aria-label="Vào học nhanh">
+      {modes.map(({ href, label, Icon }) => <a key={href} href={href}><Icon size={18} aria-hidden /><span>{label}</span></a>)}
+    </nav>
+  )
+}
+
+export const StageLeft: React.FC = () => {
+  const { get, todayCount } = useProgress()
+  const [goal] = useLocalStorage('tom_goal', 30)
+  return (
     <div className="stage-left">
       <Gauge done={todayCount} goal={goal} />
-      <nav className="modes-round" aria-label="Vào học nhanh">
-        {modes.map(({ href, label, Icon }) => <a key={href} href={href}><Icon size={18} aria-hidden /><span>{label}</span></a>)}
-      </nav>
+      <Modes />
       <section className="card level-bars">
         <h2>Sáu cấp <a className="link" href="#/lessons">Giáo trình</a></h2>
         {LEVELS.map((v) => {

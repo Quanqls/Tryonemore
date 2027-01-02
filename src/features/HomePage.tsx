@@ -4,7 +4,8 @@ import { Blast } from '@/components/Blast'
 import { LinkButton } from '@/components/Button'
 import { InstallCard } from '@/components/Install'
 import { SideStreak } from '@/components/SideStreak'
-import { StageBottom, StageLeft, StageRight } from '@/components/Stage'
+import { Modes, StageBottom, StageLeft, StageRight } from '@/components/Stage'
+import { useLight } from '@/hooks/useTheme'
 import { useWide } from '@/hooks/useWide'
 import { Soldier } from '@/components/Soldier'
 import { BADGE_ICONS } from '@/components/badges'
@@ -71,6 +72,10 @@ export const HomePage: React.FC = () => {
 const Hero: React.FC = () => {
   const { get, streak } = useProgress()
   const [level] = useLevel()
+  // Nền trắng trên điện thoại: người lính to, bốn nút tròn đứng quanh
+  const light = useLight()
+  const wide = useWide()
+  const big = light && !wide
   const current = nextLesson(level, get)
   const shown = LEVELS.find((v) => v.level === (current ? levelOf(current) : level))!
   const done = shown.lessons.filter((l) => lessonStats(l, get).done).length
@@ -86,6 +91,7 @@ const Hero: React.FC = () => {
         <>
           <Soldier />
           <p className="hero-say">{left[0] ? <>Mục tiêu tiếp theo: <b lang="en">{left[0].en}</b>. Chiến đấu thôi!</> : 'Xuất sắc! Mình tự hào về bạn.'}</p>
+          {big && <Modes />}
         </>
       }
     >
